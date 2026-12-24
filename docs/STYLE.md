@@ -38,7 +38,7 @@ An alias can’t be the entry’s own ID: the app refuses it. So an entry whose 
 - **When it fails,** the parent is a group, and the entry says what it contains.
 - **A second parent** goes in `alsoUnder` when the item is truly both.
 - **A parent’s `contains` reaches its children.** Its `mayContain` doesn’t. A new entry under a parent that says `mayContain` restates each item as `contains` or `mayContain`.
-- **A plain parent warns only of what its class entries hold.** The app gives plain “bread” no egg warning though brioche, under it, contains egg. When a child holds an allergen that its parent doesn’t warn of, say `mayContain` on the parent. The roadmap says a plain parent may hold whatever sits under it, and the app doesn’t work that way: [LESSONS.md](LESSONS.md) has the finding, and the advice here only tightens. Each new child of that parent then restates the item.
+- **A plain parent warns only of what its class entries hold.** The app gives plain “bread” no egg warning though brioche, under it, contains egg. When a child holds an allergen that its parent doesn’t warn of, say `mayContain` on the parent. The checker warns of a parent that lacks one (`parent-lacks`). Each new child of that parent then restates the item.
 - **`aisle`** is given only where it differs from the parent’s.
 - **Moving an entry** changes what it holds and what its old parent may be. The change report lists both.
 
@@ -116,7 +116,7 @@ Where the entry is headed, once its survey is on file:
 }
 ```
 
-- **Names:** a phone types a curly apostrophe, which ends the word. “Za atar” catches that line in the app, and “zaatar” catches the spelling without one.
+- **Names:** a phone types a curly apostrophe, which the app reads as a space, so the line reads as “za atar”. That alias catches the line in the app, and “zaatar” catches the spelling without one.
 - **Basis:** a spice mix has a recipe, so it is a made food and never `whole`, though it sits among spices that are.
 - **First, the belief.** The seed records nothing. The belief that it holds sesame goes in as `mayContain` at once, since that only tightens and needs no source. The entry has no basis yet, and its line on the list of the seed’s faults stays.
 - **Then the survey.** The pilot found 6 labels from 5 makers, a thin survey, and every one listed sesame. Every label of a thin survey of 5 or more supports `contains`. So once `tools/survey.py` has written `evidence/za-atar.json`, the entry becomes `surveyed`, the `mayContain` becomes `contains`, and the fault comes off the list. A thin survey can’t clear the other eight classes, and it doesn’t have to: the entry carries a warning.
@@ -230,7 +230,7 @@ The seed has it under `flour`:
 - **In the files:** an entry comes after its parent, and `baking` is in another file, so the entry moves to that file. The checker refuses it otherwise. Its aisle changes with its parent, from the pantry’s to the baking group’s, which suits it. Give `aisle` when the new parent’s is wrong.
 - **What stays to do:** the seed also lists almond flour in the tree-nut class’s `nodes`, and that listing needs a source of its own, `allergen:tree-nuts`. Its fault stays on the list until one is cited.
 - **What the move costs:** the entry stops being flour. Plain flour also loses its “may contain tree nuts” warning, which it had only because almond flour sat under it. The change report lists that under “Allergen warnings lost”. Say so in the pull request.
-- **Who decides:** the maintainer. Rule 3 lets a move that fails the parent test go ahead on the approval and the reason, without a source, when it loses only the old parent itself. Here plain flour loses a warning too. Whether that needs a source as well is the maintainer’s to say, and the pull request asks. `shrank` waits for the label either way.
+- **Who decides:** the maintainer. Rule 3 lets a move that fails the parent test go ahead on the approval and the reason, without a source, when it loses only the old parent itself. Here plain flour loses a warning too, and rule 3 covers that as well: no source is needed, because almond flour was the warning’s only cause and keeps the allergen itself. The approval and the reason are still needed, and `shrank` waits for the label.
 - **Where the facts come from:** the roadmap’s own example of the parent test.
 
 ### 7. Two parents, and a parent that says “may”: chicken sausage
