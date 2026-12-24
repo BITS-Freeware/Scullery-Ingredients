@@ -394,6 +394,113 @@ class ReportTests(unittest.TestCase):
             helpers.apply(root, staple("soy-sauce", "basis", set="unknown"))
             self.assertEqual(run(["loosening approved " + mark]).returncode, 1)
 
+class NarrowedTests(unittest.TestCase):
+    """A reading that only became more exact goes to the reviewer's list
+    and needs no label (docs/ROADMAP.md, rule 3)."""
+    CHILD = {"file": STAPLES, "at": ["entries"], "append": dict(
+        NEW, id="steel-cut-oat", name="steel-cut oat", parentId="oat")}
+    JUMBO = {"file": STAPLES, "at": ["entries"], "append": dict(
+        NEW, id="jumbo-oat", name="jumbo oat", parentId="oat")}
+
+    def test_a_more_exact_name_under_the_same_parent_needs_no_label(self):
+        """"jumbo oat" read as oat, which might have been steel-cut oat."""
+        found = changed(self.JUMBO, before=[self.CHILD])
+        self.assertEqual(found["loosenings"], [])
+        self.assertIsNone(report.fingerprint(found["loosenings"]))
+        self.assertEqual(found["narrowed"], [{
+            "what": "name", "name": "jumbo oat", "was": ["oat"], "now": ["jumbo-oat"],
+            "contents": {"steel-cut-oat": ["may", None]}, "shown": ["steel-cut-oat"]}])
+        text = report.markdown(found)
+        self.assertIn("No loosening needs the maintainer's approval. **1 reading became more "
+                      "exact**, and it is listed below for the reviewer to read.", text)
+        self.assertNotIn("no name holds less", text)
+        self.assertIn("## Readings narrowed inside one parent, for the reviewer (1)", text)
+        self.assertIn("- “jumbo oat” read as oat and now reads as jumbo-oat, which doesn't hold "
+                      "contents: maybe steel-cut-oat.", text)
+
+    def test_a_more_exact_name_that_loses_a_warning_needs_the_label(self):
+        """Plain flour may be wheat flour, and rye flour gives no warning."""
+        rye = {"file": STAPLES, "at": ["entries"], "append": dict(
+            NEW, id="rye-flour", name="rye flour")}
+        found = changed(rye)
+        self.assertEqual(only(found, "name")["allergens"], {"wheat": ["may", None]})
+        self.assertEqual(found["narrowed"], [])
+
+    def test_a_name_that_loses_what_it_certainly_held_needs_the_label(self):
+        """"egg flour" read as egg and flour, and the new entry isn't egg."""
+        found = changed({"file": STAPLES, "at": ["entries"], "append": NEW})
+        self.assertEqual(len(found["loosenings"]), 1)
+        self.assertEqual(found["narrowed"], [])
+
+    def test_a_lost_may_contain_needs_the_label(self):
+        """Oat may contain porridge flakes, which don't sit under it, and
+        the new entry doesn't say so again."""
+        may = staple("oat", "mayContain", set=["porridge-flakes"])
+        found = changed(self.JUMBO, before=[self.CHILD, may])
+        item = only(found, "name")
+        self.assertEqual(item["contents"], {"porridge-flakes": ["may", None],
+                                            "steel-cut-oat": ["may", None]})
+        self.assertEqual(found["narrowed"], [])
+
+    def test_a_may_contain_that_sits_under_the_parent_needs_the_label_too(self):
+        """Oat says outright that it may contain steel-cut oat. The new
+        entry doesn't, so that is a warning lost and no mere narrowing."""
+        may = staple("oat", "mayContain", set=["steel-cut-oat"])
+        found = changed(self.JUMBO, before=[self.CHILD, may])
+        self.assertEqual(only(found, "name")["contents"], {"steel-cut-oat": ["may", None]})
+        self.assertEqual(found["narrowed"], [])
+
+    def test_the_reviewers_list_prints_every_lost_item(self):
+        """A loosening's long list is cut for reading, since the fingerprint
+        covers it. Nothing covers the reviewer's list but the reading."""
+        more = [{"file": STAPLES, "at": ["entries"], "append": dict(
+            NEW, id=f"oat-{n}", name=f"{word} oat", parentId="oat")}
+                for n, word in enumerate("red blue green black white grey pink gold tan".split())]
+        found = changed(self.JUMBO, before=[self.CHILD, *more])
+        self.assertEqual(len(found["narrowed"][0]["contents"]), 10)
+        text = report.markdown(found)
+        self.assertIn("maybe oat-8; maybe steel-cut-oat.", text)
+        self.assertNotIn("more.", text)
+        self.assertEqual(found["loosenings"], [])
+
+    def test_several_narrowed_readings_are_counted(self):
+        other = {"file": STAPLES, "at": ["entries"], "append": dict(
+            NEW, id="giant-oat", name="giant oat", parentId="oat")}
+        text = report.markdown(changed(self.JUMBO, other, before=[self.CHILD]))
+        self.assertIn("**2 readings became more exact**, and they are listed below", text)
+
+    def test_a_broader_reading_needs_the_label(self):
+        """With "fine steel-cut oat" a name for oat, the line stops being
+        steel-cut oat for certain."""
+        found = changed(staple("oat", "aliases", set=["fine steel-cut oat"]),
+                        before=[self.CHILD])
+        item = only(found, "name")
+        self.assertEqual((item["was"], item["now"]), (["steel-cut-oat"], ["oat"]))
+        self.assertEqual(item["contents"]["steel-cut-oat"], ["contains", "may"])
+        self.assertEqual(found["narrowed"], [])
+
+    def test_only_a_reading_inside_what_it_was_is_narrowed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            base = helpers.copy_fixture(os.path.join(folder, "base"))
+            head = helpers.copy_fixture(os.path.join(folder, "head"))
+            for edit in (self.CHILD, self.JUMBO):
+                helpers.apply(base, edit)
+                helpers.apply(head, edit)
+            old, new = report.Built(base), report.Built(head)
+        less = {"contents": {"steel-cut-oat": ["may", None]}, "shown": ["steel-cut-oat"]}
+        self.assertTrue(report.narrowed(less, ["oat"], ["jumbo-oat"], old, new))
+        self.assertFalse(report.narrowed(less, ["oat"], ["almond"], old, new))
+        self.assertFalse(report.narrowed(less, ["oat"], ["jumbo-oat", "almond"], old, new))
+        self.assertFalse(report.narrowed(less, ["oat"], [], old, new))
+        self.assertFalse(report.narrowed(less, ["almond"], ["jumbo-oat"], old, new))
+        self.assertFalse(report.narrowed(
+            dict(less, allergens={"wheat": ["may", None]}), ["oat"], ["jumbo-oat"], old, new))
+        for levels in (["contains", None], ["contains", "may"]):
+            self.assertFalse(report.narrowed(
+                {"contents": {"steel-cut-oat": levels}}, ["oat"], ["jumbo-oat"], old, new))
+
+
+class WordsTests(unittest.TestCase):
     def test_the_report_in_words(self):
         found = changed(staple("mayonnaise", "contains", delete=True),
                         staple("wheat-flour", "parentId", set="pantry"))
