@@ -96,12 +96,14 @@ def main():
             else:
                 entry, near = rng.choice(entries), rng.choice(keys)
                 if rng.random() < 0.5:
-                    seed = (rng.choice(words),) + near[:rng.randint(1, len(near))]
+                    # One time in seven the new word is a possessive, as folded.
+                    first = rng.choice(["farmer'", "cook'"] if rng.random() < 0.15 else words)
+                    seed = (first,) + near[:rng.randint(1, len(near))]
                 else:
                     seed = near[-1:] + (rng.choice(words),)
                 if seed in keys:
                     continue
-                alias = " ".join(seed)
+                alias = " ".join(word + "s" if word.endswith("'") else word for word in seed)
                 what = f"add “{alias}” to {entry['id']}"
                 root = edited_copy(folder, entry["id"], lambda a: a + [alias])
             try:
@@ -109,8 +111,11 @@ def main():
             except ValueError:
                 continue
             edits += 1
-            listed = [(tuple(catalogue.words(item["name"])), item.get("allergens", {}))
-                      for item in report.compare(old, new)["loosenings"] if "name" in item]
+            # A loosening names a line as folded words, and a name as it is
+            # written. Take each both ways: folding twice can change a word.
+            listed = [(key, item.get("allergens", {}))
+                      for item in report.compare(old, new)["loosenings"] if "name" in item
+                      for key in {tuple(item["name"].split()), tuple(catalogue.words(item["name"]))}]
             seen = set()
             for _ in range(options.lines):
                 line = line_around(seed, keys, by_first, by_last, words, rng)
@@ -119,7 +124,9 @@ def main():
                 seen.add(line)
                 tried += 1
                 text = " ".join(line)
-                was, now = old.names.find(text), new.names.find(text)
+                # Read as words: folding a folded word again can change it.
+                was = [entry for _, _, entry in old.names.read_words(line)]
+                now = [entry for _, _, entry in new.names.read_words(line)]
                 gone = report.lost(old.holds(was)[1], new.holds(now)[1])
                 if was == now or not gone:
                     continue

@@ -387,7 +387,16 @@ class Names:
     def spans(self, text):
         """The same, with where each name starts and how many words it
         takes: (start, length, entry)."""
-        parts = split_words(text)
+        return self.spans_of(split_words(text))
+
+    def read_words(self, folded):
+        """The entries named by words that are folded already. Folding a
+        word twice can change it ("farmer's" becomes "farmer'", then
+        "farmer"), so a line built from folded words is read as words and
+        never as text."""
+        return self.spans_of([("word", word) for word in folded])
+
+    def spans_of(self, parts):
         found = []
         index = 0
         while index < len(parts):

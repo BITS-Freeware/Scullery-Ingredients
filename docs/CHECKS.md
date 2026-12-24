@@ -54,11 +54,11 @@ Two workflow files hold three jobs. They run on GitHub’s hosted Linux runner, 
 - a line that the two builds cut up differently, because a name was added or removed. With “sweet soy” as a new name, “sweet soy sauce” stops reading as soy sauce. With “browned butter” removed, “browned butter bean” stops reading as butter and reads as the bean;
 - an ingredient that leaves the build because its `basis` became `unknown`, with what it held;
 - an ingredient that comes back into the build holding less than its entry said while it was out, and one that is edited to hold less while it is out;
-- a retired entry whose replacement holds less, and a retired entry given another replacement that holds less than the last;
+- a retired entry whose replacement holds less, a retired entry given another replacement that holds less than the last, and an entry brought back from retirement that holds less than its replacement did;
 - a substitution that lists other things to use with it and so adds fewer allergens;
 - an allergen class whose displayed name changed, or that went away.
 
-**How lines are found.** A name is never alone in a recipe, and the app takes the longest name it finds at each word. So a changed name can change how its neighbors are read. The report takes every name the two builds read differently and joins it with each name that overlaps it at either end. It reads each joined line in both builds, and joins the ones that differ again, up to six names deep and 16 words long. Each name is also read without its marks, since “soy, sauce mix” as a name still catches the line a cook writes without the comma. This follows chains of names. `tests/fuzz_report.py` tries it with random edits and random lines, by hand, before a change to the report is relied on. It doesn’t try every line a cook could write, and the test lines of Phase 0, step 4 are the second net: they go through both builds as well once they exist.
+**How lines are found.** A name is never alone in a recipe, and the app takes the longest name it finds at each word. So a changed name can change how its neighbors are read. The report takes every name the two builds read differently and joins it with each name that overlaps it at either end. It reads each joined line in both builds, and joins the ones that differ again, up to six names deep and 16 words long. Each name is also read without its marks, since “soy, sauce mix” as a name still catches the line a cook writes without the comma. A joined line is read as its folded words and printed that way, so “farmer’s” shows as “farmer’”: folding a folded word again can change it, and the first version of this test lost every name with a possessive that way. This follows chains of names. `tests/fuzz_report.py` tries it with random edits and random lines, by hand, before a change to the report is relied on. It doesn’t try every line a cook could write, and the test lines of Phase 0, step 4 are the second net: they go through both builds as well once they exist.
 
 It also lists, for reading and not for approval: entries and names added, moved, retired, and removed, allergens that grew, names that read differently, substitutions changed and removed, and weights that moved by more than 10%. The report refuses to compare a catalogue that lists one swap twice, and the checker has the rule `swap-repeated` for it.
 
@@ -68,7 +68,7 @@ The printed list is shorter than the list the fingerprint covers. It leaves out 
 
 A more exact name always rules something out. With “egg bread” added as a name for brioche, the line no longer may be a bagel, and the report lists that under “Other contents lost, or a reading narrowed”. Lost allergen warnings come first, under their own heading. A narrowing is listed because a wrong one is how a warning gets lost.
 
-`shrank` runs on `pull_request_target`, for pull requests into `main` only. GitHub then takes the workflow file and the tools from `main`, and the pull request is fetched as data: nothing in it is run, and git’s filters are switched off so its files are the bytes that were committed. So a pull request can’t change this file or `tools/report.py` to pass its own data. The tools refuse a symbolic link and a path that leaves the catalogue, so the pull request’s copy can’t be pointed at `main`’s. Two things remain that only review catches. A pull request can add another workflow with a job of the same name. And `validate` and `reader` run the pull request’s own copy of the workflow and the tools, as they must to test a change to them. A pull request that touches `.github/` or `tools/` is read line by line.
+`shrank` runs on `pull_request_target`, for pull requests into `main` only. GitHub then takes the workflow file and the tools from `main`, and the pull request is fetched as data: nothing in it is run, and git’s filters and attributes are switched off so its files are the bytes that were committed. So a pull request can’t change this file or `tools/report.py` to pass its own data. The tools refuse a symbolic link and a path that leaves the catalogue, so the pull request’s copy can’t be pointed at `main`’s. Two things remain that only review catches. A pull request can add another workflow with a job of the same name. And `validate` and `reader` run the pull request’s own copy of the workflow and the tools, as they must to test a change to them. A pull request that touches `.github/` or `tools/` is read line by line.
 
 **`reader`** runs `tools/reader.py`. It downloads the app’s reader program, unpacks it only when its SHA-256 is the pinned one, gives it the built tree and allergen table, and has it read every name and alias of every ingredient the build keeps. It fails when the program refuses the tree, when a name doesn’t read as its own entry or leaves a word over, or when the program and `tools/catalogue.py` find different allergens in a line. The test lines of Phase 0, step 4 will go through the same run.
 
@@ -85,7 +85,7 @@ Three settings belong to the maintainer: making the checks required, requiring a
 The untouched seed breaks some rules: no entry has a `basis`, six aliases are trade names, two groups sit in `exactMayNodes`, 77 claims have no source, and ten substitution notes name an ingredient the swap doesn’t list. `tests/seed-faults.json` lists each one by entry, rule, and the part of the entry that breaks the rule. The checker lets exactly those through.
 
 - A fault that is fixed must come off the list, or the check fails.
-- Nothing may be added. `--base-faults` compares the list with an older copy and fails when it has grown. The `validate` workflow passes it the copy from `main`.
+- Nothing may be added. `--base-faults` compares the list with an older copy and fails when it has grown. The `validate` workflow gives the checker a copy of `main` with `--base`, which makes the same comparison.
 - A listed fault covers one part of one entry. A new unsourced claim on the same entry still fails.
 
 The list is empty at the end of Phase 1.
@@ -94,7 +94,7 @@ The list is empty at the end of Phase 1.
 
 ## What the checker can’t see yet
 
-- **A quiet loosening.** Taking an entry out of an allergen class, or dropping a `contains`, passes `tools/check.py`. The `shrank` check in Phase 0, step 2 is what catches it, by comparing the built catalogue with the last one on `main`. Until it exists, the reviewer does.
+- **A quiet loosening.** Taking an entry out of an allergen class, or dropping a `contains`, passes `tools/check.py`. The `shrank` check is what catches it, by comparing the built catalogue with the last one on `main`.
 - **A brand name it hasn’t been told about.** `brand-name` knows the names in `tools/rules.py` and in `catalogue/trade-names.json`. A reviewer who meets another adds it there.
 - **A made food marked `whole`.** Nothing but a label survey on file says an entry is a made food.
 

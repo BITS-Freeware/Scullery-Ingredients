@@ -31,6 +31,7 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           # The files are taken as git stores them. No filter is run on
           # them, so nothing in the pull request can send for other bytes.
+          # The attributes file written below switches off the rest.
           GIT_LFS_SKIP_SMUDGE: "1"
           GIT_CONFIG_COUNT: "3"
           GIT_CONFIG_KEY_0: filter.lfs.smudge
@@ -53,6 +54,9 @@ jobs:
             echo "No merge of this pull request's latest commit into main. Merge main in first."
             exit 1
           fi
+          # No attribute a pull request sets may rewrite a file on the way out.
+          mkdir -p main/.git/info
+          echo '* -text -eol -ident -filter -working-tree-encoding' > main/.git/info/attributes
           git -C main worktree add --detach "$GITHUB_WORKSPACE/base" 'origin/pull-merge^1'
           git -C main worktree add --detach "$GITHUB_WORKSPACE/head" origin/pull-merge
       - name: Report what the change loosens

@@ -174,6 +174,15 @@ class LinkTests(unittest.TestCase):
             self.assertTrue(catalogue.outside(root, "catalogue/ingredients/index.json"))
             self.assertTrue(catalogue.outside(root, "catalogue"))
 
+    def test_folded_words_are_read_as_words(self):
+        entries = [entry("corn", aliases=["farmer's corn"])]
+        names = Names(entries, Tree(entries))
+        folded = words("farmer's corn")
+        self.assertEqual(folded, ["farmer'", "corn"])
+        self.assertNotEqual(words(" ".join(folded)), folded)  # a second fold changes it
+        self.assertEqual([i for _, _, i in names.read_words(folded)], ["corn"])
+        self.assertEqual([length for _, length, _ in names.read_words(folded)], [2])
+
     def test_spans_say_where_each_name_is(self):
         tree = catalogue.Tree(catalogue.Catalogue(helpers.FIXTURE).entries)
         names = catalogue.Names(catalogue.Catalogue(helpers.FIXTURE).entries, tree)

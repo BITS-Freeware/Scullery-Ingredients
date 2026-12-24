@@ -185,11 +185,10 @@ def changed_lines(old, new):
     names = set(old.spellings().values()) | set(new.spellings().values())
 
     def differs(line):
-        text = " ".join(line)
-        before, after = old.names.spans(text), new.names.spans(text)
+        before, after = old.names.read_words(line), new.names.read_words(line)
         if before == after:
             return None
-        return text, [i for _, _, i in before], [i for _, _, i in after]
+        return " ".join(line), [i for _, _, i in before], [i for _, _, i in after]
 
     frontier = {key for key in names if differs(key)}
     seen, found = set(names), []
@@ -248,6 +247,13 @@ def compare(old, new):
         if more:
             report["grew"].append({"entry": identifier, "allergens": {
                 key: [now_level, then_level] for key, (now_level, then_level) in more.items()}})
+        if before.get("status") == "retired" and entry.get("status") != "retired":
+            # Its lines read as what replaced it, and read as it again.
+            then = old.holds([before["replacedBy"]] if before.get("replacedBy") in old.by_id
+                             else [])
+            less = loosened(then, new.holds([identifier]), old.tree, new.by_id)
+            if less:
+                loose.append({"what": "back in use", "entry": identifier, **less})
         if entry.get("status") == "retired":
             # Its lines are to read as what replaces it.
             fresh = before.get("status") != "retired"
@@ -281,8 +287,12 @@ def compare(old, new):
                 loose.append({"what": "out of the build", "entry": identifier, **less})
     readings = []
     for name, key in {**old.spellings(), **new.spellings()}.items():
-        for text in dict.fromkeys([name, " ".join(key)]):  # as written, and without marks
-            was, now = old.names.find(text), new.names.find(text)
+        # As written, and as its words alone, without its marks.
+        as_written = (name, old.names.find(name), new.names.find(name))
+        as_words = (" ".join(key), [i for _, _, i in old.names.read_words(key)],
+                    [i for _, _, i in new.names.read_words(key)])
+        both = [as_written] if as_words[1:] == as_written[1:] else [as_written, as_words]
+        for text, was, now in both:
             if was != now and was:  # a name the last build left unread held nothing there
                 readings.append(("name", text, was, now))
     readings += [("line", *change) for change in changed_lines(old, new) if change[1]]
@@ -373,6 +383,9 @@ def sentence(item):
     if what == "name gone":
         return (f"“{item['name']}” read as {', '.join(item['was'])} and now reads as nothing, "
                 f"so a line with another word in it reads as that word alone. It held {loss}")
+    if what == "back in use":
+        return (f"`{item['entry']}` is no longer retired, and doesn't hold what its "
+                f"replacement held: {loss}")
     if what == "out of the build":
         return (f"`{item['entry']}` is out of the build, and its entry no longer says it "
                 f"holds {loss}")

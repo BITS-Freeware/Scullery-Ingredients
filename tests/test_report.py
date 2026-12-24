@@ -158,6 +158,16 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(lines["extra sweet soy sauce"]["now"], ["almond", "soy-sauce"])
         self.assertEqual(lines["extra sweet soy sauce"]["was"], ["oat"])
 
+    def test_a_name_with_a_possessive_is_followed_too(self):
+        """Folded, "farmer's" is "farmer'", and folded again it is "farmer".
+        A line built from folded words is read as words, or the new name
+        would never be found in it."""
+        found = changed(staple("oat", "aliases", set=["farmer's soy"]))
+        item = only(found, "line")
+        self.assertEqual((item["was"], item["now"]), (["soy-sauce"], ["oat"]))
+        self.assertEqual(item["allergens"],
+                         {"soy": ["contains", None], "wheat": ["contains", None]})
+
     def test_every_new_name_is_tried(self):
         found = changed(staple("oat", "aliases", set=["rolled oat", "sweet soy"]),
                         staple("almond", "aliases", set=["raw wheat"]))
@@ -233,6 +243,15 @@ class ReportTests(unittest.TestCase):
         found = changed(staple("soy-sauce", "replacedBy", set="oat"), before=retired)
         self.assertEqual(found["retired"], [])
         self.assertEqual(only(found, "retired")["allergens"], {"wheat": ["contains", None]})
+
+    def test_an_entry_brought_back_from_retirement_is_compared(self):
+        retired = [staple("oat", "status", set="retired"),
+                   staple("oat", "replacedBy", set="soy-sauce")]
+        found = changed(staple("oat", "status", delete=True),
+                        staple("oat", "replacedBy", delete=True), before=retired)
+        self.assertEqual(only(found, "back in use")["allergens"],
+                         {"soy": ["contains", None], "wheat": ["contains", None]})
+        self.assertIn("is no longer retired", report.markdown(found))
 
     def test_an_entry_edited_while_out_of_the_build_is_compared(self):
         egg = [staple("mystery-paste", "contains", set=["egg"])]
