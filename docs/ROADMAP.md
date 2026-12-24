@@ -144,7 +144,7 @@ The thresholds below were set by a pilot of 25 made foods on the download of 202
 
 - **Labels that count:** one current US label per barcode for the food itself. A label is current when it was changed or made available since the start of 2022. It is for the food itself when its description holds the food’s name and at most one other word that isn’t a size, a brand, or a plain descriptor, and no word for another food or for a stand-in, such as “vegan.” It must also sit in one of the food’s usual store categories, which are those holding at least 15% of its labels.
 - **A full survey:** at least 10 labels from at least 5 makers.
-- **A thin survey:** 3 to 9 labels from at least 3 makers. It can add warnings, and it can never clear a food.
+- **A thin survey:** at least 3 labels from at least 3 makers that fall short of a full survey: 3 to 9 labels, or 10 or more labels from 3 or 4 makers. It can add warnings, and it can never clear a food. A few makers can share one recipe, so many labels from them say little about the rest.
 - **`contains`:** at least 95% of the labels in a full survey, or every label in a thin survey of 5 or more. The reviewer reads the exceptions, which are usually stand-ins.
 - **`mayContain`:** in a full survey, at least 5% of the labels, from at least 2 makers. In a thin survey, any label.
 - **Nothing to declare:** a full survey in which no class reaches the `mayContain` threshold. Without a full survey, an entry that carries no warning stays `unknown`.

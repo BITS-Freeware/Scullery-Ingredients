@@ -11,6 +11,7 @@ import unittest
 import helpers
 import catalogue
 import check
+import rules
 import survey
 
 FOOD = ["fdc_id", "data_type", "description"]
@@ -191,6 +192,40 @@ class ReadingTests(unittest.TestCase):
         for ingredients, expected, why in self.CASES:
             with self.subTest(ingredients, why=why):
                 self.assertEqual(survey.declared(ingredients), expected)
+
+
+class SizeTests(unittest.TestCase):
+    """What counts as a full survey and as a thin one (docs/ROADMAP.md,
+    “Label surveys”)."""
+
+    def kind(self, labels, makers, declared=0, from_makers=0):
+        classes = {"soy": {"labels": declared, "makers": from_makers}} if declared else {}
+        return rules.survey_levels({"labels": labels, "makers": makers, "classes": classes})
+
+    def test_a_full_survey_takes_ten_labels_from_five_makers(self):
+        self.assertEqual(self.kind(10, 5)[0], "full")
+        self.assertEqual(self.kind(9, 5)[0], "thin")
+        self.assertEqual(self.kind(10, 4)[0], "thin")
+
+    def test_many_labels_from_three_or_four_makers_are_a_thin_survey(self):
+        self.assertEqual(self.kind(200, 4)[0], "thin")
+        self.assertEqual(self.kind(200, 3)[0], "thin")
+        self.assertIsNone(self.kind(200, 2)[0])
+
+    def test_a_thin_survey_takes_three_labels_from_three_makers(self):
+        self.assertEqual(self.kind(3, 3)[0], "thin")
+        self.assertIsNone(self.kind(2, 2)[0])
+        self.assertIsNone(self.kind(9, 2)[0])
+
+    def test_a_thin_survey_of_many_labels_warns_of_one_label_and_never_says_less(self):
+        """One label in forty would be under the full survey's 5%."""
+        self.assertEqual(self.kind(40, 4, 1, 1), ("thin", {"soy": "may"}))
+        self.assertEqual(self.kind(40, 5, 1, 1), ("full", {}))
+        self.assertEqual(self.kind(40, 4, 40, 4), ("thin", {"soy": "contains"}))
+        self.assertEqual(self.kind(40, 4, 39, 4), ("thin", {"soy": "may"}))
+
+    def test_too_small_a_record_still_shows_its_warnings(self):
+        self.assertEqual(self.kind(30, 2, 1, 1), (None, {"soy": "may"}))
 
 
 class TheFoodItselfTests(unittest.TestCase):

@@ -1,0 +1,62 @@
+{
+  "rule": "survey-disagrees",
+  "why": "Thirty labels from two makers are no survey at all.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mystery-paste"
+        },
+        "basis"
+      ],
+      "set": "surveyed"
+    },
+    {
+      "file": "evidence/mystery-paste.json",
+      "write": {
+        "id": "mystery-paste",
+        "dataDate": "2026-10-29",
+        "terms": [
+          "mystery paste"
+        ],
+        "labels": 30,
+        "makers": 2,
+        "classes": {},
+        "records": [
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          317,
+          318,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329,
+          330
+        ]
+      }
+    }
+  ]
+}

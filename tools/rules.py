@@ -115,7 +115,8 @@ def survey_levels(record):
     kind = None
     if labels >= 10 and makers >= 5:
         kind = "full"
-    elif 3 <= labels <= 9 and makers >= 3:
+    elif labels >= 3 and makers >= 3:
+        # Too few labels, or many labels from only 3 or 4 makers.
         kind = "thin"
     levels = {}
     for allergen, count in record["classes"].items():
@@ -315,7 +316,8 @@ def check_evidence(ctx):
         found = ctx.allergens(key)
         if basis == "surveyed" and kind is None:
             ctx.report.fail("survey-disagrees", key,
-                            "too few labels or makers for even a thin survey")
+                            "too few labels or makers for even a thin survey, which takes "
+                            "3 labels from 3 makers")
         for allergen, level in sorted(levels.items()):
             if found.get(allergen) is None or (level == "contains"
                                                and found[allergen] != "contains"):
