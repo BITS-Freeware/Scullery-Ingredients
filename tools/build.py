@@ -97,16 +97,34 @@ def build(root):
     }, unknown
 
 
+def release_refused(unknown, release, app_reads_unknown):
+    """Why these entries can't go into a release, or None. An app that
+    doesn't know the mark reads an `unknown` entry as checked."""
+    if release and unknown and not app_reads_unknown:
+        return (f"{len(unknown)} entries have the basis `unknown`, such as "
+                f"{sorted(unknown)[0]!r}, and no release ships one until the app's released "
+                "version reads that mark")
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--root", default=REPOSITORY)
     parser.add_argument("--out")
+    parser.add_argument("--release", action="store_true",
+                        help="build a release: refused while any entry's basis is `unknown`")
+    parser.add_argument("--app-reads-unknown", action="store_true",
+                        help="with --release: the app's released version reads the mark on "
+                             "an `unknown` entry, so a release may hold one")
     options = parser.parse_args()
     out = options.out or os.path.join(options.root, "dist")
     try:
         files, unknown = build(options.root)
     except ValueError as error:
         sys.exit(f"not built: {error}")
+    refused = release_refused(unknown, options.release, options.app_reads_unknown)
+    if refused:
+        sys.exit(f"not built: {refused}")
     os.makedirs(out, exist_ok=True)
     for name, text in files.items():
         data = text.encode("utf-8")

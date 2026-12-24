@@ -176,13 +176,13 @@ def check_basis(ctx):
     for entry in ctx.cat.entries:
         identifier, basis = entry["id"], entry.get("basis")
         if basis in ESTABLISHED:
-            for key in ("contains", "mayContain"):
-                for item in catalogue.strings(entry, key):
-                    if item in ctx.unknown:
-                        ctx.report.fail("unknown-used", identifier,
-                                        f"`{key}` names {item!r}, whose basis is unknown: what "
-                                        f"it holds isn't established, so a `{basis}` entry "
-                                        "can't lean on it", item)
+            # Whatever it contains or may contain, at any remove: through
+            # another entry or a group as much as in its own lists.
+            for item in sorted((ctx.tree.contents(identifier)[1] - {identifier}) & ctx.unknown):
+                ctx.report.fail("unknown-used", identifier,
+                                f"it contains or may contain {item!r}, whose basis is unknown: "
+                                f"what that holds isn't established, so a `{basis}` entry "
+                                "can't lean on it", item)
         if entry.get("kind") != "ingredient":
             if basis is not None:
                 ctx.report.fail("basis-group", identifier, "a group has no `basis`")
@@ -475,11 +475,9 @@ def check_rest(ctx):
                             "replacement in `replacedBy`")
         elif retired:
             replacement = ctx.cat.by_id.get(entry["replacedBy"], {})
-            if ("aliases" in entry or replacement.get("status") == "retired" or not replacement
-                    or identifier in ctx.unknown):
-                ctx.report.fail("retired", identifier, "a retired entry keeps no aliases and "
-                                "the basis it had, and is replaced by an entry that exists "
-                                "and isn't retired")
+            if "aliases" in entry or replacement.get("status") == "retired" or not replacement:
+                ctx.report.fail("retired", identifier, "a retired entry keeps no aliases, and "
+                                "is replaced by an entry that exists and isn't retired")
             else:
                 covered = ctx.allergens(entry["replacedBy"])
                 for allergen in sorted(set(ctx.allergens(identifier)) - set(covered)):

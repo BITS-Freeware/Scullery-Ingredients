@@ -260,7 +260,7 @@ def compare(old, new):
     the maintainer's approval."""
     report = {key: [] for key in (
         "loosenings", "added", "aliasesAdded", "aliasesRemoved", "moved", "retired",
-        "leftOut", "nowUnknown", "grew", "readsDifferently", "noLongerRead", "weights", "swaps", "swapsRemoved",
+        "leftOut", "nowUnknown", "nowEstablished", "grew", "readsDifferently", "noLongerRead", "weights", "swaps", "swapsRemoved",
         "preparationWords", "narrowed")}
     loose = report["loosenings"]
     for identifier, entry in new.by_id.items():
@@ -317,6 +317,12 @@ def compare(old, new):
     # and anything it lost is a loosening above. The app stops checking its
     # lines, so each is listed for the reviewer.
     report["nowUnknown"] = sorted(new.unknown - old.unknown)
+    # The other way, the app starts to check its lines, and to clear them
+    # where the entry warns of nothing: listed with what it holds now.
+    for identifier in sorted((old.unknown - new.unknown) & set(new.ingredients)):
+        report["nowEstablished"].append({
+            "entry": identifier, "basis": new.by_id[identifier].get("basis"),
+            "allergens": new.holds([identifier])[1]})
     for identifier in old.by_id:
         if identifier not in new.by_id:
             report["leftOut"].append(identifier)
@@ -526,6 +532,11 @@ def markdown(report):
         ("Entries left out of the build", report["leftOut"], lambda i: f"`{i}`"),
         ("Entries whose basis is now `unknown`, so the app can’t check their lines",
          report["nowUnknown"], lambda i: f"`{i}`"),
+        ("Entries that were `unknown` and now have a basis, so the app checks their lines",
+         report["nowEstablished"],
+         lambda i: f"`{i['entry']}`: now `{i['basis']}`, and it " + (
+             "holds " + ", ".join(f"{key} ({level})" for key, level in sorted(i["allergens"].items()))
+             if i["allergens"] else "**warns of nothing**")),
         ("Allergens that grew", report["grew"],
          lambda i: f"`{i['entry']}`: " + "; ".join(
              f"{key} is now {now}" + (f", was {then}" if then else "")

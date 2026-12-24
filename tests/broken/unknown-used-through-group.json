@@ -1,0 +1,33 @@
+{
+  "rule": "unknown-used",
+  "why": "Leaning on an `unknown` entry through a group is still leaning on it: mayonnaise may contain a sauce, and the sauces may contain the mystery paste.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "sauce"
+        },
+        "mayContain"
+      ],
+      "set": [
+        "mystery-paste"
+      ]
+    },
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mayonnaise"
+        },
+        "mayContain"
+      ],
+      "set": [
+        "soy-sauce",
+        "sauce"
+      ]
+    }
+  ]
+}

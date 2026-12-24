@@ -113,8 +113,15 @@ class ReportTests(unittest.TestCase):
                         staple("mystery-paste", "contains", delete=True), before=egg)
         self.assertEqual(found["added"] + found["nowUnknown"], [])
         self.assertEqual(only(found, "entry")["allergens"], {"egg": ["contains", None]})
+        self.assertEqual(found["nowEstablished"],
+                         [{"entry": "mystery-paste", "basis": "whole", "allergens": {}}])
+        self.assertIn("`mystery-paste`: now `whole`, and it **warns of nothing**",
+                      report.markdown(found))
         same = changed(staple("mystery-paste", "basis", set="defined"), before=egg)
         self.assertEqual(same["loosenings"], [])
+        self.assertEqual(same["nowEstablished"], [{"entry": "mystery-paste", "basis": "defined",
+                                                   "allergens": {"egg": "contains"}}])
+        self.assertIn("holds egg (contains)", report.markdown(same))
 
     def test_a_new_name_is_read_as_the_last_build_read_it(self):
         """"egg flour" read as egg and flour. The new entry holds no egg, and

@@ -4,6 +4,8 @@ source gives the same bytes, and the build's own rules hold."""
 import json
 import os
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -59,6 +61,22 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(soy[0]["mayNodes"], ["mystery-paste"])
         # No swap offers a food whose contents aren't established.
         self.assertNotIn("mystery-paste", files["substitutions.json"])
+
+    def test_no_release_holds_an_unknown_entry_until_the_app_reads_the_mark(self):
+        self.assertIsNone(build.release_refused({"mystery-paste"}, False, False))
+        self.assertIsNone(build.release_refused(set(), True, False))
+        self.assertIsNone(build.release_refused({"mystery-paste"}, True, True))
+        self.assertIn("mystery-paste", build.release_refused({"mystery-paste"}, True, False))
+        with tempfile.TemporaryDirectory() as out:
+            command = [sys.executable, "-I", build.__file__, "--root", helpers.FIXTURE,
+                       "--out", out, "--release"]
+            refused = subprocess.run(command, capture_output=True, text=True, check=False)
+            self.assertEqual(refused.returncode, 1)
+            self.assertIn("no release ships one", refused.stderr)
+            self.assertEqual(os.listdir(out), [])
+            allowed = subprocess.run(command + ["--app-reads-unknown"], capture_output=True,
+                                     text=True, check=False)
+            self.assertEqual(allowed.returncode, 0)
 
     def test_the_build_refuses_a_reference_to_an_entry_the_catalogue_lacks(self):
         with tempfile.TemporaryDirectory() as folder:
