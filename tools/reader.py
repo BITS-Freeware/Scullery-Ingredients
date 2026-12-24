@@ -84,13 +84,7 @@ def find_program(folder):
 def built(cat):
     """(entries, tree, classes) as the build gives them to the app."""
     entries, _ = build.built_entries(cat)
-    kept = {entry["id"] for entry in entries}
-    classes = [
-        {key: [i for i in value if i in kept] if isinstance(value, list) else value
-         for key, value in allergen.items()}
-        for allergen in cat.classes()
-    ]
-    return entries, catalogue.Tree(entries), classes
+    return entries, catalogue.Tree(entries), cat.classes()
 
 
 def lines_of(cat):

@@ -1,0 +1,16 @@
+{
+  "why": "An `unknown` entry is built, so one may be retired like any other when its replacement warns of all it did.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "almond-meal"
+        },
+        "basis"
+      ],
+      "set": "unknown"
+    }
+  ]
+}

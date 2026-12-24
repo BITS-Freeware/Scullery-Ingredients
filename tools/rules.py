@@ -40,6 +40,7 @@ BRANDS = ["cool whip", "crisco", "hondashi", "maldon", "nutella", "soyrizo"]
 # noise. A reviewer adds a word here with the pull request that meets it.
 NO_PLURAL = {"agave", "asparagus", "brie", "couscous", "fraiche", "leche", "merguez", "ponzu",
              "roe", "schmaltz", "shoyu", "tofu"}
+ESTABLISHED = ("whole", "defined", "surveyed")
 CUP_ML = 236.5882365
 VOLUME = {"cup": 1, "tbsp": 16, "tsp": 48}
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
@@ -160,19 +161,15 @@ class Context:
         self.names = catalogue.Names(cat.entries, self.tree)
         self.live = [e for e in cat.entries if e.get("status") != "retired"]
         self.ingredients = [e for e in self.live if e.get("kind") == "ingredient"]
-        # What ships: the build leaves out every entry whose basis is unknown,
-        # so nothing may be credited with what only such an entry holds.
-        self.left_out = {e["id"] for e in cat.entries if e.get("basis") == "unknown"}
-        self.built = catalogue.Tree([e for e in cat.entries if e["id"] not in self.left_out])
-        self.classes = [
-            {key: [i for i in value if i not in self.left_out] if isinstance(value, list) else value
-             for key, value in allergen.items()}
-            for allergen in cat.classes()
-        ]
+        # An entry whose basis is unknown is built like any other, with its
+        # names and its warnings, and the app reports its line as one it
+        # couldn't check. Its warnings count. What it holds beyond them isn't
+        # known, so no entry with an established basis may lean on it.
+        self.unknown = {e["id"] for e in cat.entries if e.get("basis") == "unknown"}
 
     def allergens(self, identifier):
         """What the built entry holds, as the app works it out."""
-        return self.built.allergens(self.classes, [identifier])
+        return self.tree.allergens(self.cat.classes(), [identifier])
 
     def named_in(self, entry, phrases):
         """True when one of the phrases appears as whole words in the
@@ -220,12 +217,14 @@ def check_drink(ctx, entry):
 def check_basis(ctx):
     for entry in ctx.cat.entries:
         identifier, basis = entry["id"], entry.get("basis")
-        if identifier not in ctx.left_out:
-            for key, item in ctx.references(entry):
-                if item in ctx.left_out:
-                    ctx.report.fail("unknown-used", identifier,
-                                    f"`{key}` names {item!r}, whose basis is unknown and which "
-                                    "the build leaves out", item)
+        if basis in ESTABLISHED:
+            # Whatever it contains or may contain, at any remove: through
+            # another entry or a group as much as in its own lists.
+            for item in sorted((ctx.tree.contents(identifier)[1] - {identifier}) & ctx.unknown):
+                ctx.report.fail("unknown-used", identifier,
+                                f"it contains or may contain {item!r}, whose basis is unknown: "
+                                f"what that holds isn't established, so a `{basis}` entry "
+                                "can't lean on it", item)
         if entry.get("kind") != "ingredient":
             if basis is not None:
                 ctx.report.fail("basis-group", identifier, "a group has no `basis`")
@@ -271,67 +270,10 @@ def check_basis(ctx):
             ctx.report.fail("survey-missing", identifier, f"no evidence/{identifier}.json")
     for swap in ctx.cat.swaps():
         for item in [swap["need"], swap["use"]] + catalogue.strings(swap, "with"):
-            if item in ctx.left_out:
+            if item in ctx.unknown:
                 ctx.report.fail("unknown-used", swap_name(swap),
-                                f"it names {item!r}, whose basis is unknown, so the build "
-                                "would drop the swap", item)
-
-
-def check_unknown_names(ctx, started):
-    """An entry the build leaves out should leave its lines unread. It
-    doesn't when another entry's name sits inside its own: the app reads a
-    line as the names it finds, so a left-out "soy milk" reads as milk.
-
-    `started` maps each ID of the starting data to its node there. Until
-    there is a release, the starting data is the last build; after one,
-    the `shrank` check compares builds and covers the same ground.
-
-    - An entry of the starting data that holds or may hold an allergen
-      can't be left out: every line that names it would lose the warning,
-      such as "chocolate croissant" with croissant left out.
-    - An entry of the starting data can't be left out when one of its
-      names, or one it had in the starting data, would read as other
-      entries: its lines read as itself until now.
-    - A warning the entry records and that reading lacks is lost: refused
-      for any entry.
-    - A new entry changes nothing by being left out, since its lines read
-      as those other entries already. It gets a warning, because they are
-      not unread, as an `unknown` entry's lines are meant to be."""
-    kept = [e for e in ctx.cat.entries if e["id"] not in ctx.left_out]
-    names = catalogue.Names(kept, ctx.built)
-    for identifier in sorted(ctx.left_out):
-        entry = ctx.cat.by_id[identifier]
-        own = ctx.tree.allergens(ctx.cat.classes(), [identifier])
-        before = started.get(identifier)
-        if before is not None and own:
-            ctx.report.fail("unknown-misread", identifier,
-                            f"it holds or may hold {', '.join(sorted(own))}, and every line "
-                            "that names it would lose the warning if it were left out of the "
-                            "build", "warnings")
-            continue
-        spellings = catalogue.names(entry) + (catalogue.names(before) if before else [])
-        spellings += [name.replace("-", " ") for name in spellings if "-" in name]
-        for name in dict.fromkeys(spellings):
-            read_as = names.find(name)
-            if not read_as:
-                continue
-            found = ctx.built.allergens(ctx.classes, read_as)
-            lost = [a for a in sorted(own)
-                    if a not in found or (own[a] == "contains" and found[a] != "contains")]
-            reading = f"left out of the build, {name!r} reads as {', '.join(read_as)}"
-            for allergen in lost:
-                ctx.report.fail("unknown-misread", identifier,
-                                f"{reading}, with a weaker {allergen} warning or none", allergen)
-            if lost:
-                continue
-            if before is not None:
-                ctx.report.fail("unknown-misread", identifier,
-                                f"{reading}; an entry of the starting data can't be left out "
-                                "when its lines would then read as other entries", name)
-            else:
-                ctx.report.warn("unknown-reads-as", identifier,
-                                f"{reading}, so its lines are not unread; establish its "
-                                "contents before any line counts as checked")
+                                f"it names {item!r}, whose basis is unknown: no swap offers "
+                                "a food whose contents aren't established", item)
 
 
 def check_evidence(ctx):
@@ -362,8 +304,6 @@ def check_evidence(ctx):
         if basis == "whole":
             ctx.report.fail("survey-disagrees", key,
                             "a food with a label survey is a made food, and never `whole`")
-        if basis == "unknown":
-            continue
         kind, levels = survey_levels(record)
         found = ctx.allergens(key)
         if basis == "surveyed" and kind is None:
@@ -446,8 +386,9 @@ def check_sources(ctx):
     for allergen in ctx.cat.classes():
         for item in catalogue.strings(allergen, "nodes"):
             entry = ctx.cat.by_id[item]
+            # An `unknown` entry keeps the warnings it has on belief.
             if (entry.get("kind") != "ingredient" or entry.get("basis") == "whole"
-                    or item in ctx.left_out):
+                    or item in ctx.unknown):
                 continue
             _, levels = ctx.survey(entry) if entry.get("basis") == "surveyed" else (None, {})
             claims = {source["claim"] for source in entry.get("sources", [])}
@@ -473,9 +414,9 @@ def check_may_restated(ctx, started):
             exact.setdefault(item, []).append(allergen["id"])
     for entry in ctx.cat.entries:
         identifier = entry["id"]
-        if identifier in started or identifier in ctx.left_out:
+        if identifier in started:
             continue
-        certain, roots, _ = ctx.built.contents(identifier)
+        certain, roots, _ = ctx.tree.contents(identifier)
         surveyed = ctx.survey(entry)[0] == "full"
         found = ctx.allergens(identifier)
         for ancestor in ctx.tree.ancestors(identifier):
@@ -565,12 +506,10 @@ def check_parents(ctx):
     lacking = {}
     for entry in ctx.ingredients:
         identifier = entry["id"]
-        # A child left out of the build still tells what its parent may be.
-        held = ctx.tree.allergens(ctx.cat.classes(), [identifier])
+        held = ctx.allergens(identifier)
         for ancestor in ctx.tree.ancestors(identifier):
             parent = ctx.cat.by_id.get(ancestor, {})
-            if (parent.get("kind") != "ingredient" or parent.get("status") == "retired"
-                    or ancestor in ctx.left_out):
+            if parent.get("kind") != "ingredient" or parent.get("status") == "retired":
                 continue
             above = ctx.allergens(ancestor)
             for allergen in held:
@@ -592,12 +531,10 @@ def check_rest(ctx):
                             "replacement in `replacedBy`")
         elif retired:
             replacement = ctx.cat.by_id.get(entry["replacedBy"], {})
-            if ("aliases" in entry or replacement.get("status") == "retired" or not replacement
-                    or identifier in ctx.left_out):
-                ctx.report.fail("retired", identifier, "a retired entry keeps no aliases and its "
-                                "place in the built files, and is replaced by an entry that "
-                                "exists and isn't retired")
-            elif entry["replacedBy"] not in ctx.left_out:
+            if "aliases" in entry or replacement.get("status") == "retired" or not replacement:
+                ctx.report.fail("retired", identifier, "a retired entry keeps no aliases, and "
+                                "is replaced by an entry that exists and isn't retired")
+            else:
                 covered = ctx.allergens(entry["replacedBy"])
                 for allergen in sorted(set(ctx.allergens(identifier)) - set(covered)):
                     ctx.report.fail("retired", identifier,
@@ -644,10 +581,10 @@ def check_rest(ctx):
             continue
         target = ctx.cat.by_id[line["entry"]]
         if (target.get("kind") != "ingredient" or target.get("status") == "retired"
-                or line["entry"] in ctx.left_out):
+                or line["entry"] in ctx.unknown):
             ctx.report.fail("trade-name-entry", line["name"],
-                            f"{line['entry']!r} must be an ingredient that is built and not "
-                            "retired")
+                            f"{line['entry']!r} must be an ingredient that isn't retired and "
+                            "whose basis isn't `unknown`")
             continue
         found = ctx.allergens(line["entry"])
         for allergen in record["declares"]:
@@ -660,7 +597,7 @@ def check_rest(ctx):
     names = [catalogue.words(line["name"]) for line in ctx.cat.trade_name_lines()]
     if names != sorted(names):
         ctx.report.fail("order", catalogue.TRADE_NAMES, "trade names are kept in order of name")
-    if [a["id"] for a in ctx.classes] != catalogue.CLASSES:
+    if [a["id"] for a in ctx.cat.classes()] != catalogue.CLASSES:
         ctx.report.fail("order", catalogue.ALLERGENS, "the classes are out of their order")
 
 
@@ -669,7 +606,6 @@ def check_all(cat, report, started=None):
     started = started or {}
     ctx = Context(cat, report)
     check_basis(ctx)
-    check_unknown_names(ctx, started)
     check_evidence(ctx)
     check_sources(ctx)
     check_may_restated(ctx, set(started))

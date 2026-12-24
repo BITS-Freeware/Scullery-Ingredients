@@ -1,6 +1,5 @@
 {
-  "rule": "unknown-misread",
-  "why": "Left out of the build, \"mystery paste\" would read as plain paste, which has no egg warning.",
+  "why": "An `unknown` entry may warn on belief, and a new plain “paste” takes nothing from it: “mystery paste” reads as the entry itself.",
   "edits": [
     {
       "file": "catalogue/ingredients/pantry/staples.json",
@@ -11,11 +10,15 @@
         },
         "mayContain"
       ],
-      "set": ["egg"]
+      "set": [
+        "egg"
+      ]
     },
     {
       "file": "catalogue/ingredients/pantry/staples.json",
-      "at": ["entries"],
+      "at": [
+        "entries"
+      ],
       "append": {
         "id": "paste",
         "kind": "ingredient",

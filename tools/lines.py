@@ -57,7 +57,7 @@ WAYS = {
     "tools": "the tools read the line wrongly, which is a fault to fix",
 }
 MEASURES = ("lines", "readInFull", "readButForPreparation", "nothingRead", "lacking", "misread",
-            "correct", "warnsOfMore", "readersDiffer")
+            "correct", "warnsOfMore", "unchecked", "readersDiffer")
 # Words that change what a food is or holds. None is a preparation word.
 CHANGES_THE_FOOD = {
     "vegan", "vegetarian", "imitation", "mock", "substitute", "replacer", "alternative",
@@ -272,7 +272,9 @@ def check(cat, report):
 def judge(line, identifiers, left, allergens, tree, skipped):
     """What is wrong with one reading: a dict that may hold `unread` (the
     words left over that aren't preparation words), `lacking`, `misread`,
-    and `more` (classes found that the line doesn't name). `tree` is the
+    `more` (classes found that the line doesn't name), and `unchecked`
+    (entries read whose basis is `unknown`, which the app reports as a
+    line it couldn't check). `tree` is the
     built tree, and `allergens` maps each class found to "contains" or
     "may"."""
     certain = set()
@@ -287,8 +289,10 @@ def judge(line, identifiers, left, allergens, tree, skipped):
     lacking += [item for item in line.also + line.reads if item not in certain]
     misread = [item for item in line.nots if item in allergens or item in certain]
     more = sorted(set(allergens) - set(line.holds) - set(line.may))
+    unchecked = [item for item in identifiers
+                 if tree.by_id.get(item, {}).get("basis") == "unknown"]
     for key, value in (("unread", unread), ("lacking", lacking), ("misread", misread),
-                       ("more", more)):
+                       ("more", more), ("unchecked", unchecked)):
         if value:
             faults[key] = value
     return faults
@@ -306,15 +310,19 @@ def score(lines, readings, tree, skipped):
     for line, (identifiers, left, allergens, same) in zip(lines, readings):
         faults = judge(line, identifiers, left, allergens, tree, skipped)
         # A line read as nothing isn't read, though it leaves no word over.
-        measures["readInFull"] += not left.strip() and "nothing" not in faults
-        measures["readButForPreparation"] += not any(key in faults
-                                                     for key in ("unread", "nothing"))
+        # Nor is one that names an entry whose contents aren't established:
+        # the app can't check it, whatever warnings the entry carries.
+        measures["readInFull"] += (not left.strip()
+                                   and not any(key in faults for key in ("nothing", "unchecked")))
+        measures["readButForPreparation"] += not any(key in faults for key in
+                                                     ("unread", "nothing", "unchecked"))
         measures["nothingRead"] += "nothing" in faults
         measures["lacking"] += "lacking" in faults
         measures["misread"] += "misread" in faults
-        measures["correct"] += not any(key in faults
-                                       for key in ("unread", "nothing", "lacking", "misread"))
+        measures["correct"] += not any(key in faults for key in
+                                       ("unread", "nothing", "lacking", "misread", "unchecked"))
         measures["warnsOfMore"] += "more" in faults
+        measures["unchecked"] += "unchecked" in faults
         measures["readersDiffer"] += not same
         details.append((line, identifiers, left, allergens, faults))
     return measures, details
@@ -326,6 +334,7 @@ def sentence(name, measures):
             f"{measures['nothingRead']} read as nothing; "
             f"{measures['lacking']} lack something; {measures['misread']} misread; "
             f"{measures['correct']} correct; {measures['warnsOfMore']} warn of more; "
+            f"{measures['unchecked']} couldn't be checked; "
             f"the two readers differ on {measures['readersDiffer']}")
 
 

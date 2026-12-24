@@ -43,7 +43,7 @@ class Built:
         build.build(root)  # raises ValueError when it can't be built
         self.root = root
         cat = catalogue.Catalogue(root)
-        self.entries, self.left_out = build.built_entries(cat)
+        self.entries, self.unknown = build.built_entries(cat)
         self.by_id = {entry["id"]: entry for entry in self.entries}
         self.tree = catalogue.Tree(self.entries)
         self.classes = [
@@ -58,25 +58,17 @@ class Built:
         self.swaps = {}
         for swap in cat.swaps():
             key, extra = (swap.get("need"), swap.get("use")), catalogue.strings(swap, "with")
-            if all(item in self.by_id for item in [*key, *extra]):
+            # As in the build: no swap is shipped that names an `unknown` entry.
+            if all(item in self.by_id and item not in self.unknown for item in [*key, *extra]):
                 if key in self.swaps:
                     raise ValueError(f"the swap of {key[1]} for {key[0]} is listed twice")
                 self.swaps[key] = extra
-        # The source, with the entries the build leaves out: what an entry
-        # said before it came back into the build.
-        self.source = {entry["id"]: entry for entry in cat.entries}
-        self.source_tree = catalogue.Tree(cat.entries)
-        self.source_classes = cat.classes()
-        self.source_under = descendants(cat.entries, self.source_tree)
 
     def holds(self, identifiers):
         """What a line that names these entries holds: a dict from each
         entry it is, contains, or may be to "contains" or "may", and the
         same for the allergen classes."""
         return held(self.tree, self.classes, self.under, identifiers)
-
-    def source_holds(self, identifiers):
-        return held(self.source_tree, self.source_classes, self.source_under, identifiers)
 
     def spellings(self):
         """Every name of every ingredient, with its folded words."""
@@ -268,19 +260,13 @@ def compare(old, new):
     the maintainer's approval."""
     report = {key: [] for key in (
         "loosenings", "added", "aliasesAdded", "aliasesRemoved", "moved", "retired",
-        "leftOut", "grew", "readsDifferently", "noLongerRead", "weights", "swaps", "swapsRemoved",
+        "leftOut", "nowUnknown", "nowEstablished", "grew", "readsDifferently", "noLongerRead", "weights", "swaps", "swapsRemoved",
         "preparationWords", "narrowed")}
     loose = report["loosenings"]
     for identifier, entry in new.by_id.items():
         before = old.by_id.get(identifier)
         if before is None:
             report["added"].append(identifier)
-            if identifier in old.source and identifier in new.ingredients:
-                # Back in the build: compare with what it said when it left.
-                less = loosened(old.source_holds([identifier]), new.holds([identifier]),
-                                old.source_tree, new.by_id)
-                if less:
-                    loose.append({"what": "returned", "entry": identifier, **less})
             continue
         gained = [n for n in catalogue.names(entry) if n not in catalogue.names(before)]
         dropped = [n for n in catalogue.names(before) if n not in catalogue.names(entry)]
@@ -327,6 +313,16 @@ def compare(old, new):
             less = loosened(then, new.holds(instead), old.tree, new.by_id)
             if less:
                 loose.append({"what": "retired", "entry": identifier, "now": instead, **less})
+    # An entry whose basis becomes `unknown` keeps its names and warnings,
+    # and anything it lost is a loosening above. The app stops checking its
+    # lines, so each is listed for the reviewer.
+    report["nowUnknown"] = sorted(new.unknown - old.unknown)
+    # The other way, the app starts to check its lines, and to clear them
+    # where the entry warns of nothing: listed with what it holds now.
+    for identifier in sorted((old.unknown - new.unknown) & set(new.ingredients)):
+        report["nowEstablished"].append({
+            "entry": identifier, "basis": new.by_id[identifier].get("basis"),
+            "allergens": new.holds([identifier])[1]})
     for identifier in old.by_id:
         if identifier not in new.by_id:
             report["leftOut"].append(identifier)
@@ -335,14 +331,6 @@ def compare(old, new):
                 # another word reads as that word alone.
                 less = loosened(old.holds([identifier]), ({}, {}), old.tree, old.by_id)
                 loose.append({"what": "left out", "entry": identifier, **less})
-    for identifier in old.source:
-        if identifier in new.source and not (identifier in old.by_id or identifier in new.by_id):
-            # Out of the build on both sides: what it says now is what it
-            # will hold when it comes back.
-            less = loosened(old.source_holds([identifier]), new.source_holds([identifier]),
-                            old.source_tree, new.source)
-            if less:
-                loose.append({"what": "out of the build", "entry": identifier, **less})
     readings = []
     for name, key in {**old.spellings(), **new.spellings()}.items():
         # As written, and as its words alone, without its marks.
@@ -472,11 +460,6 @@ def sentence(item, whole=False):
     if what == "back in use":
         return (f"`{item['entry']}` is no longer retired, and doesn't hold what its "
                 f"replacement held: {loss}")
-    if what == "out of the build":
-        return (f"`{item['entry']}` is out of the build, and its entry no longer says it "
-                f"holds {loss}")
-    if what == "returned":
-        return f"`{item['entry']}` is back in the build and no longer holds {loss}"
     if what == "retired":
         return (f"`{item['entry']}` is retired in favor of "
                 f"{', '.join(item['now']) or 'nothing'}, which doesn't hold {loss}")
@@ -547,6 +530,13 @@ def markdown(report):
                    f"{', '.join(i['to']) or 'the top'}"),
         ("Entries retired", report["retired"], lambda i: f"`{i}`"),
         ("Entries left out of the build", report["leftOut"], lambda i: f"`{i}`"),
+        ("Entries whose basis is now `unknown`, so the app can’t check their lines",
+         report["nowUnknown"], lambda i: f"`{i}`"),
+        ("Entries that were `unknown` and now have a basis, so the app checks their lines",
+         report["nowEstablished"],
+         lambda i: f"`{i['entry']}`: now `{i['basis']}`, and it " + (
+             "holds " + ", ".join(f"{key} ({level})" for key, level in sorted(i["allergens"].items()))
+             if i["allergens"] else "**warns of nothing**")),
         ("Allergens that grew", report["grew"],
          lambda i: f"`{i['entry']}`: " + "; ".join(
              f"{key} is now {now}" + (f", was {then}" if then else "")

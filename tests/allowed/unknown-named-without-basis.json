@@ -1,6 +1,5 @@
 {
-  "rule": "unknown-used",
-  "why": "An entry with no basis yet still can't lean on an `unknown` one.",
+  "why": "An entry of the starting data that has no basis yet may go on naming one that is now `unknown`, until it is reviewed itself.",
   "edits": [
     {
       "file": "catalogue/ingredients/pantry/staples.json",
@@ -22,7 +21,9 @@
         },
         "mayContain"
       ],
-      "set": ["mystery-paste"]
+      "set": [
+        "mystery-paste"
+      ]
     },
     {
       "file": "tests/seed-faults.json",
