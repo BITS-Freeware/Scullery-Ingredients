@@ -398,6 +398,10 @@ def check_names(ctx):
                 ctx.report.fail("name-empty", entry["id"], f"{name!r} has no words to match",
                                 name)
                 continue
+            if any(kind == "mark" for kind, _ in catalogue.split_words(name)):
+                ctx.report.fail("name-mark", entry["id"],
+                                f"{name!r} holds a mark at which the app ends a name, so no "
+                                "line would ever read as it", name)
             if entry["id"] not in owners.setdefault(key, []):
                 owners[key].append(entry["id"])
             spaced = re.sub(r"(?<=\w)[-'\u2019](?=\w)", " ", name)

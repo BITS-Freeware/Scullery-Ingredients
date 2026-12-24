@@ -46,6 +46,7 @@ class FoldingTests(unittest.TestCase):
     def test_any_other_mark_ends_the_word(self):
         self.assertEqual(words("za\u2019atar"), ["za", "atar"])
         self.assertEqual(words("half & half, chilled"), ["half", "half", "chilled"])
+        self.assertEqual(words("soy - sauce ' now"), ["soy", "sauce", "now"])
 
 
 class LayoutTests(unittest.TestCase):
@@ -149,6 +150,41 @@ class NamesTests(unittest.TestCase):
         self.assertEqual(names.find("2 cups Chicken Broths, warm"), ["chicken-stock"])
         self.assertEqual(names.find("chicken, stock"), ["chicken", "stock"])
         self.assertEqual(names.find("a little olive oil and chicken"), ["olive-oil", "chicken"])
+
+    # How the app's reader read two words of one name with each mark
+    # between them, on 2026-12-24.
+    ENDS = ",;/()[]+&"
+    READ_AS_A_SPACE = ".:\u2013\u2014\u2019\"%*!#\u2022\u00ae\u2122_?=|~@$^{}<>\\`\u201c\u201d\u00b7\u2026\u00b0"
+
+    def marks(self):
+        entries = [entry("soy"), entry("sauce"), entry("soy-sauce")]
+        return Names(entries, Tree(entries))
+
+    def test_a_name_ends_only_at_the_marks_where_the_app_ends_one(self):
+        names = self.marks()
+        for mark in self.ENDS:
+            for line in (f"soy{mark}sauce", f"soy {mark} sauce", f"soy{mark} sauce"):
+                with self.subTest(line):
+                    self.assertEqual(names.find(line), ["soy", "sauce"])
+
+    def test_any_other_mark_is_read_as_a_space(self):
+        names = self.marks()
+        self.assertEqual(len(self.READ_AS_A_SPACE), 32)
+        for mark in self.READ_AS_A_SPACE:
+            for line in (f"soy{mark}sauce", f"soy {mark} sauce", f"soy{mark} sauce"):
+                with self.subTest(line):
+                    self.assertEqual(names.find(line), ["soy-sauce"])
+
+    def test_a_hyphen_alone_ends_a_name_and_an_apostrophe_alone_is_nothing(self):
+        names = self.marks()
+        self.assertEqual(names.find("soy - sauce"), ["soy", "sauce"])
+        self.assertEqual(names.find("soy ' sauce"), ["soy-sauce"])
+        self.assertEqual(names.find("soy-sauce"), [])
+
+    def test_a_name_with_a_percent_sign_is_found_in_a_line(self):
+        entries = [entry("milk"), entry("skim-milk", aliases=["2% milk"])]
+        names = Names(entries, Tree(entries))
+        self.assertEqual(names.find("2% milk, warmed"), ["skim-milk"])
 
     def test_groups_are_never_found(self):
         entries = [entry("dairy", kind="category"), entry("milk", "dairy")]

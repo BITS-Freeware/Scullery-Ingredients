@@ -187,7 +187,8 @@ It warns, and a written reason in the pull request clears the warning, when:
 Three things follow from how the app splits words:
 
 - A hyphen or a straight apostrophe inside a word is part of it. Give both spellings of a hyphenated name.
-- Any other mark ends the word, a curly apostrophe included, and phones type curly ones. A name with an apostrophe also gets an alias with a space in its place (“za atar”).
+- A comma, a semicolon, a slash, parentheses, square brackets, a plus sign, and an ampersand end a name: no name is read across one, so no name may hold one.
+- Any other mark is read as a space, a curly apostrophe included, and phones type curly ones. A name with an apostrophe also gets an alias with a space in its place (“za atar”).
 - Some plurals fold to a word the singular doesn’t: “olives” becomes “olif”, and “cookies” becomes “cooky”. List the plural as an alias.
 
 **The change report.** Each pull request gets a report, made by comparing the built catalogue with the last one on `main`:
