@@ -72,6 +72,20 @@ def write_json(path, value):
         handle.write(dumps(value) + "\n")
 
 
+def outside(root, path):
+    """True when a path under the root has `..` in it or passes through a
+    symbolic link."""
+    parts = path.split("/")
+    if ".." in parts or os.path.isabs(path):
+        return True
+    step = root
+    for part in parts:
+        step = os.path.join(step, part)
+        if os.path.islink(step):
+            return True
+    return False
+
+
 def read_json(path):
     with open(path, encoding="utf-8") as handle:
         return json.load(handle)
@@ -160,7 +174,7 @@ class Catalogue:
         self.files = []  # (path relative to the root, the file's data)
         self.entries = []
         self.file_of = {}
-        index = self.read(INDEX, {"files": []})
+        index = self.read(INDEX, None) or {"files": []}
         listed = index.get("files", []) if isinstance(index, dict) else []
         self.index = [n for n in listed if isinstance(n, str)] if isinstance(listed, list) else []
         for name in self.index:
@@ -177,7 +191,7 @@ class Catalogue:
         self.by_id = {}
         for entry in self.entries:
             self.by_id.setdefault(entry["id"], entry)
-        self.allergens = self.read(ALLERGENS, {"classes": []})
+        self.allergens = self.read(ALLERGENS, None) or {"classes": []}
         self.substitutions = self.read(SUBSTITUTIONS, {"substitutions": []})
         self.trade_names = self.read(TRADE_NAMES, {"tradeNames": []})
         version = self.read(VERSION, {"version": 1})
@@ -192,7 +206,12 @@ class Catalogue:
                         self.evidence[name[:-5]] = record
 
     def read(self, path, default):
+        """A file's data. With a default of None the file must be there."""
         full = os.path.join(self.root, path)
+        if outside(self.root, path):
+            # A link could point one copy of the catalogue at another's file.
+            self.problems.append((path, "is a link, or leaves the catalogue's folder"))
+            return default
         if not os.path.exists(full):
             if default is None:
                 self.problems.append((path, "the file is missing"))

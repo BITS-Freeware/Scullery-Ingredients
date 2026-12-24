@@ -263,13 +263,21 @@ def fault_keys(data):
 
 
 def seed_files(root):
+    """Every file under seed/, by name. A symbolic link counts as a file
+    of its own kind, so one can't stand in for the data."""
     found = {}
     top = os.path.join(root, "seed")
-    for directory, _, files in os.walk(top):
-        for name in files:
+    if os.path.islink(top):
+        return {"": b"a link"}
+    for directory, folders, files in os.walk(top):
+        for name in folders + files:
             path = os.path.join(directory, name)
-            with open(path, "rb") as handle:
-                found[os.path.relpath(path, top).replace(os.sep, "/")] = handle.read()
+            inside = os.path.relpath(path, top).replace(os.sep, "/")
+            if os.path.islink(path):
+                found[inside] = b"a link"
+            elif name in files:
+                with open(path, "rb") as handle:
+                    found[inside] = b"file " + handle.read()
     return found
 
 
@@ -286,8 +294,13 @@ def check_seed(root, base, report):
 def check(root, base_faults=None, base=None):
     """Runs every rule. Returns (report, allowed), where `allowed` holds the
     failures the seed-faults list lets through. `base` is a copy of main."""
-    if base is not None and base_faults is None and os.path.exists(os.path.join(base, FAULTS)):
-        base_faults = os.path.join(base, FAULTS)
+    base_list = None
+    if base_faults is not None:
+        base_list = fault_keys(catalogue.read_json(base_faults))
+    elif base is not None:
+        # A copy of main with no list had no known faults.
+        path = os.path.join(base, FAULTS)
+        base_list = fault_keys(catalogue.read_json(path)) if os.path.isfile(path) else set()
     report = Report()
     cat = catalogue.Catalogue(root)
     complete = False  # whether every rule could run
@@ -301,7 +314,9 @@ def check(root, base_faults=None, base=None):
     rules.check_private(root, report)
     listed = set()
     path = os.path.join(root, FAULTS)
-    if os.path.exists(path) and not any(f[1] == FAULTS for f in report.failures):
+    if os.path.islink(path):
+        report.fail("unreadable", FAULTS, "is a link")
+    elif os.path.exists(path) and not any(f[1] == FAULTS for f in report.failures):
         listed = fault_keys(catalogue.read_json(path))
     found = {(entry, rule, about) for rule, entry, about, _ in report.failures}
     allowed = [f for f in report.failures if (f[1], f[0], f[2]) in listed]
@@ -309,8 +324,8 @@ def check(root, base_faults=None, base=None):
     for entry, rule, about in sorted(listed - found) if complete else []:
         report.fail("fault-stale", entry, f"listed in {FAULTS} for `{rule}`, and it no longer "
                     "breaks that rule; take it off the list", f"{rule} {about}".strip())
-    if base_faults is not None:
-        for entry, rule, about in sorted(listed - fault_keys(catalogue.read_json(base_faults))):
+    if base_list is not None:
+        for entry, rule, about in sorted(listed - base_list):
             report.fail("fault-added", entry, f"`{rule}` was added to {FAULTS}; nothing may be",
                         f"{rule} {about}".strip())
     if base is not None:

@@ -3,6 +3,8 @@ example in tests/broken/, each for the rule it names and no other."""
 
 import os
 import re
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -50,6 +52,23 @@ class CheckTests(unittest.TestCase):
             self.assertEqual({w[0] for w in check.new_warnings(both, helpers.FIXTURE)},
                              {"plural", "density"})
             self.assertEqual(check.new_warnings(both, root), [])
+
+    def test_the_command_compares_with_a_copy_of_main(self):
+        """What the `validate` workflow runs."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = helpers.copy_fixture(folder)
+
+            def run():
+                return subprocess.run(
+                    [sys.executable, "-I", check.__file__, "--root", root, "--base",
+                     helpers.FIXTURE], capture_output=True, text=True, check=False)
+            same = run()
+            self.assertEqual(same.returncode, 0, same.stdout)
+            self.assertIn("0 warnings (0 new, shown above)", same.stdout)
+            helpers.apply(root, {"file": "seed/ingredient-taxonomy.json", "after": "\n"})
+            edited = run()
+            self.assertEqual(edited.returncode, 1)
+            self.assertIn("error seed-changed seed/ingredient-taxonomy.json", edited.stdout)
 
     def test_every_allowed_example_passes(self):
         """Ordinary edits a rule might wrongly refuse. A check that cries
