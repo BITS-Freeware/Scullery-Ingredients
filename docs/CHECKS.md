@@ -23,6 +23,7 @@ python3 tests/fuzz_report.py           try random name edits against the change 
 | `tools/report.py` | The change report: what a pull request adds, moves, and loosens |
 | `tools/reader.py` | Runs every name and every test line through the app’s own reader, compares the answers, and scores the lines |
 | `tools/lines.py` | Reads the test lines, holds their rules, and judges how a line was read |
+| `tools/survey.py` | Counts what the labels for a food declare, from a Branded Foods download, and writes the record in `evidence/` |
 | `.github/workflows/` | The checks that run on a pull request: `validate`, `shrank`, `reader`, and `serial comma` |
 | `tools/migrate_seed.py` | Moved `seed/` into `catalogue/` once, changing nothing. It is kept as the record. |
 | `schemas/` | One schema per kind of file. The order of a schema’s properties is the order of the file’s keys. |
@@ -31,6 +32,7 @@ python3 tests/fuzz_report.py           try random name edits against the change 
 | `tests/allowed/` | Ordinary edits to the fixture that must pass, so no rule cries wolf |
 | `tests/seed-faults.json` | The rules the untouched starting data breaks |
 | `tests/lines/` | Ingredient lines as cooks write them, what each must hold, and the score |
+| `tests/survey/` | The pilot’s 25 foods with their search terms, and what the survey tool counts for each |
 
 ## Rules and their broken examples
 
@@ -120,6 +122,27 @@ What the lines can’t do:
 - The expectations are one writer’s knowledge. Reviewers who didn’t write them read every line of the first set, and 95 lines were corrected. 74 of those gained an allergen class, 48 of them soy in packaged food. The 300 hidden lines of step 5 are kept outside this repository so that a second writer’s knowledge checks the first.
 - A line with no entry to name can be read as the wrong food and still count as correct. “Potato starch” reads as tapioca starch today. The readings file shows it, and the count doesn’t.
 - `shrank` reads the lines as `tools/catalogue.py` does, which is not always as the app does. `reader` covers the difference only by the recorded readings.
+
+## The label surveys
+
+`tools/survey.py` needs one Branded Foods CSV download from FoodData Central, unpacked into a folder that keeps the download’s name, since the name carries the date. It reads `food.csv` and `branded_food.csv` and nothing else. The download isn’t kept in this repository, so the tool’s tests write a small one of their own.
+
+```
+python3 tools/survey.py --data FOLDER soy-sauce "soy sauce" "dark soy sauce"
+python3 tools/survey.py --data FOLDER --foods tests/survey/pilot-foods.json
+python3 tools/survey.py --data FOLDER --again
+python3 tools/survey.py --data FOLDER --label 2436858
+```
+
+The first form surveys one food and prints a line such as `soy-sauce: 76 labels from 39 makers, full survey: contains soy; may contain wheat`. With `--write` it also writes `evidence/soy-sauce.json`. Under that line it lists each label that lacks a class nearly all the others declare, for the reviewer to read. The second form surveys many foods at once and writes nothing unless `--json` names a file. `--again` runs every survey in `evidence/` again from its own terms and fails when one differs: on the same data the record must be the same, and on newer data it lists each class whose level changed. `--label` says what one record declares, for a trade name.
+
+**Terms.** A term is a name the label of the food itself may carry. A label counts when its description holds a term and at most one other word that isn’t a size, a brand, a plain descriptor such as “organic”, or a word of one of the food’s terms. So a second term, “dark soy sauce”, is how a survey admits dark soy sauce: there is no separate list of allowed words. A description that says the name twice, as many do, counts it once. A word for another food or a stand-in, such as “chips”, “vegan”, or “broth”, rules a label out unless a term holds it, and it does so even when it is one of the maker’s own words. “Sugar free” rules nothing out, and “egg free” does.
+
+**Which labels.** US labels that aren’t discontinued and list their ingredients, changed or made available since 2022, one per barcode. When a barcode has several records, the newest counts, and of two with the same date the higher record number. Only the store categories that each hold at least 15% of the food’s labels count.
+
+**Reading a label.** `tests/test_survey.py` has a label for each way of reading one wrongly: a note in parentheses taken for the label’s statement; a statement taken to replace the list; soybean oil; coconut milk, cocoa butter, cream of tartar, and peanut butter; almond milk, which is a tree nut and not milk; precautionary and facility lines; “contains 2% or less of”; words that hold a class word inside them, such as eggplant and buckwheat; water chestnuts; a fish named in one word; crawfish; a flavor named for a crustacean; “wheat-free”, “gluten-free”, “non-dairy”, and “egg-free”; “free range”; and a stand-in such as vegan cream cheese or imitation crab, where the name is dropped and what it is made of is still read.
+
+**The pilot’s foods.** `tests/survey/pilot-foods.json` holds the 25 foods of the pilot with their terms, and `tests/survey/pilot-results.json` what the tool counts for each on the download of 2026-10-29. These records aren’t in `evidence/`, because an entry’s record there must agree with the entry, and the entries haven’t been reviewed yet. [STATUS.md](../STATUS.md) lists the foods whose results differ from the pilot’s.
 
 ## The order of the files
 
