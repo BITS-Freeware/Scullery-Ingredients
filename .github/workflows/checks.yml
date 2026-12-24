@@ -1,0 +1,78 @@
+name: Checks
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the pull request, merged into main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: head
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check out main as that merge found it
+        run: |
+          git -C head rev-parse --verify --quiet 'HEAD^2' > /dev/null
+          git -C head worktree add --detach "$GITHUB_WORKSPACE/base" 'HEAD^1'
+      - name: Run the tools' own tests
+        working-directory: head
+        run: |
+          status=0
+          python3 -I -m unittest discover -s tests > "$RUNNER_TEMP/tests.txt" 2>&1 || status=$?
+          token="$(python3 -I -c 'import secrets; print(secrets.token_hex(16))')"
+          echo "::stop-commands::$token"
+          tail -n 200 "$RUNNER_TEMP/tests.txt"
+          echo "::$token::"
+          exit "$status"
+      - name: Check the catalogue
+        working-directory: head
+        run: |
+          status=0
+          python3 -I tools/check.py --base ../base > "$RUNNER_TEMP/check.txt" 2>&1 || status=$?
+          # What a pull request names is printed as text, never as a command.
+          token="$(python3 -I -c 'import secrets; print(secrets.token_hex(16))')"
+          echo "::stop-commands::$token"
+          cat "$RUNNER_TEMP/check.txt"
+          echo "::$token::"
+          {
+            echo '```'
+            tail -n 40 "$RUNNER_TEMP/check.txt" | head -c 100000
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - name: Build the catalogue
+        working-directory: head
+        run: python3 -I tools/build.py --out "$RUNNER_TEMP/dist"
+
+  reader:
+    name: reader
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the pull request, merged into main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read every name with the app's own reader
+        run: |
+          status=0
+          python3 -I tools/reader.py > "$RUNNER_TEMP/reader.txt" 2>&1 || status=$?
+          token="$(python3 -I -c 'import secrets; print(secrets.token_hex(16))')"
+          echo "::stop-commands::$token"
+          cat "$RUNNER_TEMP/reader.txt"
+          echo "::$token::"
+          exit "$status"

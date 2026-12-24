@@ -1,8 +1,8 @@
 # Status
 
-- **Phase:** 0, Foundation ([docs/ROADMAP.md](docs/ROADMAP.md)). Step 1 is done.
-- **Last done:** Phase 0, step 1. The seed is in `catalogue/`, moved by `tools/migrate_seed.py` with nothing changed. The schemas, `tools/check.py`, `tools/build.py`, and their tests are written, with a broken example for each rule in `tests/broken/`. [docs/CHECKS.md](docs/CHECKS.md) says how they fit together.
-- **Next step:** the checkpoint due after step 1, then Phase 0, step 2: the `validate`, `shrank`, and `reader` workflows, and the change report.
+- **Phase:** 0, Foundation ([docs/ROADMAP.md](docs/ROADMAP.md)). Steps 1 and 2 are done.
+- **Last done:** Phase 0, step 2. `validate` and `reader` run on every pull request into `main`, `shrank` does from the next one on, and `tools/report.py` writes the change report. [docs/CHECKS.md](docs/CHECKS.md) says how they fit together.
+- **Next step:** Phase 0, step 3: `docs/STYLE.md`, with 10 worked examples.
 - **Waiting on the maintainer:** the license, the contribution terms, and the wording about allergens. The data work goes ahead without them. Pull requests from outside contributors and the first release wait. Also waiting: making `validate`, `reader`, and `shrank` required checks once they exist, and a place outside this repository for the 300 hidden test lines.
 - **Checkpoints:** the last was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The next is due after Phase 0, step 4.
 
@@ -15,6 +15,21 @@ Step 1, run on 2026-12-23:
 - `python3 -m unittest discover -s tests` runs 42 tests, among them 108 broken examples that are each refused for the rule they name and no other, and 9 ordinary edits that must pass.
 - A reviewer who didn’t write the change checked it twice before it was merged. The seed move was exact. The two reviews found eleven ways past the checker, each now closed with a broken example. The most serious: an `unknown` entry could leave dangling references in the built files, or leave its line reading as a food with fewer warnings; a survey on file was ignored for an entry with no basis; and a narrower `mayContain` on a child could drop its parent’s warning.
 - Tried ahead of the gate: the app’s reader program accepts the built tree, reads each of the 605 seed ingredients’ names as that ingredient, and finds the same allergens for each as `tools/catalogue.py` does. The gate repeats this in the `reader` workflow.
+
+Step 2, run on 2026-12-24:
+
+- `python3 tools/reader.py` ends with `1455 lines read by the app's reader, 0 of them otherwise than expected`. Those are every name and alias of the 605 seed ingredients. Each reads as its own entry and leaves no word over, and the program finds the same allergens as `tools/catalogue.py` in every one.
+- `python3 tools/report.py --base` with a copy of `main` ends with `No loosening`.
+- `python3 -m unittest discover -s tests` runs 110 tests. The reader’s tests use a stand-in for the program, since the real one is a download.
+- Reviewers who didn’t write the change attacked it three times before it was merged. The first found five holes: a new name that overlaps another took a warning from a longer line unseen; two different losses could share one approval; a name that stopped reading wasn’t counted; a link could point the pull request’s files at `main`’s; and a pull request could edit the workflow that judges it. The second found three more: a removed alias changed the lines beside it unseen; an overlap was followed only one name deep; and a swap listed twice hid a lost `with`. The third read 5.5 million lines of its own making against the report and found one: a name with a possessive, such as “farmer’s soy”, was never followed, because its words were folded twice. Each is closed with a test, and `shrank` now runs from `main`. A fourth reviewer then confirmed the last fix with a reader of their own: 79 edits and 1.3 million lines, with no loss left unlisted.
+- `python3 tests/fuzz_report.py --seed 1 --edits 100` ends with `100 edits, 224711 lines, 48849 losses the report lists, 0 it doesn't`, and seeds 2 and 3 end the same way on 238,089 and 239,014 lines. Each edit adds or removes a random alias, about one new alias in fourteen with a possessive, and each line is built of names around it. The test can find what it looks for: with the report set to follow an overlap one name deep, seed 1 finds 141 lines that escape, and with the double folding put back it finds 35.
+- `validate` and `reader` passed on GitHub. `shrank` in its final form can’t run until it is on `main`, because GitHub takes it from there. Its steps were run by hand against this pull request. The first pull request after this one is its first real run.
+
+## Needs the maintainer
+
+- **Make `validate`, `shrank`, and `reader` required checks**, with `serial comma`, and require a branch to be up to date with `main` before it merges. Both are repository settings under the rules for `main`.
+- **Approving a loosening.** When `shrank` fails, its report names a label: `loosening approved` and a fingerprint. Adding that label to the pull request is the approval. Nobody else adds it. GitHub lets anyone with triage access add a label, so this is a rule the check can’t enforce.
+- **Who may change `.github/` and `tools/`.** A pull request that changes them changes its own `validate` and `reader`. Today a reviewer reads such a change line by line. A stricter setting is the maintainer’s to choose.
 
 ## Gates
 
