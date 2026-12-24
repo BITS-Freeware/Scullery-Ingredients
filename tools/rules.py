@@ -212,10 +212,17 @@ def check_basis(ctx):
                                 "would drop the swap", item)
 
 
-def check_unknown_names(ctx):
-    """An entry the build leaves out must leave its lines unread. When
-    its name still reads as other entries, the line is taken for those
-    foods, so they must warn of everything the entry itself would."""
+def check_unknown_names(ctx, started):
+    """An entry the build leaves out should leave its lines unread. It
+    doesn't when another entry's name sits inside its own: the app reads a
+    line as the names it finds, so a left-out "soy milk" reads as milk.
+
+    - A warning the entry records and that reading lacks is lost: refused.
+    - An entry of the starting data read its own lines until now, so
+      leaving it out changes what they read as: refused.
+    - A new entry changes nothing by being left out, since its lines read
+      as those other entries already. It gets a warning, because they are
+      not unread, as an `unknown` entry's lines are meant to be."""
     kept = [e for e in ctx.cat.entries if e["id"] not in ctx.left_out]
     names = catalogue.Names(kept, ctx.built)
     for identifier in sorted(ctx.left_out):
@@ -226,10 +233,22 @@ def check_unknown_names(ctx):
             if not read_as:
                 continue
             found = ctx.built.allergens(ctx.classes, read_as)
-            for allergen in sorted(set(own) - set(found)):
+            lost = [a for a in sorted(own)
+                    if a not in found or (own[a] == "contains" and found[a] != "contains")]
+            reading = f"left out of the build, {name!r} reads as {', '.join(read_as)}"
+            for allergen in lost:
                 ctx.report.fail("unknown-misread", identifier,
-                                f"left out of the build, {name!r} reads as "
-                                f"{', '.join(read_as)}, with no {allergen} warning", allergen)
+                                f"{reading}, with a weaker {allergen} warning or none", allergen)
+            if lost:
+                continue
+            if identifier in started:
+                ctx.report.fail("unknown-misread", identifier,
+                                f"{reading}; an entry of the starting data can't be left out "
+                                "when its lines would then read as other entries", name)
+            else:
+                ctx.report.warn("unknown-reads-as", identifier,
+                                f"{reading}, so its lines are not unread; establish its "
+                                "contents before any line counts as checked")
 
 
 def check_evidence(ctx):
@@ -527,7 +546,7 @@ def check_all(cat, report, started=()):
     """`started` holds the IDs of the starting data."""
     ctx = Context(cat, report)
     check_basis(ctx)
-    check_unknown_names(ctx)
+    check_unknown_names(ctx, set(started))
     check_evidence(ctx)
     check_sources(ctx)
     check_may_restated(ctx, set(started))

@@ -1,0 +1,17 @@
+{
+  "rule": "unknown-misread",
+  "why": "Left out, \"wheat flour\" would read as plain flour, which only may hold wheat.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "wheat-flour"
+        },
+        "basis"
+      ],
+      "set": "unknown"
+    }
+  ]
+}

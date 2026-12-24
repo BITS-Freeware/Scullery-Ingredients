@@ -48,6 +48,13 @@
       "basis": "whole"
     },
     {
+      "id": "rolled-oat",
+      "kind": "ingredient",
+      "name": "rolled oat",
+      "parentId": "pantry",
+      "basis": "whole"
+    },
+    {
       "id": "nut",
       "kind": "category",
       "name": "Nuts",
