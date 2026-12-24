@@ -476,5 +476,192 @@ class ReportTests(unittest.TestCase):
             self.assertIn("soy", named[0]["allergens"])
 
 
+READINGS_HEADER = ("set\tline\treads as\tleft over\tallergens\tunread\tlacking\tmisread\tmore"
+                   "\tnothing read\tthe tools\n")
+
+
+def reading(text, ids="", allergens="none", name="cooks"):
+    return "\t".join([name, text, ids, "", allergens, "", "", "", "", "", ""]) + "\n"
+
+
+class AppReadingTests(unittest.TestCase):
+    """The change report compares how the app read each test line on the
+    two sides, as tests/lines/readings.tsv records it."""
+    LINES = HEADER + "mayonnaise or oats\t\t\t\t\t\nplain oats\t\t\t\t\t\n"
+    BEFORE = (reading("mayonnaise or oats", "mayonnaise oat", "egg (may), soy (may)")
+              + reading("plain oats", "oat"))
+
+    def compare(self, after, before=None, lines_after=None, edit=None):
+        with tempfile.TemporaryDirectory() as folder:
+            base = helpers.copy_fixture(os.path.join(folder, "base"))
+            head = helpers.copy_fixture(os.path.join(folder, "head"))
+            if edit:
+                helpers.apply(head, edit)
+            write(base, "tests/lines/cooks/a.tsv", self.LINES)
+            write(head, "tests/lines/cooks/a.tsv", lines_after or self.LINES)
+            if before is not False:
+                write(base, lines.READINGS, READINGS_HEADER + (before or self.BEFORE))
+            if after is not None:
+                write(head, lines.READINGS, after)
+            found = report.compare(report.Built(base), report.Built(head))
+            return ([item for item in found["loosenings"]
+                     if item["what"] in ("app line", "app readings")], report.markdown(found))
+
+    def test_the_same_readings_on_both_sides_loosen_nothing(self):
+        self.assertEqual(self.compare(READINGS_HEADER + self.BEFORE)[0], [])
+
+    def test_an_allergen_the_app_no_longer_finds_is_a_loosening(self):
+        """The tools read the line the same on both sides, and the entries
+        hold what they held. Only the app's own reading shows the loss."""
+        after = (reading("mayonnaise or oats", "mayonnaise oat", "soy (may)")
+                 + reading("plain oats", "oat"))
+        found, text = self.compare(READINGS_HEADER + after)
+        self.assertEqual(found, [{"what": "app line", "name": "mayonnaise or oats",
+                                  "was": ["mayonnaise", "oat"], "now": ["mayonnaise", "oat"],
+                                  "allergens": {"egg": ["may", None]}}])
+        self.assertIn("## Allergen warnings lost (1)", text)
+        self.assertIn("the app read the test line “mayonnaise or oats” as mayonnaise, oat and "
+                      "now reads it as mayonnaise, oat, which doesn't hold allergens: maybe egg.",
+                      text)
+
+    def test_an_allergen_found_only_as_possible_now_is_a_loosening(self):
+        before = reading("mayonnaise or oats", "mayonnaise", "egg (contains)")
+        after = reading("mayonnaise or oats", "mayonnaise", "egg (may)")
+        found, _ = self.compare(READINGS_HEADER + after + reading("plain oats", "oat"),
+                                before + reading("plain oats", "oat"))
+        self.assertEqual(found[0]["allergens"], {"egg": ["contains", "may"]})
+
+    def test_an_entry_the_app_no_longer_reads_is_a_loosening(self):
+        after = (reading("mayonnaise or oats", "mayonnaise", "egg (may), soy (may)")
+                 + reading("plain oats", "oat"))
+        found, text = self.compare(READINGS_HEADER + after)
+        self.assertEqual(len(found), 1)
+        self.assertIn("oat", found[0]["contents"])
+        self.assertIn("now reads it as mayonnaise, which doesn't hold contents: ", text)
+
+    def test_a_line_read_as_nothing_now_is_a_loosening(self):
+        after = reading("mayonnaise or oats", "mayonnaise oat", "egg (may), soy (may)") \
+            + reading("plain oats")
+        found, text = self.compare(READINGS_HEADER + after)
+        self.assertEqual([item["name"] for item in found], ["plain oats"])
+        self.assertIn("as oat and now reads it as nothing", text)
+
+    def test_a_reading_that_holds_more_is_no_loosening(self):
+        after = (reading("mayonnaise or oats", "mayonnaise oat", "egg (contains), soy (may)")
+                 + reading("plain oats", "oat mayonnaise", "egg (contains)"))
+        self.assertEqual(self.compare(READINGS_HEADER + after)[0], [])
+
+    def test_a_test_line_with_no_recorded_reading_any_more_is_a_loosening(self):
+        found, text = self.compare(READINGS_HEADER + reading("plain oats", "oat"))
+        self.assertEqual(found, [{"what": "app readings", "name": "mayonnaise or oats"}])
+        self.assertIn("## Test lines with no recorded reading by the app (1)", text)
+        self.assertIn("the test line “mayonnaise or oats” has no recorded reading by the app "
+                      "any more.", text)
+
+    def test_a_line_that_is_gone_is_listed_once_as_a_weaker_test(self):
+        found, text = self.compare(READINGS_HEADER + reading("plain oats", "oat"),
+                                   lines_after=HEADER + "plain oats\t\t\t\t\t\n")
+        self.assertEqual(found, [])
+        self.assertIn("the test line “mayonnaise or oats” is gone.", text)
+
+    def test_readings_that_are_gone_or_cannot_be_read_are_a_loosening(self):
+        whole = READINGS_HEADER + self.BEFORE
+        for after in (None, self.BEFORE, whole[:-1], whole + reading("plain oats", "oat"),
+                      whole.replace("soy (may)", "soy (perhaps)"),
+                      whole.replace("\tegg (may), soy (may)", ""),
+                      whole.replace("egg (may), soy (may)", "egg (may), egg (contains)")):
+            with self.subTest(after):
+                found, text = self.compare(after)
+                self.assertEqual(found, [{"what": "app readings", "gone": True}])
+                self.assertIn("are gone or can't be read.", text)
+
+    def test_the_contents_come_from_each_side_s_own_build(self):
+        """The readings are the same on both sides, and the pull request
+        takes soy sauce out of what mayonnaise may contain."""
+        found, text = self.compare(READINGS_HEADER + self.BEFORE, edit={
+            "file": "catalogue/ingredients/pantry/staples.json",
+            "at": ["entries", {"id": "mayonnaise"}, "mayContain"], "set": []})
+        self.assertEqual([(item["name"], item["contents"]) for item in found],
+                         [("mayonnaise or oats", {"soy-sauce": ["may", None]})])
+        self.assertNotIn("allergens", found[0])
+
+    def test_an_entry_the_build_does_not_hold_counts_as_nothing_read(self):
+        after = (reading("mayonnaise or oats", "mayonnaise oat", "egg (may), soy (may)")
+                 + reading("plain oats", "oatmeal-of-nowhere"))
+        found, _ = self.compare(READINGS_HEADER + after)
+        self.assertEqual([item["name"] for item in found], ["plain oats"])
+        self.assertIn("oat", found[0]["contents"])
+
+    def test_a_row_that_tools_reader_py_would_not_write_makes_the_file_unreadable(self):
+        good = reading("plain oats", "oat")
+        for row in (good[:-1] + "\textra\n",
+                    reading("plain oats", "oat", ""),
+                    reading("plain oats", "oat", " (may)"),
+                    reading("plain oats", "oat", "egg"),
+                    reading("plain oats", "oat", "egg (may),soy (may)")):
+            with self.subTest(row), tempfile.TemporaryDirectory() as folder:
+                write(folder, lines.READINGS, READINGS_HEADER + good)
+                self.assertEqual(len(lines.recorded(folder)), 1)
+                write(folder, lines.READINGS, READINGS_HEADER + row)
+                self.assertIsNone(lines.recorded(folder))
+
+    def test_a_folder_or_bytes_that_are_not_text_are_not_readings(self):
+        with tempfile.TemporaryDirectory() as folder:
+            os.makedirs(os.path.join(folder, lines.READINGS))
+            self.assertIsNone(lines.recorded(folder))
+        with tempfile.TemporaryDirectory() as folder:
+            write(folder, lines.READINGS, "")
+            with open(os.path.join(folder, lines.READINGS), "wb") as handle:
+                handle.write(READINGS_HEADER.encode() + b"cooks\t\xff\t\t\tnone\t\t\t\t\t\t\n")
+            self.assertIsNone(lines.recorded(folder))
+
+    def test_readings_on_main_that_cannot_be_read_stop_the_report(self):
+        """Otherwise a broken file on main would switch the comparison off."""
+        with self.assertRaisesRegex(ValueError, "on main can't be read"):
+            self.compare(READINGS_HEADER + self.BEFORE, before=self.BEFORE * 2)
+
+    def test_a_test_line_of_main_with_no_reading_on_main_stops_the_report(self):
+        with self.assertRaisesRegex(ValueError, "records no reading of the test line “plain oats”"):
+            self.compare(READINGS_HEADER + self.BEFORE,
+                         before=reading("mayonnaise or oats", "mayonnaise oat",
+                                        "egg (may), soy (may)"))
+
+    def test_a_missing_reading_is_printed_under_one_heading(self):
+        _, text = self.compare(READINGS_HEADER + reading("plain oats", "oat"))
+        self.assertEqual(text.count("has no recorded reading by the app any more"), 1)
+
+    def test_readings_behind_a_link_are_not_read(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = helpers.copy_fixture(folder)
+            write(root, "elsewhere.tsv", READINGS_HEADER + self.BEFORE)
+            os.makedirs(os.path.join(root, lines.FOLDER))
+            os.symlink(os.path.join(root, "elsewhere.tsv"), os.path.join(root, lines.READINGS))
+            self.assertIsNone(lines.recorded(root))
+
+    def test_nothing_is_compared_while_main_records_no_reading(self):
+        self.assertEqual(self.compare(READINGS_HEADER + self.BEFORE, before=False)[0], [])
+
+    def test_the_approval_covers_the_app_s_readings(self):
+        """Another loss gives another fingerprint, so a label given for
+        one list doesn't approve the next."""
+        def mark(allergens):
+            after = (reading("mayonnaise or oats", "mayonnaise oat", allergens)
+                     + reading("plain oats", "oat"))
+            with tempfile.TemporaryDirectory() as folder:
+                base = helpers.copy_fixture(os.path.join(folder, "base"))
+                head = helpers.copy_fixture(os.path.join(folder, "head"))
+                for root, text in ((base, self.BEFORE), (head, after)):
+                    write(root, "tests/lines/cooks/a.tsv", self.LINES)
+                    write(root, lines.READINGS, READINGS_HEADER + text)
+                return report.fingerprint(
+                    report.compare(report.Built(base), report.Built(head))["loosenings"])
+        self.assertIsNone(mark("egg (may), soy (may)"))
+        self.assertNotEqual(mark("soy (may)"), mark("egg (may)"))
+
+    def test_this_repository_s_readings_can_be_read(self):
+        found = lines.recorded(lines.REPOSITORY)
+        self.assertEqual(len(found), sum(len(part) for part in lines.read(lines.REPOSITORY)[0].values()))
+
+
 if __name__ == "__main__":
     unittest.main()
