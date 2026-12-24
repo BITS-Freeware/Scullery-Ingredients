@@ -134,13 +134,23 @@ A made food is anything with a recipe of its own: a sauce, paste, mix, dough, ba
 
 **A survey** is run by `tools/survey.py`. It reads a dated copy of the Branded Foods download, counts the US labels for the food itself, and writes `evidence/<id>.json`: the data’s date, the search terms, how many labels and makers it counted, how many declared each allergen, and the records’ numbers. It records no brand name. The reviewer runs it again and compares.
 
-The thresholds below are the starting point. The pilot in Phase 0 sets the final ones, and the maintainer approves them.
+How it reads a label:
 
-- **Labels that count:** current US records whose description is the food itself, up to 30, from at least 5 makers.
-- **`contains`:** every counted label declares it, with at least 10 labels.
-- **`mayContain`:** labels from two or more makers declare it. With fewer than 10 labels, one is enough.
-- **Nothing to declare:** at least 10 labels from at least 5 makers, and none declares any of the nine. Below that, the entry stays `unknown`.
-- **Precautionary lines** such as “may contain traces” are ignored. They are voluntary, and the data can’t know what a kitchen adds.
+- It reads the ingredient list word by word, because few records carry a “Contains” statement. A statement adds to what the list shows and never replaces it: “natural flavor (contains mustard)” says nothing about the eggs listed before it.
+- Soybean oil doesn’t count as soy. Names such as coconut milk, peanut butter, and cream of tartar don’t count as milk.
+- Precautionary lines such as “may contain traces” are ignored. They are voluntary, and the data can’t know what a kitchen adds.
+
+The thresholds below were set by a pilot of 25 made foods on the download of 2026-10-29, and the maintainer approved them. Seventeen of the foods had a full survey, seven a thin one, and one had no label at all.
+
+- **Labels that count:** one current US label per barcode for the food itself. A label is current when it was changed or made available since the start of 2022. It is for the food itself when its description holds the food’s name and at most one other word that isn’t a size, a brand, or a plain descriptor, and no word for another food or for a stand-in, such as “vegan.” It must also sit in one of the food’s usual store categories, which are those holding at least 15% of its labels.
+- **A full survey:** at least 10 labels from at least 5 makers.
+- **A thin survey:** 3 to 9 labels from at least 3 makers. It can add warnings, and it can never clear a food.
+- **`contains`:** at least 95% of the labels in a full survey, or every label in a thin survey of 5 or more. The reviewer reads the exceptions, which are usually stand-ins.
+- **`mayContain`:** in a full survey, at least 5% of the labels, from at least 2 makers. In a thin survey, any label.
+- **Nothing to declare:** a full survey in which no class reaches the `mayContain` threshold. Without a full survey, an entry that carries no warning stays `unknown`.
+- **A survey never removes** what a definition, the seed, or an earlier survey records. That is a loosening, and it goes to the maintainer.
+
+Labels for imported foods are thin in this data. A red curry paste survey finds few labels and no shrimp, though many such pastes hold shrimp paste. That is why a thin survey never clears a food, and why a `mayContain` added on belief stays until a source removes it.
 
 ### Trade names
 
@@ -206,9 +216,9 @@ A phase starts when the gate before it has passed. Record each gate in `STATUS.m
 3. Write `docs/STYLE.md`: how to name, place, and source an entry, with 10 worked examples that include hard ones.
 4. Write 1,200 test lines in the way cooks write them, across cuisines, with trade names and curly apostrophes among them. Each line names the allergen classes it holds or may hold, any other ingredient a filter would leave out (pork, meat, fish, alcohol, or gelatin), and what it must not read as. It names entry IDs only for entries that exist; the reviewer adds the rest as entries arrive. Expected allergens may be written from knowledge: a test is a question, not a claim, and a disagreement is settled with a source. Add every ingredient line of the public recipe library as a second set.
 5. A second session writes 300 more lines. Those are kept outside this repository, and only the reviewer scores them and records the result.
-6. Write `tools/survey.py`, and run a pilot on 25 made foods: ten everyday ones, ten regional ones, and five from the seed’s list of faults. Record how many labels and makers each found, and propose the final thresholds to the maintainer. This needs FoodData Central’s Branded Foods download.
+6. Write `tools/survey.py` and its tests, with a label for each way of reading one wrongly. Run it on the pilot’s 25 foods, and record any food whose result differs from the pilot’s. This needs FoodData Central’s Branded Foods download.
 
-**Gate:** building the untouched seed gives the same tree, entry for entry; the app’s reader accepts it; `check.py` gives the same contents and allergens as the app’s reader for every seed entry and every test line; every broken example is refused; the first score on both sets of lines is recorded; and the maintainer has approved the survey thresholds.
+**Gate:** building the untouched seed gives the same tree, entry for entry; the app’s reader accepts it; `check.py` gives the same contents and allergens as the app’s reader for every seed entry and every test line; every broken example is refused; the first score on both sets of lines is recorded; and `survey.py` passes its tests.
 
 Once the gate has passed, set `version.json` to 3 (the app ships version 2). From then on every new entry carries `since` 3, and every new alias on an older entry is listed in `aliasesSince`. The app’s reader refuses a tree whose entries are newer than its version.
 
@@ -230,7 +240,7 @@ Use FoodData Central’s [SR Legacy download](https://fdc.nal.usda.gov/download-
 2. Then rice, grains, beans, and chopped vegetables, and whole items: an onion, an egg, a clove of garlic, a stick of butter.
 3. Compare each with the seed’s density. Where they differ by more than 10%, open the source again and explain the choice in the pull request.
 
-Plain “flour” takes all-purpose flour’s weight and plain “sugar” takes granulated sugar’s; say so in the entry’s source. When the source gives a cup weight only for a form, such as chopped, record the form and give the entry no plain cup weight. Expect `can`, `bunch`, and `sprig` to stay empty for most entries, since the source has few.
+Plain “flour” takes all-purpose flour’s weight and plain “sugar” takes granulated sugar’s; say so in the entry’s source. When the source gives a cup weight only for a form, such as chopped, record the form and give the entry no plain cup weight. The source has about 230 `can` weights, each for a named can size, so record that size in `portion`. It has few for `bunch`, `sprig`, and `clove`, so expect those to stay empty for most entries.
 
 **Gate:** the 63 names in the seed’s density file each have a sourced weight or a written reason for having none, plain flour and sugar have one, and at least 250 ingredients have a weight in all.
 
