@@ -4,7 +4,7 @@
 - **Last done:** Phase 0, step 1. The seed is in `catalogue/`, moved by `tools/migrate_seed.py` with nothing changed. The schemas, `tools/check.py`, `tools/build.py`, and their tests are written, with a broken example for each rule in `tests/broken/`. [docs/CHECKS.md](docs/CHECKS.md) says how they fit together.
 - **Next step:** the checkpoint due after step 1, then Phase 0, step 2: the `validate`, `shrank`, and `reader` workflows, and the change report.
 - **Waiting on the maintainer:** the license, the contribution terms, and the wording about allergens. The data work goes ahead without them. Pull requests from outside contributors and the first release wait. Also waiting: making `validate`, `reader`, and `shrank` required checks once they exist, and a place outside this repository for the 300 hidden test lines.
-- **Checkpoints:** none held yet. The next is due now, after Phase 0, step 1.
+- **Checkpoints:** the last was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The next is due after Phase 0, step 4.
 
 ## Phase 0 so far
 
@@ -31,8 +31,9 @@ Step 1, run on 2026-12-23:
 
 | No. | Held | Report | Merged |
 | --- | --- | --- | --- |
+| 01 | 2026-12-23 | [Phase 0, after step 1](docs/checkpoints/01-phase-0-step-1.md) | No |
 
-None held yet.
+The next is due after Phase 0, step 4.
 
 ## Entries left `unknown`
 
