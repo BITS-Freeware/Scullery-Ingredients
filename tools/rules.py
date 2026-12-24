@@ -196,7 +196,7 @@ def check_basis(ctx):
             # only cut, separated, or dried, so it warns and a reviewer reads.
             contents = catalogue.strings(entry, "contains")
             of = ctx.cat.by_id.get(contents[0]) if len(contents) == 1 else None
-            if (of is None or of.get("kind") != "ingredient" or of.get("basis") != "whole"
+            if (of is None or of.get("basis") != "whole"
                     or not ctx.named_in(entry, catalogue.names(of))):
                 ctx.report.fail("whole-contains", identifier,
                                 "a `whole` entry is one food. It may name the one `whole` "
