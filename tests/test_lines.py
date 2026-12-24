@@ -3,6 +3,8 @@ tool records the score, and how the change report reads the lines."""
 
 import json
 import os
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -14,6 +16,7 @@ import report
 from test_reader import stand_in
 
 HEADER = "\t".join(lines.COLUMNS) + "\n"
+DIFFER_HEADER = "\t".join(lines.DIFFER_COLUMNS) + "\n"
 
 
 def write(root, relative, text):
@@ -71,11 +74,17 @@ class JudgeTests(unittest.TestCase):
 
 
 class ScoreTests(unittest.TestCase):
-    def copy(self, folder, rows, words=""):
+    def copy(self, folder, rows, words="", differ=None):
+        """The fixture with these test lines. The fourth of ROWS is one
+        that the two readers read differently, so it is listed as one."""
         root = helpers.copy_fixture(folder)
         write(root, "tests/lines/cooks/a.tsv", HEADER + rows)
         if words:
             write(root, lines.WORDS, words)
+        if differ is None and "plain flour or shoyu sauce" in rows:
+            differ = "cooks\tplain flour or shoyu sauce\tor\n"
+        if differ is not None:
+            write(root, lines.DIFFER, DIFFER_HEADER + differ)
         return root
 
     ROWS = ("mayonnaise\tegg\tsoy\t\tmayonnaise\t\n"
@@ -122,8 +131,9 @@ class ScoreTests(unittest.TestCase):
             os.makedirs(other)
             _, problems, scores = self.run_check(root, other, worse)
             self.assertEqual(scores["cooks"]["lacking"], 1)
-            self.assertEqual(len(problems), 1)
-            self.assertIn("isn't the one recorded", problems[0])
+            self.assertEqual(len(problems), 2)
+            self.assertIn("isn't the one recorded", problems[1])
+            self.assertIn("“almond butter toast” differently", problems[0])
 
     def test_lines_with_no_recorded_score_are_a_problem(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -161,7 +171,7 @@ class ScoreTests(unittest.TestCase):
                 rows = handle.read().split("\n")
             self.assertEqual(rows[3], "cooks\talmond butter toast\talmond-butter\ttoast\t"
                                       "milk (may), tree-nuts (contains)\ttoast\t\t\tmilk\t\t")
-            self.assertEqual(rows[4].split("\t")[-1], "differs")
+            self.assertEqual(rows[4].split("\t")[-1], "reads flour soy-sauce; soy (contains), wheat (contains)")
 
     def test_a_reading_other_than_the_recorded_one_is_a_problem_at_the_same_score(self):
         """A second entry read in a line leaves every count as it was."""
@@ -175,8 +185,9 @@ class ScoreTests(unittest.TestCase):
             os.makedirs(again)
             _, problems, scores = self.run_check(root, again, other)
             self.assertEqual(scores, catalogue.read_json(os.path.join(root, lines.SCORE)))
-            self.assertEqual(len(problems), 1)
-            self.assertIn(lines.READINGS, problems[0])
+            self.assertEqual(len(problems), 2)
+            self.assertIn("doesn't show it", problems[0])  # its listed reason is “or”
+            self.assertIn(lines.READINGS, problems[1])
 
     def test_a_line_read_as_nothing_with_nothing_left_over_is_not_correct(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -189,7 +200,159 @@ class ScoreTests(unittest.TestCase):
             self.assertEqual(scores["cooks"]["readButForPreparation"], 0)
 
 
+class DifferTests(unittest.TestCase):
+    """The list of lines that the app and the tools read differently."""
+    ROWS = ScoreTests.ROWS
+    copy, answers, run_check, good = (ScoreTests.copy, ScoreTests.answers,
+                                      ScoreTests.run_check, ScoreTests.good)
+
+    def problems(self, differ, entries=None, rows=None):
+        with tempfile.TemporaryDirectory() as folder:
+            root = self.copy(folder, rows or self.ROWS, "sifted\n", differ)
+            answers = entries or self.good()
+            return self.run_check(root, folder, answers, record=True)[1]
+
+    def test_a_difference_listed_with_a_reason_it_shows_passes(self):
+        self.assertEqual(self.problems("cooks\tplain flour or shoyu sauce\tor\n"), [])
+
+    def test_a_difference_that_is_not_listed_is_a_problem(self):
+        problems = self.problems("")
+        self.assertEqual(len(problems), 1)
+        self.assertIn("doesn't list it", problems[0])
+        self.assertIn("plain flour or shoyu sauce", problems[0])
+
+    def test_a_listed_line_that_the_two_read_the_same_is_a_problem(self):
+        problems = self.problems("cooks\tplain flour or shoyu sauce\tor\n"
+                                 "cooks\tmayonnaise\ttools\n")
+        self.assertEqual(len(problems), 1)
+        self.assertIn("take it off the list", problems[0])
+        self.assertIn("mayonnaise", problems[0])
+
+    def test_a_fault_of_the_tools_can_be_listed_and_is_counted_apart(self):
+        self.assertEqual(self.problems("cooks\tplain flour or shoyu sauce\ttools\n"), [])
+
+    BOTH = {"contains": ["egg"], "may": ["soy", "wheat"]}
+
+    def shows(self, why, text, reading):
+        """Whether the reader takes `why` as the reason for a line that the
+        app reads as `reading`."""
+        rows = text + "\t\t\t\t\t\n"
+        problems = self.problems(f"cooks\t{text}\t{why}\n", {text: reading}, rows)
+        if problems:
+            self.assertEqual(len(problems), 1)
+            self.assertIn("doesn't show it", problems[0])
+        return not problems
+
+    def test_or_needs_the_word_or_a_slash(self):
+        """The app is made to find the egg in mayonnaise only as possible."""
+        lower = answer(["mayonnaise", "oat"], may=["egg", "soy", "wheat"])
+        self.assertTrue(self.shows("or", "mayonnaise or oats", lower))
+        self.assertTrue(self.shows("or", "mayonnaise / oats", lower))
+        self.assertFalse(self.shows("or", "mayonnaise, oats", lower))
+        self.assertFalse(self.shows("or", "sorted mayonnaise for oats", lower))
+        self.assertTrue(self.shows("tools", "mayonnaise, oats", lower))
+
+    def test_or_needs_the_same_entries_and_no_class_held_more_firmly(self):
+        self.assertFalse(self.shows("or", "mayonnaise or oats",
+                                    answer(["mayonnaise"], left="oats", may=["egg"])))
+        self.assertFalse(self.shows("or", "mayonnaise or oats", answer(
+            ["mayonnaise", "oat"], contains=["egg", "soy"], may=["wheat"])))
+        self.assertFalse(self.shows("or", "mayonnaise or oats", answer(
+            ["mayonnaise", "oat"], may=["egg", "soy", "wheat", "milk"])))
+
+    def test_a_stand_in_needs_a_known_word_left_over_and_fewer_entries(self):
+        self.assertTrue(self.shows("stand-in", "vegan mayonnaise", answer([], left="vegan")))
+        self.assertTrue(self.shows("stand-in", "veggie mayonnaise", answer([], left="veggie")))
+        self.assertTrue(self.shows("stand-in", "Egg-Free mayonnaise and oats",
+                                   answer(["oat"], left="Egg-Free")))
+        self.assertFalse(self.shows("stand-in", "vegan mayonnaise", answer([], left="")))
+        self.assertFalse(self.shows("stand-in", "tasty mayonnaise", answer([], left="tasty")))
+        self.assertFalse(self.shows("stand-in", "egg free mayonnaise",
+                                    answer([], left="egg free")))
+        self.assertFalse(self.shows("stand-in", "vegan mayonnaise",
+                                    answer(["oat"], left="vegan")))
+        self.assertFalse(self.shows("stand-in", "vegan mayonnaise", answer(
+            ["mayonnaise"], left="vegan", may=["soy", "wheat"])))
+
+    def test_a_carried_word_needs_a_mark_or_a_word_that_splits_the_line(self):
+        more = answer(["mayonnaise", "oat", "almond-butter"], contains=["egg", "tree-nuts"],
+                      may=["soy", "wheat", "milk"])
+        for text in ("mayonnaise, oats", "mayonnaise; oats", "mayonnaise/oats",
+                     "mayonnaise (oats)", "mayonnaise [oats]", "mayonnaise & oats",
+                     "mayonnaise + oats", "mayonnaise and oats", "mayonnaise plus oats",
+                     "mayonnaise with oats", "mayonnaise or oats"):
+            with self.subTest(text):
+                self.assertTrue(self.shows("carried", text, more))
+        for text in ("mayonnaise oats", "mayonnaise - oats", "mayonnaise: oats",
+                     "sandy mayonnaise oats", "surplus mayonnaise for oats"):
+            with self.subTest(text):
+                self.assertFalse(self.shows("carried", text, more))
+
+    def test_a_carried_word_needs_every_entry_the_tools_read_and_one_more(self):
+        self.assertFalse(self.shows("carried", "mayonnaise, oats", answer(
+            ["mayonnaise"], left="oats", **self.BOTH)))
+        self.assertFalse(self.shows("carried", "mayonnaise, oats", answer(
+            ["mayonnaise", "almond-butter"], contains=["egg", "tree-nuts"],
+            may=["soy", "wheat", "milk"])))
+        self.assertFalse(self.shows("carried", "mayonnaise, oats", answer(
+            ["mayonnaise", "oat"], may=["egg", "soy", "wheat"])))
+
+    def test_a_list_that_cannot_be_read_stops_the_reader(self):
+        for differ in ("cooks\tplain flour or shoyu sauce\n",
+                       "cooks\tplain flour or shoyu sauce\tbecause\n",
+                       "cooks\tplain flour or shoyu\tor\n",
+                       "cook\tplain flour or shoyu sauce\tor\n",
+                       "cooks\tplain flour or shoyu sauce\tor\n" * 2):
+            with self.subTest(differ), tempfile.TemporaryDirectory() as folder:
+                root = self.copy(folder, self.ROWS, "sifted\n", differ)
+                with self.assertRaisesRegex(reader.Refused, "tools/check.py"):
+                    self.run_check(root, folder, self.good())
+
+    def test_a_list_that_is_no_readable_file_gives_no_lines(self):
+        def bad(make):
+            with tempfile.TemporaryDirectory() as folder:
+                root = self.copy(folder, self.ROWS)
+                os.remove(os.path.join(root, lines.DIFFER))
+                make(os.path.join(root, lines.DIFFER))
+                listed, problems = lines.differences(root)
+                self.assertEqual(listed, {})
+                self.assertEqual([problem[0] for problem in problems], ["lines-layout"])
+        bad(os.mkdir)
+        bad(lambda path: os.symlink("nowhere.tsv", path))
+
+        def bytes_that_are_not_text(path):
+            with open(path, "wb") as handle:
+                handle.write(b"set\tline\twhy\ncooks\t\xff\tor\n")
+        bad(bytes_that_are_not_text)
+
+    def test_no_list_at_all_lists_nothing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = self.copy(folder, self.ROWS)
+            os.remove(os.path.join(root, lines.DIFFER))
+            self.assertEqual(lines.differences(root), ({}, []))
+
+    def test_the_command_counts_the_listed_lines_by_reason(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = self.copy(folder, self.ROWS, "sifted\n")
+            program = stand_in(os.path.join(folder, "program"), self.answers(self.good()))
+            done = subprocess.run(
+                [sys.executable, "-I", reader.__file__, "--root", root, "--program", program,
+                 "--record"], capture_output=True, text=True, check=False)
+            self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+            self.assertIn("the lines read differently, by the reason listed: or 1\n", done.stdout)
+
+
 class FileTests(unittest.TestCase):
+    def test_the_list_of_lines_read_differently_is_the_recorded_one(self):
+        """Every line that tests/lines/readings.tsv marks is listed with a
+        reason, and no other line is."""
+        listed, problems = lines.differences(lines.REPOSITORY)
+        self.assertEqual(problems, [])
+        with open(os.path.join(lines.REPOSITORY, lines.READINGS), encoding="utf-8") as handle:
+            rows = [row.split("\t") for row in handle.read().split("\n")[1:-1]]
+        self.assertEqual(set(listed), {(row[0], row[1]) for row in rows if row[-1]})
+        self.assertTrue(all(row[-1].startswith("reads ") for row in rows if row[-1]))
+
     def test_this_repository_holds_at_least_twelve_hundred_lines(self):
         found, problems = lines.read(helpers.REPOSITORY)
         self.assertEqual(problems, [])

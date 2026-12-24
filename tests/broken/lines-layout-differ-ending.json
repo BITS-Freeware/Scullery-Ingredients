@@ -1,0 +1,14 @@
+{
+  "rule": "lines-layout",
+  "why": "A file cut off before its last line break may have lost rows.",
+  "edits": [
+    {
+      "file": "tests/lines/cooks/a.tsv",
+      "text": "line\tholds\tmay hold\talso\treads\tnot\nmayonnaise\tegg\tsoy wheat\t\tmayonnaise\t\nvegan mayonnaise\t\t\t\t\t\n"
+    },
+    {
+      "file": "tests/lines/differ.tsv",
+      "text": "set\tline\twhy\ncooks\tvegan mayonnaise\tstand-in"
+    }
+  ]
+}

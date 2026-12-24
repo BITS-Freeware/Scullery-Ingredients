@@ -111,11 +111,19 @@ Field names match the seed, so the app’s current reader takes the built file a
 
 Record what a food contains as a plain fact even where no US class uses it: barley, rye, mustard, celery, and mollusks. Another country’s list is then a second set of classes over the same facts.
 
-**How the app works out allergens.** `check.py` does the same, and the Phase 0 gate proves it.
+**How the app works out allergens.** `check.py` does the same, and the Phase 0 gate proves it, but for the app’s three ways of reading a line that are listed below.
 
 - An ingredient holds a class when it is one of the class’s `nodes`, sits under one, or contains one, directly or through what it contains.
 - It may hold a class when the same is true of a `mayNodes` entry, when something it may contain holds the class, or when the line names an `exactMayNodes` entry itself.
 - A plain parent may hold a class when one of the class’s `nodes` sits under it. Plain “oil” may hold peanuts, because peanut oil is listed under peanuts. When a child holds a class any other way, the parent says so in its own `mayContain`. So moving an entry changes its old parent as well.
+
+**How the app reads a line.** It takes the longest name it finds at each word, and so do the tools. The app also reads a line in three ways that the tools don’t copy. They are the app’s own and may change with it. `STATUS.md` records how they were checked.
+
+- **A stand-in word.** With one of fifteen words in the same part of a line as a food, and no entry for the two together, the app doesn’t read the food and leaves the word over: “vegan”, “vegetarian”, “veggie”, “dairy-free”, “non-dairy”, “nondairy”, “plant-based”, “meatless”, “meat-free”, “egg-free”, “eggless”, “nut-free”, “imitation”, “faux”, and “mock”. The hyphen matters: the app reads the yogurt in “dairy free yogurt”. “Gluten-free”, “soy-free”, and “lactose-free” aren’t among them.
+- **A carried word.** A comma, a semicolon, parentheses, square brackets, “+”, “&”, “and”, “plus”, and “with” split a line into parts. The app takes the last word of the last food it found in the line and tries it after the words of each other part. When that makes a name the catalogue knows, the part reads as that name too. So “butter (unsalted)” and “butter plus unsalted” read as butter and unsalted butter, and “green onions, white and green parts” reads as a white onion as well. A part that already holds two foods, or that ends with that word, is left alone. A dash, a colon, and a period don’t split a line.
+- **A choice.** A slash and “or” start another choice. A class is certain only when every choice holds it. Otherwise it is possible. A choice that the app can’t read counts as one that doesn’t hold it, so “butter or margarine” holds milk only as possible, and so does “Gruyère or Comté” while Comté has no entry.
+
+A test line that the two read differently is listed in `tests/lines/differ.tsv` with its reason: one of these three, or a fault of the tools. `reader` fails on a difference that isn’t listed, on a listed line that the two now read the same, and on a reason that the line doesn’t show. Each reason says which reader reads more, so a fault of the tools that goes the other way can’t take it. A fault of the tools is there to be fixed, and no gate passes while one is listed.
 
 **A substitution** has `need`, `use`, and a one-sentence `note` in fresh words that says how much to use and what changes. A swap that needs more than one ingredient lists the others in `with`. The build works out which allergens a swap adds; the writer doesn’t.
 
@@ -220,7 +228,7 @@ A phase starts when the gate before it has passed and the maintainer has merged 
 5. A second session writes 300 more lines. Those are kept outside this repository, and only the reviewer scores them and records the result.
 6. Write `tools/survey.py` and its tests, with a label for each way of reading one wrongly. Run it on the pilot’s 25 foods, and record any food whose result differs from the pilot’s. This needs FoodData Central’s Branded Foods download.
 
-**Gate:** building the untouched seed gives the same tree, entry for entry; the app’s reader accepts it; `check.py` gives the same contents and allergens as the app’s reader for every seed entry and every test line; every broken example is refused; the first score on both sets of lines is recorded; and `survey.py` passes its tests.
+**Gate:** building the untouched seed gives the same tree, entry for entry; the app’s reader accepts it; `check.py` gives the same contents and allergens as the app’s reader for every seed entry; it gives the same for every test line too, or the line is listed in `tests/lines/differ.tsv` with one of the app’s three ways of reading as its reason, and none is listed as a fault of the tools; the reviewer who scores the hidden lines has given each of them that differs one of the three reasons as well, and has recorded the count for each; every broken example is refused; the first score on both sets of lines is recorded; and `survey.py` passes its tests.
 
 Once the gate has passed, set `version.json` to 3 (the app ships version 2). From then on every new entry carries `since` 3, and every new alias on an older entry is listed in `aliasesSince`. The app’s reader refuses a tree whose entries are newer than its version.
 

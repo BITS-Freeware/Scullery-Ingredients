@@ -1,0 +1,13 @@
+{
+  "why": "A sound list of the lines that the app and the tools read differently, with the reason for each.",
+  "edits": [
+    {
+      "file": "tests/lines/cooks/a.tsv",
+      "text": "line\tholds\tmay hold\talso\treads\tnot\nmayonnaise\tegg\tsoy wheat\t\tmayonnaise\t\nvegan mayonnaise\t\t\t\t\t\n"
+    },
+    {
+      "file": "tests/lines/differ.tsv",
+      "text": "set\tline\twhy\ncooks\tvegan mayonnaise\tstand-in\n"
+    }
+  ]
+}

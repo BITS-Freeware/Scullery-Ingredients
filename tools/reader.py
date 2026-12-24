@@ -16,7 +16,10 @@ each line, and fails when:
 - the program finds other allergens in a name than tools/catalogue.py does;
 - the score on the test lines (tools/lines.py) isn't the one recorded in
   tests/lines/score.json, or a line isn't read as tests/lines/readings.tsv
-  records. `--record` writes both.
+  records. `--record` writes both;
+- tools/catalogue.py reads a test line otherwise than the program does, and
+  tests/lines/differ.tsv doesn't list the line with a reason that it shows,
+  or that file lists a line that the two now read the same.
 
 Python 3 standard library only. The program runs on Linux, x86-64.
 """
@@ -185,13 +188,74 @@ def show(allergens):
     return ", ".join(f"{key} ({level})" for key, level in sorted(allergens.items())) or "none"
 
 
+# How the app reads a line beyond the longest name at each word, as
+# STATUS.md records it from the app's code and as the reader program shows.
+# A word here in the same part of a line as a food stops the app from
+# reading the food, and the hyphen matters: it reads the yogurt in “dairy
+# free yogurt”.
+STAND_INS = {"vegan", "vegetarian", "veggie", "dairy-free", "non-dairy", "nondairy",
+             "plant-based", "meatless", "meat-free", "egg-free", "eggless", "nut-free",
+             "imitation", "faux", "mock"}
+# What splits a line into parts. The app tries the last word of the last
+# food it found after the words of each other part.
+PART_MARKS, PART_WORDS = ",;()[]+&/", {"and", "plus", "with", "or"}
+# What starts another choice between foods.
+CHOICE_MARK, CHOICE_WORD = "/", "or"
+RANK = {None: 0, "may": 1, "contains": 2}
+
+
+def fits(why, text, got, expected, left, found, tools):
+    """Whether a line that the two readers read differently shows the mark
+    of the reason given for it. `got` and `found` are the entries and the
+    allergens that the app read, `expected` and `tools` the ones that
+    tools/catalogue.py reads, and `left` is what the app left over. Each
+    reason says which reader reads more, so a fault of the tools that goes
+    the other way can't take it."""
+    words = catalogue.words(text)
+    if why == "stand-in":
+        # The app reads less: the food after the word is missing.
+        return set(got) < set(expected) and bool(STAND_INS & set(left.lower().split()))
+    if why == "carried":
+        # The app reads more: everything the tools read, and a part that
+        # took a word from another food.
+        return set(expected) < set(got) and (any(mark in text for mark in PART_MARKS)
+                                             or bool(PART_WORDS & set(words)))
+    if why == "or":
+        # The same entries, and no class held more firmly than the tools hold it.
+        return ((CHOICE_WORD in words or CHOICE_MARK in text) and set(got) == set(expected)
+                and all(RANK[level] <= RANK[tools.get(key)] for key, level in found.items()))
+    return True
+
+
+def unexplained(apart, listed):
+    """What is wrong between the lines that the two readers read
+    differently, {(set, line): (got, expected, left, found, tools)} as
+    `fits` takes them, and the list of them with reasons, {(set, line):
+    why}."""
+    problems = []
+    for key, reading in apart.items():
+        why = listed.get(key)
+        if why is None:
+            problems.append(f"the app and tools/catalogue.py read the test line “{key[1]}” "
+                            f"differently, and {test_lines.DIFFER} doesn't list it with a reason")
+        elif not fits(why, key[1], *reading):
+            problems.append(f"{test_lines.DIFFER} gives “{why}” as the reason for “{key[1]}”, "
+                            f"and the line doesn't show it: {test_lines.WAYS[why]}")
+    for key in listed:
+        if key not in apart:
+            problems.append(f"{test_lines.DIFFER} lists “{key[1]}”, which the app and "
+                            "tools/catalogue.py now read the same; take it off the list")
+    return problems
+
+
 def score_tests(cat, tests, first, read, found):
-    """The score of each set of test lines, and how each line was read.
+    """The score of each set of test lines, how each line was read, and
+    the lines that tools/catalogue.py reads otherwise than the app.
     `first` is the number of the first test line among the recipes."""
     entries, tree, classes = built(cat)
     names = catalogue.Names(entries, tree)
     skipped = test_lines.preparation_words(cat.root)[0]
-    scores, details = {}, {}
+    scores, details, apart = {}, {}, {}
     for name in test_lines.SETS:
         readings, differ = [], []
         for line in tests[name]:
@@ -205,13 +269,17 @@ def score_tests(cat, tests, first, read, found):
                 raise Refused(f"the program read “{line.text}” as {unknown[0]}, which the "
                               "build doesn't hold")
             expected = names.find(line.text)
-            same = (set(got) == set(expected)
-                    and found[identifier] == tree.allergens(classes, expected))
+            theirs = tree.allergens(classes, expected)
+            same = set(got) == set(expected) and found[identifier] == theirs
             readings.append((got, left, found[identifier], same))
-            differ.append("" if same else "differs")
+            # What the tools read is recorded too, so that a change in it shows.
+            differ.append("" if same else
+                          f"reads {' '.join(expected) or 'nothing'}; {show(theirs)}")
+            if not same:
+                apart[name, line.text] = (got, expected, left, found[identifier], theirs)
         scores[name], rows = test_lines.score(tests[name], readings, tree, skipped)
         details[name] = [(*row, other) for row, other in zip(rows, differ)]
-    return scores, details
+    return scores, details, apart
 
 
 def readings_text(details):
@@ -237,8 +305,10 @@ def check(root, program=None, record=False):
     if not lines:
         raise Refused("the build holds no ingredient for the program to read")
     tests, unreadable = test_lines.read(root)
-    if unreadable:
-        raise Refused(f"{unreadable[0][1]} {unreadable[0][2]}; run tools/check.py")
+    listed, unlistable = test_lines.differences(root, tests)
+    if unreadable or unlistable:
+        problem = (unreadable + unlistable)[0]
+        raise Refused(f"{problem[1]} {problem[2]}; run tools/check.py")
     extra = [(line.text, [], {}) for name in test_lines.SETS for line in tests[name]]
     with tempfile.TemporaryDirectory() as folder:
         program = find_program(program) if program else fetch(folder)
@@ -247,7 +317,8 @@ def check(root, program=None, record=False):
     if version != cat.version:
         problems.insert(0, f"the program read version {version} of the tree, and this "
                            f"catalogue is version {cat.version}")
-    scores, how = score_tests(cat, tests, len(lines), read, found)
+    scores, how, apart = score_tests(cat, tests, len(lines), read, found)
+    problems += unexplained(apart, listed)
     text = readings_text(how)
     kept = {}
     for relative in (test_lines.SCORE, test_lines.READINGS):
@@ -291,6 +362,10 @@ def main():
     print(f"{count} names read by the app's reader; problems: {len(problems)}")
     for name, measures in scores.items():
         print(test_lines.sentence(name, measures))
+    reasons = list(test_lines.differences(options.root)[0].values())
+    if reasons:
+        print("the lines read differently, by the reason listed: " + "; ".join(
+            f"{why} {reasons.count(why)}" for why in test_lines.WAYS if why in reasons))
     sys.exit(1 if problems else 0)
 
 

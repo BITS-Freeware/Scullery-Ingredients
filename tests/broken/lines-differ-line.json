@@ -1,0 +1,14 @@
+{
+  "rule": "lines-differ",
+  "why": "A listed line that is no test line, here by one capital, explains nothing, and the line it meant stays unlisted.",
+  "edits": [
+    {
+      "file": "tests/lines/cooks/a.tsv",
+      "text": "line\tholds\tmay hold\talso\treads\tnot\nmayonnaise\tegg\tsoy wheat\t\tmayonnaise\t\nvegan mayonnaise\t\t\t\t\t\n"
+    },
+    {
+      "file": "tests/lines/differ.tsv",
+      "text": "set\tline\twhy\ncooks\tVegan mayonnaise\tstand-in\n"
+    }
+  ]
+}

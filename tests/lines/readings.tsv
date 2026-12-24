@@ -381,7 +381,7 @@ cooks	sweet onion, such as Vidalia	yellow-onion	vidalia	none	vidalia
 cooks	pearl onions, peeled	pearl-onion		none						
 cooks	shallots, minced	shallot		none						
 cooks	scallions, thinly sliced	scallion		none						
-cooks	green onions, white and green parts separated	scallion yellow-onion	green part separated	none	green					differs
+cooks	green onions, white and green parts separated	scallion yellow-onion	green part separated	none	green					reads scallion; none
 cooks	leeks, white and light green parts only	leek	white light green part only	none	white light green					
 cooks	garlic cloves, minced	garlic cloves		none						
 cooks	head of garlic, halved crosswise	garlic	crosswise	none						
@@ -430,7 +430,7 @@ cooks	jarred roasted red peppers	roasted-red-pepper		none
 cooks	jalapeño, seeded and minced	jalapeno		none						
 cooks	jalapeños, sliced	jalapeno		none						
 cooks	serrano chiles	serrano		none						
-cooks	poblano peppers, roasted and peeled	poblano roasted-red-pepper		none						differs
+cooks	poblano peppers, roasted and peeled	poblano roasted-red-pepper		none						reads poblano; none
 cooks	habanero	habanero		none						
 cooks	Scotch bonnet pepper	habanero black-pepper		none						
 cooks	Thai bird chiles	chile	thai bird	none	thai bird					
@@ -847,7 +847,7 @@ cooks	Kewpie mayonnaise	mayonnaise	kewpie	egg (contains)	kewpie	soy
 cooks	tonkatsu sauce		tonkatsu sauce	none	tonkatsu sauce	wheat soy				
 cooks	okonomiyaki sauce		okonomiyaki sauce	none	okonomiyaki sauce	wheat soy fish				
 cooks	oyster-flavored sauce		oyster-flavored sauce	none	oyster-flavored sauce	wheat soy mollusk oyster-sauce				
-cooks	vegetarian oyster sauce		vegetarian	none	vegetarian	soy wheat				differs
+cooks	vegetarian oyster sauce		vegetarian	none	vegetarian	soy wheat				reads oyster-sauce; none
 cooks	fish cake	fish	cake	fish (contains)	cake	wheat egg soy				
 cooks	narutomaki		narutomaki	none	narutomaki	fish wheat egg soy				
 cooks	char siu		char siu	none	char siu	soy wheat pork				
@@ -1030,7 +1030,7 @@ cooks	colatura di alici		colatura di alici	none	colatura di alici	fish
 cooks	Marsala wine	marsala		none						
 cooks	dry vermouth		vermouth	none	vermouth	wine				
 cooks	crème de cassis		creme de cassi	none	creme de cassi	spirit liqueur				
-cooks	Gruyère or Comté	gruyere	comte	milk (may)	comte	milk				differs
+cooks	Gruyère or Comté	gruyere	comte	milk (may)	comte	milk				reads gruyere; milk (contains)
 cooks	lardons or thick-cut bacon	lardon bacon		none						
 cooks	herbes de Provence, crumbled	herbes-de-provence		none						
 cooks	Dijon	dijon-mustard		none						
@@ -1073,19 +1073,19 @@ cooks	non-dairy milk of choice	non-dairy-milk	choice	soy (may), tree-nuts (may)	
 cooks	vegan butter	plant-butter		soy (may), tree-nuts (may)						
 cooks	plant-based butter sticks	plant-butter		soy (may), tree-nuts (may)						
 cooks	vegan cheese shreds	vegan-cheese	shred	soy (may), tree-nuts (may)	shred					
-cooks	dairy-free yogurt		dairy-free	none	dairy-free	soy tree-nuts				differs
+cooks	dairy-free yogurt		dairy-free	none	dairy-free	soy tree-nuts				reads yogurt; milk (contains)
 cooks	non-dairy creamer	non-dairy-creamer		milk (may)						
 cooks	whipped topping, thawed	whipped-topping		milk (may)						
 cooks	coconut yogurt	coconut yogurt		milk (contains)		soy tree-nuts	milk	milk		
 cooks	flax egg	flaxseed		none						
 cooks	egg replacer	egg	replacer	egg (contains)	replacer		egg	egg		
 cooks	aquafaba		aquafaba	none	aquafaba					
-cooks	vegan sausage		vegan	none	vegan	soy wheat				differs
-cooks	plant-based ground beef		plant-based	none	plant-based	soy wheat				differs
+cooks	vegan sausage		vegan	none	vegan	soy wheat				reads sausage; none
+cooks	plant-based ground beef		plant-based	none	plant-based	soy wheat				reads ground-beef; none
 cooks	seitan	seitan		wheat (contains)		soy				
 cooks	textured vegetable protein	textured-vegetable-protein		soy (contains)						
-cooks	vegan Worcestershire sauce		vegan	none	vegan	soy wheat				differs
-cooks	mock duck		mock	none	mock	wheat soy				differs
+cooks	vegan Worcestershire sauce		vegan	none	vegan	soy wheat				reads worcestershire-sauce; fish (contains)
+cooks	mock duck		mock	none	mock	wheat soy				reads duck; none
 cooks	jackfruit, shredded	jackfruit		none						
 cooks	peanut butter	peanut-butter		peanuts (contains)						
 cooks	nut butter	mixed-nuts butter		milk (contains), peanuts (may), tree-nuts (contains)			butter milk	milk		

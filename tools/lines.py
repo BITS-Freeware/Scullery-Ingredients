@@ -18,7 +18,8 @@ A value is a list of IDs with spaces between them. `also`, `reads`, and
 `not` name only entries that exist, and look at what a reading certainly
 is or holds. tools/reader.py runs the lines through the app's reader and
 keeps the score in tests/lines/score.json and each line's reading in
-tests/lines/readings.tsv.
+tests/lines/readings.tsv. tests/lines/differ.tsv lists each line that the
+app and tools/catalogue.py read differently, with the reason.
 
     python3 tools/lines.py --library DIR
 
@@ -43,7 +44,18 @@ COLUMNS = ("line", "holds", "may hold", "also", "reads", "not")
 WORDS = FOLDER + "/preparation-words.txt"
 SCORE = FOLDER + "/score.json"
 READINGS = FOLDER + "/readings.tsv"
-KNOWN = set(SETS) | {os.path.basename(path) for path in (WORDS, SCORE, READINGS)}
+DIFFER = FOLDER + "/differ.tsv"
+DIFFER_COLUMNS = ("set", "line", "why")
+KNOWN = set(SETS) | {os.path.basename(path) for path in (WORDS, SCORE, READINGS, DIFFER)}
+# Why the app and tools/catalogue.py may read one test line differently.
+# The first three are the app's own ways of reading a line, which the tools
+# don't copy. The last is a fault of the tools, which no gate allows.
+WAYS = {
+    "stand-in": "a word such as “vegan” stands with a food, so the app doesn't read the food",
+    "carried": "the app carries the last word of a food over to another part of the line",
+    "or": "the app takes foods joined by “or” or a slash as a choice",
+    "tools": "the tools read the line wrongly, which is a fault to fix",
+}
 MEASURES = ("lines", "readInFull", "readButForPreparation", "nothingRead", "lacking", "misread",
             "correct", "warnsOfMore", "readersDiffer")
 # Words that change what a food is or holds. None is a preparation word.
@@ -152,12 +164,59 @@ def preparation_words(root):
     return set(words), problems
 
 
+def differences(root, found=None):
+    """({(set, line): why}, problems): the test lines that the app and
+    tools/catalogue.py read differently, each with one of WAYS. A file with
+    a problem gives no lines, so tools/reader.py then finds each difference
+    unlisted."""
+    path = os.path.join(root, DIFFER)
+    if not os.path.lexists(path):
+        return {}, []
+    problems = []
+
+    def bad(rule, message, about=""):
+        problems.append((rule, DIFFER, message, about))
+    if catalogue.outside(root, DIFFER):
+        bad("lines-layout", "is a link, or is in a folder that is one")
+        return {}, problems
+    try:
+        with open(path, encoding="utf-8", newline="") as handle:
+            rows = handle.read().split("\n")
+    except (UnicodeDecodeError, OSError) as error:
+        bad("lines-layout", f"can't be read: {error}")
+        return {}, problems
+    if rows.pop() != "" or not rows or tuple(rows[0].split("\t")) != DIFFER_COLUMNS \
+            or any("\r" in row or len(row.split("\t")) != len(DIFFER_COLUMNS) for row in rows):
+        bad("lines-layout", "the first row names the columns: " + ", ".join(DIFFER_COLUMNS)
+            + "; every row has those three, and the file ends with a line break")
+        return {}, problems
+    found = read(root)[0] if found is None else found
+    listed = {}
+    for number, row in enumerate(rows[1:], start=2):
+        name, text, why = row.split("\t")
+        if name not in SETS or text not in {line.text for line in found[name]}:
+            bad("lines-differ", f"row {number} names no test line: the set and the line are "
+                "written as the set's own file has them", str(number))
+        elif why not in WAYS:
+            bad("lines-differ", f"row {number} gives {why!r} as the reason; the reasons are "
+                + ", ".join(WAYS), str(number))
+        elif (name, text) in listed:
+            bad("lines-differ", f"row {number} lists “{text}” a second time", str(number))
+        listed[name, text] = why
+    return ({}, problems) if problems else (listed, [])
+
+
 def check(cat, report):
     """The rules for the test lines themselves."""
     found, problems = read(cat.root)
     words, more = preparation_words(cat.root)
     for _, where, message, about in problems + more:
         report.fail("lines-layout", where, message, about)
+    for rule, where, message, about in differences(cat.root, found)[1]:
+        if rule == "lines-differ":
+            report.fail("lines-differ", where, message, about)
+        else:
+            report.fail("lines-layout", where, message, about)
     folder = os.path.join(cat.root, FOLDER)
     for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
         if name not in KNOWN:

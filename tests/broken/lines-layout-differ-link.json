@@ -1,0 +1,18 @@
+{
+  "rule": "lines-layout",
+  "why": "A list behind a link could be read from outside the pull request, even when the file it points to is a sound list.",
+  "edits": [
+    {
+      "file": "tests/lines/cooks/a.tsv",
+      "text": "line\tholds\tmay hold\talso\treads\tnot\nvegan mayonnaise\t\t\t\t\t\n"
+    },
+    {
+      "file": "list.tsv",
+      "text": "set\tline\twhy\ncooks\tvegan mayonnaise\tstand-in\n"
+    },
+    {
+      "file": "tests/lines/differ.tsv",
+      "link": "../../list.tsv"
+    }
+  ]
+}
