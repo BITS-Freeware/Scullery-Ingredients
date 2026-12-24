@@ -1,0 +1,32 @@
+{
+  "rule": "spirit-clear",
+  "warning": true,
+  "entries": [
+    "vodka"
+  ],
+  "why": "A spirit's standard doesn't show that nothing was added to it, so one with no warning at all is shown to the reviewer.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "vodka",
+        "kind": "ingredient",
+        "name": "vodka",
+        "parentId": "pantry",
+        "basis": "defined",
+        "sources": [
+          {
+            "claim": "made-of",
+            "url": "https://www.ecfr.gov/current/title-27/section-5.142",
+            "title": "A standard of identity, for the test fixture",
+            "read": "2026-12-24"
+          }
+        ],
+        "since": 3
+      }
+    }
+  ]
+}

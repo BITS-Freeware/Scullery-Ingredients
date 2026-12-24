@@ -21,11 +21,18 @@ AGENCY_HOSTS = ("ecfr.gov", "govinfo.gov", "federalregister.gov", "fda.gov", "fs
 # A Codex standard: its page in the list of standards, or the standard's
 # own file, whose name starts CXS.
 CODEX = re.compile(r"/fao-who-codexalimentarius/(codex-texts|sh-proxy)/|/CXS_[0-9]")
-# The standards of identity: 21 CFR parts 130 to 169, 9 CFR part 319, and
-# 27 CFR parts 4 and 5, for wine and distilled spirits.
+# The standards of identity: 21 CFR parts 130 to 169 and 9 CFR part 319.
 STANDARD = re.compile(
-    r"/title-21/(.*/)?(part-|section-)1[3-6][0-9]\b|/title-9/(.*/)?(part-|section-)319\b"
-    r"|/title-27/(.*/)?(part-|section-)[45]\b")
+    r"/title-21/(.*/)?(part-|section-)1[3-6][0-9]\b|/title-9/(.*/)?(part-|section-)319\b")
+# And for wine and distilled spirits, 27 CFR part 4, subpart C (sections 4.20
+# to 4.28) and part 5, subpart I (sections 5.141 to 5.166): the part, that
+# subpart, or a section of it. The sections on declaring allergens, 4.32a
+# and 5.82, are in other subparts and are no standard.
+TITLE_27 = r"^/(current|on/[0-9]{4}-[0-9]{2}-[0-9]{2})/title-27/(chapter-I/subchapter-A/)?"
+WINE = re.compile(TITLE_27 + r"(part-4(/subpart-C)?(/section-4\.2[0-8])?|section-4\.2[0-8])$")
+SPIRIT = re.compile(TITLE_27 + r"(part-5(/subpart-I)?(/SECTION)?|SECTION)$".replace(
+    "SECTION", r"section-5\.1(4[1-9]|5[0-9]|6[0-6])"))
+WINE_MAY_HOLD = ("egg", "milk", "fish")
 # Trade names that must never be an entry's name or alias (rule 7). The
 # names in catalogue/trade-names.json count as well.
 BRANDS = ["cool whip", "crisco", "hondashi", "maldon", "nutella", "soyrizo"]
@@ -83,9 +90,14 @@ def is_codex(url):
     return host_in(url, ("fao.org",)) and CODEX.search(path_of(url)) is not None
 
 
+def is_drink_standard(url, kind):
+    """The federal standard for wine (WINE) or distilled spirits (SPIRIT)."""
+    return host_in(url, ("ecfr.gov",)) and kind.search(path_of(url)) is not None
+
+
 def is_standard(url):
     """A federal standard of identity or a Codex standard."""
-    return is_codex(url) or (
+    return is_codex(url) or is_drink_standard(url, WINE) or is_drink_standard(url, SPIRIT) or (
         host_in(url, ("ecfr.gov",)) and STANDARD.search(path_of(url)) is not None)
 
 
@@ -177,6 +189,28 @@ class Context:
         return found
 
 
+def check_drink(ctx, entry):
+    """A standard for wine or spirits says what the drink is, and not all
+    it was made with, and the maker needn't declare an allergen. So it
+    never shows that a drink holds none: a wine warns of what wine is
+    fined with, and a spirit with no warning at all is shown to the
+    reviewer."""
+    cited = [source["url"] for source in entry.get("sources", [])
+             if source["claim"].split(":")[0] in ("made-of", "contains")]
+    found = ctx.allergens(entry["id"])
+    if any(is_drink_standard(url, WINE) for url in cited):
+        for allergen in WINE_MAY_HOLD:
+            if allergen not in found:
+                ctx.report.fail("wine-fining", entry["id"],
+                                f"a wine may be fined with {allergen}, and its standard doesn't "
+                                "show otherwise; say `mayContain`", allergen)
+    elif any(is_drink_standard(url, SPIRIT) for url in cited) and not found:
+        ctx.report.warn("spirit-clear", entry["id"],
+                        "a distilled spirit with no warning at all: its standard says what it "
+                        "is, and not everything added to it, as in a cream liqueur; confirm "
+                        "that it holds none of the nine")
+
+
 def check_basis(ctx):
     for entry in ctx.cat.entries:
         identifier, basis = entry["id"], entry.get("basis")
@@ -213,6 +247,7 @@ def check_basis(ctx):
                                 "`made-of` or `contains` claim; its own name is no standard, "
                                 "and a made food with neither a standard nor a survey stays "
                                 "`unknown`")
+            check_drink(ctx, entry)
         if basis == "surveyed" and identifier not in ctx.cat.evidence:
             ctx.report.fail("survey-missing", identifier, f"no evidence/{identifier}.json")
     for swap in ctx.cat.swaps():
