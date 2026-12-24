@@ -1,0 +1,28 @@
+{
+  "rule": "wine-fining",
+  "why": "The standard for wine doesn't show that a wine was fined with nothing. A wine that warns of no egg, milk, or fish would look checked and clear.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "red-wine",
+        "kind": "ingredient",
+        "name": "red wine",
+        "parentId": "pantry",
+        "basis": "defined",
+        "sources": [
+          {
+            "claim": "made-of",
+            "url": "https://www.ecfr.gov/current/title-27/section-4.21",
+            "title": "A standard of identity, for the test fixture",
+            "read": "2026-12-24"
+          }
+        ],
+        "since": 3
+      }
+    }
+  ]
+}
