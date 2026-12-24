@@ -1,8 +1,8 @@
 # Status
 
-- **Phase:** 0, Foundation ([docs/ROADMAP.md](docs/ROADMAP.md)). Steps 1 and 2 are done.
-- **Last done:** Phase 0, step 2. `validate`, `shrank`, and `reader` run on every pull request into `main`, and `tools/report.py` writes the change report. [docs/CHECKS.md](docs/CHECKS.md) says how they fit together.
-- **Next step:** Phase 0, step 3: `docs/STYLE.md`, with 10 worked examples.
+- **Phase:** 0, Foundation ([docs/ROADMAP.md](docs/ROADMAP.md)). Steps 1 to 3 are done.
+- **Last done:** Phase 0, step 3. [docs/STYLE.md](docs/STYLE.md) says how to name, place, and source an entry, with ten worked examples. Before it, step 2: `validate`, `shrank`, and `reader` run on every pull request into `main`, and `tools/report.py` writes the change report. [docs/CHECKS.md](docs/CHECKS.md) says how they fit together.
+- **Next step:** Phase 0, step 4: the 1,200 test lines, and every ingredient line of the public recipe library as a second set.
 - **Waiting on the maintainer:** the license, the contribution terms, and the wording about allergens. The data work goes ahead without them. Pull requests from outside contributors and the first release wait. Also waiting: making `validate`, `reader`, and `shrank` required checks once they exist, and a place outside this repository for the 300 hidden test lines.
 - **Checkpoints:** none held yet. The next is due now, after Phase 0, step 1.
 
@@ -24,6 +24,12 @@ Step 2, run on 2026-12-24:
 - Reviewers who didn’t write the change attacked it three times before it was merged. The first found five holes: a new name that overlaps another took a warning from a longer line unseen; two different losses could share one approval; a name that stopped reading wasn’t counted; a link could point the pull request’s files at `main`’s; and a pull request could edit the workflow that judges it. The second found three more: a removed alias changed the lines beside it unseen; an overlap was followed only one name deep; and a swap listed twice hid a lost `with`. The third read 5.5 million lines of its own making against the report and found one: a name with a possessive, such as “farmer’s soy”, was never followed, because its words were folded twice. Each is closed with a test but one. A pull request can again edit the workflow that judges it, as the last line of this list says. A fourth reviewer then confirmed the last fix with a reader of their own: 79 edits and 1.3 million lines, with no loss left unlisted.
 - `python3 tests/fuzz_report.py --seed 1 --edits 100` ends with `100 edits, 224711 lines, 48849 losses the report lists, 0 it doesn't`, and seeds 2 and 3 end the same way on 238,089 and 239,014 lines. Each edit adds or removes a random alias, about one new alias in fourteen with a possessive, and each line is built of names around it. The test can find what it looks for: with the report set to follow an overlap one name deep, seed 1 finds 141 lines that escape, and with the double folding put back it finds 35.
 - `validate` and `reader` passed on GitHub. `shrank` as merged failed to start: GitHub restricts `pull_request_target` on public repositories unless an Actions policy allows it, and that couldn’t be seen before the workflow was on `main`. It now runs on `pull_request` with `main`’s copy of the report, so a pull request can again edit the workflow that judges it, and only review catches that.
+
+Step 3, written on 2026-12-24:
+
+- `docs/STYLE.md` has ten worked examples: a whole food and its plural, a name with an apostrophe, a name that is the ID, a made food with a standard, a made food named for what it holds, a failed parent test, two parents, one word for several foods, a surveyed food, and a trade name.
+- The five examples that give a whole entry with a basis, with almond flour moved as its example says, were put into a copy of the catalogue. `python3 tools/check.py` on that copy gave only the errors that say a fixed seed fault must come off the list, and one that the moved entry must follow its new parent, which the example now says.
+- The two standards the examples cite, 21 CFR 169.140 and 164.150, were opened for it. The survey figures are the pilot’s and are marked as such.
 
 ## Needs the maintainer
 
