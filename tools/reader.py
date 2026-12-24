@@ -47,19 +47,20 @@ class Refused(Exception):
     """The program couldn't be had or didn't run to the end."""
 
 
-def fetch(folder):
+def fetch(folder, archive=ARCHIVE, sha256=SHA256):
     """Downloads the pinned program into the folder and returns the
-    directory that holds it."""
+    directory that holds it. Nothing is unpacked unless the SHA-256 is the
+    pinned one."""
     path = os.path.join(folder, "program.tar.gz")
     try:
-        with urllib.request.urlopen(ARCHIVE, timeout=120) as response, open(path, "wb") as out:
+        with urllib.request.urlopen(archive, timeout=120) as response, open(path, "wb") as out:
             shutil.copyfileobj(response, out)
     except OSError as error:
         raise Refused(f"the program couldn't be downloaded: {error}") from error
     with open(path, "rb") as handle:
         digest = hashlib.sha256(handle.read()).hexdigest()
-    if digest != SHA256:
-        raise Refused(f"the download's SHA-256 is {digest}, not the pinned {SHA256}")
+    if digest != sha256:
+        raise Refused(f"the download's SHA-256 is {digest}, not the pinned {sha256}")
     target = os.path.join(folder, "program")
     with tarfile.open(path) as archive:
         archive.extractall(target, filter="data")
@@ -136,8 +137,10 @@ def run(program, files, lines, folder):
     read = {}
     with open(readings, encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE):
-            read[row["recipe"]] = ((row.get("reads as") or "").split(),
-                                   (row.get("left over") or "").strip())
+            if row.get("recipe") in read:
+                raise Refused(f"the program read {row['recipe']} twice")
+            read[row.get("recipe")] = ((row.get("reads as") or "").split(),
+                                       (row.get("left over") or "").strip())
     with open(report, encoding="utf-8") as handle:
         result = json.load(handle)
     found = {}
@@ -178,6 +181,8 @@ def check(root, program=None):
     files, _ = build.build(root)
     cat = catalogue.Catalogue(root)
     lines = lines_of(cat)
+    if not lines:
+        raise Refused("the build holds no ingredient for the program to read")
     with tempfile.TemporaryDirectory() as folder:
         program = find_program(program) if program else fetch(folder)
         read, found, version = run(program, files, lines, folder)
