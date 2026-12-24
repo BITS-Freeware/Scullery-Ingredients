@@ -129,7 +129,35 @@ class ReadingTests(unittest.TestCase):
         ("Mahi-mahi.", {"fish"}, "a fish with a hyphen"),
         ("Smoked sprats, olive oil", {"fish"}, "more fish by name"),
         ("Corn, goldfish shapes", set(), "a goldfish is not a fish to eat"),
-        ("Pinenuts, hazel nuts", {"tree-nuts"}, "nuts written as one word and as two"),
+        ("Pinenuts, salt", {"tree-nuts"}, "pine nuts written as one word"),
+        ("Hazel nuts, sugar", {"tree-nuts"}, "hazelnuts written as two"),
+        ("Sturgeon roe, salt", {"fish"}, "roe is fish"),
+        ("Oyster juice concentrate (oyster [molluscan shellfish], water, salt)", set(),
+         "molluscan shellfish is not a crustacean"),
+        ("Crust (unenriched flour, butter)", {"wheat", "milk"}, "flour that wasn't enriched"),
+        ("Bread (made from enriched flour, water)", {"wheat"}, "enriched flour, wherever it stands"),
+        ("Enriched rice flour, corn flour", set(), "enriched flour that names its grain"),
+        ("Coconut (tree nut), sugar. Contains: tree nuts: coconut.", set(),
+         "coconut called a tree nut in two more ways"),
+        ("Coconut yogurt, oat milk (water, oats), rice milk, kefir water", set(),
+         "more that is named for milk and holds none"),
+        ("Almond yogurt, soybean curd", {"tree-nuts", "soy"}, "and that holds something else"),
+        ("Imitation vanilla extract and butter, sugar", {"milk"},
+         "a stand-in's name is two words at most"),
+        ("Vegetarian oyster sauce, vegetarian fish sauce (soybeans, salt)", {"soy"},
+         "a vegetarian fish sauce holds no fish"),
+        ("Eggless mayonnaise (canola oil, pea protein), egg free mayonnaise", set(),
+         "mayonnaise is egg unless it says otherwise"),
+        ("Surimi, natural & artificial crab flavor", {"fish", "crustacean-shellfish"},
+         "the same flavor written with an ampersand"),
+        ("Shortening (soybean, palm), salt", set(), "the oils of a shortening"),
+        ("Vegetable oil (soybean and lecithin)", {"soy"}, "lecithin after soybean is soy lecithin"),
+        ("Sugar, cocoa (may contain milk [whey] and eggs), salt", set(),
+         "a precaution ends with its own brackets, not with those inside it"),
+        ("Sugar, salt. May contain 0.5% milk.", set(), "a decimal point ends no sentence"),
+        ("Whole eggs free range, salt", {"egg"}, "'eggs free range' is not 'eggs free'"),
+        ("Oats (made in a facility that uses tree nuts, contains wheat and soy)", {"wheat", "soy"},
+         "a statement after a facility line in the same sentence is read"),
         ("Fior di latte mozzarella", {"milk"}, "a cheese by its name alone"),
         ("Cr\u00e8me fra\u00eeche", {"milk"}, "a name with accents"),
         ("Yeast, may contain one or more of the following: milk, eggs, soy flour",
@@ -192,6 +220,8 @@ class TheFoodItselfTests(unittest.TestCase):
     def test_a_mix_and_another_food_made_with_this_one_are_ruled_out(self):
         self.assertFalse(self.itself("Ranch Dressing Mix", terms=("ranch dressing",)))
         self.assertFalse(self.itself("Spicy Harissa Tahini", terms=("harissa",)))
+        self.assertFalse(self.itself("Chipotle Salsa", terms=("chipotle",)))
+        self.assertFalse(self.itself("Honey Yogurt", terms=("honey",)))
         self.assertTrue(self.itself("Taco Seasoning Mix", terms=("taco seasoning mix",)))
 
     def test_a_name_said_twice_counts_once(self):
@@ -233,6 +263,14 @@ class CountingTests(unittest.TestCase):
                                 label(7, "Soy Sauce", "Soybeans.", barcode="5")])
         self.assertEqual(record["records"], [8])
         self.assertEqual(sorted(record["classes"]), ["soy", "wheat"])
+
+    def test_labels_with_no_barcode_are_each_their_own(self):
+        both = []
+        for number in (1, 2):
+            food, branded = label(number, "Soy Sauce", "Soybeans.")
+            branded["gtin_upc"] = ""
+            both.append((food, branded))
+        self.assertEqual(self.surveyed(both)["records"], [1, 2])
 
     def test_a_maker_is_one_maker_however_its_company_is_written(self):
         self.assertEqual(survey.maker("Acme Foods, Inc."), survey.maker("ACME FOODS LLC"))
