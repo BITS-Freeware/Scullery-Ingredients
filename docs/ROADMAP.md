@@ -46,7 +46,7 @@ The starting data is in [`seed/`](../seed). It is original data, written for the
 2. **The parent test.** Put B under A only when a recipe that asks for A is satisfied by B. Chicken thighs pass under chicken; almond flour fails under flour. When it fails, use a group as the parent, and say what the item contains.
 3. **Never loosen an allergen quietly.** A change that makes any ingredient stop holding, or stop possibly holding, one of the nine allergens needs a cited source and the maintainer’s approval. So does a change that drops a `contains`. A move that fails the parent test and loses only the old parent itself needs the approval and the reason, not a source.
 4. **When unsure, say “may contain.”** Use `contains` for what the item always holds, and `mayContain` for what common versions hold. Never write that anything is safe or free from an allergen.
-5. **Memory is not a source, and a missing source never clears a food.** Every ingredient states the basis of its contents: `whole`, `defined`, `surveyed`, or `unknown` (see “The basis of an entry’s contents”). A `contains`, a weight, and the finding that a made food holds none of the nine allergens each come from a definition or a survey recorded for this work. A `mayContain` may be added on belief alone; it is listed in `STATUS.md`, and only a source removes it. An entry whose basis is `unknown` stays out of the built files.
+5. **Memory is not a source, and a missing source never clears a food.** Every ingredient states the basis of its contents: `whole`, `defined`, `surveyed`, or `unknown` (see “The basis of an entry’s contents”). A `contains`, a weight, and the finding that a made food holds none of the nine allergens each come from a definition or a survey recorded for this work. A `mayContain` may be added on belief alone; it is listed in `STATUS.md`, and only a source removes it. An entry whose basis is `unknown` stays out of the built files. A name can back a `contains`. It never shows that a made food holds nothing else.
 6. **Use only sources that allow it.**
    - **Weights:** the USDA’s FoodData Central, which is [public domain](https://fdc.nal.usda.gov/api-guide).
    - **Contents, in this order:** the federal standards of identity (21 CFR parts 130 to 169, such as [part 169](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-169), and [9 CFR part 319](https://www.ecfr.gov/current/title-9/chapter-III/subchapter-A/part-319)); Codex Alimentarius standards, for foods the federal ones don’t cover; and a survey of FoodData Central’s Branded Foods, made with `tools/survey.py` and cited by food number.
@@ -115,7 +115,7 @@ Record what a food contains as a plain fact even where no US class uses it: barl
 
 - An ingredient holds a class when it is one of the class’s `nodes`, sits under one, or contains one, directly or through what it contains.
 - It may hold a class when the same is true of a `mayNodes` entry, when something it may contain holds the class, or when the line names an `exactMayNodes` entry itself.
-- A plain parent may hold whatever sits under it. Plain “oil” may hold peanuts, because peanut oil is under it. So moving an entry changes its old parent as well.
+- A plain parent may hold a class when one of the class’s `nodes` sits under it. Plain “oil” may hold peanuts, because peanut oil is listed under peanuts. When a child holds a class any other way, the parent says so in its own `mayContain`. So moving an entry changes its old parent as well.
 
 **A substitution** has `need`, `use`, and a one-sentence `note` in fresh words that says how much to use and what changes. A swap that needs more than one ingredient lists the others in `with`. The build works out which allergens a swap adds; the writer doesn’t.
 
@@ -126,7 +126,7 @@ Record what a food contains as a plain fact even where no US class uses it: barl
 | `whole` | One plant, animal, or mineral food, or a plain cut or form of it | Nothing |
 | `defined` | Its contents follow from a standard or from its own name | The standard, in `sources` |
 | `surveyed` | Makers differ, and the contents come from labels | A record in `evidence/` |
-| `unknown` | Not established yet | Nothing. The build leaves it out, and its line stays unread. |
+| `unknown` | Not established yet | Nothing. The build leaves it out. Its line stays unread only when no other entry’s name sits inside its own. |
 
 A made food is anything with a recipe of its own: a sauce, paste, mix, dough, baked good, cured meat, or stand-in. It is never `whole`.
 
@@ -187,7 +187,8 @@ It warns, and a written reason in the pull request clears the warning, when:
 Three things follow from how the app splits words:
 
 - A hyphen or a straight apostrophe inside a word is part of it. Give both spellings of a hyphenated name.
-- Any other mark ends the word, a curly apostrophe included, and phones type curly ones. A name with an apostrophe also gets an alias with a space in its place (“za atar”).
+- A comma, a semicolon, a slash, parentheses, square brackets, a plus sign, and an ampersand end a name: no name is read across one, so no name may hold one.
+- Any other mark is read as a space, a curly apostrophe included, and phones type curly ones. A name with an apostrophe also gets an alias with a space in its place (“za atar”).
 - Some plurals fold to a word the singular doesn’t: “olives” becomes “olif”, and “cookies” becomes “cooky”. List the plural as an alias.
 
 **The change report.** Each pull request gets a report, made by comparing the built catalogue with the last one on `main`:
@@ -265,7 +266,7 @@ Add them in batches of 50 to 100, in this order. The numbers are guides.
 
 Add an ingredient only when a cook would write it in a recipe and the catalogue would otherwise read it wrongly or not at all. A mix or sauce gets `contains` for what it always holds and `mayContain` for what common versions hold. Use native names as aliases, in the usual romanization.
 
-An entry may be written while its basis is `unknown`. It counts as unread until its contents are established, so the gate below measures lines the app can check.
+An entry may be written while its basis is `unknown`. It counts as unread until its contents are established, so the gate below measures lines the app can check. The app reads a line as the names it finds in it, so a left-out “soy milk” reads as milk. An entry from the last build never becomes `unknown` when its line would then read as other entries, and a new one is listed for the reviewer.
 
 **Gate:** the app’s reader reads at least 98% of the 1,200 lines and of the 300 hidden lines in full, and no line in any set lacks an allergen or an ingredient its expected reading names.
 
@@ -338,9 +339,14 @@ Write down anything learned that isn’t a rule yet as one dated line in `docs/L
 - **One batch, one pull request.** Keep each under about 100 changed entries and inside one family or cuisine, so a person can read it. Never push to `main`.
 - **Writer and reviewer are different.** With two agents, one writes and the other reviews, and they trade roles by batch. With one, start the review in a fresh session that sees only the files, this roadmap, and the style guide.
 - **The reviewer checks the facts, not only the format.** Open the standard behind every `defined` entry, run the survey again for every `surveyed` one, and open the source behind every weight. For the rest, sample at least one entry in five, and the whole batch if one is wrong. Ask of each entry: would this hide something from someone with an allergy?
-- **Merge when `validate`, `reader`, and `shrank` are green and the review passes,** except for what waits on the maintainer (below).
+- **Merge when `validate`, `reader`, and `shrank` are green and the review passes,** except for what waits on the maintainer (below). Until all three run, no entry changes.
+- **Count before you write.** A figure comes from the file or the tool, and the pull request shows the command.
+- **A new or changed check is attacked before it is relied on.** A reviewer tries it on the real catalogue, and again after its fixes, until nothing found hides an allergen. Each attack is kept as a broken example.
 - **Keep `STATUS.md` current:** the phase, the last batch, the last checkpoint and the next one due, scores on the test lines, open questions, entries left `unknown`, and `mayContain` items added on belief. The next session starts there.
 - **Never weaken a check or change a test line to get a pass.** If a line’s expected reading is wrong, fix it in its own pull request and say why.
+- **Ask of every check what the change it judges controls.** A pull request that can edit its judge, or a list its judge reads, isn’t judged. A workflow that can’t be tried before it is merged goes in alone, and its first run is watched.
+- **A change to how lines are read is reviewed with a reader that shares no code with the tools.** The app’s reader is one. A test built on the tools’ own reading shares their blind spots.
+- **A set of expectations is reviewed whole, never by sample.** One writer’s knowledge misses whole kinds of food, and a sample misses them too.
 - **Stop at every checkpoint.** The schedule and the steps are in “Checkpoints.” The first three set the size and order of the long run, so don’t plan past them in detail.
 - **Write lessons down as they happen,** one line each in `docs/LESSONS.md`. The next session can’t see what this one learned.
 

@@ -1,0 +1,44 @@
+{
+  "rule": "parent-lacks",
+  "warning": true,
+  "entries": [
+    "oat"
+  ],
+  "why": "A child that only may hold egg still makes its plain parent one that may.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "oat-cake",
+        "kind": "ingredient",
+        "name": "oat cake",
+        "parentId": "oat",
+        "basis": "defined",
+        "contains": [
+          "oat"
+        ],
+        "mayContain": [
+          "egg"
+        ],
+        "sources": [
+          {
+            "claim": "contains:oat",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-136",
+            "title": "A standard of identity, for the test fixture",
+            "read": "2026-12-23"
+          },
+          {
+            "claim": "mayContain:egg",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-136",
+            "title": "A standard of identity, for the test fixture",
+            "read": "2026-12-23"
+          }
+        ],
+        "since": 3
+      }
+    }
+  ]
+}

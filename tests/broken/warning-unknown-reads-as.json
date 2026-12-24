@@ -1,0 +1,19 @@
+{
+  "rule": "unknown-reads-as",
+  "warning": true,
+  "why": "A new entry left out as `unknown` isn't unread when another name sits inside its own: \"oat milk\" reads as oat and milk.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": ["entries"],
+      "append": {
+        "id": "oat-milk",
+        "kind": "ingredient",
+        "name": "oat milk",
+        "parentId": "pantry",
+        "basis": "unknown",
+        "since": 3
+      }
+    }
+  ]
+}

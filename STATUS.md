@@ -5,7 +5,7 @@
 - **Scores on the test lines:** 673 of 1,200 correct on the untouched seed (2026-12-24), and 19 of the 300 hidden lines. The second set, the public recipe library’s lines, is empty, since the library holds no recipe yet.
 - **Next step:** the Phase 0 gate, which waits for the maintainer’s answer on how the two readers must agree.
 - **Waiting on the maintainer:** the license, the contribution terms, and the wording about allergens. The data work goes ahead without them. Pull requests from outside contributors and the first release wait. Also waiting: making `validate`, `reader`, and `shrank` required checks once they exist, and whether the hidden test lines stay where they are, in the maintainer’s private files.
-- **Checkpoints:** the first was due after step 1 of Phase 0. Its report waits for the maintainer in its own pull request. The last was [02](docs/checkpoints/02-phase-0-step-4.md), held 2026-12-24 after step 4. The next is due at the Phase 0 gate.
+- **Checkpoints:** the first was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The last was [02](docs/checkpoints/02-phase-0-step-4.md), held 2026-12-24 after step 4. The next is due at the Phase 0 gate.
 
 ## Phase 0 so far
 
@@ -127,8 +127,9 @@ The license, the contribution terms, and the wording about allergens came on 202
 
 | No. | Held | Report | Merged |
 | --- | --- | --- | --- |
+| 01 | 2026-12-23 | [Phase 0, after step 1](docs/checkpoints/01-phase-0-step-1.md) | No |
 
-None held yet.
+The next is due after Phase 0, step 4.
 
 ## Entries left `unknown`
 

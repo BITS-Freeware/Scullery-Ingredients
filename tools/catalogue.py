@@ -121,26 +121,40 @@ def fold(text):
     return "".join(c for c in decomposed if unicodedata.category(c) != "Mn").lower()
 
 
+# The marks at which the app's reader ends a name: it reads no name across
+# one. It reads every other mark as a space. Seen by running the reader on
+# two words with each mark between them; tests/test_catalogue.py lists them.
+ENDS_A_NAME = ",;/()[]+&"
+
+
 def is_word_character(character):
     return character.isalpha() or character.isnumeric() or character in "-'"
 
 
 def split_words(text):
-    """The text's words and the marks between them: a list of ("word", w)
-    and ("mark", character) pairs, with spaces dropped."""
+    """The text's words and the marks that end a name: a list of
+    ("word", w) and ("mark", character) pairs. Any other mark is a space.
+    A hyphen that stands alone ends a name too, and an apostrophe that
+    stands alone is nothing."""
     parts = []
     current = ""
+
+    def close():
+        nonlocal current
+        if current.strip("-'"):
+            parts.append(("word", singular(current)))
+        elif "-" in current:
+            parts.append(("mark", "-"))
+        current = ""
+
     for character in fold(text):
         if is_word_character(character):
             current += character
             continue
-        if current:
-            parts.append(("word", singular(current)))
-            current = ""
-        if not character.isspace():
+        close()
+        if character in ENDS_A_NAME:
             parts.append(("mark", character))
-    if current:
-        parts.append(("word", singular(current)))
+    close()
     return parts
 
 
@@ -381,7 +395,7 @@ class Names:
 
     def find(self, text):
         """The entries named in the text, left to right, the longest name
-        first at each word, never across a mark."""
+        first at each word, never across a mark that ends a name."""
         return [identifier for _, _, identifier in self.spans(text)]
 
     def spans(self, text):

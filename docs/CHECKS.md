@@ -109,7 +109,7 @@ Each file is tab-separated, one line to a row:
 
 - **read in full:** the app left no word over;
 - **read but for preparation words:** every word it left over is in `tests/lines/preparation-words.txt`. Those words say how a food is cut, cooked, or kept, such as “sifted” or “deveined”, and name no food. The app skips many such words and leaves others over. The checker refuses a word there that names an ingredient, a group, or an allergen class, and a word on its list of words that change the food, such as “vegan”, “imitation”, “breaded”, “lecithin”, or anything ending in “-free”. That list can’t be complete, so the change report lists every new word for the reviewer. A test keeps the list to words that some line leaves over;
-- **read as nothing:** the app found no entry and left over nothing but preparation words, as with “half & half”. Such a line looks read and warns of nothing;
+- **read as nothing:** the app found no entry and left over nothing but preparation words, as with “half & half”. Such a line looks read and warns of nothing, so it is in neither of the two counts above;
 - **lacking:** an expected class is missing, or found only as possible when the line holds it for certain, or an expected entry isn’t in what the line reads as;
 - **misread:** the line reads as something its `not` column bars;
 - **correct:** read but for preparation words, and not as nothing, with nothing lacking and nothing misread;
@@ -126,7 +126,7 @@ What the lines can’t do:
 
 - The expectations are one writer’s knowledge. Reviewers who didn’t write them read every line of the first set, and 95 lines were corrected. 74 of those gained an allergen class, 48 of them soy in packaged food. The 300 hidden lines of step 5 are kept outside this repository so that a second writer’s knowledge checks the first.
 - A line with no entry to name can be read as the wrong food and still count as correct. “Potato starch” reads as tapioca starch today. The readings file shows it, and the count doesn’t.
-- `shrank` reads the lines as `tools/catalogue.py` does, which is not always as the app does. `reader` covers the difference only by the recorded readings.
+- `shrank` reads the lines as `tools/catalogue.py` does, which is not always as the app does. The tools end a name at the same marks as the app, and they don’t follow the app when it tries a line’s parts the other way round, drops a food after a word such as “vegan”, or lowers a warning after “or”. `reader` covers the difference only by the recorded readings.
 
 ## The label surveys
 
@@ -189,7 +189,7 @@ The list is empty at the end of Phase 1.
 
 `catalogue.Tree.allergens` works out what a line holds from the entries it names, as the app does. It doesn’t read lines: how a line splits into ingredients is the app’s business, and the app’s own reader program is the authority on it (see “The app’s own reader” in the roadmap).
 
-An entry left out of the build should leave its lines unread. It doesn’t when another name matches inside its own: with soy milk left out, “soy milk” reads as milk. The `unknown-misread` rule reads each left-out name against the built names, and fails when what it reads as lacks a warning the entry would give.
+An entry left out of the build should leave its lines unread. It doesn’t when another name matches inside its own: with soy milk left out, “soy milk” reads as milk. The `unknown-misread` rule guards this. An entry of the starting data can’t be left out when it holds or may hold an allergen, since a line such as “chocolate croissant” would lose the warning with croissant gone. Nor can it be left out when one of its names, or one it had in the starting data, would read as other entries. For any entry, the rule fails when what a name reads as lacks a warning the entry records. A new entry whose name reads as other entries gets the `unknown-reads-as` warning instead: leaving it out changes nothing, and its lines still aren’t unread. Once there is a release, the `shrank` check compares builds and covers entries added since the starting data.
 
 The rules that compare an entry with a survey or a trade name’s label work on the entries the build keeps. An entry whose basis is `unknown` is left out of the built files, so nothing is credited with a warning that only such an entry would bring.
 
@@ -199,4 +199,4 @@ One thing to know: a plain parent may hold a class only when an entry in the cla
 - a child listed in the class’s `mayNodes`;
 - a child whose only tie to the class is a second parent.
 
-Plain “oil” may hold peanuts because peanut oil is listed under peanuts. Plain “bread” gives no egg warning, though brioche contains egg, until bread says `mayContain`.
+Plain “oil” may hold peanuts because peanut oil is listed under peanuts. Plain “bread” gives no egg warning, though brioche contains egg, until bread says `mayContain`. The `parent-lacks` warning lists every such parent with the children that hold more than it warns of. It counts every parent above a child, a second parent too, and a child left out of the build as `unknown`. The fix is `mayContain` on the parent, or moving a child that isn’t a kind of the parent: imitation crab under fish is the second case.
