@@ -350,11 +350,11 @@ Run it in a fresh session that starts from the files alone, so it reads the rule
 
 One pull request that holds the report and nothing else: `docs/checkpoints/NN-<phase>-<slug>.md`, built from `docs/checkpoints/TEMPLATE.md` and no longer than two pages, plus the checkpoint’s line in `STATUS.md`. Each proposed change to a rule, a check, a threshold, the style guide, or this roadmap goes in its own pull request that names the checkpoint.
 
-A checkpoint proposes and never decides. No rule changes until the maintainer merges the change.
+A checkpoint proposes and never decides. The maintainer decides, in the maintainer’s own words, recorded in `STATUS.md`: anything on the “Stop and ask” list, any change that lets through what a rule or a check stops today, and every question a report asks. Any other proposed change may be merged once its checks are green and a reviewer who didn’t write it agrees that it is none of these.
 
 ### What waits
 
-- **At a gate:** the next phase waits until the maintainer has merged the report.
+- **At a gate:** the next phase waits until the report is merged and the maintainer has answered each question that phase rests on. A merge by anyone else is never an answer.
 - **Inside a phase:** once the report is open, work goes on, except on anything a proposed change would touch.
 - **After a hidden allergen:** all work waits until the fix is merged and the checkpoint has said how the entry got through.
 
@@ -368,6 +368,7 @@ Write down anything learned that isn’t a rule yet as one dated line in `docs/L
 - **Writer and reviewer are different.** With two agents, one writes and the other reviews, and they trade roles by batch. With one, start the review in a fresh session that sees only the files, this roadmap, and the style guide.
 - **The reviewer checks the facts, not only the format.** Open the standard behind every `defined` entry, run the survey again for every `surveyed` one, and open the source behind every weight. For the rest, sample at least one entry in five, and the whole batch if one is wrong. Ask of each entry: would this hide something from someone with an allergy?
 - **Merge when `validate`, `reader`, and `shrank` are green and the review passes,** except for what waits on the maintainer (below). Until all three run, no entry changes.
+- **A merge shows no decision.** Since 2026-12-24 pull requests are merged for the maintainer once their checks are green and the review passes. The maintainer’s decisions are words: an answer recorded in `STATUS.md`, or the label that approves a loosening, which nobody else adds.
 - **Count before you write.** A figure comes from the file or the tool, and the pull request shows the command.
 - **A new or changed check is attacked before it is relied on.** A reviewer tries it on the real catalogue, and again after its fixes, until nothing found hides an allergen. Each attack is kept as a broken example.
 - **Keep `STATUS.md` current:** the phase, the last batch, the last checkpoint and the next one due, scores on the test lines, open questions, entries left `unknown`, and `mayContain` items added on belief. The next session starts there.
