@@ -2,7 +2,7 @@ name: Checks
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, edited, synchronize, reopened]
 
 permissions:
   contents: read
@@ -17,17 +17,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Check out the pull request
+      - name: Check out the pull request, merged into main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: head
+          fetch-depth: 2
           persist-credentials: false
-      - name: Check out main as the pull request found it
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.base.sha }}
-          path: base
-          persist-credentials: false
+      - name: Check out main as that merge found it
+        run: |
+          git -C head rev-parse --verify --quiet 'HEAD^2' > /dev/null
+          git -C head worktree add --detach "$GITHUB_WORKSPACE/base" 'HEAD^1'
       - name: Run the tools' own tests
         working-directory: head
         run: python3 -I -m unittest discover -s tests
@@ -36,10 +35,14 @@ jobs:
         run: |
           status=0
           python3 -I tools/check.py --base ../base > "$RUNNER_TEMP/check.txt" || status=$?
+          # What a pull request names is printed as text, never as a command.
+          token="$(python3 -I -c 'import secrets; print(secrets.token_hex(16))')"
+          echo "::stop-commands::$token"
           cat "$RUNNER_TEMP/check.txt"
+          echo "::$token::"
           {
             echo '```'
-            tail -n 40 "$RUNNER_TEMP/check.txt"
+            tail -n 40 "$RUNNER_TEMP/check.txt" | head -c 100000
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
@@ -52,9 +55,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Check out the pull request
+      - name: Check out the pull request, merged into main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Read every name with the app's own reader
-        run: python3 -I tools/reader.py
+        run: |
+          status=0
+          python3 -I tools/reader.py > "$RUNNER_TEMP/reader.txt" || status=$?
+          token="$(python3 -I -c 'import secrets; print(secrets.token_hex(16))')"
+          echo "::stop-commands::$token"
+          cat "$RUNNER_TEMP/reader.txt"
+          echo "::$token::"
+          exit "$status"

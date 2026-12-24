@@ -37,30 +37,41 @@ To add a rule: write the broken example first, watch the test fail, then write t
 
 ## The checks on a pull request
 
-Three workflows run on GitHub’s hosted Linux runner, with read-only permissions and the checkout action pinned to a commit. Each checks out the pull request and, beside it, `main` as the pull request found it.
+Two workflow files hold three jobs. They run on GitHub’s hosted Linux runner, with read-only permissions and the checkout action pinned to a commit. Each compares the pull request as GitHub merges it into `main` with `main` as that merge found it.
 
 **`validate`** runs the tools’ own tests, then `tools/check.py --base` with the copy of `main`, then the build. Given `--base`, the checker also:
 
-- refuses a fault added to `tests/seed-faults.json`;
-- refuses any change under `seed/`, since every later check measures against it;
-- prints only the warnings that the copy of `main` doesn’t give under the same rules, so a new one isn’t lost among those that stood before. The pull request gives the reason for each.
+- refuses a fault added to `tests/seed-faults.json`. When `main` has no list, it has no known faults;
+- refuses any change under `seed/`, a link included, since every later check measures against it;
+- prints only the warnings that the copy of `main` doesn’t give under the same rules, so a new one isn’t lost among those that stood before. The pull request gives the reason for each. A warning that a new rule raises on old data isn’t new by this measure.
 
-**`shrank`** runs `tools/report.py --approval`. The report builds both catalogues and lists:
+**`shrank`** runs `tools/report.py --approval`. The report builds both catalogues and lists as a loosening:
 
-- every ingredient whose contents or allergens shrank, worked out as the app does;
-- every name that read as one thing and now reads as another that holds less. This covers a new name or alias, read as the last build read it, and a name whose entry or alias went away;
-- every ingredient that leaves the build, because its `basis` became `unknown`. Its own lines go unread, and a line that names it beside another word reads as that word alone;
-- for reading, not approval: entries and names added, moved, retired, and removed, allergens that grew, names that read differently, and weights that moved by more than 10%.
+- an ingredient whose contents or allergens shrank, worked out as the app does;
+- a name that read as one thing and now reads as another that holds less. This covers a new name or alias, read as the last build read it;
+- a name that now reads as nothing, because it was removed or its entry was renamed. A line that holds it beside another word reads as that word alone;
+- a line in which a new name overlaps another name. With “sweet soy” as a new name, “sweet soy sauce” stops reading as soy sauce;
+- an ingredient that leaves the build because its `basis` became `unknown`, with what it held;
+- an ingredient that comes back into the build holding less than its entry said while it was out;
+- a retired entry whose replacement holds less;
+- a substitution that lists less to use with it and so adds fewer allergens;
+- an allergen class whose displayed name changed.
 
-The first three are loosenings. While the report lists one, the check fails until the pull request carries the label the report names, such as `loosening approved 1a2b3c4d5e6f`. The maintainer adds it. The last word is a fingerprint of the list, so the approval stops counting when the list changes. It is a label and not a review because GitHub doesn’t let the author of a pull request approve it, and not a line in the description because the author of a pull request can edit that. Only someone who may write to the repository can add a label.
+It also lists, for reading and not for approval: entries and names added, moved, retired, and removed, allergens that grew, names that read differently, and weights that moved by more than 10%.
 
-The workflow runs `main`’s copy of `tools/report.py`, so a pull request can’t change the judge of its own data. A pull request that changes the report is tested by the report’s own tests.
+While the report lists a loosening, the check fails until the pull request carries the label the report names: `loosening approved` and a fingerprint of 30 characters. The maintainer adds it. The fingerprint is taken from the whole list, so the approval stops counting when the list changes in any way. It is a label and not a review because GitHub doesn’t let the author of a pull request approve it, and not a line in the description because the author can edit that. Adding a label takes triage access to the repository or more. GitHub doesn’t tell the check who added it, so that it is the maintainer’s own is a rule for people and not something the check can see.
 
-A more exact name always rules something out. With “egg bread” added as a name for brioche, the line no longer may be a bagel, and the report lists that as a loosening. It is listed because a wrong narrowing is how a warning gets lost.
+The printed list is shorter than the list the fingerprint covers. It leaves out an item when a group above it was lost in the same way, and cuts a long run of items. `--json FILE` writes all of it.
 
-**`reader`** runs `tools/reader.py`. It downloads the app’s reader program at a pinned SHA-256, gives it the built tree and allergen table, and has it read every name and alias of every ingredient the build keeps. It fails when the program refuses the tree, when a name doesn’t read as its own entry or leaves a word over, or when the program and `tools/catalogue.py` find different allergens in a line. The test lines of Phase 0, step 4 will go through the same run. A retired entry’s names are left out, since the program doesn’t know `status` yet.
+A more exact name always rules something out. With “egg bread” added as a name for brioche, the line no longer may be a bagel, and the report lists that under “Other contents lost, or a reading narrowed”. Lost allergen warnings come first, under their own heading. A narrowing is listed because a wrong one is how a warning gets lost.
 
-Making the three checks required is a repository setting, and only the maintainer can change it.
+`shrank` runs on `pull_request_target`. GitHub then takes the workflow file and the tools from `main`, and the pull request is fetched as data: nothing in it is run. So a pull request can’t change this file or `tools/report.py` to pass its own data. The tools refuse a symbolic link and a path that leaves the catalogue, so the pull request’s copy can’t be pointed at `main`’s. Two things remain that only review catches. A pull request can add another workflow with a job of the same name. And `validate` and `reader` run the pull request’s own copy of the workflow and the tools, as they must to test a change to them. A pull request that touches `.github/` or `tools/` is read line by line.
+
+**`reader`** runs `tools/reader.py`. It downloads the app’s reader program, unpacks it only when its SHA-256 is the pinned one, gives it the built tree and allergen table, and has it read every name and alias of every ingredient the build keeps. It fails when the program refuses the tree, when a name doesn’t read as its own entry or leaves a word over, or when the program and `tools/catalogue.py` find different allergens in a line. The test lines of Phase 0, step 4 will go through the same run.
+
+The reader has limits. It reads each name alone, so it can’t see a line that two names share; the report’s overlap test covers that. It compares two readings of one allergen table, so a class emptied by mistake passes it; `shrank` catches that. A retired entry’s names are left out, since the program doesn’t know `status` yet.
+
+Three settings belong to the maintainer: making the checks required, requiring a branch to be up to date with `main` before it merges, and deciding who may change `.github/` and `tools/`. Two pull requests that each pass can loosen something together, which only an up-to-date branch shows.
 
 ## The order of the files
 

@@ -19,13 +19,16 @@ Step 1, run on 2026-12-23:
 Step 2, run on 2026-12-24:
 
 - `python3 tools/reader.py` ends with `1455 lines read by the app's reader, 0 of them otherwise than expected`. Those are every name and alias of the 605 seed ingredients. Each reads as its own entry and leaves no word over, and the program finds the same allergens as `tools/catalogue.py` in every one.
-- `python3 tools/report.py --base` with a copy of `main` ends with `No loosening`. On a trial copy with five edits it listed nine loosenings, among them “ice cream” reading as ice and cream once its entry was left out.
-- `python3 -m unittest discover -s tests` runs 74 tests. The reader’s tests use a stand-in for the program, since the real one is a download.
+- `python3 tools/report.py --base` with a copy of `main` ends with `No loosening`.
+- `python3 -m unittest discover -s tests` runs 91 tests. The reader’s tests use a stand-in for the program, since the real one is a download.
+- A reviewer who didn’t write the change attacked it before it was merged and found five holes: a new name that overlaps another took a warning from a longer line unseen; two different losses could share one approval; a name that stopped reading wasn’t counted; a link could point the pull request’s files at `main`’s; and a pull request could edit the workflow that judges it. Each is closed, the first four with tests and the last by running `shrank` from `main`. The fixes were confirmed by replaying the reviewer’s attacks, not by a second review.
+- `validate` and `reader` passed on GitHub. `shrank` in its final form can’t run until it is on `main`, because GitHub takes it from there. Its steps were run by hand against this pull request. The first pull request after this one is its first real run.
 
 ## Needs the maintainer
 
-- **Make `validate`, `shrank`, and `reader` required checks**, with `serial comma`. All three exist now. It is a repository setting under the rules for `main`.
-- **Approving a loosening.** When `shrank` fails, its report names a label, such as `loosening approved 1a2b3c4d5e6f`. Adding that label to the pull request is the approval. Nobody else adds it.
+- **Make `validate`, `shrank`, and `reader` required checks**, with `serial comma`, and require a branch to be up to date with `main` before it merges. Both are repository settings under the rules for `main`.
+- **Approving a loosening.** When `shrank` fails, its report names a label: `loosening approved` and a fingerprint. Adding that label to the pull request is the approval. Nobody else adds it. GitHub lets anyone with triage access add a label, so this is a rule the check can’t enforce.
+- **Who may change `.github/` and `tools/`.** A pull request that changes them changes its own `validate` and `reader`. Today a reviewer reads such a change line by line. A stricter setting is the maintainer’s to choose.
 
 ## Gates
 

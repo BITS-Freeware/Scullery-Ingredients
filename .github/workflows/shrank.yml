@@ -1,8 +1,10 @@
 name: Shrank
 
+# This runs main's copy of this file and of the tools, never the pull
+# request's. The pull request is fetched as data and nothing in it is run.
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, labeled, unlabeled]
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
 
 permissions:
   contents: read
@@ -17,28 +19,42 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Check out the pull request
+      - name: Check out main, for its tools
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: head
+          path: main
           persist-credentials: false
-      - name: Check out main as the pull request found it
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.base.sha }}
-          path: base
-          persist-credentials: false
+      - name: Fetch the pull request, merged into main, as data
+        env:
+          NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # GitHub makes the merge a moment after a push. Wait for the one
+          # that holds this push, so an older one is never judged instead.
+          for attempt in 1 2 3 4 5 6; do
+            git -C main fetch --quiet --depth=2 origin \
+              "+refs/pull/$NUMBER/merge:refs/remotes/origin/pull-merge" || true
+            merged="$(git -C main rev-parse --verify --quiet 'origin/pull-merge^2' || true)"
+            if [ "$merged" = "$HEAD_SHA" ]; then break; fi
+            sleep 10
+          done
+          if [ "$merged" != "$HEAD_SHA" ]; then
+            echo "No merge of this pull request's latest commit into main. Merge main in first."
+            exit 1
+          fi
+          git -C main worktree add --detach "$GITHUB_WORKSPACE/base" 'origin/pull-merge^1'
+          git -C main worktree add --detach "$GITHUB_WORKSPACE/head" origin/pull-merge
       - name: Report what the change loosens
         env:
           PULL_REQUEST_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
         run: |
-          # The report is main's own copy when main has one, so a pull
-          # request can't change the judge of its own data.
-          tools=head/tools
-          if [ -f base/tools/report.py ]; then tools=base/tools; fi
           status=0
-          python3 -I "$tools/report.py" --base base --root head --approval \
+          python3 -I main/tools/report.py --base base --root head --approval \
             > "$RUNNER_TEMP/report.md" || status=$?
+          # What a pull request names is printed as text, never as a command.
+          token="$(python3 -I -c 'import secrets; print(secrets.token_hex(16))')"
+          echo "::stop-commands::$token"
           cat "$RUNNER_TEMP/report.md"
-          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "::$token::"
+          head -c 900000 "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
