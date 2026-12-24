@@ -1,0 +1,56 @@
+name: Report a problem with an ingredient
+description: A missing allergen, a wrong entry, a missing ingredient, or a copyright or trademark concern.
+title: "[Ingredient] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Issues are public.** Please leave out names, contact details, and anything about anyone's health. For a private report, write to Bristlecone IT Services, LLC, PO Box 296, Townsend, TN 37882.
+
+        This catalogue describes kinds of food, not products. If you have a food allergy, don't wait for an answer here. Read the label, and ask the maker.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - An allergen is missing or wrong
+        - Something else it contains is missing or wrong
+        - A weight is wrong
+        - A name, family, or store aisle is wrong
+        - A substitution is wrong
+        - An ingredient is missing
+        - Copied from another work, or too close to it
+        - Trademark or brand name
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: ingredient
+    attributes:
+      label: Which ingredient?
+      description: Its name as you'd write it in a recipe, or a link to the entry.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, and what should it say?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: How do you know?
+      description: A link to a source helps most, such as a page from the FDA or the USDA. For a copyright or trademark concern, give the title or link of the original work, or the name and who owns it. Please don't paste long passages from someone else's work.
+    validations:
+      required: false
+  - type: dropdown
+    id: relationship
+    attributes:
+      label: For a copyright or trademark concern, who are you?
+      options:
+        - The author or owner
+        - Someone acting for the owner
+        - A reader
+    validations:
+      required: false
