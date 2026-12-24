@@ -185,7 +185,8 @@ class ScoreTests(unittest.TestCase):
             _, _, scores = self.run_check(root, folder, entries, record=True)
             self.assertEqual(scores["cooks"]["nothingRead"], 1)
             self.assertEqual(scores["cooks"]["correct"], 0)
-            self.assertEqual(scores["cooks"]["readInFull"], 1)
+            self.assertEqual(scores["cooks"]["readInFull"], 0)
+            self.assertEqual(scores["cooks"]["readButForPreparation"], 0)
 
 
 class FileTests(unittest.TestCase):
