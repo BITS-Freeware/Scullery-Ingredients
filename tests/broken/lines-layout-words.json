@@ -1,0 +1,10 @@
+{
+  "rule": "lines-layout",
+  "why": "The preparation words are kept in order, each once, so that a word added twice or out of place shows.",
+  "edits": [
+    {
+      "file": "tests/lines/preparation-words.txt",
+      "text": "torn\nsifted\n"
+    }
+  ]
+}

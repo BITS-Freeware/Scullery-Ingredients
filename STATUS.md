@@ -1,10 +1,11 @@
 # Status
 
-- **Phase:** 0, Foundation ([docs/ROADMAP.md](docs/ROADMAP.md)). Steps 1 to 3 are done.
-- **Last done:** Phase 0, step 3. [docs/STYLE.md](docs/STYLE.md) says how to name, place, and source an entry, with ten worked examples. Before it, step 2: `validate`, `shrank`, and `reader` run on every pull request into `main`, and `tools/report.py` writes the change report. [docs/CHECKS.md](docs/CHECKS.md) says how they fit together.
-- **Next step:** Phase 0, step 4: the 1,200 test lines, and every ingredient line of the public recipe library as a second set.
+- **Phase:** 0, Foundation ([docs/ROADMAP.md](docs/ROADMAP.md)). Steps 1 to 4 are done.
+- **Last done:** Phase 0, step 4. `tests/lines/cooks/` holds 1,200 test lines, `tools/reader.py` scores them with the app’s reader, and the first score is recorded. [docs/CHECKS.md](docs/CHECKS.md) says how the lines are written and scored.
+- **Scores on the test lines:** 673 of 1,200 correct on the untouched seed (2026-12-24). The second set, the public recipe library’s lines, is empty, since the library holds no recipe yet.
+- **Next step:** the checkpoint due after step 4. Then step 5, the 300 hidden lines, which needs a place outside this repository, and step 6, `tools/survey.py`.
 - **Waiting on the maintainer:** the license, the contribution terms, and the wording about allergens. The data work goes ahead without them. Pull requests from outside contributors and the first release wait. Also waiting: making `validate`, `reader`, and `shrank` required checks once they exist, and a place outside this repository for the 300 hidden test lines.
-- **Checkpoints:** the last was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The next is due after Phase 0, step 4.
+- **Checkpoints:** the last was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The next is due now, after Phase 0, step 4.
 
 ## Phase 0 so far
 
@@ -31,6 +32,18 @@ Step 3, written on 2026-12-24:
 - The five examples that give a whole entry with a basis, with almond flour moved as its example says, were put into a copy of the catalogue. `python3 tools/check.py` on that copy gave only the errors that say a fixed seed fault must come off the list, and one that the moved entry must follow its new parent, which the example says. The za’atar example is where the entry ends up: as printed it also asks for its survey record, which step 6 writes.
 - A separate reviewer ran the examples again and read each fact against its source. Fixed from that review: the olive example had dropped four of the seed’s aliases; the almond flour example understated what plain flour loses; and one sentence said the checker refuses more than it does.
 - The two standards the examples cite, 21 CFR 169.140 and 164.150, were opened for it. The survey figures are the pilot’s and are marked as such.
+
+Step 4, written on 2026-12-24:
+
+- `python3 tools/reader.py` ends with `1455 names read by the app's reader; problems: 0` and `cooks: 1200 lines; 676 read in full; 742 read but for preparation words; 1 read as nothing; 236 lack something; 32 misread; 673 correct; 71 warn of more; the two readers differ on 11`. The counts are in `tests/lines/score.json` and each line’s reading is in `tests/lines/readings.tsv`. `reader` fails when a pull request changes either without recording it.
+- By file, correct of lines: baking 78 of 104; dairy and eggs 53 of 81; meat 78 of 101; seafood 48 of 89; produce 108 of 149; herbs, grains, and bread 79 of 121; oils, spices, and sauces 89 of 120; East Asian 30 of 95; South and Southeast Asian 11 of 55; Latin American and Caribbean 9 of 52; Middle Eastern, African, and European 27 of 81; nuts, drinks, stand-ins, trade names, and traps 63 of 152.
+- 458 lines leave a word over that isn’t a preparation word. Most name a food the seed lacks, which is Phase 3’s work. 213 of them expect an allergen class, and the app misses an expected class in 142.
+- 49 lines are read and still lack an allergen class the line expects. Some are disagreements to settle with a source in Phase 1: plain bread with neither milk nor egg; flour tortillas with wheat only as possible; chocolate with no soy; imitation crab with neither wheat nor egg; and za’atar with no sesame. Others are read as the wrong food: fish sticks as fish; spring roll wrappers as rice paper; amaretto as a liqueur; and chili crisp as chili oil.
+- 32 lines read as something they must not. Among them: “unsweetened coconut milk” reads as coconut and milk, “egg replacer” as egg, “nut butter” as nuts and butter, “crab apples” as crab, “head cheese” as cheese, and “cream of wheat” as cream.
+- One line is read as nothing with nothing left over: “half & half”. It looks read and carries no milk warning. It has its own count and isn’t correct.
+- The two readers differ on 11 lines. The gate needs none, and the tools read as the roadmap says the app does, which isn’t all the app does. [docs/LESSONS.md](docs/LESSONS.md) lists what the lines showed, for the checkpoint.
+- Two reviewers who didn’t write the lines read them, the first all 1,200. 95 lines were corrected: 74 gained an allergen class, 48 of them soy in packaged food. The reviews also found that counts alone could hide a change, that a test could be weakened or removed unseen, that a comma added to a line made it another line to the app and the same line to the report, and that the preparation words had no rule of their own. Each is closed: the readings are recorded line by line, the change report lists a weaker or changed test as a loosening, and the checker refuses a preparation word that changes a food.
+- `python3 -m unittest discover -s tests` runs 139 tests, with 19 new broken examples for the lines’ own rules. `python3 tools/check.py` ends with `0 errors, 59 warnings, 702 known faults of the starting data`.
 
 ## Needs the maintainer
 
