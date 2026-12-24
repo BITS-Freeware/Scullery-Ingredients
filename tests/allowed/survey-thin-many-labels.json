@@ -1,0 +1,61 @@
+{
+  "why": "Twelve labels from four makers are a thin survey. Egg on two of them, from one maker, is a warning, and the entry gives it.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mystery-paste"
+        },
+        "basis"
+      ],
+      "set": "surveyed"
+    },
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mystery-paste"
+        },
+        "mayContain"
+      ],
+      "set": [
+        "egg"
+      ]
+    },
+    {
+      "file": "evidence/mystery-paste.json",
+      "write": {
+        "id": "mystery-paste",
+        "dataDate": "2026-10-29",
+        "terms": [
+          "mystery paste"
+        ],
+        "labels": 12,
+        "makers": 4,
+        "classes": {
+          "egg": {
+            "labels": 2,
+            "makers": 1
+          }
+        },
+        "records": [
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312
+        ]
+      }
+    }
+  ]
+}

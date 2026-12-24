@@ -1,0 +1,44 @@
+{
+  "rule": "survey-disagrees",
+  "why": "Twelve labels from four makers are a thin survey however many the labels, since a few makers can share one recipe. It can never clear a food.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mystery-paste"
+        },
+        "basis"
+      ],
+      "set": "surveyed"
+    },
+    {
+      "file": "evidence/mystery-paste.json",
+      "write": {
+        "id": "mystery-paste",
+        "dataDate": "2026-10-29",
+        "terms": [
+          "mystery paste"
+        ],
+        "labels": 12,
+        "makers": 4,
+        "classes": {},
+        "records": [
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312
+        ]
+      }
+    }
+  ]
+}
