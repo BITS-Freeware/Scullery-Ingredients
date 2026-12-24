@@ -1,0 +1,50 @@
+entry	parent now	new parent	second parents	what it stops holding	each warning the old parent loses	the new contains	the test lines that name it	why it fails
+sun-dried-tomato	tomato	produce		nothing	none	tomato	1: sun-dried tomatoes in oil, drained	A recipe that asks for tomatoes isn't satisfied by dried ones.
+roasted-red-pepper	bell-pepper	peppers		nothing	none	bell-pepper	2: jarred roasted red peppers; poblano peppers, roasted and peeled	A recipe that asks for bell pepper isn't satisfied by roasted peppers from a jar.
+chipotle	chile	peppers		nothing	none	chile (needs a source)	2: chipotle peppers in adobo sauce; canned chipotles in adobo	A recipe that asks for a chile isn't satisfied by a smoked, dried one, or by chipotle in adobo.
+dried-chile	chile	peppers		nothing	none	chile	4: dried ancho chiles, stemmed and seeded; dried guajillo chiles; ancho chile powder; and more	A recipe that asks for a chile isn't satisfied by a dried ancho or guajillo.
+chicken-liver	chicken	meat		nothing	none	chicken	1: chicken livers, trimmed	A recipe that asks for chicken isn't satisfied by liver.
+corned-beef	beef	meat		nothing	none	beef	1: corned beef	A cured, brined meat. A recipe that asks for beef isn't satisfied by it.
+beef-salami	beef	meat		nothing	none	beef	none	A cured sausage. A recipe that asks for beef isn't satisfied by it.
+ham	pork	meat		nothing	none	pork (needs a source)	3: ham hock; smoked ham, diced; deli ham	A cured meat. A recipe that asks for pork isn't satisfied by it. Prosciutto, serrano ham, and speck stay under ham.
+bacon	pork	meat		nothing	none	pork (needs a source)	3: thick-cut bacon, chopped; bacon slices; lardons or thick-cut bacon	A cured meat. A recipe that asks for pork isn't satisfied by it. Lardon stays under bacon.
+canadian-bacon	pork	meat		nothing	none	pork (needs a source)	1: Canadian bacon	A cured meat. A recipe that asks for pork isn't satisfied by it.
+pancetta	pork	meat		nothing	none	pork (needs a source)	1: pancetta, diced	A cured meat. A recipe that asks for pork isn't satisfied by it.
+guanciale	pork	meat		nothing	none	pork (needs a source)	2: guanciale; guanciale, cut into batons	A cured meat. A recipe that asks for pork isn't satisfied by it.
+salt-pork	pork	meat		nothing	none	pork	1: salt pork	A salt-cured fat. A recipe that asks for pork isn't satisfied by it.
+pork-rind	pork	meat		nothing	none	pork	1: pork rinds, crushed	Fried skin. A recipe that asks for pork isn't satisfied by it.
+salami	pork	meat		nothing	none	pork (needs a source)	2: salami, sliced; soppressata	A cured sausage. A recipe that asks for pork isn't satisfied by it.
+capicola	pork	meat		nothing	none	pork (needs a source)	1: capicola	A cured meat. A recipe that asks for pork isn't satisfied by it.
+mortadella	pork	meat		nothing	none	pork (needs a source)	1: mortadella	A cooked sausage. A recipe that asks for pork isn't satisfied by it.
+pepperoni	pork	meat		nothing	none	pork (needs a source)	1: pepperoni slices	A cured sausage. A recipe that asks for pork isn't satisfied by it.
+turkey-bacon	turkey	meat		nothing	none	turkey	1: turkey bacon	A formed, cured product. A recipe that asks for turkey isn't satisfied by it.
+turkey-pepperoni	turkey	meat		nothing	none	turkey	1: turkey pepperoni	A cured sausage. A recipe that asks for turkey isn't satisfied by it.
+smoked-salmon	salmon	seafood		nothing	none	salmon	1: smoked salmon	A recipe that asks for salmon isn't satisfied by lox.
+roe	fish	seafood		nothing	none	fish (needs a source)	3: salmon roe; caviar; tobiko	A recipe that asks for fish isn't satisfied by roe.
+bonito-flakes	fish	seafood		nothing	none	fish (needs a source)	1: bonito flakes	A dried, smoked seasoning. A recipe that asks for fish isn't satisfied by it.
+imitation-crab	fish	seafood		nothing	none	fish (needs a source)	3: imitation crab; surimi; crab sticks	A made food of minced fish. A recipe that asks for fish isn't satisfied by it.
+dried-shrimp	shrimp	crustacean		nothing	none	shrimp	1: dried shrimp	A recipe that asks for shrimp isn't satisfied by dried ones.
+creme-fraiche	cream	dairy		nothing	none	cream (needs a source)	1: crème fraîche	A cultured cream. A recipe that asks for cream isn't satisfied by it.
+egg-yolk	egg	eggs		nothing	none	egg	1: egg yolks	A recipe that asks for an egg isn't satisfied by a yolk.
+egg-white	egg	eggs		nothing	none	egg	3: egg whites, at room temperature; large egg whites; powdered egg whites	A recipe that asks for an egg isn't satisfied by a white.
+semolina	flour	baking		flour	none	none	2: semolina flour; semolina	A recipe that asks for flour isn't satisfied by semolina.
+rye-flour	flour	baking		flour	none	none	1: rye flour	A recipe that asks for flour isn't satisfied by rye flour.
+almond-flour	flour	baking		flour	flour: tree-nuts (may) becomes no warning	almond	1: almond flour	The roadmap's own example: a recipe that asks for flour isn't satisfied by almond flour.
+coconut-flour	flour	baking		flour	none	coconut	1: coconut flour	A recipe that asks for flour isn't satisfied by coconut flour.
+rice-flour	flour	baking		flour	none	rice	2: rice flour; glutinous rice flour	A recipe that asks for flour isn't satisfied by rice flour.
+chickpea-flour	flour	baking		flour	none	chickpea	1: chickpea flour	A recipe that asks for flour isn't satisfied by chickpea flour.
+buckwheat-flour	flour	baking		flour	none	none	1: buckwheat flour	A recipe that asks for flour isn't satisfied by buckwheat flour.
+masa-harina	flour	baking		flour	none	none	2: masa harina; masa harina, such as Maseca	A recipe that asks for flour isn't satisfied by masa harina.
+refried-beans	pinto-bean	beans-lentils		nothing	none	pinto-bean (needs a source)	1: refried beans	A made food. A recipe that asks for pinto beans isn't satisfied by it.
+tofu	soybean	beans-lentils		nothing	none	soybean (needs a source)	4: firm tofu, pressed and cubed; extra-firm tofu; fried tofu puffs; and more	A made food. A recipe that asks for soybeans isn't satisfied by it.
+tempeh	soybean	beans-lentils		nothing	none	soybean (needs a source)	2: tempeh; tempeh, sliced	A made food. A recipe that asks for soybeans isn't satisfied by it.
+textured-vegetable-protein	soybean	beans-lentils		nothing	none	soybean (needs a source)	1: textured vegetable protein	A made food. A recipe that asks for soybeans isn't satisfied by it.
+soy-chorizo	soybean	beans-lentils		nothing	none	soybean (needs a source)	1: soyrizo	A made food. A recipe that asks for soybeans isn't satisfied by it.
+chili-oil	oil	condiment		nothing	none	oil	2: chili oil; chili crisp	A condiment, and chili crisp is one of its names. A recipe that asks for oil isn't satisfied by it. Its own warnings grow from none to peanuts (may), sesame (may), tree-nuts (may).
+tomato-paste	canned-tomatoes	pantry		canned-tomatoes	none	tomato	1: tomato paste	A recipe that asks for canned tomatoes isn't satisfied by paste.
+tomato-sauce	canned-tomatoes	pantry		canned-tomatoes	none	tomato	2: tomato sauce; tomato passata	A recipe that asks for canned tomatoes isn't satisfied by sauce.
+marinara-sauce	canned-tomatoes	condiment		canned-tomatoes	none	tomato (needs a source)	1: marinara sauce	A made sauce. A recipe that asks for canned tomatoes isn't satisfied by it.
+garlic-salt	salt	spice		nothing	none	salt, garlic	1: garlic salt	A blend. A recipe that asks for salt isn't satisfied by it.
+rice-wine	wine	alcohol		wine	none	rice	3: Shaoxing wine; Chinese cooking wine; rice wine	The style guide's own example: a recipe that asks for wine isn't satisfied by rice wine.
+mirin	wine	alcohol		wine	none	none	1: mirin	A sweet rice wine. A recipe that asks for wine isn't satisfied by it.
+sake	wine	alcohol		wine	none	none	1: sake	A rice wine. A recipe that asks for wine isn't satisfied by it.
