@@ -65,10 +65,10 @@ Step 6, run on 2026-12-24:
 Step 5, run on 2026-12-24:
 
 - A second session, which read none of the first set, wrote 300 lines. They are kept outside this repository, in the maintainer’s private files, and nobody who builds the catalogue reads them or how each was read. Only counts come back.
-- A reviewer who wrote neither set read all 300 and corrected 7 expectations: 2 classes moved between `holds` and `may hold`, 3 classes removed, and 2 entry columns fixed. The same reviewer scored them with the app’s reader on `main` at commit d42005a, the untouched seed. [docs/CHECKS.md](docs/CHECKS.md) says how.
-- The score: `300 lines; 29 read in full; 34 read but for preparation words; 0 read as nothing; 202 lack something; 30 misread; 19 correct; 20 warn of more; the two readers differ on 6`. On the same commit the first set has 742 of 1,200 read but for preparation words and 673 correct, so the first set overstates how the seed does on lines it hasn’t seen.
+- A reviewer who wrote neither set read all 300 and corrected 7 expectations: 2 classes moved between `holds` and `may hold`, 4 classes removed from 3 lines, and 2 entry columns fixed. The same reviewer scored them with the app’s reader on `main` at commit d42005a, the untouched seed. [docs/CHECKS.md](docs/CHECKS.md) says how.
+- The score: `300 lines; 29 read in full; 34 read but for preparation words; 0 read as nothing; 202 lack something; 30 misread; 19 correct; 20 warn of more; the two readers differ on 6`. On the same commit the first set has 742 of 1,200 read but for preparation words and 673 correct, so the first set’s score says little about lines the seed hasn’t seen. The two scores don’t measure the same thing, for the two reasons that follow.
 - The two sets aren’t written in the same form. A first-set line is the ingredient alone, as the app holds it apart from its amount. A hidden line is the whole line of a recipe: 99% start with an amount, 67% hold a unit, 14% hold parentheses, and 10% a size and a package, such as a can of so many ounces. They average 4.9 words against 2.3.
-- A third session counted the words the app left over in the hidden lines, by kind: 50 are numbers or units, 20 are sizes or packages, 83 say how a food is cut, cooked, or kept and aren’t on the list of preparation words, 46 are on it, and 332 are foods, varieties, or trade names. If the first three kinds were forgiven, 70 of the 300 would count as read, and 40 as correct. So form explains about a fifth of the gap, and the seed’s missing foods the rest: the app found no entry at all in 144 of the 300 lines, against 223 of the first 1,200.
+- A third session counted the words the app left over in the hidden lines, by kind: 50 are numbers or units, 20 are sizes or packages, 83 say how a food is cut, cooked, or kept and aren’t on the list of preparation words, 46 are on it, and 332 are foods, varieties, or trade names. If the first three kinds were forgiven, 70 of the 300 would count as read, and 40 as correct. That closes about a quarter of the gap in lines read, by that session’s sorting of the words, which a second count put somewhat lower. The seed’s missing foods are the rest: the app found no entry at all in 144 of the 300 lines, against 224 of the first 1,200.
 - The hidden set was meant to be hard. Its writer was asked for foods a catalogue of about 600 entries is likely to lack, and 33 of its lines use a trade name.
 
 ## The gate
@@ -80,7 +80,7 @@ Phase 0’s gate, item by item, on 2026-12-24:
 | Building the untouched seed gives the same tree, entry for entry | Yes | A test builds it and compares it byte for byte |
 | The app’s reader accepts it | Yes | The `reader` check, on every pull request |
 | `check.py` gives the same contents and allergens as the app’s reader for every seed entry | Yes | 1,455 names, no difference |
-| The same for every test line | No | The two readers differ on 11 of the 1,200 lines and on 6 of the hidden 300. The second checkpoint’s report says why and asks what the gate should require. |
+| The same for every test line | No | The two readers differ on 11 of the 1,200 lines and on 6 of the hidden 300. The second checkpoint’s report, which waits in its own pull request, says why for the first set and asks what the gate should require. |
 | Every broken example is refused | Yes | A test runs each one |
 | The first score on both sets of lines is recorded | Yes | `tests/lines/score.json`, and the hidden set’s score above. The recipe library’s set is empty. |
 | `survey.py` passes its tests | Yes | `tests/test_survey.py` |
