@@ -21,9 +21,11 @@ AGENCY_HOSTS = ("ecfr.gov", "govinfo.gov", "federalregister.gov", "fda.gov", "fs
 # A Codex standard: its page in the list of standards, or the standard's
 # own file, whose name starts CXS.
 CODEX = re.compile(r"/fao-who-codexalimentarius/(codex-texts|sh-proxy)/|/CXS_[0-9]")
-# The standards of identity: 21 CFR parts 130 to 169, and 9 CFR part 319.
+# The standards of identity: 21 CFR parts 130 to 169, 9 CFR part 319, and
+# 27 CFR parts 4 and 5, for wine and distilled spirits.
 STANDARD = re.compile(
-    r"/title-21/(.*/)?(part-|section-)1[3-6][0-9]\b|/title-9/(.*/)?(part-|section-)319\b")
+    r"/title-21/(.*/)?(part-|section-)1[3-6][0-9]\b|/title-9/(.*/)?(part-|section-)319\b"
+    r"|/title-27/(.*/)?(part-|section-)[45]\b")
 # Trade names that must never be an entry's name or alias (rule 7). The
 # names in catalogue/trade-names.json count as well.
 BRANDS = ["cool whip", "crisco", "hondashi", "maldon", "nutella", "soyrizo"]

@@ -11,6 +11,39 @@ import unittest
 
 import helpers
 import check
+import rules
+
+
+class StandardTests(unittest.TestCase):
+    """Which pages count as a standard of identity (docs/ROADMAP.md, rule
+    6)."""
+    ECFR = "https://www.ecfr.gov/current/"
+
+    def test_the_parts_the_roadmap_names_are_standards(self):
+        for path in ("title-21/chapter-I/subchapter-B/part-169",
+                     "title-21/section-131.110",
+                     "title-9/chapter-III/subchapter-A/part-319",
+                     "title-27/chapter-I/subchapter-A/part-4",
+                     "title-27/part-4/section-4.21",
+                     "title-27/chapter-I/subchapter-A/part-5/subpart-I",
+                     "title-27/section-5.143"):
+            self.assertTrue(rules.is_standard(self.ECFR + path), path)
+
+    def test_other_parts_are_not(self):
+        """Part 7 of title 27 is beer's labeling, and has no standard of
+        identity. Parts 40 and 41 only start with a 4."""
+        for path in ("title-27/chapter-I/subchapter-A/part-7",
+                     "title-27/chapter-I/subchapter-A/part-24/section-24.4",
+                     "title-27/chapter-I/subchapter-A/part-40",
+                     "title-27/chapter-I/subchapter-A/part-41/section-41.5",
+                     "title-21/chapter-I/subchapter-A/part-4",
+                     "title-21/chapter-I/subchapter-B/part-101",
+                     "title-9/chapter-III/subchapter-A/part-317"):
+            self.assertFalse(rules.is_standard(self.ECFR + path), path)
+
+    def test_only_the_regulations_own_site_counts(self):
+        self.assertFalse(rules.is_standard(
+            "https://example.com/current/title-27/chapter-I/subchapter-A/part-4"))
 
 
 class CheckTests(unittest.TestCase):
