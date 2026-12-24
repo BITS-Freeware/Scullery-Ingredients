@@ -1,0 +1,49 @@
+{
+  "rule": "defined-unsourced",
+  "why": "Labels are no standard. A made food whose contents come from a survey is `surveyed`, and saying `defined` needs the standard itself.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "almond-butter"
+        },
+        "sources"
+      ],
+      "delete": true
+    },
+    {
+      "file": "evidence/almond-butter.json",
+      "write": {
+        "id": "almond-butter",
+        "dataDate": "2026-10-29",
+        "terms": [
+          "almond butter"
+        ],
+        "labels": 12,
+        "makers": 6,
+        "classes": {
+          "tree-nuts": {
+            "labels": 12,
+            "makers": 6
+          }
+        },
+        "records": [
+          401,
+          402,
+          403,
+          404,
+          405,
+          406,
+          407,
+          408,
+          409,
+          410,
+          411,
+          412
+        ]
+      }
+    }
+  ]
+}

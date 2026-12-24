@@ -199,22 +199,18 @@ def check_basis(ctx):
                             "a `whole` entry is one food, so nothing else may be in it; an "
                             "entry that may contain something is a made food or a general one")
         if basis == "defined":
-            contents = catalogue.strings(entry, "contains")
-            by_name = contents and all(
-                ctx.named_in(entry, catalogue.names(ctx.cat.by_id[item])) for item in contents)
+            # A name can back a `contains`. It never shows that a made food
+            # holds nothing else, so a name alone defines nothing.
             cited = any(
                 is_standard(source["url"])
                 and source["claim"].split(":")[0] in ("made-of", "contains")
                 for source in entry.get("sources", []))
-            if not cited and not by_name:
+            if not cited:
                 ctx.report.fail("defined-unsourced", identifier,
                                 "a `defined` entry cites the standard that defines it, with a "
-                                "`made-of` or `contains` claim, unless its own name names "
-                                "everything it contains")
-            elif not cited and identifier not in ctx.cat.evidence:
-                ctx.report.warn("named-only", identifier,
-                                "its contents rest on its name alone; confirm that the name "
-                                "says everything a common version holds")
+                                "`made-of` or `contains` claim; its own name is no standard, "
+                                "and a made food with neither a standard nor a survey stays "
+                                "`unknown`")
         if basis == "surveyed" and identifier not in ctx.cat.evidence:
             ctx.report.fail("survey-missing", identifier, f"no evidence/{identifier}.json")
     for swap in ctx.cat.swaps():

@@ -1,7 +1,6 @@
 {
-  "rule": "named-only",
-  "warning": true,
-  "why": "A name can leave things out: an almond cookie holds more than almond. A reviewer reads every entry whose contents rest on its name.",
+  "rule": "defined-unsourced",
+  "why": "A name can back a `contains`: almond butter holds almond. It never shows that a made food holds nothing else, so an entry `defined` by its name alone is refused.",
   "edits": [
     {
       "file": "catalogue/ingredients/pantry/staples.json",
