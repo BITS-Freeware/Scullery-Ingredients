@@ -13,7 +13,10 @@ each line, and fails when:
 
 - the program refuses the tree;
 - a name of an entry doesn't read as that entry, or leaves a word over;
-- the program finds other allergens in a line than tools/catalogue.py does.
+- the program finds other allergens in a name than tools/catalogue.py does;
+- the score on the test lines (tools/lines.py) isn't the one recorded in
+  tests/lines/score.json. `--record` writes the score there, and
+  `--details FILE` writes how each line was read.
 
 Python 3 standard library only. The program runs on Linux, x86-64.
 """
@@ -33,6 +36,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build  # noqa: E402
 import catalogue  # noqa: E402
+import lines as test_lines  # noqa: E402
 
 REPOSITORY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROGRAM = "scullery-library-check"
@@ -74,17 +78,22 @@ def find_program(folder):
     raise Refused(f"no {PROGRAM} with its {BUNDLE} under {folder}")
 
 
-def lines_of(cat):
-    """One line for every name of every ingredient the build keeps, with
-    what tools/catalogue.py expects of it: (text, entry IDs, allergens)."""
+def built(cat):
+    """(entries, tree, classes) as the build gives them to the app."""
     entries, _ = build.built_entries(cat)
     kept = {entry["id"] for entry in entries}
-    tree = catalogue.Tree(entries)
     classes = [
         {key: [i for i in value if i in kept] if isinstance(value, list) else value
          for key, value in allergen.items()}
         for allergen in cat.classes()
     ]
+    return entries, catalogue.Tree(entries), classes
+
+
+def lines_of(cat):
+    """One line for every name of every ingredient the build keeps, with
+    what tools/catalogue.py expects of it: (text, entry IDs, allergens)."""
+    entries, tree, classes = built(cat)
     found = []
     for entry in entries:
         if entry.get("kind") != "ingredient" or entry.get("status") == "retired":
@@ -176,35 +185,102 @@ def show(allergens):
     return ", ".join(f"{key} ({level})" for key, level in sorted(allergens.items())) or "none"
 
 
-def check(root, program=None):
-    """Returns (number of lines, problems)."""
+def score_tests(cat, tests, first, read, found):
+    """The score of each set of test lines, and how each line was read.
+    `first` is the number of the first test line among the recipes."""
+    entries, tree, classes = built(cat)
+    names = catalogue.Names(entries, tree)
+    skipped = test_lines.preparation_words(cat.root)[0]
+    scores, details = {}, {}
+    for name in test_lines.SETS:
+        readings = []
+        for line in tests[name]:
+            identifier = f"line-{first:05d}"
+            first += 1
+            if identifier not in read or identifier not in found:
+                raise Refused(f"the program gave no reading of the test line “{line.text}”")
+            got, left = read[identifier]
+            unknown = [item for item in got if item not in tree.by_id]
+            if unknown:
+                raise Refused(f"the program read “{line.text}” as {unknown[0]}, which the "
+                              "build doesn't hold")
+            expected = names.find(line.text)
+            same = (set(got) == set(expected)
+                    and found[identifier] == tree.allergens(classes, expected))
+            readings.append((got, left, found[identifier], same))
+        scores[name], details[name] = test_lines.score(tests[name], readings, tree, skipped)
+    return scores, details
+
+
+def write_details(path, details):
+    """One row for each test line: how the app read it and what is wrong."""
+    with open(path, "w", encoding="utf-8", newline="") as handle:
+        out = csv.writer(handle, delimiter="\t", quoting=csv.QUOTE_NONE, quotechar=None,
+                         lineterminator="\n")
+        out.writerow(["set", "line", "reads as", "left over", "allergens", "unread", "lacking",
+                      "misread", "more"])
+        for name, rows in details.items():
+            for line, identifiers, left, allergens, faults in rows:
+                out.writerow([name, line.text, " ".join(identifiers), left, show(allergens)]
+                             + [" ".join(faults.get(key, []))
+                                for key in ("unread", "lacking", "misread", "more")])
+
+
+def check(root, program=None, record=False, details=None):
+    """Returns (number of names, problems, the score of each set of test
+    lines)."""
     files, _ = build.build(root)
     cat = catalogue.Catalogue(root)
     lines = lines_of(cat)
     if not lines:
         raise Refused("the build holds no ingredient for the program to read")
+    tests, unreadable = test_lines.read(root)
+    if unreadable:
+        raise Refused(f"{unreadable[0][1]} {unreadable[0][2]}; run tools/check.py")
+    extra = [(line.text, [], {}) for name in test_lines.SETS for line in tests[name]]
     with tempfile.TemporaryDirectory() as folder:
         program = find_program(program) if program else fetch(folder)
-        read, found, version = run(program, files, lines, folder)
+        read, found, version = run(program, files, lines + extra, folder)
     problems = differences(lines, read, found)
     if version != cat.version:
         problems.insert(0, f"the program read version {version} of the tree, and this "
                            f"catalogue is version {cat.version}")
-    return len(lines), problems
+    scores, how = score_tests(cat, tests, len(lines), read, found)
+    if details:
+        write_details(details, how)
+    path = os.path.join(root, test_lines.SCORE)
+    if catalogue.outside(root, test_lines.SCORE):
+        raise Refused(f"{test_lines.SCORE} is a link, or is in a folder that is one")
+    if record:
+        catalogue.write_json(path, scores)
+    elif os.path.exists(path) or extra:
+        recorded = catalogue.read_json(path) if os.path.exists(path) else None
+        if recorded != scores:
+            problems.append(f"the score on the test lines isn't the one recorded in "
+                            f"{test_lines.SCORE}; run tools/reader.py --record, and say in the "
+                            "pull request why it changed")
+    return len(lines), problems, scores
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--root", default=REPOSITORY)
     parser.add_argument("--program", help="a folder that holds an unpacked copy of the program")
+    parser.add_argument("--record", action="store_true",
+                        help="write the score on the test lines to " + test_lines.SCORE)
+    parser.add_argument("--details", metavar="FILE",
+                        help="write how each test line was read, as tab-separated rows")
     options = parser.parse_args()
     try:
-        count, problems = check(options.root, options.program)
+        count, problems, scores = check(options.root, options.program, options.record,
+                                        options.details)
     except (Refused, ValueError) as error:
         sys.exit(f"reader: {error}")
     for problem in problems:
         print(problem)
-    print(f"{count} lines read by the app's reader, {len(problems)} of them otherwise than expected")
+    print(f"{count} names read by the app's reader; problems: {len(problems)}")
+    for name, measures in scores.items():
+        print(test_lines.sentence(name, measures))
     sys.exit(1 if problems else 0)
 
 

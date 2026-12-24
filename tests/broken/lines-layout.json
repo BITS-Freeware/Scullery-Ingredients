@@ -1,0 +1,10 @@
+{
+  "rule": "lines-layout",
+  "why": "A row with a column missing puts every value after it under the wrong heading, so an expected allergen could be read as an entry to find.",
+  "edits": [
+    {
+      "file": "tests/lines/cooks/a.tsv",
+      "text": "line\tholds\tmay hold\talso\treads\tnot\nmayonnaise\tegg\t\t\tmayonnaise\n"
+    }
+  ]
+}

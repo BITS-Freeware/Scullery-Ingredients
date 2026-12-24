@@ -27,6 +27,7 @@ from decimal import Decimal, InvalidOperation
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build  # noqa: E402
 import catalogue  # noqa: E402
+import lines  # noqa: E402
 
 REPOSITORY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RANK = {None: 0, "may": 1, "contains": 2}
@@ -40,6 +41,7 @@ class Built:
 
     def __init__(self, root):
         build.build(root)  # raises ValueError when it can't be built
+        self.root = root
         cat = catalogue.Catalogue(root)
         self.entries, self.left_out = build.built_entries(cat)
         self.by_id = {entry["id"]: entry for entry in self.entries}
@@ -296,6 +298,12 @@ def compare(old, new):
             if was != now and was:  # a name the last build left unread held nothing there
                 readings.append(("name", text, was, now))
     readings += [("line", *change) for change in changed_lines(old, new) if change[1]]
+    # The test lines of both sides, so that taking one out hides nothing.
+    told = {text for _, text, _, _ in readings}
+    for text in dict.fromkeys(lines.texts(old.root) + lines.texts(new.root)):
+        was, now = old.names.find(text), new.names.find(text)
+        if was != now and was and text not in told:
+            readings.append(("line", text, was, now))
     for what, text, was, now in readings:
         if not now:
             # A line that holds it beside another word reads as that word alone.

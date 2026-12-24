@@ -1,0 +1,13 @@
+{
+  "why": "Sound test lines: a plural, an accent, a mark inside a line, a class the line must not read as, and preparation words in order.",
+  "edits": [
+    {
+      "file": "tests/lines/cooks/a.tsv",
+      "text": "line\tholds\tmay hold\talso\treads\tnot\nmayonnaise\tegg\tsoy wheat\t\tmayonnaise\t\nalmond butter, well stirred\ttree-nuts\t\t\talmond-butter\tbutter\nÖat flakes (rolled)\t\t\t\toat\twheat\n"
+    },
+    {
+      "file": "tests/lines/preparation-words.txt",
+      "text": "rolled\nstirred\n"
+    }
+  ]
+}

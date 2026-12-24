@@ -1,0 +1,82 @@
+line	holds	may hold	also	reads	not
+milk	milk			milk	
+2% milk	milk			milk	
+skim milk	milk			skim-milk	
+lactose-free milk	milk			milk	
+goat’s milk	milk				
+half-and-half	milk			half-and-half	
+half and half	milk			half-and-half	
+light cream	milk			light-cream	
+double cream	milk			cream	
+single cream	milk			cream	
+clotted cream	milk			cream	
+crème fraîche	milk			creme-fraiche	
+whipped cream, for serving	milk			whipped-cream	
+plain yogurt	milk			yogurt	
+Greek yogurt	milk			greek-yogurt	
+labneh	milk			labneh	
+kefir	milk			kefir	
+skyr	milk				
+quark	milk				
+milk powder	milk			milk-powder	
+malted milk powder	milk wheat				
+ghee	milk			ghee	
+clarified butter	milk			ghee	
+European-style butter	milk			butter	
+whey protein powder	milk				
+vanilla ice cream	milk	egg		ice-cream	
+sharp cheddar, shredded	milk			cheddar	
+extra-sharp cheddar cheese, grated	milk			cheddar	
+Parmesan, finely grated	milk			parmesan	
+Parmesan rind	milk			parmesan	
+Pecorino Romano, grated	milk			pecorino	
+low-moisture mozzarella, shredded	milk			mozzarella	
+buffalo mozzarella	milk			mozzarella	
+burrata	milk			burrata	
+feta, crumbled	milk			feta	
+whole-milk ricotta	milk			ricotta	
+goat cheese, crumbled	milk			goat-cheese	
+chèvre	milk			goat-cheese	
+Gruyère, grated	milk			gruyere	
+Swiss cheese slices	milk			swiss-cheese	
+Emmental	milk			cheese	
+Monterey Jack, shredded	milk			monterey-jack	
+pepper Jack cheese	milk			cheese	
+provolone slices	milk			provolone	
+smoked Gouda	milk			gouda	
+Brie, rind removed	milk			brie	
+Camembert	milk			cheese	
+blue cheese crumbles	milk			blue-cheese	
+Gorgonzola dolce	milk			blue-cheese	
+Roquefort	milk			blue-cheese	
+fontina, cubed	milk			fontina	
+Asiago, shaved	milk			asiago	
+Manchego	milk			manchego	
+Havarti	milk			havarti	
+Muenster	milk			muenster	
+Colby Jack	milk			cheese	
+American cheese slices	milk			american-cheese	
+cotija, crumbled	milk			cotija	
+queso fresco	milk			queso-fresco	
+queso Oaxaca	milk			cheese	
+paneer, cubed	milk			paneer	
+halloumi, sliced	milk			halloumi	
+mascarpone	milk			mascarpone	
+cottage cheese	milk			cottage-cheese	
+farmer’s cheese	milk			cheese	
+string cheese	milk			cheese	
+cheese curds	milk			cheese	
+Comté	milk			cheese	
+raclette cheese	milk			cheese	
+Taleggio	milk			cheese	
+ricotta salata	milk			cheese	
+shredded Mexican cheese blend	milk			cheese	
+eggs	egg			egg	
+large egg whites	egg			egg-white	
+duck eggs	egg				
+quail eggs	egg				
+liquid egg substitute	egg				
+powdered egg whites	egg			egg-white	
+meringue powder	egg				
+custard powder					egg
+eggnog	milk egg				
