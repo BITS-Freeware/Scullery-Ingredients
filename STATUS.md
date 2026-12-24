@@ -98,7 +98,7 @@ The gate waits on one item, and that item waits for the maintainer. The catalogu
 
 The license, the contribution terms, and the wording about allergens came on 2026-12-24. They are in `LICENSE`, `LICENSE-CODE`, `TRADEMARKS.md`, `CONTRIBUTING.md`, `README.md`, `catalogue/README.md`, and the issue and pull request templates. Still to do, all of it before the first release:
 
-- **The `dco` check.** `tools/dco_check.py` and its tests are here. Its workflow comes next, and the check becomes required before the first pull request from an outside contributor.
+- **The `dco` check.** It runs on every pull request. It has to become a required check before the first pull request from an outside contributor.
 - **Three more trade names in the seed:** “broccolini”, “craisin”, and “sunbutter”. Their ordinary names are baby broccoli, sweetened dried cranberry, and sunflower seed butter. They join `BRANDS` in `tools/rules.py` and leave the entries as the other six do.
 - **Trade names are recognized and never shown.** `tools/build.py` adds them as ordinary aliases. It has to mark them in the built file, so that an app or a page can leave them out of any list of names.
 - **When a word becomes an ordinary alias:** only after the maintainer confirms that a dictionary or a federal standard uses it as the food’s plain name and that nobody holds a live registration for it on that food.
