@@ -486,7 +486,12 @@ def check_rest(ctx):
             if current is None or "aisle" not in current:
                 ctx.report.fail("aisle-missing", identifier, "neither it nor a first parent "
                                 "above it has an aisle")
+    pairs = set()
     for swap in ctx.cat.swaps():
+        if (swap["need"], swap["use"]) in pairs:
+            ctx.report.fail("swap-repeated", swap_name(swap), "this swap is listed twice, and "
+                            "the app would show either one")
+        pairs.add((swap["need"], swap["use"]))
         for item in [swap["need"], swap["use"]] + catalogue.strings(swap, "with"):
             if ctx.cat.by_id[item].get("status") == "retired":
                 ctx.report.fail("retired-used", swap_name(swap), f"{item!r} is retired", item)

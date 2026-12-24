@@ -1,0 +1,17 @@
+{
+  "rule": "swap-repeated",
+  "why": "Two swaps of the same thing for the same thing can differ in what goes with them, and the app would show either. The second here leaves out the milk, and with it the milk warning.",
+  "edits": [
+    {
+      "file": "catalogue/substitutions.json",
+      "at": [
+        "substitutions"
+      ],
+      "append": {
+        "need": "butter",
+        "use": "almond-butter",
+        "note": "Use the same amount of almond butter; it will not brown."
+      }
+    }
+  ]
+}

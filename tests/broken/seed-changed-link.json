@@ -1,0 +1,14 @@
+{
+  "rule": "seed-changed",
+  "base": true,
+  "also": [
+    "unreadable"
+  ],
+  "why": "A link in place of seed/ could point at another copy's seed, which would always compare equal. A link is a change.",
+  "edits": [
+    {
+      "file": "seed",
+      "link": "../elsewhere"
+    }
+  ]
+}

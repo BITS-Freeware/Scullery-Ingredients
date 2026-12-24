@@ -72,6 +72,20 @@ def write_json(path, value):
         handle.write(dumps(value) + "\n")
 
 
+def outside(root, path):
+    """True when a path under the root has `..` in it or passes through a
+    symbolic link."""
+    parts = path.split("/")
+    if ".." in parts or os.path.isabs(path):
+        return True
+    step = root
+    for part in parts:
+        step = os.path.join(step, part)
+        if os.path.islink(step):
+            return True
+    return False
+
+
 def read_json(path):
     with open(path, encoding="utf-8") as handle:
         return json.load(handle)
@@ -160,7 +174,7 @@ class Catalogue:
         self.files = []  # (path relative to the root, the file's data)
         self.entries = []
         self.file_of = {}
-        index = self.read(INDEX, {"files": []})
+        index = self.read(INDEX, None) or {"files": []}
         listed = index.get("files", []) if isinstance(index, dict) else []
         self.index = [n for n in listed if isinstance(n, str)] if isinstance(listed, list) else []
         for name in self.index:
@@ -177,7 +191,7 @@ class Catalogue:
         self.by_id = {}
         for entry in self.entries:
             self.by_id.setdefault(entry["id"], entry)
-        self.allergens = self.read(ALLERGENS, {"classes": []})
+        self.allergens = self.read(ALLERGENS, None) or {"classes": []}
         self.substitutions = self.read(SUBSTITUTIONS, {"substitutions": []})
         self.trade_names = self.read(TRADE_NAMES, {"tradeNames": []})
         version = self.read(VERSION, {"version": 1})
@@ -192,7 +206,12 @@ class Catalogue:
                         self.evidence[name[:-5]] = record
 
     def read(self, path, default):
+        """A file's data. With a default of None the file must be there."""
         full = os.path.join(self.root, path)
+        if outside(self.root, path):
+            # A link could point one copy of the catalogue at another's file.
+            self.problems.append((path, "is a link, or leaves the catalogue's folder"))
+            return default
         if not os.path.exists(full):
             if default is None:
                 self.problems.append((path, "the file is missing"))
@@ -363,7 +382,21 @@ class Names:
     def find(self, text):
         """The entries named in the text, left to right, the longest name
         first at each word, never across a mark."""
-        parts = split_words(text)
+        return [identifier for _, _, identifier in self.spans(text)]
+
+    def spans(self, text):
+        """The same, with where each name starts and how many words it
+        takes: (start, length, entry)."""
+        return self.spans_of(split_words(text))
+
+    def read_words(self, folded):
+        """The entries named by words that are folded already. Folding a
+        word twice can change it ("farmer's" becomes "farmer'", then
+        "farmer"), so a line built from folded words is read as words and
+        never as text."""
+        return self.spans_of([("word", word) for word in folded])
+
+    def spans_of(self, parts):
         found = []
         index = 0
         while index < len(parts):
@@ -376,7 +409,7 @@ class Names:
                         k == "word" and w == expected
                         for (k, w), expected in zip(span, key)
                     ):
-                        found.append(identifier)
+                        found.append((index, len(key), identifier))
                         index += len(key)
                         matched = True
                         break

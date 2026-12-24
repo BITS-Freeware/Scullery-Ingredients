@@ -3,6 +3,9 @@ example in tests/broken/, each for the rule it names and no other."""
 
 import os
 import re
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -27,7 +30,7 @@ class CheckTests(unittest.TestCase):
                 if "baseFaults" in example:
                     base = os.path.join(folder, "base-faults.json")
                     helpers.catalogue.write_json(base, example["baseFaults"])
-                report, _ = check.check(root, base)
+                report, _ = check.check(root, base, helpers.FIXTURE if example.get("base") else None)
                 failed = {failure[0] for failure in report.failures}
                 if example.get("warning"):
                     self.assertEqual(failed, set())
@@ -35,6 +38,67 @@ class CheckTests(unittest.TestCase):
                 else:
                     self.assertIn(example["rule"], failed)
                     self.assertEqual(failed - set(example.get("also", [])), {example["rule"]})
+
+    def test_only_the_warnings_main_lacks_are_new(self):
+        """Compared with a copy of main, the checker shows the warnings the
+        change brought and not the ones that stood before."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = helpers.copy_fixture(folder)
+            for name in ("warning-plural", "warning-density"):
+                for edit in helpers.catalogue.read_json(
+                        os.path.join(helpers.BROKEN, name + ".json"))["edits"]:
+                    helpers.apply(root, edit)
+            both, _ = check.check(root, base=helpers.FIXTURE)
+            self.assertEqual(both.failures, [])
+            self.assertEqual({w[0] for w in check.new_warnings(both, helpers.FIXTURE)},
+                             {"plural", "density"})
+            self.assertEqual(check.new_warnings(both, root), [])
+
+    def test_the_command_compares_with_a_copy_of_main(self):
+        """What the `validate` workflow runs."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = helpers.copy_fixture(folder)
+
+            def run():
+                return subprocess.run(
+                    [sys.executable, "-I", check.__file__, "--root", root, "--base",
+                     helpers.FIXTURE], capture_output=True, text=True, check=False)
+            same = run()
+            self.assertEqual(same.returncode, 0, same.stdout)
+            self.assertIn("0 warnings (0 new, shown above)", same.stdout)
+            helpers.apply(root, {"file": "seed/ingredient-taxonomy.json", "after": "\n"})
+            edited = run()
+            self.assertEqual(edited.returncode, 1)
+            self.assertIn("error seed-changed seed/ingredient-taxonomy.json", edited.stdout)
+
+    def test_a_link_under_seed_is_a_change(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = helpers.copy_fixture(folder)
+            before = check.seed_files(root)
+            self.assertEqual(set(before), {"ingredient-taxonomy.json"})
+            seed = os.path.join(root, "seed")
+            os.symlink("ingredient-taxonomy.json", os.path.join(seed, "copy.json"))
+            os.symlink(os.path.join(helpers.FIXTURE, "catalogue"), os.path.join(seed, "more"))
+            found = check.seed_files(root)
+            self.assertEqual(found["copy.json"], b"a link")
+            self.assertEqual(found["more"], b"a link")
+            self.assertEqual(set(found), {"ingredient-taxonomy.json", "copy.json", "more"})
+
+    def test_the_fault_list_is_not_read_through_a_link(self):
+        faults = {"faults": [{"entry": "oat", "rule": "basis-missing"}]}
+        edit = {"file": "catalogue/ingredients/pantry/staples.json",
+                "at": ["entries", {"id": "oat"}, "basis"], "delete": True}
+        with tempfile.TemporaryDirectory() as folder:
+            root = helpers.copy_fixture(folder)
+            helpers.apply(root, edit)
+            elsewhere = os.path.join(folder, "elsewhere")
+            os.makedirs(elsewhere)
+            helpers.catalogue.write_json(os.path.join(elsewhere, "seed-faults.json"), faults)
+            shutil.rmtree(os.path.join(root, "tests"), ignore_errors=True)
+            os.symlink(elsewhere, os.path.join(root, "tests"))
+            report, allowed = check.check(root)
+            self.assertEqual(allowed, [])
+            self.assertEqual({f[0] for f in report.failures}, {"basis-missing", "unreadable"})
 
     def test_every_allowed_example_passes(self):
         """Ordinary edits a rule might wrongly refuse. A check that cries
