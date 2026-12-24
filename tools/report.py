@@ -213,10 +213,20 @@ def app_readings(old, new):
     readings each side records (tests/lines/readings.tsv). The app reads
     some lines in ways the tools don't copy, so the tools' own reading of
     a line can stay as it was while the app's loses an allergen. Each is a
-    loosening. Nothing is compared while the old side records no reading."""
+    loosening. Nothing is compared while the old side has no such file.
+    One that is there and can't be read, or that lacks a test line of its
+    own side, stops the report: there is nothing sound to compare with."""
     before, after = lines.recorded(old.root), lines.recorded(new.root)
-    if not before:
+    if before is None:
+        if os.path.lexists(os.path.join(old.root, lines.READINGS)):
+            raise ValueError(f"{lines.READINGS} on main can't be read as tools/reader.py "
+                             "writes it")
         return []
+    for name, found in lines.read(old.root)[0].items():
+        for line in found:
+            if (name, line.text) not in before:
+                raise ValueError(f"{lines.READINGS} on main records no reading of the test "
+                                 f"line “{line.text}”")
     if after is None:
         return [{"what": "app readings", "gone": True}]
     still = {(name, line.text) for name, found in lines.read(new.root)[0].items()
