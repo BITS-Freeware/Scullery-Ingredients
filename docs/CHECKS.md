@@ -109,7 +109,7 @@ Each file is tab-separated, one line to a row:
 
 - **read in full:** the app left no word over;
 - **read but for preparation words:** every word it left over is in `tests/lines/preparation-words.txt`. Those words say how a food is cut, cooked, or kept, such as “sifted” or “deveined”, and name no food. The app skips many such words and leaves others over. The checker refuses a word there that names an ingredient, a group, or an allergen class, and a word on its list of words that change the food, such as “vegan”, “imitation”, “breaded”, “lecithin”, or anything ending in “-free”. That list can’t be complete, so the change report lists every new word for the reviewer. A test keeps the list to words that some line leaves over;
-- **read as nothing:** the app found no entry and left over nothing but preparation words, as with “half & half”. Such a line looks read and warns of nothing;
+- **read as nothing:** the app found no entry and left over nothing but preparation words, as with “half & half”. Such a line looks read and warns of nothing, so it is in neither of the two counts above;
 - **lacking:** an expected class is missing, or found only as possible when the line holds it for certain, or an expected entry isn’t in what the line reads as;
 - **misread:** the line reads as something its `not` column bars;
 - **correct:** read but for preparation words, and not as nothing, with nothing lacking and nothing misread;
