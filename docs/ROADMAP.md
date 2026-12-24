@@ -61,11 +61,13 @@ The starting data is in [`seed/`](../seed). It is original data, written for the
 ```
 catalogue/
   ingredients/<group>/<family>.json   entries, one family per file, 150 at most
-  allergens.json                      the US allergen classes, in the seed's shape
+  ingredients/index.json              the order in which the build reads those files
+  allergens.json                      the US allergen classes, in the seed's shape, with a version of its own
   substitutions.json                  swaps
   trade-names.json                    trade names and the entries they read as
   version.json                        the catalogue's version, a whole number
 evidence/<id>.json                    label surveys, written by tools/survey.py
+evidence/fdc-<number>.json            the one label behind a trade name
 schemas/                              JSON Schema for each file
 tools/check.py  tools/build.py  tools/survey.py     Python 3 standard library only
 tests/lines/                          ingredient lines and how each must read
@@ -74,7 +76,7 @@ seed/                                 the starting data, never edited
 CLAUDE.md  README.md  STATUS.md
 ```
 
-Field names match the seed, so the app’s current reader takes the built file as it is and skips fields it doesn’t know yet.
+Field names match the seed, so the app’s current reader takes the built file as it is and skips fields it doesn’t know yet. `index.json` fixes the order of the files, which is what keeps the seed’s order in the built tree. The schemas set the shape of a survey’s record and of a label’s. The allergen table keeps its own `version`, apart from the catalogue’s.
 
 ```json
 {
@@ -96,7 +98,7 @@ Field names match the seed, so the app’s current reader takes the built file a
 | `name`, `aliases` | US English name first, then what cooks write: regional names, spellings, and common romanized names. Leave out aliases that only add a preparation word, such as “minced garlic.” |
 | `parentId`, `alsoUnder` | One parent by the parent test, and further parents when the item is truly both (chicken sausage is a sausage and chicken) |
 | `basis` | `whole`, `defined`, `surveyed`, or `unknown`, on every ingredient |
-| `contains`, `mayContain` | IDs of other entries. Children inherit `contains` but not `mayContain`. A new entry under a parent that has `mayContain` restates each item as `contains` or `mayContain`, or cites the source that rules it out. |
+| `contains`, `mayContain` | IDs of other entries. Children inherit `contains` but not `mayContain`. A new entry under a parent that has `mayContain` restates each item as `contains` or `mayContain`. Only a full survey of the new entry rules an item out. No claim in `sources` does. |
 | `aisle` | One of Produce, Meat, Seafood, Dairy & Eggs, Bakery, Dry goods, Canned & Jarred, Spices & Baking, Beverages, or Frozen. The app’s “Other” is refused. Give it only where it differs from the parent’s. |
 | `weights` | Grams for one unit, with the source’s food number and the portion it lists. Units: `cup`, `tbsp`, `tsp`, `piece`, `clove`, `stick`, `sprig`, `bunch`, or `can`. Optional `size` (small, medium, or large) and `form` (chopped, packed, sifted). At most one weight per unit has neither. A weight is never inherited. Give one volume weight per form, and let the app work out the other volume units. |
 | `sources` | A list of `{claim, url, title, read}`. `claim` names what the source backs: `contains:anchovy`, `mayContain:pork`, `allergen:wheat`, `allergen-may:milk`, or `made-of`. A claim needs no source only when a name of what it holds appears as whole words in the entry’s own name (“peanut butter” contains peanut). |
@@ -127,6 +129,8 @@ A test line that the two read differently is listed in `tests/lines/differ.tsv` 
 
 **A substitution** has `need`, `use`, and a one-sentence `note` in fresh words that says how much to use and what changes. A swap that needs more than one ingredient lists the others in `with`. The build works out which allergens a swap adds; the writer doesn’t.
 
+**A substitution’s note** may name the ingredient it replaces, what the swap uses, and a broader word for what it uses, such as “oil” for olive oil. It names no other entry, since the build can’t see what a note adds.
+
 ### The basis of an entry’s contents
 
 | Basis | Meaning | What it needs |
@@ -137,6 +141,8 @@ A test line that the two read differently is listed in `tests/lines/differ.tsv` 
 | `unknown` | Not established yet | Nothing. The build leaves it out. Its line stays unread only when no other entry’s name sits inside its own. |
 
 A made food is anything with a recipe of its own: a sauce, paste, mix, dough, baked good, cured meat, or stand-in. It is never `whole`.
+
+**An `unknown` entry in the build.** Leaving an entry out has a cost: with “chili oil” left out, the line reads as chile and oil. The maintainer decided on 2026-12-24 that the build will keep such an entry’s names and mark the entry as unknown, and that the app will report its line as one it couldn’t check. That needs a new field in the built file, which is approved, and the app has to know the mark before a build ships it. The app’s half is its work for version 1.1. Until both halves exist, the build goes on leaving the entry out, and the checker goes on refusing an `unknown` entry whose names would read as other entries.
 
 **A definition** sets `contains` for what the standard requires, and `mayContain` for optional ingredients it names.
 
@@ -180,10 +186,12 @@ Labels for imported foods are thin in this data. A red curry paste survey finds 
 - two different entries share a name or alias after folding (below), a retired entry aside;
 - an ingredient has no `basis`, a `defined` entry cites no standard, or a `surveyed` entry has no record in `evidence/` or disagrees with it;
 - a weight or an allergen claim that needs a source has none, or a source isn’t on the allowed list;
-- a substitution’s note names an entry that is in neither `use` nor `with`;
+- a substitution’s note names an entry other than the one it replaces, the ones in `use` and `with`, and the broader entries those sit under;
 - an ingredient ends up with no aisle;
 - a trade name’s entry doesn’t cover what its record declares;
 - an email address, a brand name in an entry, or a link to a private place appears.
+
+Three things are as the checker has them, and the maintainer accepted them on 2026-12-24. The hosts a source may come from are listed in `tools/rules.py`: the federal regulations and notices at ecfr.gov, govinfo.gov, and federalregister.gov, the pages of the FDA and of two USDA agencies, and Codex standards at fao.org. Only a standard of identity or a Codex standard makes an entry `defined`. A `whole` entry and a group need no source to be listed under an allergen. Of links to GitHub, only those to this project’s public home and to GitHub’s own actions count as public.
 
 It warns, and a written reason in the pull request clears the warning, when:
 
@@ -379,7 +387,7 @@ The app ships one release inside each app version and doesn’t download updates
 
 The Scullery project does the rest, in this order:
 
-1. **The app adopts the catalogue** in version 1.1: weights, aisles, and substitutions all come from the release. Three things to raise with it: treating a curly apostrophe as a straight one; how a line picks a weight’s form; and keeping an `unknown` entry for the pantry and shopping list while still reporting that it couldn’t be checked.
+1. **The app adopts the catalogue** in version 1.1: weights, aisles, and substitutions all come from the release. Three things to raise with it: treating a curly apostrophe as a straight one; how a line picks a weight’s form; and reading the mark on an `unknown` entry, so that the entry is kept for the pantry and shopping list and its line is reported as one that couldn’t be checked (see “An `unknown` entry in the build”).
 2. **Custom ingredients** in the app: a household adds its own, or changes one of ours, and catalogue updates still reach whatever it left alone.
 3. **Public pages** on scullery.cc, made from the same files: a page per ingredient, search, and a “Suggest a change” link. They wait for the first release, since they show its data.
 4. **Suggestions from the app,** sent only when the person chooses to. Each becomes an issue for review, never a direct change.
