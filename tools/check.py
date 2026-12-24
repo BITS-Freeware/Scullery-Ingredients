@@ -3,8 +3,12 @@
 
     python3 tools/check.py                      check this repository
     python3 tools/check.py --root DIR           check another copy
-    python3 tools/check.py --base-faults FILE   also refuse a fault that
-                                                FILE's list doesn't have
+    python3 tools/check.py --base DIR           also compare with a copy of
+                                                main: refuse a new known fault
+                                                or a change to seed/, and say
+                                                which warnings are new
+    python3 tools/check.py --base-faults FILE   refuse a fault that FILE's
+                                                list doesn't have
     python3 tools/check.py --write-faults       write tests/seed-faults.json
                                                 (used once, for the seed)
 
@@ -258,9 +262,32 @@ def fault_keys(data):
     return {(f["entry"], f["rule"], f.get("about", "")) for f in data["faults"]}
 
 
-def check(root, base_faults=None):
+def seed_files(root):
+    found = {}
+    top = os.path.join(root, "seed")
+    for directory, _, files in os.walk(top):
+        for name in files:
+            path = os.path.join(directory, name)
+            with open(path, "rb") as handle:
+                found[os.path.relpath(path, top).replace(os.sep, "/")] = handle.read()
+    return found
+
+
+def check_seed(root, base, report):
+    """The starting data is never edited: every later check measures
+    against it."""
+    before, now = seed_files(base), seed_files(root)
+    for name in sorted(set(before) | set(now)):
+        if before.get(name) != now.get(name):
+            report.fail("seed-changed", "seed/" + name,
+                        "seed/ is the starting data and is never edited", name)
+
+
+def check(root, base_faults=None, base=None):
     """Runs every rule. Returns (report, allowed), where `allowed` holds the
-    failures the seed-faults list lets through."""
+    failures the seed-faults list lets through. `base` is a copy of main."""
+    if base is not None and base_faults is None and os.path.exists(os.path.join(base, FAULTS)):
+        base_faults = os.path.join(base, FAULTS)
     report = Report()
     cat = catalogue.Catalogue(root)
     complete = False  # whether every rule could run
@@ -286,12 +313,26 @@ def check(root, base_faults=None):
         for entry, rule, about in sorted(listed - fault_keys(catalogue.read_json(base_faults))):
             report.fail("fault-added", entry, f"`{rule}` was added to {FAULTS}; nothing may be",
                         f"{rule} {about}".strip())
+    if base is not None:
+        check_seed(root, base, report)
     return report, allowed
+
+
+def new_warnings(report, base):
+    """The warnings the copy of main doesn't give under the same rules, or
+    None when that copy can't be checked."""
+    try:
+        before, _ = check(base)
+    except Exception:  # an older layout, or a broken main
+        return None
+    standing = set(before.warnings)
+    return [warning for warning in report.warnings if warning not in standing]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--root", default=REPOSITORY)
+    parser.add_argument("--base")
     parser.add_argument("--base-faults")
     parser.add_argument("--write-faults", action="store_true")
     options = parser.parse_args()
@@ -305,12 +346,14 @@ def main():
             {"entry": e, "rule": r, **({"about": a} if a else {})} for e, r, a in faults]})
         print(f"wrote {len(faults)} faults to {FAULTS}")
         return
-    report, allowed = check(options.root, options.base_faults)
-    for rule, entry, message in report.warnings:
+    report, allowed = check(options.root, options.base_faults, options.base)
+    fresh = new_warnings(report, options.base) if options.base else None
+    for rule, entry, message in report.warnings if fresh is None else fresh:
         print(f"warning {rule} {entry}: {message}")
     for rule, entry, _, message in report.failures:
         print(f"error {rule} {entry}: {message}")
-    print(f"{len(report.failures)} errors, {len(report.warnings)} warnings, "
+    new = "" if fresh is None else f" ({len(fresh)} new, shown above)"
+    print(f"{len(report.failures)} errors, {len(report.warnings)} warnings{new}, "
           f"{len(allowed)} known faults of the starting data")
     sys.exit(1 if report.failures else 0)
 

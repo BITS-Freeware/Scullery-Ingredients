@@ -1,0 +1,11 @@
+{
+  "rule": "seed-changed",
+  "base": true,
+  "why": "The starting data is what every later check measures against. A pull request that edits it, even by a blank line, moves the mark.",
+  "edits": [
+    {
+      "file": "seed/ingredient-taxonomy.json",
+      "after": "\n"
+    }
+  ]
+}

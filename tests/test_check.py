@@ -27,7 +27,7 @@ class CheckTests(unittest.TestCase):
                 if "baseFaults" in example:
                     base = os.path.join(folder, "base-faults.json")
                     helpers.catalogue.write_json(base, example["baseFaults"])
-                report, _ = check.check(root, base)
+                report, _ = check.check(root, base, helpers.FIXTURE if example.get("base") else None)
                 failed = {failure[0] for failure in report.failures}
                 if example.get("warning"):
                     self.assertEqual(failed, set())
@@ -35,6 +35,21 @@ class CheckTests(unittest.TestCase):
                 else:
                     self.assertIn(example["rule"], failed)
                     self.assertEqual(failed - set(example.get("also", [])), {example["rule"]})
+
+    def test_only_the_warnings_main_lacks_are_new(self):
+        """Compared with a copy of main, the checker shows the warnings the
+        change brought and not the ones that stood before."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = helpers.copy_fixture(folder)
+            for name in ("warning-plural", "warning-density"):
+                for edit in helpers.catalogue.read_json(
+                        os.path.join(helpers.BROKEN, name + ".json"))["edits"]:
+                    helpers.apply(root, edit)
+            both, _ = check.check(root, base=helpers.FIXTURE)
+            self.assertEqual(both.failures, [])
+            self.assertEqual({w[0] for w in check.new_warnings(both, helpers.FIXTURE)},
+                             {"plural", "density"})
+            self.assertEqual(check.new_warnings(both, root), [])
 
     def test_every_allowed_example_passes(self):
         """Ordinary edits a rule might wrongly refuse. A check that cries
