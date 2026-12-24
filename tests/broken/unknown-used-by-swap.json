@@ -1,10 +1,12 @@
 {
   "rule": "unknown-used",
-  "why": "A swap that names an `unknown` entry would silently drop out of the build.",
+  "why": "No swap offers a food whose contents aren't established.",
   "edits": [
     {
       "file": "catalogue/substitutions.json",
-      "at": ["substitutions"],
+      "at": [
+        "substitutions"
+      ],
       "append": {
         "need": "butter",
         "use": "mystery-paste",

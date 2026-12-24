@@ -1,6 +1,5 @@
 {
-  "rule": "unknown-used",
-  "why": "A group that names an `unknown` entry would point at nothing once built.",
+  "why": "A group may say that it may contain an `unknown` entry: the entry is built, and a group has no basis of its own to lean on it.",
   "edits": [
     {
       "file": "catalogue/ingredients/pantry/staples.json",
@@ -11,7 +10,9 @@
         },
         "mayContain"
       ],
-      "set": ["mystery-paste"]
+      "set": [
+        "mystery-paste"
+      ]
     }
   ]
 }

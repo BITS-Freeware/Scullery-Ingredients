@@ -1,6 +1,5 @@
 {
-  "rule": "unknown-misread",
-  "why": "Cream holds milk. Left out, a line such as \"whipped cream\" would lose the warning, though the name alone reads as nothing else.",
+  "why": "Cream holds milk. Marked `unknown`, it stays in the build with that warning, so “whipped cream” loses nothing.",
   "edits": [
     {
       "file": "catalogue/ingredients/dairy/dairy.json",

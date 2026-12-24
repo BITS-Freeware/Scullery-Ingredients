@@ -1,6 +1,6 @@
 {
   "rule": "unknown-used",
-  "why": "The build leaves an `unknown` entry out, so nothing that is built may lean on one.",
+  "why": "What an `unknown` entry holds isn't established, so a `defined` entry can't say that it may contain one.",
   "edits": [
     {
       "file": "catalogue/ingredients/pantry/staples.json",
@@ -11,7 +11,9 @@
         },
         "mayContain"
       ],
-      "set": ["mystery-paste"]
+      "set": [
+        "mystery-paste"
+      ]
     }
   ]
 }

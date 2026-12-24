@@ -1,6 +1,5 @@
 {
-  "rule": "unknown-misread",
-  "why": "An entry of the starting data read its own lines until now. Left out, \"rolled oat\" would read as plain oat, which is a change no one chose.",
+  "why": "An entry of the starting data may become `unknown`: it stays in the build with its names, so “rolled oat” goes on reading as it.",
   "edits": [
     {
       "file": "catalogue/ingredients/pantry/staples.json",

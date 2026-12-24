@@ -49,7 +49,7 @@ An alias can’t be the entry’s own ID: the app refuses it. So an entry whose 
 | `whole` | One plant, animal, or mineral food, or a plain cut or form of it | Nothing |
 | `defined` | A made food whose contents follow from a standard | The standard in `sources`, opened for this entry |
 | `surveyed` | A made food that makers make differently | A record in `evidence/`, written by `tools/survey.py` |
-| `unknown` | Not established yet | Nothing. The build leaves it out. |
+| `unknown` | Not established yet | Nothing. The build keeps it and marks it, and the app can’t check its lines. |
 
 - **A made food is never `whole`.** It has a recipe of its own: a sauce, paste, mix, dough, baked good, cured meat, or stand-in.
 - **Every made food needs a standard or a survey,** even one whose name says what is in it. One with neither stays `unknown`.
@@ -58,7 +58,7 @@ An alias can’t be the entry’s own ID: the app refuses it. So an entry whose 
 - **A `contains` needs a source,** unless a name of what it holds appears as whole words in the entry’s own name.
 - **A listing in a class’s `nodes` needs a source too,** with the claim `allergen:` and the class, unless the class is named in the entry’s name. A listing in `mayNodes` may rest on belief.
 - **Nothing here says a food is safe or free from anything.** An entry with no warning is a whole food, or a made food whose definition or full survey shows nothing to declare.
-- **`unknown` is not a place to park a seed entry.** Left out of the build, its lines read as whatever other names they hold. The checker refuses it for an entry of the starting data that holds or may hold an allergen, or whose names would then read as other entries, and for any entry whose warning that other reading lacks. The change report lists every entry that leaves the build.
+- **`unknown` is not a place to park a seed entry.** It stays in the build with its names and its warnings, and the app reports its lines as ones it couldn’t check, which helps nobody who cooks from them. Give an entry a basis whenever a standard or a survey allows one. An `unknown` entry keeps every warning it had, no `whole`, `defined`, or `surveyed` entry may contain it, and no swap names it. The change report lists every entry whose basis becomes `unknown`.
 
 Sources, in the roadmap’s order: a federal standard of identity; a Codex standard where there is none; a label survey. A source is a link, its title, the date it was read, and the claim it backs: `contains:egg`, `mayContain:pork`, `allergen:wheat`, `allergen-may:milk`, or `made-of`. Take the fact and never the wording.
 
@@ -120,7 +120,7 @@ Where the entry is headed, once its survey is on file:
 - **Basis:** a spice mix has a recipe, so it is a made food and never `whole`, though it sits among spices that are.
 - **First, the belief.** The seed records nothing. The belief that it holds sesame goes in as `mayContain` at once, since that only tightens and needs no source. The entry has no basis yet, and its line on the list of the seed’s faults stays.
 - **Then the survey.** The pilot found 6 labels from 5 makers, a thin survey, and every one listed sesame. Every label of a thin survey of 5 or more supports `contains`. So once `tools/survey.py` has written `evidence/za-atar.json`, the entry becomes `surveyed`, the `mayContain` becomes `contains`, and the fault comes off the list. A thin survey can’t clear the other eight classes, and it doesn’t have to: the entry carries a warning.
-- **Not `unknown`.** Marking it `unknown` in the meantime would take it out of the build with its sesame, which is a loosening.
+- **Not `unknown`.** Marking it `unknown` in the meantime would have the app report every za’atar line as one it couldn’t check, when a survey can settle it.
 - **Where the facts come from:** the pilot’s results, which Phase 0, step 6 runs again.
 
 ### 3. A name that is the ID: milk
@@ -250,7 +250,7 @@ The seed has it under `flour`:
 
 - **Parents:** it is truly both, so it has a second parent. Someone who leaves out chicken and someone who leaves out sausage both need it found.
 - **Restating:** `sausage` says it may contain pork, beef, chicken, turkey, and lamb. A child doesn’t inherit that. Chicken is certain through the first parent. Each of the others is restated as `mayContain`, because no source rules it out, and a casing is often pork.
-- **Basis:** none is shown, because none is settled. A sausage is a made food, so it is never `whole`. It becomes `defined` or `surveyed` when a standard or a survey is on file, and until then it keeps its line on the list of the seed’s faults. It isn’t marked `unknown`: left out of the build, “chicken sausage” would read as chicken and as sausage, and the `mayContain` above would go with it.
+- **Basis:** none is shown, because none is settled. A sausage is a made food, so it is never `whole`. It becomes `defined` or `surveyed` when a standard or a survey is on file, and until then it keeps its line on the list of the seed’s faults. It isn’t marked `unknown` while a standard or a survey can settle it: the app couldn’t check a line that names it.
 - **Where the facts come from:** the seed’s `sausage` entry and the roadmap’s rule on `mayContain`. The casing is a belief, which is all a `mayContain` needs.
 
 ### 8. One word, several foods: rice wine

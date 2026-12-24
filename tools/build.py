@@ -30,16 +30,16 @@ ENTRY_KEYS = [
 
 def built_entries(cat):
     """Every entry the app gets, in the index's order, so each comes after
-    its parents: entries whose basis is `unknown` are left out, and each
-    trade name is added to its entry as an alias."""
-    left_out = {entry["id"] for entry in cat.entries if entry.get("basis") == "unknown"}
+    its parents, with each trade name added to its entry as an alias, and
+    the IDs of the entries whose basis is `unknown`. Such an entry is
+    built like any other, with its names and its warnings. Its `basis` is
+    the mark the app reads to report its line as one it couldn't check."""
+    unknown = {entry["id"] for entry in cat.entries if entry.get("basis") == "unknown"}
     trade = {}
     for line in cat.trade_name_lines():
         trade.setdefault(line["entry"], []).append(line)
     built = []
     for entry in cat.entries:
-        if entry["id"] in left_out:
-            continue
         entry = dict(entry)
         for line in trade.get(entry["id"], []):
             aliases = list(entry.get("aliases", []))
@@ -49,7 +49,7 @@ def built_entries(cat):
                     entry["aliasesSince"] = {**entry.get("aliasesSince", {}),
                                              line["name"]: line["since"]}
         built.append({key: entry[key] for key in ENTRY_KEYS if key in entry})
-    return built, left_out
+    return built, unknown
 
 
 def taxonomy_text(version, entries):
@@ -66,7 +66,7 @@ def build(root):
     cat = catalogue.Catalogue(root)
     if cat.problems:
         raise ValueError("; ".join(f"{path}: {problem}" for path, problem in cat.problems))
-    entries, left_out = built_entries(cat)
+    entries, unknown = built_entries(cat)
     kept = {entry["id"] for entry in entries}
     for entry in entries:
         named = [entry.get("parentId"), entry.get("replacedBy")]
@@ -74,8 +74,8 @@ def build(root):
             named += entry.get(key, [])
         missing = [item for item in named if item is not None and item not in kept]
         if missing:
-            raise ValueError(f"{entry['id']} names {missing}, which the build leaves out; "
-                             "run tools/check.py")
+            raise ValueError(f"{entry['id']} names {missing}, which the catalogue doesn't "
+                             "hold; run tools/check.py")
     table = dict(cat.allergens)
     table["classes"] = [
         {key: [item for item in value if item in kept] if isinstance(value, list) else value
@@ -85,13 +85,16 @@ def build(root):
     swaps = dict(cat.substitutions)
     swaps["substitutions"] = [
         swap for swap in cat.swaps()
-        if all(item in kept for item in [swap["need"], swap["use"]] + swap.get("with", []))
+        # No swap offers a food whose contents aren't established. The
+        # checker refuses one, and the build wouldn't ship it either.
+        if all(item in kept and item not in unknown
+               for item in [swap["need"], swap["use"]] + swap.get("with", []))
     ]
     return {
         "ingredient-taxonomy.json": taxonomy_text(cat.version, entries),
         "allergen-table.json": catalogue.dumps(table) + "\n",
         "substitutions.json": catalogue.dumps(swaps) + "\n",
-    }, left_out
+    }, unknown
 
 
 def main():
@@ -101,7 +104,7 @@ def main():
     options = parser.parse_args()
     out = options.out or os.path.join(options.root, "dist")
     try:
-        files, left_out = build(options.root)
+        files, unknown = build(options.root)
     except ValueError as error:
         sys.exit(f"not built: {error}")
     os.makedirs(out, exist_ok=True)
@@ -113,7 +116,8 @@ def main():
         with open(os.path.join(out, name + ".sha256"), "w", encoding="utf-8") as handle:
             handle.write(f"{digest}  {name}\n")
         print(f"{digest}  {name}")
-    print(f"{len(left_out)} entries left out because their basis is unknown")
+    print(f"{len(unknown)} entries built with the basis `unknown`. No release ships one until "
+          "the app reads that mark")
 
 
 if __name__ == "__main__":

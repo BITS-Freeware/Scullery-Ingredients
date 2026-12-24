@@ -86,7 +86,7 @@ class ReaderTests(unittest.TestCase):
         lines = reader.lines_of(catalogue.Catalogue(helpers.FIXTURE))
         texts = [text for text, _, _ in lines]
         self.assertIn("plain flour", texts)       # an alias
-        self.assertNotIn("mystery paste", texts)  # left out as unknown
+        self.assertIn("mystery paste", texts)     # unknown, and built with its names
         self.assertNotIn("almond meal", texts)    # retired
         self.assertNotIn("Pantry", texts)         # a group
         self.assertIn(("mayonnaise", ["mayonnaise"],

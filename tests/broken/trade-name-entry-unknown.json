@@ -1,10 +1,14 @@
 {
   "rule": "trade-name-entry",
-  "why": "A trade name on an `unknown` entry would silently disappear.",
+  "why": "A trade name goes on an entry whose contents are established, and never on an `unknown` one.",
   "edits": [
     {
       "file": "catalogue/trade-names.json",
-      "at": ["tradeNames", 0, "entry"],
+      "at": [
+        "tradeNames",
+        0,
+        "entry"
+      ],
       "set": "mystery-paste"
     }
   ]

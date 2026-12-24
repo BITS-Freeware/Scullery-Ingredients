@@ -117,7 +117,8 @@ class ScoreTests(unittest.TestCase):
             self.assertEqual(problems, [])
             self.assertEqual(scores["cooks"], {
                 "lines": 4, "readInFull": 2, "readButForPreparation": 3, "nothingRead": 0,
-                "lacking": 0, "misread": 0, "correct": 3, "warnsOfMore": 3, "readersDiffer": 1})
+                "lacking": 0, "misread": 0, "correct": 3, "warnsOfMore": 3, "unchecked": 0,
+                "readersDiffer": 1})
             self.assertEqual(scores["library"]["lines"], 0)
             self.assertEqual(catalogue.read_json(os.path.join(root, lines.SCORE)), scores)
 
@@ -153,9 +154,23 @@ class ScoreTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = self.copy(folder, self.ROWS)
             entries = self.good()
-            entries["oats, sifted"] = answer(["mystery-paste"])
+            entries["oats, sifted"] = answer(["no-such-entry"])
             with self.assertRaisesRegex(reader.Refused, "doesn't hold"):
                 self.run_check(root, folder, entries)
+
+    def test_a_line_read_as_an_unknown_entry_is_not_checked(self):
+        """The app reports such a line as one it couldn't check, so it is
+        neither read in full nor correct, whatever the entry warns of."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = self.copy(folder, self.ROWS + "mystery paste\t\t\t\t\t\n", "sifted\n")
+            entries = self.good()
+            entries["mystery paste"] = answer(["mystery-paste"])
+            _, problems, scores = self.run_check(root, folder, entries, record=True)
+            self.assertEqual(problems, [])
+            self.assertEqual(scores["cooks"], {
+                "lines": 5, "readInFull": 2, "readButForPreparation": 3, "nothingRead": 0,
+                "lacking": 0, "misread": 0, "correct": 3, "warnsOfMore": 3, "unchecked": 1,
+                "readersDiffer": 1})
 
     def test_lines_that_cannot_be_read_are_refused(self):
         with tempfile.TemporaryDirectory() as folder:

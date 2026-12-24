@@ -138,11 +138,16 @@ A test line that the two read differently is listed in `tests/lines/differ.tsv` 
 | `whole` | One plant, animal, or mineral food, or a plain cut or form of it | Nothing |
 | `defined` | Its contents follow from a standard | The standard, in `sources` |
 | `surveyed` | Makers differ, and the contents come from labels | A record in `evidence/` |
-| `unknown` | Not established yet | Nothing. The build leaves it out. Its line stays unread only when no other entry’s name sits inside its own. |
+| `unknown` | Not established yet | Nothing. The build keeps it, with its names and the warnings it has, and its `basis` marks it. The app reports its line as one it couldn’t check. |
 
 A made food is anything with a recipe of its own: a sauce, paste, mix, dough, baked good, cured meat, or stand-in. It is never `whole`. Every made food needs a standard or a survey, even one whose name says what is in it: peanut butter has a federal standard, and the entry cites it. A made food with neither stays `unknown`.
 
-**An `unknown` entry in the build.** Leaving an entry out has a cost: with “chili oil” left out, the line reads as chile and oil. The maintainer decided on 2026-12-24 that the build will keep such an entry’s names and mark the entry as unknown, and that the app will report its line as one it couldn’t check. That needs a new field in the built file, which is approved, and the app has to know the mark before a build ships it. The app’s half is its work for version 1.1. Until both halves exist, the build goes on leaving the entry out, and the checker goes on refusing an `unknown` entry whose names would read as other entries.
+**An `unknown` entry in the build.** The build keeps an `unknown` entry like any other, with its names and its warnings, and the entry’s `basis` in the built file is the mark. The app reports a line that names it as one it couldn’t check. Leaving such an entry out would cost more: with “chili oil” left out, the line reads as chile and oil. The maintainer decided this on 2026-12-24, and that the catalogue’s half is built now. What follows from it:
+
+- **It keeps every warning it has.** A warning on an `unknown` entry needs no source, since a warning only tightens. One it loses is a loosening, as for any entry. With a survey on file, it says at least what the labels show.
+- **Nothing established leans on it.** A `whole`, `defined`, or `surveyed` entry can’t name an `unknown` one in `contains` or `mayContain`, since what that entry holds isn’t known. No swap names one, and no trade name sits on one. A group, a parent, or another `unknown` entry may name it.
+- **Its lines aren’t checked.** A test line read as an `unknown` entry counts as one that couldn’t be checked. It is never read in full and never correct.
+- **No release ships one before the app reads the mark.** An app that doesn’t know the mark reads the entry as checked. The app’s half is its work for version 1.1.
 
 **A definition** sets `contains` for what the standard requires, and `mayContain` for optional ingredients it names.
 
@@ -253,7 +258,7 @@ One new group is approved already: `alcohol`, under `drink`, as a second parent 
 
 Then go through all 605 ingredients, one group at a time: Produce, Meat, Seafood, Dairy and Eggs, Nuts and Seeds, Pantry, Spices, then Drinks. For each entry, apply the parent test, set its `basis`, then check its names, contents, allergens, and aisle, and add sources. For each made food, establish what it is made of even when the entry lists nothing: an entry with no contents is a claim too. Move the six trade names to `trade-names.json`.
 
-A seed entry that ends the phase as `unknown` will stop reading in the release. List each one for the maintainer.
+A seed entry that ends the phase as `unknown` stays in the release with its warnings, and the app reports its lines as ones it couldn’t check. List each one for the maintainer.
 
 **Gate:** every seed entry is marked reviewed in `STATUS.md` and has a `basis`; `tests/seed-faults.json` is empty; no entry fails the parent test; and the maintainer has cleared every item in the “shrank” part of the change reports.
 
@@ -290,7 +295,7 @@ Add them in batches of 50 to 100, in this order. The numbers are guides.
 
 Add an ingredient only when a cook would write it in a recipe and the catalogue would otherwise read it wrongly or not at all. A mix or sauce gets `contains` for what it always holds and `mayContain` for what common versions hold. Use native names as aliases, in the usual romanization.
 
-An entry may be written while its basis is `unknown`. It counts as unread until its contents are established, so the gate below measures lines the app can check. The app reads a line as the names it finds in it, so a left-out “soy milk” reads as milk. An entry from the last build never becomes `unknown` when its line would then read as other entries, and a new one is listed for the reviewer.
+An entry may be written while its basis is `unknown`. A line that names it counts as one that couldn’t be checked until its contents are established, so the gate below measures lines the app can check. The change report lists each entry whose basis becomes `unknown` for the reviewer.
 
 **Gate:** the app’s reader reads at least 98% of the 1,200 lines and of the 300 hidden lines in full, and no line in any set lacks an allergen or an ingredient its expected reading names.
 
@@ -308,7 +313,7 @@ Grow the 28 swaps to about 150 that work in ordinary cooking. Say when a swap fa
 
 Run every survey again on the newest data. Add what the labels now declare, and list what they no longer declare with the “shrank” items. Build the release files and a summary of what changed, with the count of entries left `unknown` and of `mayContain` items added on belief. Run every gate again on the final data.
 
-**Gate:** the maintainer approves the release.
+**Gate:** the maintainer approves the release. It holds no `unknown` entry unless the app’s released version reads the mark.
 
 ## Checkpoints
 
@@ -396,13 +401,13 @@ Keep working on other batches while you wait.
 
 ## Releases, and what comes after
 
-`tools/build.py` writes three files into `dist/`, with a SHA-256 for each: `ingredient-taxonomy.json` (every entry, each after all of its parents, with trade names added as aliases and `unknown` entries left out), `allergen-table.json`, and `substitutions.json`. Each keeps the top-level fields the seed’s file has, the `version` among them. Entries under one parent keep the order of their source file, because the app lists them in that order. The same source always gives the same bytes. A published release never changes; a correction is the next version.
+`tools/build.py` writes three files into `dist/`, with a SHA-256 for each: `ingredient-taxonomy.json` (every entry, each after all of its parents, with trade names added as aliases, and each `unknown` entry marked by its `basis`), `allergen-table.json`, and `substitutions.json`. Each keeps the top-level fields the seed’s file has, the `version` among them. Entries under one parent keep the order of their source file, because the app lists them in that order. The same source always gives the same bytes. A published release never changes; a correction is the next version.
 
 The app ships one release inside each app version and doesn’t download updates on its own. Recipes keep the words and amounts they were written with, so a new release changes how a recipe is read, never what it says.
 
 The Scullery project does the rest, in this order:
 
-1. **The app adopts the catalogue** in version 1.1: weights, aisles, and substitutions all come from the release. Three things to raise with it: treating a curly apostrophe as a straight one; how a line picks a weight’s form; and reading the mark on an `unknown` entry, so that the entry is kept for the pantry and shopping list and its line is reported as one that couldn’t be checked (see “An `unknown` entry in the build”).
+1. **The app adopts the catalogue** in version 1.1: weights, aisles, and substitutions all come from the release. Three things to raise with it: treating a curly apostrophe as a straight one; how a line picks a weight’s form; and reading the mark on an `unknown` entry, so that the entry is kept for the pantry and shopping list and its line is reported as one that couldn’t be checked, with the warnings the entry has (see “An `unknown` entry in the build”).
 2. **Custom ingredients** in the app: a household adds its own, or changes one of ours, and catalogue updates still reach whatever it left alone.
 3. **Public pages** on scullery.cc, made from the same files: a page per ingredient, search, and a “Suggest a change” link. They wait for the first release, since they show its data.
 4. **Suggestions from the app,** sent only when the person chooses to. Each becomes an issue for review, never a direct change.

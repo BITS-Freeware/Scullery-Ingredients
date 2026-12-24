@@ -1,0 +1,33 @@
+{
+  "rule": "survey-disagrees",
+  "also": [
+    "unknown-used"
+  ],
+  "why": "A survey on file counts for an `unknown` entry too: it is built with its warnings, so it says at least what the labels show.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "soy-sauce"
+        },
+        "basis"
+      ],
+      "set": "unknown"
+    },
+    {
+      "file": "catalogue/allergens.json",
+      "at": [
+        "classes",
+        {
+          "id": "wheat"
+        },
+        "nodes"
+      ],
+      "set": [
+        "wheat-flour"
+      ]
+    }
+  ]
+}

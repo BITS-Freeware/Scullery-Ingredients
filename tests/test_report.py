@@ -37,6 +37,11 @@ def staple(identifier, key, **edit):
     return {"file": STAPLES, "at": ["entries", {"id": identifier}, key], **edit}
 
 
+def gone(identifier):
+    """The entry is taken out of the catalogue, which the checker refuses."""
+    return {"file": STAPLES, "at": ["entries", {"id": identifier}], "delete": True}
+
+
 def only(found, what):
     """The one loosening of this kind."""
     items = [item for item in found["loosenings"] if item["what"] == what]
@@ -68,8 +73,26 @@ class ReportTests(unittest.TestCase):
                         staple("mayonnaise", "mayContain", set=["soy-sauce", "egg"]))
         self.assertEqual(only(found, "entry")["allergens"], {"egg": ["contains", "may"]})
 
-    def test_an_entry_left_out_is_one_loosening_with_what_it_held(self):
+    def test_an_entry_marked_unknown_stays_and_is_listed(self):
+        """It keeps its names and warnings, so nothing is lost; the app
+        stops checking its lines, so the reviewer is told."""
         found = changed(staple("mayonnaise", "basis", set="unknown"))
+        self.assertEqual(found["nowUnknown"], ["mayonnaise"])
+        self.assertEqual(found["loosenings"] + found["leftOut"] + found["noLongerRead"], [])
+        self.assertIn("now `unknown`", report.markdown(found))
+        less = changed(staple("mayonnaise", "basis", set="unknown"),
+                       staple("mayonnaise", "mayContain", delete=True))
+        self.assertEqual(only(less, "entry")["allergens"], {"soy": ["may", None],
+                                                            "wheat": ["may", None]})
+
+    def test_a_swap_that_names_an_unknown_entry_is_listed_as_removed(self):
+        """The build ships no swap for a food whose contents aren't
+        established, so the report shows the swap going."""
+        found = changed(staple("almond-butter", "basis", set="unknown"))
+        self.assertEqual(found["swapsRemoved"], [{"need": "butter", "use": "almond-butter"}])
+
+    def test_an_entry_left_out_is_one_loosening_with_what_it_held(self):
+        found = changed(gone("mayonnaise"))
         self.assertEqual(found["leftOut"], ["mayonnaise"])
         self.assertEqual(found["noLongerRead"], [{"name": "mayonnaise", "was": ["mayonnaise"]}])
         self.assertEqual(len(found["loosenings"]), 1)
@@ -81,15 +104,15 @@ class ReportTests(unittest.TestCase):
     def test_an_entry_left_out_is_not_counted_against_its_parent(self):
         """Plain flour may no longer be the wheat flour that left, and
         nothing can filter on an entry that isn't there."""
-        found = changed(staple("wheat-flour", "basis", set="unknown"))
+        found = changed(gone("wheat-flour"))
         self.assertEqual({item["what"] for item in found["loosenings"]}, {"left out", "name"})
 
-    def test_an_entry_that_returns_is_compared_with_what_it_said(self):
+    def test_an_unknown_entry_that_gets_a_basis_is_compared_with_what_it_said(self):
         egg = [staple("mystery-paste", "contains", set=["egg"])]
         found = changed(staple("mystery-paste", "basis", set="whole"),
                         staple("mystery-paste", "contains", delete=True), before=egg)
-        self.assertEqual(found["added"], ["mystery-paste"])
-        self.assertEqual(only(found, "returned")["allergens"], {"egg": ["contains", None]})
+        self.assertEqual(found["added"] + found["nowUnknown"], [])
+        self.assertEqual(only(found, "entry")["allergens"], {"egg": ["contains", None]})
         same = changed(staple("mystery-paste", "basis", set="defined"), before=egg)
         self.assertEqual(same["loosenings"], [])
 
@@ -253,12 +276,12 @@ class ReportTests(unittest.TestCase):
                          {"soy": ["contains", None], "wheat": ["contains", None]})
         self.assertIn("is no longer retired", report.markdown(found))
 
-    def test_an_entry_edited_while_out_of_the_build_is_compared(self):
+    def test_an_unknown_entry_that_loses_a_warning_is_a_loosening(self):
         egg = [staple("mystery-paste", "contains", set=["egg"])]
         found = changed(staple("mystery-paste", "contains", delete=True), before=egg)
-        item = only(found, "out of the build")
+        item = only(found, "entry")
         self.assertEqual(item["allergens"], {"egg": ["contains", None]})
-        self.assertIn("is out of the build", report.markdown(found))
+        self.assertIn("`mystery-paste` no longer holds", report.markdown(found))
 
     def test_a_swap_listed_twice_is_not_compared(self):
         twice = {"file": SWAPS, "at": ["substitutions"], "append": {
@@ -310,7 +333,7 @@ class ReportTests(unittest.TestCase):
     def test_a_catalogue_that_cannot_be_built_is_not_compared(self):
         with tempfile.TemporaryDirectory() as folder:
             root = helpers.copy_fixture(folder)
-            helpers.apply(root, staple("soy-sauce", "basis", set="unknown"))
+            helpers.apply(root, staple("mayonnaise", "mayContain", set=["no-such-entry"]))
             with self.assertRaises(ValueError):
                 report.Built(root)
 
@@ -353,7 +376,7 @@ class ReportTests(unittest.TestCase):
 
     def test_the_approval_names_the_list(self):
         one = changed(staple("mayonnaise", "contains", delete=True))["loosenings"]
-        two = changed(staple("mayonnaise", "basis", set="unknown"))["loosenings"]
+        two = changed(staple("mayonnaise", "mayContain", delete=True))["loosenings"]
         mark = report.fingerprint(one)
         self.assertRegex(mark, r"^[0-9a-f]{30}$")
         self.assertNotEqual(mark, report.fingerprint(two))
@@ -391,7 +414,7 @@ class ReportTests(unittest.TestCase):
             self.assertEqual(run(["loosening approved " + "0" * 30]).returncode, 1)
             self.assertEqual(run(["loosening approved " + mark]).returncode, 0)
             self.assertEqual(run([], helpers.FIXTURE).returncode, 0)
-            helpers.apply(root, staple("soy-sauce", "basis", set="unknown"))
+            helpers.apply(root, staple("mayonnaise", "mayContain", delete=True))
             self.assertEqual(run(["loosening approved " + mark]).returncode, 1)
 
 class NarrowedTests(unittest.TestCase):

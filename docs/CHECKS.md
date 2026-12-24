@@ -57,8 +57,7 @@ Two workflow files hold three jobs. They run on GitHub’s hosted Linux runner, 
 - a name that read as one thing and now reads as another that holds less. This covers a new name or alias, read as the last build read it;
 - a name that now reads as nothing, because it was removed or its entry was renamed. A line that holds it beside another word reads as that word alone;
 - a line that the two builds cut up differently, because a name was added or removed. With “sweet soy” as a new name, “sweet soy sauce” stops reading as soy sauce. With “browned butter” removed, “browned butter bean” stops reading as butter and reads as the bean;
-- an ingredient that leaves the build because its `basis` became `unknown`, with what it held;
-- an ingredient that comes back into the build holding less than its entry said while it was out, and one that is edited to hold less while it is out;
+- an ingredient that is taken out of the catalogue, with what it held;
 - a retired entry whose replacement holds less, a retired entry given another replacement that holds less than the last, and an entry brought back from retirement that holds less than its replacement did;
 - a substitution that lists other things to use with it and so adds fewer allergens;
 - a test line that the app’s reader reads as less than it did, by the readings each side records, and a test line whose recorded reading is gone (see “The test lines”);
@@ -212,9 +211,9 @@ The list is empty at the end of Phase 1.
 
 `catalogue.Tree.allergens` works out what a line holds from the entries it names, as the app does. It doesn’t read lines: how a line splits into ingredients is the app’s business, and the app’s own reader program is the authority on it (see “The app’s own reader” in the roadmap).
 
-An entry left out of the build should leave its lines unread. It doesn’t when another name matches inside its own: with soy milk left out, “soy milk” reads as milk. The `unknown-misread` rule guards this. An entry of the starting data can’t be left out when it holds or may hold an allergen, since a line such as “chocolate croissant” would lose the warning with croissant gone. Nor can it be left out when one of its names, or one it had in the starting data, would read as other entries. For any entry, the rule fails when what a name reads as lacks a warning the entry records. A new entry whose name reads as other entries gets the `unknown-reads-as` warning instead: leaving it out changes nothing, and its lines still aren’t unread. Once there is a release, the `shrank` check compares builds and covers entries added since the starting data.
+An entry whose basis is `unknown` is built with its names and its warnings, and its `basis` in the built file is the mark the app reads. So its lines read as the entry itself, and nothing is lost when a basis becomes `unknown`. The `unknown-used` rule keeps established entries apart from it: a `whole`, `defined`, or `surveyed` entry can’t name one in `contains` or `mayContain`, and no swap names one. The change report lists each entry whose basis becomes `unknown`, and a warning such an entry loses is a loosening like any other.
 
-The rules that compare an entry with a survey or a trade name’s label work on the entries the build keeps. An entry whose basis is `unknown` is left out of the built files, so nothing is credited with a warning that only such an entry would bring.
+The rules that compare an entry with a survey work on `unknown` entries too: one with a survey on file says at least what the labels show. A warning on an `unknown` entry counts wherever warnings are added up, since the build ships it. A trade name never sits on an `unknown` entry.
 
 One thing to know: a plain parent may hold a class only when an entry in the class’s `nodes` sits under it. Three kinds of child don’t reach their parent:
 
@@ -222,4 +221,4 @@ One thing to know: a plain parent may hold a class only when an entry in the cla
 - a child listed in the class’s `mayNodes`;
 - a child whose only tie to the class is a second parent.
 
-Plain “oil” may hold peanuts because peanut oil is listed under peanuts. Plain “bread” gives no egg warning, though brioche contains egg, until bread says `mayContain`. The `parent-lacks` warning lists every such parent with the children that hold more than it warns of. It counts every parent above a child, a second parent too, and a child left out of the build as `unknown`. The fix is `mayContain` on the parent, or moving a child that isn’t a kind of the parent: imitation crab under fish is the second case.
+Plain “oil” may hold peanuts because peanut oil is listed under peanuts. Plain “bread” gives no egg warning, though brioche contains egg, until bread says `mayContain`. The `parent-lacks` warning lists every such parent with the children that hold more than it warns of. It counts every parent above a child, a second parent too, and a child whose basis is `unknown`. The fix is `mayContain` on the parent, or moving a child that isn’t a kind of the parent: imitation crab under fish is the second case.

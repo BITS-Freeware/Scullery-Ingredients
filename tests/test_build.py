@@ -19,7 +19,7 @@ class BuildTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             shutil.copytree(os.path.join(helpers.REPOSITORY, "seed"), os.path.join(root, "seed"))
             migrate_seed.main(root)
-            files, left_out = build.build(root)
+            files, unknown = build.build(root)
             for built, seed in (("ingredient-taxonomy.json", "ingredient-taxonomy.json"),
                                 ("substitutions.json", "substitutions.json")):
                 with open(os.path.join(root, "seed", seed), encoding="utf-8") as handle:
@@ -27,7 +27,7 @@ class BuildTests(unittest.TestCase):
             table = os.path.join(root, "seed", "allergen-table.json")
             with open(table, encoding="utf-8") as handle:
                 self.assertEqual(json.loads(files["allergen-table.json"]), json.load(handle))
-            self.assertEqual(left_out, set())
+            self.assertEqual(unknown, set())
 
     def test_the_seed_is_not_moved_twice(self):
         with tempfile.TemporaryDirectory() as root:
@@ -39,7 +39,7 @@ class BuildTests(unittest.TestCase):
     def test_the_same_source_gives_the_same_bytes(self):
         self.assertEqual(build.build(helpers.FIXTURE), build.build(helpers.FIXTURE))
 
-    def test_unknown_entries_are_left_out_everywhere(self):
+    def test_an_unknown_entry_is_built_with_its_mark_and_its_warnings(self):
         with tempfile.TemporaryDirectory() as folder:
             root = helpers.copy_fixture(folder)
             helpers.apply(root, {"file": "catalogue/allergens.json",
@@ -49,18 +49,23 @@ class BuildTests(unittest.TestCase):
                                  "at": ["substitutions"],
                                  "append": {"need": "butter", "use": "mystery-paste",
                                             "note": "Use the same amount."}})
-            files, left_out = build.build(root)
-        self.assertEqual(left_out, {"mystery-paste"})
-        self.assertNotIn("mystery-paste", files["ingredient-taxonomy.json"])
-        self.assertNotIn("mystery-paste", files["allergen-table.json"])
+            files, unknown = build.build(root)
+        self.assertEqual(unknown, {"mystery-paste"})
+        nodes = {node["id"]: node
+                 for node in json.loads(files["ingredient-taxonomy.json"])["nodes"]}
+        self.assertEqual(nodes["mystery-paste"]["basis"], "unknown")
+        self.assertEqual(nodes["mystery-paste"]["name"], "mystery paste")
+        soy = [c for c in json.loads(files["allergen-table.json"])["classes"] if c["id"] == "soy"]
+        self.assertEqual(soy[0]["mayNodes"], ["mystery-paste"])
+        # No swap offers a food whose contents aren't established.
         self.assertNotIn("mystery-paste", files["substitutions.json"])
 
-    def test_the_build_refuses_a_reference_to_an_entry_it_leaves_out(self):
+    def test_the_build_refuses_a_reference_to_an_entry_the_catalogue_lacks(self):
         with tempfile.TemporaryDirectory() as folder:
             root = helpers.copy_fixture(folder)
             helpers.apply(root, {"file": "catalogue/ingredients/pantry/staples.json",
                                  "at": ["entries", {"id": "mayonnaise"}, "mayContain"],
-                                 "set": ["mystery-paste"]})
+                                 "set": ["no-such-entry"]})
             with self.assertRaises(ValueError):
                 build.build(root)
 

@@ -1,6 +1,6 @@
 {
   "rule": "retired",
-  "why": "A retired entry stays in the built files, so its ID never disappears.",
+  "why": "A retired entry keeps the basis it had. Marking it `unknown` would change what its old lines are taken for.",
   "edits": [
     {
       "file": "catalogue/ingredients/pantry/staples.json",
@@ -13,6 +13,5 @@
       ],
       "set": "unknown"
     }
-  ],
-  "also": ["unknown-misread"]
+  ]
 }
