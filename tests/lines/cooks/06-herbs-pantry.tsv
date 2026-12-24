@@ -106,7 +106,7 @@ focaccia	wheat			focaccia
 rye bread	wheat			rye-bread	
 whole wheat bread	wheat	milk soy		whole-wheat-bread	
 flatbread	wheat			flatbread	
-plain bagels	wheat			bagel	
+plain bagels	wheat	milk egg soy sesame		bagel	
 everything bagel	wheat sesame			bagel	
 croissants	wheat milk	egg		croissant	
 panko breadcrumbs	wheat			breadcrumbs	

@@ -630,7 +630,7 @@ cooks	focaccia	focaccia		wheat (contains)
 cooks	rye bread	rye-bread		wheat (contains)						
 cooks	whole wheat bread	whole-wheat-bread		wheat (contains)		milk soy				
 cooks	flatbread	flatbread		wheat (contains)						
-cooks	plain bagels	bagel		sesame (may), wheat (contains)				sesame		
+cooks	plain bagels	bagel		sesame (may), wheat (contains)		milk egg soy				
 cooks	everything bagel	bagel	everything	sesame (may), wheat (contains)	everything	sesame				
 cooks	croissants	croissant		milk (contains), wheat (contains)		egg				
 cooks	panko breadcrumbs	breadcrumbs		wheat (contains)						
