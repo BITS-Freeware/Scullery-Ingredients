@@ -1,0 +1,24 @@
+{
+  "rule": "whole-contains",
+  "why": "A part of one food names one food. An entry that holds two is a made food.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "egg-milk-yolk",
+        "kind": "ingredient",
+        "name": "egg milk yolk",
+        "parentId": "dairy",
+        "basis": "whole",
+        "contains": [
+          "egg",
+          "milk"
+        ],
+        "since": 3
+      }
+    }
+  ]
+}

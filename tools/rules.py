@@ -233,9 +233,22 @@ def check_basis(ctx):
         if basis is None:
             ctx.report.fail("basis-missing", identifier, "an ingredient states its `basis`")
         if basis == "whole" and "contains" in entry:
-            ctx.report.fail("whole-contains", identifier,
-                            "a `whole` entry is one food and holds no other entry; an entry "
-                            "that contains something is a made food")
+            # One exception: a plain part of one food, such as egg yolk,
+            # names that food. The checker can't see whether the part was
+            # only cut, separated, or dried, so it warns and a reviewer reads.
+            contents = catalogue.strings(entry, "contains")
+            of = ctx.cat.by_id.get(contents[0]) if len(contents) == 1 else None
+            if (of is None or of.get("basis") != "whole"
+                    or not ctx.named_in(entry, catalogue.names(of))):
+                ctx.report.fail("whole-contains", identifier,
+                                "a `whole` entry is one food. It may name the one `whole` "
+                                "food it is a part of, when its own name names that food "
+                                "too; an entry that contains anything else is a made food")
+            else:
+                ctx.report.warn("whole-part", identifier,
+                                f"`whole`, and it contains {contents[0]!r}: confirm that it "
+                                "is only cut, separated, or dried from that one food. A food "
+                                "that is ground, pressed, rendered, or mixed is a made food")
         if basis == "whole" and "mayContain" in entry:
             ctx.report.fail("whole-may", identifier,
                             "a `whole` entry is one food, so nothing else may be in it; an "
