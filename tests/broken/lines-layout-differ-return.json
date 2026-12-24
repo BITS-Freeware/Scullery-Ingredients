@@ -1,0 +1,14 @@
+{
+  "rule": "lines-layout",
+  "why": "A carriage return at the end of a row would become part of its reason.",
+  "edits": [
+    {
+      "file": "tests/lines/cooks/a.tsv",
+      "text": "line\tholds\tmay hold\talso\treads\tnot\nvegan mayonnaise\t\t\t\t\t\n"
+    },
+    {
+      "file": "tests/lines/differ.tsv",
+      "text": "set\tline\twhy\ncooks\tvegan mayonnaise\tstand-in\r\n"
+    }
+  ]
+}

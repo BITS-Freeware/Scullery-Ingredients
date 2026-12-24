@@ -111,7 +111,7 @@ Field names match the seed, so the app’s current reader takes the built file a
 
 Record what a food contains as a plain fact even where no US class uses it: barley, rye, mustard, celery, and mollusks. Another country’s list is then a second set of classes over the same facts.
 
-**How the app works out allergens.** `check.py` does the same, and the Phase 0 gate proves it.
+**How the app works out allergens.** `check.py` does the same, and the Phase 0 gate proves it, but for the app’s three ways of reading a line that are listed below.
 
 - An ingredient holds a class when it is one of the class’s `nodes`, sits under one, or contains one, directly or through what it contains.
 - It may hold a class when the same is true of a `mayNodes` entry, when something it may contain holds the class, or when the line names an `exactMayNodes` entry itself.
@@ -119,11 +119,11 @@ Record what a food contains as a plain fact even where no US class uses it: barl
 
 **How the app reads a line.** It takes the longest name it finds at each word, and so do the tools. The app also reads a line in three ways that the tools don’t copy. They were seen only from outside, in the app’s reader, and may change with the app.
 
-- **A stand-in word.** With “vegan”, “vegetarian”, “dairy-free”, “plant-based”, “mock”, or a like word before a food, and no entry for the two together, the app doesn’t read the food and leaves the word over.
-- **Parts turned round.** The app also tries the parts of a line the other way round, so “butter (unsalted)” reads as unsalted butter too.
-- **“Or.”** With “or” between foods, a class is certain only when every one of them holds it. Otherwise it is possible.
+- **A stand-in word.** With one of these words before a food, and no entry for the two together, the app doesn’t read the food and leaves the word over: “vegan”, “vegetarian”, “plant-based”, “dairy-free”, “non-dairy”, “mock”, “faux”, “imitation”, “meatless”, “meat-free”, “eggless”, “egg-free”, and “nut-free”. Those are the ones seen. The hyphen matters: the app reads the yogurt in “dairy free yogurt”. “Gluten-free”, “soy-free”, and “lactose-free” don’t do it.
+- **Parts turned round.** The app splits a line into parts at a comma, a semicolon, a slash, parentheses, square brackets, “&”, “and”, and “with”, and also tries the parts the other way round. So “butter (unsalted)” and “butter with unsalted” read as unsalted butter too. A dash, a colon, and a period don’t split a line.
+- **A choice.** With “or” or a slash between the parts of a line, a class is certain only when every part holds it. Otherwise it is possible. A part that the app can’t read counts as one that doesn’t hold it, so “butter or margarine” holds milk only as possible, and so does “Gruyère or Comté” while Comté has no entry.
 
-A test line that the two read differently is listed in `tests/lines/differ.tsv` with its reason: one of these three, or a fault of the tools. `reader` fails on a difference that isn’t listed, on a listed line that the two now read the same, and on a reason that the line doesn’t show. A fault of the tools is there to be fixed, and no gate passes while one is listed.
+A test line that the two read differently is listed in `tests/lines/differ.tsv` with its reason: one of these three, or a fault of the tools. `reader` fails on a difference that isn’t listed, on a listed line that the two now read the same, and on a reason that the line doesn’t show. Each reason says which reader reads more, so a fault of the tools that goes the other way can’t take it. A fault of the tools is there to be fixed, and no gate passes while one is listed.
 
 **A substitution** has `need`, `use`, and a one-sentence `note` in fresh words that says how much to use and what changes. A swap that needs more than one ingredient lists the others in `with`. The build works out which allergens a swap adds; the writer doesn’t.
 

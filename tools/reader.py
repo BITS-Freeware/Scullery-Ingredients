@@ -188,23 +188,45 @@ def show(allergens):
     return ", ".join(f"{key} ({level})" for key, level in sorted(allergens.items())) or "none"
 
 
-def fits(why, text, got, expected, left):
+# What the app's reader was seen to do, from outside. A word here before a
+# food stops the app from reading the food, and the hyphen matters: it
+# reads the yogurt in “dairy free yogurt”.
+STAND_INS = {"vegan", "vegetarian", "plant-based", "dairy-free", "non-dairy", "nondairy", "mock",
+             "faux", "imitation", "meatless", "meat-free", "eggless", "egg-free", "nut-free"}
+# The marks and words at which the app also tries a line's parts the other
+# way round, and the ones it takes as a choice between foods.
+PART_MARKS, PART_WORDS = ",;/()[]&", {"and", "with"}
+CHOICE_MARK, CHOICE_WORD = "/", "or"
+RANK = {None: 0, "may": 1, "contains": 2}
+
+
+def fits(why, text, got, expected, left, found, tools):
     """Whether a line that the two readers read differently shows the mark
-    of the reason given for it. `got` is what the app read, `expected` what
-    tools/catalogue.py reads, and `left` what the app left over."""
+    of the reason given for it. `got` and `found` are the entries and the
+    allergens that the app read, `expected` and `tools` the ones that
+    tools/catalogue.py reads, and `left` is what the app left over. Each
+    reason says which reader reads more, so a fault of the tools that goes
+    the other way can't take it."""
+    words = catalogue.words(text)
     if why == "stand-in":
-        return bool(left.strip()) and set(got) <= set(expected)
+        # The app reads less: the food after the word is missing.
+        return set(got) < set(expected) and bool(STAND_INS & set(left.lower().split()))
     if why == "turned":
-        return any(mark in text for mark in ",;/()[]") and bool(set(got) - set(expected))
+        # The app reads more: everything the tools read, and a part turned round.
+        return set(expected) < set(got) and (any(mark in text for mark in PART_MARKS)
+                                             or bool(PART_WORDS & set(words)))
     if why == "or":
-        return "or" in catalogue.words(text)
+        # The same entries, and no class held more firmly than the tools hold it.
+        return ((CHOICE_WORD in words or CHOICE_MARK in text) and set(got) == set(expected)
+                and all(RANK[level] <= RANK[tools.get(key)] for key, level in found.items()))
     return True
 
 
 def unexplained(apart, listed):
     """What is wrong between the lines that the two readers read
-    differently, {(set, line): (got, expected, left)}, and the list of
-    them with reasons, {(set, line): why}."""
+    differently, {(set, line): (got, expected, left, found, tools)} as
+    `fits` takes them, and the list of them with reasons, {(set, line):
+    why}."""
     problems = []
     for key, reading in apart.items():
         why = listed.get(key)
@@ -242,12 +264,14 @@ def score_tests(cat, tests, first, read, found):
                 raise Refused(f"the program read “{line.text}” as {unknown[0]}, which the "
                               "build doesn't hold")
             expected = names.find(line.text)
-            same = (set(got) == set(expected)
-                    and found[identifier] == tree.allergens(classes, expected))
+            theirs = tree.allergens(classes, expected)
+            same = set(got) == set(expected) and found[identifier] == theirs
             readings.append((got, left, found[identifier], same))
-            differ.append("" if same else "differs")
+            # What the tools read is recorded too, so that a change in it shows.
+            differ.append("" if same else
+                          f"reads {' '.join(expected) or 'nothing'}; {show(theirs)}")
             if not same:
-                apart[name, line.text] = (got, expected, left)
+                apart[name, line.text] = (got, expected, left, found[identifier], theirs)
         scores[name], rows = test_lines.score(tests[name], readings, tree, skipped)
         details[name] = [(*row, other) for row, other in zip(rows, differ)]
     return scores, details, apart
