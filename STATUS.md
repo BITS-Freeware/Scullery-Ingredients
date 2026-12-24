@@ -1,9 +1,9 @@
 # Status
 
-- **Phase:** 0, Foundation ([docs/ROADMAP.md](docs/ROADMAP.md)). Steps 1 to 4 are done.
-- **Last done:** Phase 0, step 4. `tests/lines/cooks/` holds 1,200 test lines, `tools/reader.py` scores them with the app’s reader, and the first score is recorded. [docs/CHECKS.md](docs/CHECKS.md) says how the lines are written and scored.
+- **Phase:** 0, Foundation ([docs/ROADMAP.md](docs/ROADMAP.md)). Steps 1 to 4 and step 6 are done.
+- **Last done:** Phase 0, step 6, the survey tool, ahead of step 5. Before it, step 4. `tests/lines/cooks/` holds 1,200 test lines, `tools/reader.py` scores them with the app’s reader, and the first score is recorded. [docs/CHECKS.md](docs/CHECKS.md) says how the lines are written and scored.
 - **Scores on the test lines:** 673 of 1,200 correct on the untouched seed (2026-12-24). The second set, the public recipe library’s lines, is empty, since the library holds no recipe yet.
-- **Next step:** the checkpoint due after step 4. Then step 5, the 300 hidden lines, which needs a place outside this repository, and step 6, `tools/survey.py`.
+- **Next step:** step 5, the 300 hidden lines, which needs a place outside this repository. Then the Phase 0 gate.
 - **Waiting on the maintainer:** the license, the contribution terms, and the wording about allergens. The data work goes ahead without them. Pull requests from outside contributors and the first release wait. Also waiting: making `validate`, `reader`, and `shrank` required checks once they exist, and a place outside this repository for the 300 hidden test lines.
 - **Checkpoints:** the first was due after step 1 of Phase 0. Its report waits for the maintainer in its own pull request. The second is due now, after step 4.
 
@@ -44,6 +44,23 @@ Step 4, written on 2026-12-24:
 - The two readers differ on 11 lines. The gate needs none, and the tools read as the roadmap says the app does, which isn’t all the app does. [docs/LESSONS.md](docs/LESSONS.md) lists what the lines showed, for the checkpoint.
 - Two reviewers who didn’t write the lines read them, the first all 1,200. 95 lines were corrected: 74 gained an allergen class, 48 of them soy in packaged food. The reviews also found that counts alone could hide a change, that a test could be weakened or removed unseen, that a comma added to a line made it another line to the app and the same line to the report, and that the preparation words had no rule of their own. Each is closed: the readings are recorded line by line, the change report lists a weaker or changed test as a loosening, and the checker refuses a preparation word that changes a food.
 - `python3 -m unittest discover -s tests` runs 139 tests, with 19 new broken examples for the lines’ own rules. `python3 tools/check.py` ends with `0 errors, 59 warnings, 702 known faults of the starting data`.
+
+Step 6, run on 2026-12-24:
+
+- `tools/survey.py` counts the labels and `tools/labels.py` reads one. `tests/test_survey.py` has 88 labels, one for each way of reading a label wrongly. [docs/CHECKS.md](docs/CHECKS.md) says how to run the tool and how it decides.
+- It was run on the pilot’s 25 foods against the Branded Foods download of 2026-10-29, the pilot’s own data. The terms are in `tests/survey/pilot-foods.json` and the counts in `tests/survey/pilot-results.json`.
+- Five foods give another result than the pilot’s:
+  - **Worcestershire sauce** no longer shows wheat. The pilot found it on 2 labels of 31, and one of them lists “wheat-free tamari”, which the pilot’s script read as wheat. One label is under the threshold. The result is “may contain fish, soy”.
+  - **Ranch dressing** now contains milk, where the pilot said it may. 82 of 86 labels list milk, which is 95%. The pilot counted 90 of 96, with dry mixes among them and one label whose milk it missed. The result is “contains milk; may contain egg, soy”.
+  - **Chicken bouillon** has a full survey where the pilot’s was thin: 11 labels from 10 makers, up from 9 from 9. The two more are a paste and a powder, whose descriptions say the name twice. One label lists milk. A thin survey takes any label, and a full one needs two makers, so milk is no longer shown. The result is “may contain soy”.
+  - **Furikake** may also contain egg. One of its 4 labels lists “dried yolk powder”, and the pilot’s script had no word for yolk.
+  - **Oyster sauce** no longer shows crustacean shellfish. The pilot counted 3 labels from 2 makers, and one of them names its oysters “molluscan shellfish”, which isn’t a crustacean. The two labels left list a fish paste with crustacean shellfish, and both are one maker’s, so a full survey doesn’t show it. The result is “may contain soy, wheat”.
+- The other 20 give the pilot’s result, 7 with the same count and 13 with another. A name said twice in a description now counts once. A size written as one word, such as “20oz”, is no longer a word. “Sugar free” no longer rules a label out, and “mix” now does. A barcode written with and without leading zeros is now one label. Those changes moved two store categories across the 15% line: ketchup gained a second category, and harissa lost its seasoning category. And of two records for one barcode with the same date, the higher number now counts, where the pilot took whichever came first.
+- So 18 of the 25 foods have a full survey, 6 a thin one, and 1 none. The roadmap’s sentence about the pilot says 17, 7, and 1, which is what the pilot found.
+- The tool and the pilot’s script were both run on all 1,535 labels either one counted, and they read 45 differently. In 35 the pilot read soy from soybean oil in the brackets of a blend. In 5 it read “wheat-free tamari” as wheat. In 2 it read “molluscan shellfish” as a crustacean. In 3 the tool finds what the pilot missed: the yolk powder, a pesto that lists “parmesan” and no milk, and a ranch dressing whose egg, milk, and soy the pilot’s script dropped, because it took “may also contain smoke flavoring” for a precaution and blanked the list around it.
+- That last fault was in the first version of the tool too, and the reviewer who didn’t write it found it by running the reader over every current label in the download. It hid a class on more than a thousand labels. A second fault read “goat milk” as oat milk on more than a hundred. Both are fixed, with the reviewer’s other findings: egg yolk, unqualified flour, more fish and nuts by name, a “contains” note that ran past its brackets, and barcodes counted twice. A second reviewer then switched off each pattern that drops words, one at a time, over every label, and read what came back. That review found no declaration hidden on more than a handful of labels, and found the oyster sauce misreading, flour behind a few more words, and tests that didn’t guard what they claimed to. Those are fixed too.
+- Against the first version, the reader now finds wheat on 1,464 more labels of 224,041, milk on 1,182 more, soy on 584 more, egg on 312 more, and fish on 263 more. It no longer finds soy on 3,867, nearly all soybean oil in a blend, or milk on 297, such as cacao butter and cashew cream. A sample of each was read.
+- `python3 -m unittest discover -s tests` runs 161 tests.
 
 ## Needs the maintainer
 
