@@ -28,6 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build  # noqa: E402
 import catalogue  # noqa: E402
 import lines  # noqa: E402
+import moves  # noqa: E402
 
 REPOSITORY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RANK = {None: 0, "may": 1, "contains": 2}
@@ -153,6 +154,67 @@ def narrowed(less, was, now, old, new):
                     for key, (before, _) in less.get("contents", {}).items()))
 
 
+class Expected:
+    """The last catalogue with the table's moves carried out and nothing
+    else changed: what those moves alone lose."""
+
+    def __init__(self, rows, old, new):
+        entries, self.classes = moves.expected(rows, old, new)
+        self.tree = catalogue.Tree(entries)
+        self.under = descendants(entries, self.tree)
+        self.warnings = {}
+        for row in rows:
+            self.warnings.update(row["warnings"])
+
+    def holds(self, identifiers):
+        return held(self.tree, self.classes, self.under, identifiers)
+
+
+def follows_table(item, old, new, expect):
+    """True when a loosening is no more than what the approved Phase 1
+    table's moves alone bring about (docs/ROADMAP.md, "Phase 1"), so that
+    the reviewer reads it and the maintainer needn't approve it again.
+
+    A reading must be of the same entries as before, since a move changes
+    no name. Everything it lost, the moves alone would have lost at least
+    as far, from at least as high a level. An allergen counts only when
+    the table's own row states that loss, with its levels, for an entry of
+    the reading. A test line may expect less in
+    `also` or `reads`, and only of what the moves alone make untrue."""
+    what = item["what"]
+    if what == "test line":
+        if item.get("gone") or not set(item["expects"]) <= {"also", "reads"}:
+            return False
+        read = old.names.find(item["name"])
+        before = set().union(*(old.tree.contents(i)[0] for i in read)) if read else set()
+        after = set().union(*(expect.tree.contents(i)[0] for i in read)) if read else set()
+        return all(key in before and key not in after
+                   for found in item["expects"].values() for key in found)
+    if what == "entry":
+        read = [item["entry"]]
+    elif what in ("name", "line", "app line"):
+        read = [identifier for identifier in item["was"]]
+        if sorted(read) != sorted(item["now"]) or any(i not in old.by_id for i in read):
+            return False
+    else:
+        return False
+    alone = loosened(old.holds(read), expect.holds(read), old.tree, new.by_id)
+    for kind in ("allergens", "contents"):
+        for key, (was, now) in item.get(kind, {}).items():
+            there = alone.get(kind, {}).get(key)
+            # The app's recorded reading can hold more than the tools work
+            # out, so the level before counts as much as the level now.
+            if there is None or RANK[there[1]] > RANK[now] or RANK[there[0]] < RANK[was]:
+                return False
+
+    def stated(allergen, was, now):
+        rows = [expect.warnings.get((identifier, allergen)) for identifier in read]
+        return any(row and RANK[row[0]] >= RANK[was] and RANK[row[1]] <= RANK[now]
+                   for row in rows)
+    return all(stated(allergen, was, now)
+               for allergen, (was, now) in item.get("allergens", {}).items())
+
+
 def weights(entry):
     found = {}
     for weight in entry.get("weights", []):
@@ -261,7 +323,7 @@ def compare(old, new):
     report = {key: [] for key in (
         "loosenings", "added", "aliasesAdded", "aliasesRemoved", "moved", "retired",
         "leftOut", "nowUnknown", "nowEstablished", "grew", "readsDifferently", "noLongerRead", "weights", "swaps", "swapsRemoved",
-        "preparationWords", "narrowed")}
+        "preparationWords", "narrowed", "byTable")}
     loose = report["loosenings"]
     for identifier, entry in new.by_id.items():
         before = old.by_id.get(identifier)
@@ -384,6 +446,19 @@ def compare(old, new):
             # The app shows this name with the warning.
             loose.append({"what": "class", "class": identifier, "from": name,
                           "to": new.class_names.get(identifier)})
+    # The table is what the maintainer approved. A pull request that adds
+    # it, changes it, or removes it needs the approval for the table as it
+    # then stands, and the fingerprint covers its every byte.
+    table = moves.digest(new.root)
+    if table != moves.digest(old.root):
+        loose.append({"what": "table", "sha256": table,
+                      "rows": len(moves.read(new.root)) if table else 0})
+    # The table is main's own, so a pull request can't approve itself.
+    rows = moves.carried_out(moves.read(old.root), old, new)
+    if rows:
+        expect = Expected(rows, old, new)
+        report["byTable"] = [item for item in loose if follows_table(item, old, new, expect)]
+        loose[:] = [item for item in loose if item not in report["byTable"]]
     return report
 
 
@@ -436,6 +511,12 @@ def sentence(item, whole=False):
         return (f"the test line “{item['name']}” no longer expects "
                 + "; ".join(f"{column}: {', '.join(items)}"
                             for column, items in item["expects"].items()))
+    if what == "table":
+        if not item["sha256"]:
+            return f"the approved Phase 1 table, {moves.TABLE}, is removed"
+        return (f"the Phase 1 table, {moves.TABLE}, is new or changed, and holds "
+                f"{item['rows']} moves. Approving this pull request approves the table as it "
+                "stands here, and every loss its rows state")
     if what == "app readings":
         if item.get("gone"):
             return ("the app's recorded readings of the test lines, tests/lines/readings.tsv, "
@@ -501,9 +582,12 @@ def markdown(report):
         warnings = [i for i in report["loosenings"] if "allergens" in i or i["what"] == "class"]
         tests = [i for i in report["loosenings"] if i["what"] == "test line"]
         records = [i for i in report["loosenings"] if i["what"] == "app readings"]
+        tables = [i for i in report["loosenings"] if i["what"] == "table"]
         others = [i for i in report["loosenings"]
-                  if i not in warnings and i not in tests and i not in records]
-        for title, items in (("Allergen warnings lost", warnings),
+                  if i not in warnings and i not in tests and i not in records
+                  and i not in tables]
+        for title, items in (("The Phase 1 table", tables),
+                             ("Allergen warnings lost", warnings),
                              ("Other contents lost, or a reading narrowed", others),
                              ("Test lines removed, or expecting less", tests),
                              ("Test lines with no recorded reading by the app", records)):
@@ -511,11 +595,17 @@ def markdown(report):
                 lines += [f"## {title} ({len(items)})", ""]
                 lines += [f"- {sentence(item)}." for item in items] + [""]
         del lines[-1]
-    elif report["narrowed"]:
-        count = len(report["narrowed"])
-        lines.append("No loosening needs the maintainer's approval. "
-                     + ("**1 reading became more exact**, and it is"
-                        if count == 1 else f"**{count} readings became more exact**, and they are")
+    elif report["narrowed"] or report["byTable"]:
+        count, moved = len(report["narrowed"]), len(report["byTable"])
+        parts = []
+        if count:
+            parts.append("**1 reading became more exact**" if count == 1
+                         else f"**{count} readings became more exact**")
+        if moved:
+            parts.append("**1 change follows the approved Phase 1 table**" if moved == 1
+                         else f"**{moved} changes follow the approved Phase 1 table**")
+        lines.append("No loosening needs the maintainer's approval. " + ", and ".join(parts)
+                     + (", and it is" if count + moved == 1 else ", and they are")
                      + " listed below for the reviewer to read.")
     else:
         lines.append("No loosening: no ingredient and no name holds less than it did.")
@@ -546,6 +636,12 @@ def markdown(report):
         ("Names no longer read", report["noLongerRead"],
          lambda i: f"“{i['name']}”: was {', '.join(i['was'])}"),
         ("Readings narrowed inside one parent, for the reviewer", report["narrowed"],
+         lambda i: sentence(i, whole=True) + "."),
+        ("Allergen warnings lost as the approved Phase 1 table states, for the reviewer",
+         [i for i in report["byTable"] if "allergens" in i],
+         lambda i: sentence(i, whole=True) + "."),
+        ("Other changes that follow the approved Phase 1 table, for the reviewer",
+         [i for i in report["byTable"] if "allergens" not in i],
          lambda i: sentence(i, whole=True) + "."),
         ("Preparation words added", report["preparationWords"], lambda i: f"“{i}”"),
         ("Substitutions whose `with` changed", report["swaps"],
