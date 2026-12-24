@@ -424,6 +424,163 @@ class ReportTests(unittest.TestCase):
             helpers.apply(root, staple("mayonnaise", "mayContain", delete=True))
             self.assertEqual(run(["loosening approved " + mark]).returncode, 1)
 
+TABLE_HEAD = ("entry\tparent now\tnew parent\tsecond parents\twhat it stops holding\t"
+              "each warning the old parent loses\tthe new contains\t"
+              "allergen classes that list it\tthe test lines that name it\twhy it fails\n")
+
+
+def table(*rows):
+    """An edit that writes the Phase 1 table. A row is (entry, parent now,
+    new parent, warnings lost, contains, classes)."""
+    text = TABLE_HEAD + "".join(
+        f"{entry}\t{was}\t{now}\t\tnothing\t{warnings}\t{contains}\t{classes}\tnone\twhy\n"
+        for entry, was, now, warnings, contains, classes in rows)
+    return {"file": "docs/phase-1/moves.tsv", "text": text}
+
+
+class TableTests(unittest.TestCase):
+    """What the approved Phase 1 table's moves alone lose goes to the
+    reviewer's list and needs no label (docs/ROADMAP.md, "Phase 1")."""
+    ROW = ("wheat-flour", "flour", "pantry", "none", "none", "none")
+    MOVE = staple("wheat-flour", "parentId", set="pantry")
+
+    def test_a_move_needs_the_label_while_main_has_no_table(self):
+        found = changed(self.MOVE)
+        self.assertTrue(found["loosenings"])
+        self.assertEqual(found["byTable"], [])
+
+    def test_a_move_the_table_holds_goes_to_the_reviewer(self):
+        found = changed(self.MOVE, before=[table(self.ROW)])
+        self.assertEqual(found["loosenings"], [])
+        whats = {(item["what"], item.get("entry") or item.get("name"))
+                 for item in found["byTable"]}
+        self.assertIn(("entry", "wheat-flour"), whats)
+        self.assertIn(("entry", "flour"), whats)
+        text = report.markdown(found)
+        self.assertIn("No loosening needs the maintainer's approval", text)
+        self.assertIn("follow the approved Phase 1 table", text)
+        self.assertFalse(report.fingerprint(found["loosenings"]))
+
+    def test_a_pull_request_cannot_bring_its_own_table(self):
+        found = changed(self.MOVE, table(self.ROW))
+        self.assertTrue(found["loosenings"])
+        self.assertEqual(found["byTable"], [])
+
+    def test_a_move_to_another_parent_is_not_the_tables(self):
+        found = changed(staple("wheat-flour", "parentId", set="sauce"), before=[table(self.ROW)])
+        self.assertTrue(found["loosenings"])
+        self.assertEqual(found["byTable"], [])
+
+    def test_a_row_for_another_starting_place_is_not_this_move(self):
+        row = ("wheat-flour", "sauce", "pantry", "none", "none", "none")
+        found = changed(self.MOVE, before=[table(row)])
+        self.assertTrue(found["loosenings"])
+        self.assertEqual(found["byTable"], [])
+
+    def test_a_reading_as_other_entries_is_never_the_tables(self):
+        """A move changes no name, so a reading that changed has another
+        cause, even where all it lost is what the move loses."""
+        with tempfile.TemporaryDirectory() as folder:
+            base = helpers.copy_fixture(os.path.join(folder, "base"))
+            root = helpers.copy_fixture(os.path.join(folder, "head"))
+            helpers.apply(base, table(self.ROW))
+            helpers.apply(root, self.MOVE)
+            old, new = report.Built(base), report.Built(root)
+            rows = report.moves.carried_out(report.moves.read(base), old, new)
+            expect = report.Expected(rows, old, new)
+            lost = {"contents": {"flour": ["contains", None]}}
+            same = {"what": "name", "name": "wholemeal flour", "was": ["wheat-flour"],
+                    "now": ["wheat-flour"], **lost}
+            other = {**same, "now": ["oat"]}
+            self.assertTrue(report.follows_table(same, old, new, expect))
+            self.assertFalse(report.follows_table(other, old, new, expect))
+            self.assertFalse(report.follows_table({"what": "retired", "entry": "wheat-flour",
+                                                   "now": [], **lost}, old, new, expect))
+
+    def test_a_move_without_the_contains_the_row_gives_is_not_the_tables(self):
+        row = ("wheat-flour", "flour", "pantry", "none", "flour", "none")
+        found = changed(self.MOVE, before=[table(row)])
+        self.assertTrue(found["loosenings"])
+        self.assertEqual(found["byTable"], [])
+        kept = changed(self.MOVE, staple("wheat-flour", "contains", set=["flour"]),
+                       before=[table(row)])
+        self.assertEqual(kept["loosenings"], [])
+
+    def test_another_loss_in_the_same_change_still_needs_the_label(self):
+        found = changed(self.MOVE, staple("mayonnaise", "contains", delete=True),
+                        before=[table(self.ROW)])
+        self.assertEqual([item.get("entry") for item in found["loosenings"]], ["mayonnaise"])
+        self.assertTrue(found["byTable"])
+
+    def test_a_further_loss_by_the_moved_entry_still_needs_the_label(self):
+        """The move is the table's. Dropping the entry from the wheat class
+        is not."""
+        found = changed(self.MOVE, {"file": "catalogue/allergens.json",
+                                    "at": ["classes", {"id": "wheat"}, "nodes"],
+                                    "set": ["soy-sauce"]}, before=[table(self.ROW)])
+        lost = [item for item in found["loosenings"] if item.get("entry") == "wheat-flour"]
+        self.assertEqual(len(lost), 1)
+        self.assertIn("wheat", lost[0]["allergens"])
+
+    def test_another_entry_that_stops_naming_the_moved_one_still_needs_the_label(self):
+        """Mayonnaise may contain wheat flour on both sides' base. Taking
+        that away is no consequence of the move."""
+        before = [table(self.ROW), staple("mayonnaise", "mayContain",
+                                          set=["soy-sauce", "wheat-flour"])]
+        found = changed(self.MOVE, staple("mayonnaise", "mayContain", set=["soy-sauce"]),
+                        before=before)
+        self.assertEqual([item.get("entry") for item in found["loosenings"]], ["mayonnaise"])
+
+    NUTTY = [staple("almond-butter", "parentId", set="flour"),
+             {"file": "catalogue/allergens.json", "at": ["classes", {"id": "tree-nuts"}, "nodes"],
+              "append": "almond-butter"}]
+    BACK = staple("almond-butter", "parentId", set="pantry")
+
+    def test_a_warning_the_old_parent_loses_counts_only_when_the_row_states_it(self):
+        stated = ("almond-butter", "flour", "pantry",
+                  "flour: tree-nuts (may) becomes no warning", "almond", "none")
+        found = changed(self.BACK, before=[table(stated)] + self.NUTTY)
+        self.assertEqual(found["loosenings"], [])
+        self.assertTrue(any("allergens" in item for item in found["byTable"]))
+        silent = ("almond-butter", "flour", "pantry", "none", "almond", "none")
+        found = changed(self.BACK, before=[table(silent)] + self.NUTTY)
+        self.assertTrue(found["loosenings"])
+        self.assertTrue(all("allergens" in item for item in found["loosenings"]))
+
+    LINES = ("line\tholds\tmay hold\talso\treads\tnot\n")
+
+    def lines(self, row):
+        return {"file": "tests/lines/cooks/a.tsv", "text": self.LINES + row}
+
+    def test_a_test_line_may_expect_less_of_what_the_move_makes_untrue(self):
+        before = [table(self.ROW), self.lines("wholemeal flour\twheat\t\tflour\twheat-flour\t\n")]
+        less = self.lines("wholemeal flour\twheat\t\t\twheat-flour\t\n")
+        found = changed(self.MOVE, less, before=before)
+        self.assertEqual(found["loosenings"], [])
+        self.assertIn("test line", {item["what"] for item in found["byTable"]})
+        # Without the move, the line still holds flour, so expecting less is a loosening.
+        self.assertTrue(changed(less, before=before)["loosenings"])
+        # A line that is taken out is never the table's doing.
+        gone = changed(self.MOVE, self.lines(""), before=before)
+        self.assertEqual({item["what"] for item in gone["loosenings"]}, {"test line"})
+        # Nor may it stop expecting the allergen, or the entry it reads as.
+        for row in ("wholemeal flour\t\t\t\twheat-flour\t\n",
+                    "wholemeal flour\twheat\t\t\t\t\n"):
+            found = changed(self.MOVE, self.lines(row), before=before)
+            self.assertEqual({item["what"] for item in found["loosenings"]}, {"test line"}, row)
+
+    def test_a_table_that_cannot_be_read_stops_the_report(self):
+        bad = {"file": "docs/phase-1/moves.tsv", "text": "entry\tparent now\nwheat-flour\tflour\n"}
+        with self.assertRaises(ValueError):
+            changed(self.MOVE, before=[bad])
+        twice = table(self.ROW, self.ROW)
+        with self.assertRaises(ValueError):
+            changed(self.MOVE, before=[twice])
+        odd = table(("wheat-flour", "flour", "pantry", "flour loses something", "none", "none"))
+        with self.assertRaises(ValueError):
+            changed(self.MOVE, before=[odd])
+
+
 class NarrowedTests(unittest.TestCase):
     """A reading that only became more exact goes to the reviewer's list
     and needs no label (docs/ROADMAP.md, rule 3)."""
