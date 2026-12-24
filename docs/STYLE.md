@@ -226,7 +226,8 @@ The seed has it under `flour`:
 ```
 
 - **The test:** a recipe that asks for flour is not satisfied by almond flour. It fails.
-- **The fix:** the parent becomes a group, here `baking`, and the entry keeps `contains: ["almond"]`, which is what gives it the tree-nut warning. “Almond” is a whole word of its name, so the basis is `defined` and the `contains` needs no source.
+- **The fix:** the parent becomes a group, here `baking`, and the entry keeps `contains: ["almond"]`, which is what gives it the tree-nut warning. “Almond” is a whole word of its name, so the `contains` needs no source.
+- **The basis:** the name doesn’t settle it. An entry that contains another is a made food to the checker, and every made food needs a standard or a survey. If no standard defines almond flour, the entry needs a label survey, and its basis is `surveyed` once `tools/survey.py` has written `evidence/almond-flour.json`. The survey goes in the same pull request as the move: a seed entry can’t be left `unknown` while its line would read as other entries.
 - **In the files:** an entry comes after its parent, and `baking` is in another file, so the entry moves to that file. The checker refuses it otherwise. Its aisle changes with its parent, from the pantry’s to the baking group’s, which suits it. Give `aisle` when the new parent’s is wrong.
 - **What stays to do:** the seed also lists almond flour in the tree-nut class’s `nodes`, and that listing needs a source of its own, `allergen:tree-nuts`. Its fault stays on the list until one is cited.
 - **What the move costs:** the entry stops being flour. Plain flour also loses its “may contain tree nuts” warning, which it had only because almond flour sat under it. The change report lists that under “Allergen warnings lost”. Say so in the pull request.
