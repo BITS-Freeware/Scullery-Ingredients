@@ -39,12 +39,12 @@ whole fish, gutted	fish			fish
 fish bones and heads	fish			fish	
 salmon roe	fish			roe	
 caviar	fish			roe	
-tobiko	fish			roe	
+tobiko	fish	soy wheat		roe	
 bottarga, grated	fish				
 bonito flakes	fish			bonito-flakes	
-imitation crab	fish	wheat egg crustacean-shellfish		imitation-crab	
-surimi	fish	wheat egg			
-fish sticks	fish wheat				
+imitation crab	fish	wheat egg crustacean-shellfish soy		imitation-crab	
+surimi	fish	wheat egg crustacean-shellfish soy			
+fish sticks	fish wheat	milk egg soy			
 smoked whitefish	fish				
 large shrimp, peeled and deveined	crustacean-shellfish			shrimp	
 jumbo shrimp, shell-on	crustacean-shellfish			shrimp	
@@ -78,13 +78,13 @@ fish stock	fish			fish-stock
 seafood stock		crustacean-shellfish fish		seafood-stock	
 shrimp stock	crustacean-shellfish			shrimp-stock	
 fish sauce	fish			fish-sauce	
-oyster sauce			mollusk	oyster-sauce	
+oyster sauce		wheat soy	mollusk	oyster-sauce	
 shrimp paste	crustacean-shellfish			shrimp-paste	
 dried anchovies	fish			anchovy	
-crab sticks	fish			imitation-crab	
-gefilte fish	fish	egg			
+crab sticks	fish	wheat egg crustacean-shellfish soy		imitation-crab	
+gefilte fish	fish	egg wheat			
 smoked mackerel, flaked	fish			mackerel	
-taramasalata	fish				
+taramasalata	fish	wheat			
 kippers	fish			herring	
-fish balls	fish				
-shrimp chips	crustacean-shellfish				
+fish balls	fish	wheat egg			
+shrimp chips	crustacean-shellfish	wheat			

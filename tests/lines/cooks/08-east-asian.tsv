@@ -8,13 +8,13 @@ sweet soy sauce (kecap manis)	soy	wheat
 coconut aminos				coconut-aminos	soy tree-nuts
 liquid aminos	soy				
 hoisin sauce	soy	wheat sesame		hoisin-sauce	
-teriyaki sauce	soy	wheat		teriyaki-sauce	
+teriyaki sauce	soy	wheat sesame		teriyaki-sauce	
 ponzu	soy	wheat fish		ponzu	
-mirin				mirin	
-sake				sake	
-Shaoxing wine		wheat		rice-wine	
-Chinese cooking wine		wheat		rice-wine	
-rice wine				rice-wine	
+mirin			wine	mirin	
+sake			wine	sake	
+Shaoxing wine		wheat	wine	rice-wine	
+Chinese cooking wine		wheat	wine	rice-wine	
+rice wine			wine	rice-wine	
 Chinese black vinegar		wheat			
 seasoned rice vinegar				rice-vinegar	
 white miso paste	soy			miso	
@@ -26,13 +26,13 @@ ssamjang	soy	wheat sesame
 doubanjiang	soy	wheat			
 fermented black beans	soy				
 black bean sauce	soy	wheat			
-XO sauce	crustacean-shellfish	fish soy	mollusk	xo-sauce	
+XO sauce	crustacean-shellfish	fish soy wheat	mollusk	xo-sauce	
 dashi	fish			dashi	
-instant dashi granules	fish			dashi	
+instant dashi granules	fish	milk		dashi	
 kombu					
 dried wakame					
 nori sheets, toasted					
-furikake	sesame	fish soy			
+furikake	sesame	fish soy wheat egg			
 toasted sesame seeds	sesame			sesame-seed	
 black sesame seeds	sesame			sesame-seed	
 Chinese sesame paste	sesame				
@@ -74,19 +74,19 @@ Korean radish				radish
 Asian pear				pear	
 yuzu juice					
 yuzu kosho					
-rice cakes (tteok)					wheat
+rice cakes (tteok)					
 mochi					wheat
 glutinous rice				rice	
 panko	wheat			breadcrumbs	
 Kewpie mayonnaise	egg			mayonnaise	
 tonkatsu sauce		wheat soy			
 okonomiyaki sauce		wheat soy fish			
-oyster-flavored sauce			mollusk	oyster-sauce	
+oyster-flavored sauce		wheat soy	mollusk	oyster-sauce	
 vegetarian oyster sauce		soy wheat			mollusk
 fish cake	fish	wheat egg			
-narutomaki	fish				
-char siu			pork		
-lap cheong (Chinese sausage)			pork		
+narutomaki	fish	wheat egg			
+char siu		soy wheat	pork		
+lap cheong (Chinese sausage)		soy wheat	pork		
 Chinese five spice				five-spice	
 shichimi togarashi		sesame			
 matcha powder					

@@ -15,32 +15,32 @@ pumpkin seeds				pumpkin-seed
 chia seeds				chia-seed	
 ground flaxseed				flaxseed	
 hemp hearts				hemp-seed	
-trail mix		tree-nuts peanuts			
-granola		tree-nuts wheat			
+trail mix		tree-nuts peanuts milk soy			
+granola		tree-nuts wheat soy milk			
 unsweetened almond milk	tree-nuts			almond-milk	milk
 oat milk				oat-milk	milk
 rice milk				rice-milk	milk
 cashew milk	tree-nuts			cashew-milk	milk
-non-dairy milk of choice				non-dairy-milk	milk
-vegan butter				plant-butter	milk butter
-plant-based butter sticks				plant-butter	milk
-vegan cheese shreds				vegan-cheese	milk cheese
-dairy-free yogurt					milk
+non-dairy milk of choice		soy tree-nuts		non-dairy-milk	milk
+vegan butter		soy tree-nuts		plant-butter	milk butter
+plant-based butter sticks		soy tree-nuts		plant-butter	milk
+vegan cheese shreds		soy tree-nuts		vegan-cheese	milk cheese
+dairy-free yogurt		soy tree-nuts			milk
 non-dairy creamer		milk		non-dairy-creamer	
 whipped topping, thawed		milk		whipped-topping	
-coconut yogurt					milk
+coconut yogurt		soy tree-nuts			milk
 flax egg					egg
 egg replacer					egg
 aquafaba					egg
-vegan sausage					pork meat
-plant-based ground beef					beef meat
-seitan	wheat			seitan	
+vegan sausage		soy wheat			pork meat
+plant-based ground beef		soy wheat			beef meat
+seitan	wheat	soy		seitan	
 textured vegetable protein	soy			textured-vegetable-protein	
-vegan Worcestershire sauce					fish
-mock duck	wheat				duck
+vegan Worcestershire sauce		soy wheat			fish
+mock duck	wheat	soy			duck
 jackfruit, shredded				jackfruit	
 peanut butter	peanuts			peanut-butter	butter milk
-nut butter	tree-nuts				butter
+nut butter		tree-nuts peanuts			butter milk
 cocoa butter, melted				cocoa-butter	milk butter
 shea butter					milk butter
 coconut butter					milk butter
@@ -58,7 +58,7 @@ root beer					beer
 nonalcoholic beer					
 apple cider				apple-juice	
 hard cider					
-butterscotch chips		milk			butter
+butterscotch chips		milk soy			butter
 buttercup squash				squash	butter milk
 coconut				coconut	tree-nuts
 nutmeg				nutmeg	tree-nuts
@@ -80,7 +80,7 @@ dry white wine			wine	white-wine
 dry red wine			wine	red-wine	
 sparkling wine			wine	sparkling-wine	
 dry sherry			wine	sherry	
-port					
+port			wine		
 lager			beer	beer	
 stout			beer	beer	
 bourbon			spirit	whiskey	
@@ -89,10 +89,10 @@ vodka			spirit	vodka
 brandy			spirit	brandy	
 cognac			spirit	brandy	
 gin			spirit	gin	
-orange liqueur				liqueur	
-coffee liqueur				liqueur	
-amaretto		tree-nuts		liqueur	
-Irish cream liqueur	milk			liqueur	
+orange liqueur			spirit	liqueur	
+coffee liqueur			spirit	liqueur	
+amaretto		tree-nuts	spirit	liqueur	
+Irish cream liqueur	milk		spirit	liqueur	
 strong brewed coffee				coffee	
 espresso				coffee	
 black tea bags				tea	
@@ -100,10 +100,10 @@ apple juice				apple-juice
 orange juice				orange-juice	
 cold water				water	
 sparkling water				water	
-Nutella	tree-nuts milk			hazelnut-spread	
+Nutella	tree-nuts milk soy			hazelnut-spread	
 Crisco				shortening	
-Cool Whip		milk		whipped-topping	
-Hondashi	fish			dashi	
+Cool Whip	milk			whipped-topping	
+Hondashi	fish	milk		dashi	
 Maldon salt				sea-salt	
 Tabasco				hot-sauce	
 Frank’s RedHot				hot-sauce	
@@ -111,7 +111,7 @@ Old Bay seasoning
 Velveeta	milk				
 Bisquick	wheat				
 Jell-O			gelatin		
-Oreo cookies, crushed	wheat	soy			
+Oreo cookies, crushed	wheat soy				
 Philadelphia cream cheese	milk			cream-cheese	
 Hellmann’s mayonnaise	egg			mayonnaise	
 Miracle Whip	egg				
@@ -119,20 +119,20 @@ Lea & Perrins	fish			worcestershire-sauce
 Kikkoman soy sauce	soy wheat			soy-sauce	
 Maggi seasoning		wheat soy			
 Bragg liquid aminos	soy				
-Biscoff spread	wheat				
+Biscoff spread	wheat soy				
 Ro-Tel tomatoes				diced-tomatoes	
 Lyle’s golden syrup				golden-syrup	
 Bird’s custard powder					egg
 Baker’s unsweetened chocolate				chocolate	
-Reese’s peanut butter cups	peanuts milk				
-M&M’s	milk	peanuts			
+Reese’s peanut butter cups	peanuts milk soy				
+M&M’s	milk soy	peanuts			
 Hershey’s cocoa				cocoa-powder	
 Grape-Nuts cereal	wheat				tree-nuts grape
 Rice Krispies					wheat
-Vegemite					
+Vegemite		wheat			
 Dr. Pepper					
 A.1. steak sauce					
-St. Germain					
+St. Germain			spirit		
 sm. yellow onion, diced				yellow-onion	
 lg. eggs	egg			egg	
 evap. milk	milk			evaporated-milk	

@@ -15,8 +15,8 @@ each line, and fails when:
 - a name of an entry doesn't read as that entry, or leaves a word over;
 - the program finds other allergens in a name than tools/catalogue.py does;
 - the score on the test lines (tools/lines.py) isn't the one recorded in
-  tests/lines/score.json. `--record` writes the score there, and
-  `--details FILE` writes how each line was read.
+  tests/lines/score.json, or a line isn't read as tests/lines/readings.tsv
+  records. `--record` writes both.
 
 Python 3 standard library only. The program runs on Linux, x86-64.
 """
@@ -212,21 +212,20 @@ def score_tests(cat, tests, first, read, found):
     return scores, details
 
 
-def write_details(path, details):
+def readings_text(details):
     """One row for each test line: how the app read it and what is wrong."""
-    with open(path, "w", encoding="utf-8", newline="") as handle:
-        out = csv.writer(handle, delimiter="\t", quoting=csv.QUOTE_NONE, quotechar=None,
-                         lineterminator="\n")
-        out.writerow(["set", "line", "reads as", "left over", "allergens", "unread", "lacking",
-                      "misread", "more"])
-        for name, rows in details.items():
-            for line, identifiers, left, allergens, faults in rows:
-                out.writerow([name, line.text, " ".join(identifiers), left, show(allergens)]
-                             + [" ".join(faults.get(key, []))
-                                for key in ("unread", "lacking", "misread", "more")])
+    rows = [["set", "line", "reads as", "left over", "allergens", "unread", "lacking",
+             "misread", "more"]]
+    for name, lines in details.items():
+        for line, identifiers, left, allergens, faults in lines:
+            rows.append([name, line.text, " ".join(identifiers), " ".join(left.split()),
+                         show(allergens)]
+                        + [" ".join(faults.get(key, []))
+                           for key in ("unread", "lacking", "misread", "more")])
+    return "".join("\t".join(row) + "\n" for row in rows)
 
 
-def check(root, program=None, record=False, details=None):
+def check(root, program=None, record=False):
     """Returns (number of names, problems, the score of each set of test
     lines)."""
     files, _ = build.build(root)
@@ -246,19 +245,29 @@ def check(root, program=None, record=False, details=None):
         problems.insert(0, f"the program read version {version} of the tree, and this "
                            f"catalogue is version {cat.version}")
     scores, how = score_tests(cat, tests, len(lines), read, found)
-    if details:
-        write_details(details, how)
-    path = os.path.join(root, test_lines.SCORE)
-    if catalogue.outside(root, test_lines.SCORE):
-        raise Refused(f"{test_lines.SCORE} is a link, or is in a folder that is one")
+    text = readings_text(how)
+    kept = {}
+    for relative in (test_lines.SCORE, test_lines.READINGS):
+        if catalogue.outside(root, relative):
+            raise Refused(f"{relative} is a link, or is in a folder that is one")
+        kept[relative] = os.path.join(root, relative)
     if record:
-        catalogue.write_json(path, scores)
-    elif os.path.exists(path) or extra:
-        recorded = catalogue.read_json(path) if os.path.exists(path) else None
-        if recorded != scores:
+        catalogue.write_json(kept[test_lines.SCORE], scores)
+        with open(kept[test_lines.READINGS], "w", encoding="utf-8", newline="") as handle:
+            handle.write(text)
+    elif extra or any(os.path.exists(path) for path in kept.values()):
+        def recorded(path, read_it):
+            return read_it(path) if os.path.exists(path) else None
+        def as_text(path):
+            with open(path, encoding="utf-8", newline="") as handle:
+                return handle.read()
+        if recorded(kept[test_lines.SCORE], catalogue.read_json) != scores:
             problems.append(f"the score on the test lines isn't the one recorded in "
                             f"{test_lines.SCORE}; run tools/reader.py --record, and say in the "
                             "pull request why it changed")
+        elif recorded(kept[test_lines.READINGS], as_text) != text:
+            problems.append(f"a test line isn't read as {test_lines.READINGS} records; run "
+                            "tools/reader.py --record, and say in the pull request what changed")
     return len(lines), problems, scores
 
 
@@ -267,13 +276,11 @@ def main():
     parser.add_argument("--root", default=REPOSITORY)
     parser.add_argument("--program", help="a folder that holds an unpacked copy of the program")
     parser.add_argument("--record", action="store_true",
-                        help="write the score on the test lines to " + test_lines.SCORE)
-    parser.add_argument("--details", metavar="FILE",
-                        help="write how each test line was read, as tab-separated rows")
+                        help=f"write the score on the test lines to {test_lines.SCORE}, and "
+                             f"how each was read to {test_lines.READINGS}")
     options = parser.parse_args()
     try:
-        count, problems, scores = check(options.root, options.program, options.record,
-                                        options.details)
+        count, problems, scores = check(options.root, options.program, options.record)
     except (Refused, ValueError) as error:
         sys.exit(f"reader: {error}")
     for problem in problems:

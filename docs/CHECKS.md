@@ -74,7 +74,7 @@ A more exact name always rules something out. With “egg bread” added as a na
 
 The workflow file is another matter. `shrank` was written to run on `pull_request_target`, where GitHub takes the workflow from `main` as well and the pull request is only fetched as data. GitHub restricts that trigger on public repositories unless an Actions policy allows it, and the workflow failed to start. So it runs on `pull_request`, where the pull request’s own copy of the workflow is the one that runs. Three things remain that only review catches. A pull request can edit `.github/workflows/shrank.yml`. It can add another workflow with a job of the same name. And `validate` and `reader` run the pull request’s own copy of the workflow and the tools, as they must to test a change to them. A pull request that touches `.github/` or `tools/` is read line by line. The stronger form of `shrank` is in the history of `.github/workflows/shrank.yml`, in commit 71b2c41, which added the checks. Allowing the trigger doesn’t switch it on: that workflow has to be put back as well.
 
-**`reader`** runs `tools/reader.py`. It downloads the app’s reader program, unpacks it only when its SHA-256 is the pinned one, gives it the built tree and allergen table, and has it read every name and alias of every ingredient the build keeps. It fails when the program refuses the tree, when a name doesn’t read as its own entry or leaves a word over, or when the program and `tools/catalogue.py` find different allergens in a line. The test lines go through the same run, and the check fails when their score isn’t the one recorded in `tests/lines/score.json` (see “The test lines”).
+**`reader`** runs `tools/reader.py`. It downloads the app’s reader program, unpacks it only when its SHA-256 is the pinned one, gives it the built tree and allergen table, and has it read every name and alias of every ingredient the build keeps. It fails when the program refuses the tree, when a name doesn’t read as its own entry or leaves a word over, or when the program and `tools/catalogue.py` find different allergens in a line. The test lines go through the same run, and the check fails when their score isn’t the one recorded in `tests/lines/score.json`, or when a line isn’t read as `tests/lines/readings.tsv` records (see “The test lines”).
 
 The reader has limits. It reads each name alone, so it can’t see a line that two names share; the report’s joined lines are for that. It compares two readings of one allergen table, so a class emptied by mistake passes it; `shrank` catches that. A retired entry’s names are left out, since the program doesn’t know `status` yet.
 
@@ -98,23 +98,28 @@ Each file is tab-separated, one line to a row:
 | `reads` | Entries it is or is a kind of |
 | `not` | Classes and entries it must not read as |
 
-`also`, `reads`, and `not` name only entries that exist. The reviewer adds the rest as entries arrive. `tools/check.py` refuses four things: a file with a wrong layout; a line given twice; a class that doesn’t exist, and likewise an entry; and a line that must both hold a thing and not read as it.
+`also`, `reads`, and `not` name only entries that exist, and they look at what a reading certainly is or holds, not at what it may hold. The reviewer adds the rest as entries arrive. `tools/check.py` refuses five things: a file with a wrong layout; a file or folder under `tests/lines/` that nothing reads; a line given twice; a class that doesn’t exist, and likewise an entry; and a line that must both hold a thing and not read as it.
 
 **The score.** `tools/reader.py` gives every line to the app’s reader, one recipe to a line, and counts:
 
 - **read in full:** the app left no word over;
-- **read but for preparation words:** every word it left over is in `tests/lines/preparation-words.txt`. Those words say how a food is cut, cooked, or kept, such as “sifted” or “deveined”, and name no food. The app skips many such words and leaves others over. A word that changes the food, such as “vegan”, “imitation”, or “gluten-free”, is never on the list, and the checker refuses an ingredient’s name there;
+- **read but for preparation words:** every word it left over is in `tests/lines/preparation-words.txt`. Those words say how a food is cut, cooked, or kept, such as “sifted” or “deveined”, and name no food. The app skips many such words and leaves others over. The checker refuses a word there that names an ingredient, a group, or an allergen class, and a word that changes the food, such as “vegan”, “imitation”, “breaded”, or anything ending in “-free”. A test keeps the list to words that some line leaves over;
+- **read as nothing:** the app found no entry and left no word over, as with “half & half”. Such a line looks read and warns of nothing;
 - **lacking:** an expected class is missing, or found only as possible when the line holds it for certain, or an expected entry isn’t in what the line reads as;
 - **misread:** the line reads as something its `not` column bars;
-- **correct:** read but for preparation words, with nothing lacking and nothing misread;
+- **correct:** read but for preparation words, and not as nothing, with nothing lacking and nothing misread;
 - **warns of more:** the app finds a class the line doesn’t name. Either the line’s expectation is short or the catalogue warns too much, and a reviewer reads these;
 - **the two readers differ:** `tools/catalogue.py` reads other entries or finds other allergens in the line than the app does.
 
-The score is kept in `tests/lines/score.json`, and `reader` fails when a pull request’s score isn’t the one recorded there. `python3 tools/reader.py --record` writes it, so a score that falls shows in the pull request’s changes, with the reason in its description. `--details FILE` writes how each line was read.
+The counts are kept in `tests/lines/score.json`, and how the app read each line is kept in `tests/lines/readings.tsv`: the entries, the words left over, the allergens, and what is wrong. `reader` fails when either differs from what it finds, and `python3 tools/reader.py --record` writes both. Counts alone can hide two changes that cancel, so the readings are what a reviewer reads: every line that a pull request makes read differently shows there, row by row.
 
-**The change report reads the lines too.** `shrank` reads every test line of `main` and of the pull request with both builds, and lists a line that reads as less than it did. A pull request can’t take a line out to hide a loss, since `main`’s lines are read as well.
+**The change report reads the lines too.** `shrank` reads every test line of `main` and of the pull request with both builds, and lists a line that reads as less than it did. It also lists, as a loosening for the maintainer, every test line of `main` that the pull request removes, and every one that expects less: a class dropped or moved from `holds` to `may hold`, or an entry dropped from `also`, `reads`, or `not`. A weaker test can’t be merged quietly and used later. New preparation words are listed for the reviewer.
 
-What the lines can’t do: the expectations are one writer’s knowledge, and a reviewer who didn’t write them checks a sample. The 300 hidden lines of step 5 are kept outside this repository for that reason.
+What the lines can’t do:
+
+- The expectations are one writer’s knowledge. A reviewer who didn’t write them read every line of the first set and found about 45 that expected too little, most of them soy in packaged food. The 300 hidden lines of step 5 are kept outside this repository so that a second writer’s knowledge checks the first.
+- A line with no entry to name can be read as the wrong food and still count as correct. “Potato starch” reads as tapioca starch today. The readings file shows it, and the count doesn’t.
+- `shrank` reads the lines as `tools/catalogue.py` does, which is not always as the app does. `reader` covers the difference only by the recorded readings.
 
 ## The order of the files
 

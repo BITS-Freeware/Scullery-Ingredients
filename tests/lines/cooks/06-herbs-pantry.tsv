@@ -92,31 +92,31 @@ adzuki beans
 baked beans					
 sandwich bread	wheat	milk egg soy sesame		bread	
 crusty bread, for serving	wheat			bread	
-white bread, crusts removed	wheat			bread	
+white bread, crusts removed	wheat	milk soy		bread	
 sourdough bread	wheat			sourdough	
 baguette, sliced on the bias	wheat			baguette	
 brioche buns	wheat milk egg			brioche	
 challah	wheat egg			challah	
 pita bread	wheat			pita	
 naan	wheat	milk		naan	
-English muffins, split	wheat	milk		english-muffin	
-hamburger buns	wheat	sesame milk egg		bun	
+English muffins, split	wheat	milk soy		english-muffin	
+hamburger buns	wheat	sesame milk egg soy		bun	
 ciabatta rolls	wheat			ciabatta	
 focaccia	wheat			focaccia	
 rye bread	wheat			rye-bread	
-whole wheat bread	wheat			whole-wheat-bread	
+whole wheat bread	wheat	milk soy		whole-wheat-bread	
 flatbread	wheat			flatbread	
 plain bagels	wheat			bagel	
-everything bagel	wheat	sesame		bagel	
+everything bagel	wheat sesame			bagel	
 croissants	wheat milk	egg		croissant	
 panko breadcrumbs	wheat			breadcrumbs	
-plain dry breadcrumbs	wheat	milk		breadcrumbs	
-Italian-style breadcrumbs	wheat	milk		breadcrumbs	
+plain dry breadcrumbs	wheat	milk soy sesame		breadcrumbs	
+Italian-style breadcrumbs	wheat	milk soy sesame		breadcrumbs	
 croutons	wheat	milk		crouton	
 flour tortillas	wheat			tortilla	
 corn tortillas				tortilla	wheat
 tortilla chips				tortilla-chip	
 saltine crackers	wheat			cracker	
-Ritz crackers, crushed	wheat			cracker	
+Ritz crackers, crushed	wheat	soy		cracker	
 matzo meal	wheat				
 pizza dough	wheat			pizza-dough	

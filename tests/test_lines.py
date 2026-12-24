@@ -107,8 +107,8 @@ class ScoreTests(unittest.TestCase):
             _, problems, scores = self.run_check(root, folder, self.good(), record=True)
             self.assertEqual(problems, [])
             self.assertEqual(scores["cooks"], {
-                "lines": 4, "readInFull": 2, "readButForPreparation": 3, "lacking": 0,
-                "misread": 0, "correct": 3, "warnsOfMore": 3, "readersDiffer": 1})
+                "lines": 4, "readInFull": 2, "readButForPreparation": 3, "nothingRead": 0,
+                "lacking": 0, "misread": 0, "correct": 3, "warnsOfMore": 3, "readersDiffer": 1})
             self.assertEqual(scores["library"]["lines"], 0)
             self.assertEqual(catalogue.read_json(os.path.join(root, lines.SCORE)), scores)
 
@@ -153,22 +153,59 @@ class ScoreTests(unittest.TestCase):
             with self.assertRaisesRegex(reader.Refused, "tools/check.py"):
                 self.run_check(root, folder, {})
 
-    def test_the_details_say_how_each_line_was_read(self):
+    def test_each_reading_is_recorded(self):
         with tempfile.TemporaryDirectory() as folder:
             root = self.copy(folder, self.ROWS, "sifted\n")
-            details = os.path.join(folder, "details.tsv")
-            self.run_check(root, folder, self.good(), record=True, details=details)
-            with open(details, encoding="utf-8") as handle:
+            self.run_check(root, folder, self.good(), record=True)
+            with open(os.path.join(root, lines.READINGS), encoding="utf-8") as handle:
                 rows = handle.read().split("\n")
             self.assertEqual(rows[3], "cooks\talmond butter toast\talmond-butter\ttoast\t"
                                       "milk (may), tree-nuts (contains)\ttoast\t\t\tmilk")
 
+    def test_a_reading_other_than_the_recorded_one_is_a_problem_at_the_same_score(self):
+        """A second entry read in a line leaves every count as it was."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = self.copy(folder, self.ROWS, "sifted\n")
+            self.run_check(root, folder, self.good(), record=True)
+            other = self.good()
+            other["plain flour or shoyu sauce"] = answer(["flour", "soy-sauce", "oat"],
+                                                         may=["wheat", "soy"])
+            again = os.path.join(folder, "again")
+            os.makedirs(again)
+            _, problems, scores = self.run_check(root, again, other)
+            self.assertEqual(scores, catalogue.read_json(os.path.join(root, lines.SCORE)))
+            self.assertEqual(len(problems), 1)
+            self.assertIn(lines.READINGS, problems[0])
+
+    def test_a_line_read_as_nothing_with_nothing_left_over_is_not_correct(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = self.copy(folder, "half & half\t\t\t\t\t\n")
+            entries = {"half & half": answer([])}
+            _, _, scores = self.run_check(root, folder, entries, record=True)
+            self.assertEqual(scores["cooks"]["nothingRead"], 1)
+            self.assertEqual(scores["cooks"]["correct"], 0)
+            self.assertEqual(scores["cooks"]["readInFull"], 1)
+
 
 class FileTests(unittest.TestCase):
-    def test_the_lines_of_this_repository_are_twelve_hundred(self):
+    def test_this_repository_holds_at_least_twelve_hundred_lines(self):
         found, problems = lines.read(helpers.REPOSITORY)
         self.assertEqual(problems, [])
-        self.assertEqual(len(found["cooks"]), 1200)
+        self.assertGreaterEqual(len(found["cooks"]), 1200)
+
+    def test_every_recorded_reading_is_of_a_line_and_every_line_has_one(self):
+        found, _ = lines.read(helpers.REPOSITORY)
+        with open(os.path.join(helpers.REPOSITORY, lines.READINGS), encoding="utf-8") as handle:
+            rows = [row.split("\t") for row in handle.read().split("\n")[1:-1]]
+        self.assertEqual([(row[0], row[1]) for row in rows],
+                         [(name, line.text) for name in lines.SETS for line in found[name]])
+
+    def test_no_preparation_word_of_this_repository_goes_unused(self):
+        """A word no line leaves over is one nobody has looked at."""
+        with open(os.path.join(helpers.REPOSITORY, lines.READINGS), encoding="utf-8") as handle:
+            left = {word for row in handle.read().split("\n")[1:-1]
+                    for word in catalogue.words(row.split("\t")[3])}
+        self.assertEqual(lines.preparation_words(helpers.REPOSITORY)[0] - left, set())
 
     def test_the_recorded_score_covers_every_line(self):
         found, _ = lines.read(helpers.REPOSITORY)
@@ -194,7 +231,54 @@ class FileTests(unittest.TestCase):
                              ["flour", "large eggs, beaten"])
 
 
+class WeakenedTests(unittest.TestCase):
+    ROW = "Mayonnaise\tegg\tsoy\tegg\tmayonnaise\tmilk\n"
+
+    def weakened(self, row):
+        with tempfile.TemporaryDirectory() as folder:
+            for name, text in (("old", self.ROW), ("new", row)):
+                write(os.path.join(folder, name), "tests/lines/cooks/a.tsv", HEADER + text)
+            return lines.weakened(os.path.join(folder, "old"), os.path.join(folder, "new"))
+
+    def test_the_same_line_in_other_letters_is_not_weakened(self):
+        self.assertEqual(self.weakened("mayonnaises\tegg soy\t\tegg\tmayonnaise\tmilk butter\n"), [])
+
+    def test_a_line_that_is_gone_is_listed(self):
+        self.assertEqual(self.weakened(""), [{"name": "Mayonnaise", "gone": True}])
+
+    def test_each_column_that_expects_less_is_listed(self):
+        found = self.weakened("mayonnaise\t\tegg\t\t\t\n")
+        self.assertEqual(found, [{"name": "Mayonnaise", "expects": {
+            "holds": ["egg"], "may hold": ["soy"], "also": ["egg"], "reads": ["mayonnaise"],
+            "not": ["milk"]}}])
+
+    def test_an_entry_moved_between_also_and_reads_is_still_expected(self):
+        self.assertEqual(self.weakened("mayonnaise\tegg\tsoy\tmayonnaise\tegg\tmilk\n"), [])
+
+
 class ReportTests(unittest.TestCase):
+    def test_a_weaker_test_line_and_a_new_preparation_word_are_reported(self):
+        with tempfile.TemporaryDirectory() as folder:
+            base = helpers.copy_fixture(os.path.join(folder, "base"))
+            head = helpers.copy_fixture(os.path.join(folder, "head"))
+            write(base, "tests/lines/cooks/a.tsv",
+                  HEADER + "mayonnaise\tegg\t\t\t\t\nplain flour\t\twheat\t\t\t\n")
+            write(head, "tests/lines/cooks/b.tsv", HEADER + "mayonnaise\t\tegg\t\t\t\n")
+            write(head, lines.WORDS, "sifted\n")
+            found = report.compare(report.Built(base), report.Built(head))
+            tests = [item for item in found["loosenings"] if item["what"] == "test line"]
+            self.assertEqual(tests, [
+                {"what": "test line", "name": "mayonnaise", "expects": {"holds": ["egg"]}},
+                {"what": "test line", "name": "plain flour", "gone": True}])
+            self.assertEqual(found["preparationWords"], ["sifted"])
+            text = report.markdown(found)
+            self.assertIn("## Test lines removed, or expecting less (2)", text)
+            self.assertIn("the test line “mayonnaise” no longer expects holds: egg.", text)
+            self.assertIn("the test line “plain flour” is gone.", text)
+            self.assertIn("## Preparation words added (1)", text)
+            self.assertNotEqual(report.fingerprint(found["loosenings"]),
+                                report.fingerprint(found["loosenings"][:-1]))
+
     def test_a_test_line_that_reads_as_less_is_a_loosening(self):
         """With its alias renamed, the test line stops reading as soy
         sauce. Only the base holds the line: taking it out hides nothing."""
@@ -207,7 +291,7 @@ class ReportTests(unittest.TestCase):
                                  "set": ["soya sauce"]})
             found = report.compare(report.Built(base), report.Built(head))
             named = [item for item in found["loosenings"]
-                     if item.get("name") == "low-sodium shoyu sauce"]
+                     if item.get("name") == "low-sodium shoyu sauce" and item["what"] != "test line"]
             self.assertEqual(len(named), 1)
             self.assertIn("soy", named[0]["allergens"])
 

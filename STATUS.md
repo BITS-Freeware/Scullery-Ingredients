@@ -2,10 +2,10 @@
 
 - **Phase:** 0, Foundation ([docs/ROADMAP.md](docs/ROADMAP.md)). Steps 1 to 4 are done.
 - **Last done:** Phase 0, step 4. `tests/lines/cooks/` holds 1,200 test lines, `tools/reader.py` scores them with the app’s reader, and the first score is recorded. [docs/CHECKS.md](docs/CHECKS.md) says how the lines are written and scored.
-- **Scores on the test lines:** 694 of 1,200 correct on the untouched seed (2026-12-24). The second set, the public recipe library’s lines, is empty, since the library holds no recipe yet.
+- **Scores on the test lines:** 674 of 1,200 correct on the untouched seed (2026-12-24). The second set, the public recipe library’s lines, is empty, since the library holds no recipe yet.
 - **Next step:** the checkpoint due after step 4. Then step 5, the 300 hidden lines, which needs a place outside this repository, and step 6, `tools/survey.py`.
 - **Waiting on the maintainer:** the license, the contribution terms, and the wording about allergens. The data work goes ahead without them. Pull requests from outside contributors and the first release wait. Also waiting: making `validate`, `reader`, and `shrank` required checks once they exist, and a place outside this repository for the 300 hidden test lines.
-- **Checkpoints:** none held yet. The next is due now, after Phase 0, step 1.
+- **Checkpoints:** the first was due after step 1 of Phase 0. Its report waits for the maintainer in its own pull request. The second is due now, after step 4.
 
 ## Phase 0 so far
 
@@ -35,14 +35,15 @@ Step 3, written on 2026-12-24:
 
 Step 4, written on 2026-12-24:
 
-- `python3 tools/reader.py` ends with `1455 names read by the app's reader; problems: 0` and `cooks: 1200 lines; 676 read in full; 745 read but for preparation words; 198 lack something; 32 misread; 694 correct; 85 warn of more; the two readers differ on 11`. That score is in `tests/lines/score.json`, and `reader` fails when a pull request’s score isn’t the recorded one.
-- By file, correct of lines: baking 79 of 104; dairy and eggs 53 of 81; meat 80 of 101; seafood 53 of 89; produce 109 of 149; herbs, grains, and bread 81 of 121; oils, spices, and sauces 94 of 120; East Asian 31 of 95; South and Southeast Asian 11 of 55; Latin American and Caribbean 9 of 52; Middle Eastern, African, and European 27 of 81; nuts, drinks, stand-ins, trade names, and traps 67 of 152.
-- 455 lines leave a word over that isn’t a preparation word. Most name a food the seed lacks, which is Phase 3’s work. 119 of them expect an allergen class.
-- 30 lines are read and still lack an allergen class the line expects. Each is a disagreement to settle with a source in Phase 1. Among them: plain bread with neither milk nor egg; flour tortillas with wheat only as possible; chocolate with no soy; imitation crab with neither wheat nor egg; and za’atar with no sesame.
+- `python3 tools/reader.py` ends with `1455 names read by the app's reader; problems: 0` and `cooks: 1200 lines; 676 read in full; 743 read but for preparation words; 1 read as nothing; 234 lack something; 32 misread; 674 correct; 74 warn of more; the two readers differ on 11`. The counts are in `tests/lines/score.json` and each line’s reading is in `tests/lines/readings.tsv`. `reader` fails when a pull request changes either without recording it.
+- By file, correct of lines: baking 78 of 104; dairy and eggs 53 of 81; meat 78 of 101; seafood 48 of 89; produce 109 of 149; herbs, grains, and bread 79 of 121; oils, spices, and sauces 89 of 120; East Asian 30 of 95; South and Southeast Asian 11 of 55; Latin American and Caribbean 9 of 52; Middle Eastern, African, and European 27 of 81; nuts, drinks, stand-ins, trade names, and traps 63 of 152.
+- 457 lines leave a word over that isn’t a preparation word. Most name a food the seed lacks, which is Phase 3’s work. 213 of them expect an allergen class, and the app misses an expected class in 140.
+- 49 lines are read and still lack an allergen class the line expects. Some are disagreements to settle with a source in Phase 1: plain bread with neither milk nor egg; flour tortillas with wheat only as possible; chocolate with no soy; imitation crab with neither wheat nor egg; and za’atar with no sesame. Others are read as the wrong food: fish sticks as fish; spring roll wrappers as rice paper; amaretto as a liqueur; and chili crisp as chili oil.
 - 32 lines read as something they must not. Among them: “unsweetened coconut milk” reads as coconut and milk, “egg replacer” as egg, “nut butter” as nuts and butter, “crab apples” as crab, “head cheese” as cheese, and “cream of wheat” as cream.
-- One line is read as nothing with nothing left over: “half & half”. It counts as read and carries no milk warning.
+- One line is read as nothing with nothing left over: “half & half”. It looks read and carries no milk warning.
 - The two readers differ on 11 lines. The gate needs none, and the tools read as the roadmap says the app does, which isn’t all the app does. [docs/LESSONS.md](docs/LESSONS.md) lists what the lines showed, for the checkpoint.
-- `python3 -m unittest discover -s tests` runs 128 tests, with 12 new broken examples for the lines’ own rules. `python3 tools/check.py` ends with `0 errors, 59 warnings, 702 known faults of the starting data`.
+- A reviewer who didn’t write the lines read all 1,200. About 45 expected too little, most of them soy in packaged food, and are corrected. The review also found that counts alone could hide a change, that a test could be weakened or removed unseen, and that the preparation words had no rule of their own. Each is closed: the readings are recorded line by line, the change report lists a weaker test as a loosening, and the checker refuses a preparation word that changes a food.
+- `python3 -m unittest discover -s tests` runs 137 tests, with 17 new broken examples for the lines’ own rules. `python3 tools/check.py` ends with `0 errors, 59 warnings, 702 known faults of the starting data`.
 
 ## Needs the maintainer
 

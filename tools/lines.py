@@ -15,8 +15,10 @@ line to a row:
     not       classes and entries it must not read as
 
 A value is a list of IDs with spaces between them. `also`, `reads`, and
-`not` name only entries that exist. tools/reader.py runs the lines through
-the app's reader and keeps the score in tests/lines/score.json.
+`not` name only entries that exist, and look at what a reading certainly
+is or holds. tools/reader.py runs the lines through the app's reader and
+keeps the score in tests/lines/score.json and each line's reading in
+tests/lines/readings.tsv.
 
     python3 tools/lines.py --library DIR
 
@@ -40,8 +42,19 @@ SETS = ("cooks", "library")
 COLUMNS = ("line", "holds", "may hold", "also", "reads", "not")
 WORDS = FOLDER + "/preparation-words.txt"
 SCORE = FOLDER + "/score.json"
-MEASURES = ("lines", "readInFull", "readButForPreparation", "lacking", "misread", "correct",
-            "warnsOfMore", "readersDiffer")
+READINGS = FOLDER + "/readings.tsv"
+KNOWN = set(SETS) | {os.path.basename(path) for path in (WORDS, SCORE, READINGS)}
+MEASURES = ("lines", "readInFull", "readButForPreparation", "nothingRead", "lacking", "misread",
+            "correct", "warnsOfMore", "readersDiffer")
+# Words that change what a food is or holds. None is a preparation word.
+CHANGES_THE_FOOD = {
+    "vegan", "vegetarian", "imitation", "mock", "substitute", "replacer", "alternative",
+    "eggless", "meatless", "dairy", "nondairy", "non-dairy", "breaded", "battered", "stuffed",
+    "filled", "creamed", "buttered", "fried", "crusted", "coated", "marinated", "seasoned",
+    "flavored", "sauce", "paste", "powder", "seasoning", "mix", "blend", "ring",
+}
+CHANGING_ENDINGS = ("-free", "-style", "-flavored", "-based", "-crusted", "-fried", "-battered",
+                    "-stuffed", "-filled", "-packed")
 
 
 class Line:
@@ -140,13 +153,28 @@ def check(cat, report):
     words, more = preparation_words(cat.root)
     for _, where, message, about in problems + more:
         report.fail("lines-layout", where, message, about)
+    folder = os.path.join(cat.root, FOLDER)
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if name not in KNOWN:
+            report.fail("lines-layout", f"{FOLDER}/{name}", "isn't a set of test lines or a "
+                        "file that belongs with them, so nothing would read it", name)
     classes = {allergen["id"] for allergen in cat.classes()}
     named = {tuple(catalogue.words(name)) for entry in cat.entries
              if entry.get("kind") == "ingredient" for name in catalogue.names(entry)}
+    telling = set()
+    for allergen in cat.classes():
+        telling |= set(catalogue.words(allergen["id"].replace("-", " ")))
+        telling |= set(catalogue.words(allergen.get("name", "")))
+    for entry in cat.entries:
+        if entry.get("kind") != "ingredient":
+            telling |= set(catalogue.words(entry.get("name", "")))
     for word in sorted(words):
-        if (word,) in named:
-            report.fail("lines-word", WORDS, f"{word!r} is the name of an ingredient, so it "
-                        "can't be a preparation word", word)
+        if (word,) in named or word in telling:
+            report.fail("lines-word", WORDS, f"{word!r} names an ingredient, a group, or an "
+                        "allergen class, so it can't be a preparation word", word)
+        elif word in CHANGES_THE_FOOD or word.endswith(CHANGING_ENDINGS):
+            report.fail("lines-word", WORDS, f"{word!r} changes what a food is or holds, so "
+                        "it can't be a preparation word", word)
     for name, lines in found.items():
         seen = {}
         for line in lines:
@@ -188,6 +216,8 @@ def judge(line, identifiers, left, allergens, tree, skipped):
         certain |= tree.contents(identifier)[0]
     faults = {}
     unread = [word for word in catalogue.words(left) if word not in skipped]
+    if not identifiers and not unread:
+        faults["nothing"] = ["nothing read"]
     lacking = [item for item in line.holds if allergens.get(item) != "contains"]
     lacking += [item for item in line.may if item not in allergens]
     lacking += [item for item in line.also + line.reads if item not in certain]
@@ -213,9 +243,11 @@ def score(lines, readings, tree, skipped):
         faults = judge(line, identifiers, left, allergens, tree, skipped)
         measures["readInFull"] += not left.strip()
         measures["readButForPreparation"] += "unread" not in faults
+        measures["nothingRead"] += "nothing" in faults
         measures["lacking"] += "lacking" in faults
         measures["misread"] += "misread" in faults
-        measures["correct"] += not any(key in faults for key in ("unread", "lacking", "misread"))
+        measures["correct"] += not any(key in faults
+                                       for key in ("unread", "nothing", "lacking", "misread"))
         measures["warnsOfMore"] += "more" in faults
         measures["readersDiffer"] += not same
         details.append((line, identifiers, left, allergens, faults))
@@ -225,9 +257,38 @@ def score(lines, readings, tree, skipped):
 def sentence(name, measures):
     return (f"{name}: {measures['lines']} lines; {measures['readInFull']} read in full; "
             f"{measures['readButForPreparation']} read but for preparation words; "
+            f"{measures['nothingRead']} read as nothing; "
             f"{measures['lacking']} lack something; {measures['misread']} misread; "
             f"{measures['correct']} correct; {measures['warnsOfMore']} warn of more; "
             f"the two readers differ on {measures['readersDiffer']}")
+
+
+def weakened(old_root, new_root):
+    """Test lines of the old side that the new side lacks or expects less
+    of: [{"name": text, "gone": True} or {"name": text, "expects": {column:
+    [what it no longer expects]}}]. A line is the same line when its
+    folded words are, whichever file of its set holds it."""
+    found = []
+    before, after = read(old_root)[0], read(new_root)[0]
+    for name in SETS:
+        now = {tuple(catalogue.words(line.text)): line for line in after[name]}
+        for line in before[name]:
+            other = now.get(tuple(catalogue.words(line.text)))
+            if other is None:
+                found.append({"name": line.text, "gone": True})
+                continue
+            entries = other.also + other.reads
+            lost = {
+                "holds": [item for item in line.holds if item not in other.holds],
+                "may hold": [item for item in line.may if item not in other.holds + other.may],
+                "also": [item for item in line.also if item not in entries],
+                "reads": [item for item in line.reads if item not in entries],
+                "not": [item for item in line.nots if item not in other.nots],
+            }
+            lost = {column: items for column, items in lost.items() if items}
+            if lost:
+                found.append({"name": line.text, "expects": lost})
+    return found
 
 
 def library_lines(folder):

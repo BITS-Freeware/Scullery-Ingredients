@@ -9,7 +9,7 @@ cooked chicken, diced			chicken	chicken
 ground chicken			chicken	ground-chicken	
 chicken livers, trimmed			chicken	chicken-liver	
 chicken tenders			chicken	chicken	
-Cornish game hens			meat		
+Cornish game hens			chicken meat		
 chicken sausage, sliced			chicken meat	chicken-sausage	
 ground turkey			turkey meat	ground-turkey	
 turkey breast			turkey	turkey	
@@ -35,7 +35,7 @@ thinly sliced roast beef			beef	roast-beef
 veal cutlets			beef	veal	
 beef marrow bones			beef	beef	
 beef tallow			beef	beef-tallow	
-beef jerky			beef	beef	
+beef jerky		soy wheat	beef	beef	
 pastrami			beef meat		
 beef hot dogs			beef	beef-hot-dog	pork
 hot dogs			meat	hot-dog	
@@ -75,7 +75,7 @@ breakfast sausage			meat	sausage
 salami, sliced			meat	salami	
 soppressata			pork meat		
 capicola			pork	capicola	
-mortadella			pork	mortadella	
+mortadella		tree-nuts	pork	mortadella	
 pepperoni slices			meat	pepperoni	
 turkey pepperoni			turkey	turkey-pepperoni	
 bologna			meat	bologna	
@@ -88,15 +88,15 @@ goat meat, bone-in			goat meat	goat
 rabbit, cut into pieces			rabbit	rabbit	
 venison loin			venison	venison	
 ground bison			bison	bison	
-meatballs			meat	meatball	
+meatballs		wheat egg milk	meat	meatball	
 ground meat			meat	ground-meat	
 schmaltz			chicken	schmaltz	
 pan drippings				drippings	
-liver pâté			meat		
-foie gras			duck		
+liver pâté		milk egg	meat		
+foie gras			meat		
 beef liver			beef	beef	
 tripe			meat		
 pig’s feet			pork		
-blood sausage			pork meat		
+blood sausage		wheat	pork meat		
 Spam			pork meat		
-liverwurst			pork meat		
+liverwurst		milk	pork meat		
