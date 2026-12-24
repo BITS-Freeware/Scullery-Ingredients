@@ -9,6 +9,7 @@ This is a public repository. Read [docs/ROADMAP.md](docs/ROADMAP.md) before anyt
 - Every ingredient states the basis of its contents. One whose basis is `unknown` stays out of the built files.
 - Entries are kinds of food. No brand name goes in an entry, and a trade name goes in `catalogue/trade-names.json` only after Mahler's review.
 - Stop and ask Mahler before anything that loosens an allergen, retires an entry, adds a kind of field, adds a trade name, or makes a release ([How to work](docs/ROADMAP.md#how-to-work)).
+- Stop at every checkpoint ([Checkpoints](docs/ROADMAP.md#checkpoints)), and write what you learn between them in `docs/LESSONS.md`. A checkpoint proposes changes to the rules and never makes them.
 - Never copy from another app's ingredient list, a cookbook, a shop, Wikipedia's text, or Open Food Facts.
 - Never commit secrets, tokens, `.env` contents, or signing keys.
 - Nothing here names internal machines, teams, tools, or private projects, links to private systems, or carries an email address. That covers files, commits, pull requests, issues, and branch names.
