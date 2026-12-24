@@ -96,7 +96,8 @@ def standard_of(url):
     "wine", or "spirit", or None when it is no one standard."""
     if is_codex(url):
         # The standard's own file, or the Codex site's link to that file.
-        named = re.search(r"/CXS_[0-9]", path_of(url)) or "CXS" in urlsplit(url).query
+        named = re.search(r"/CXS_[0-9]", path_of(url)) or (
+            "/sh-proxy/" in path_of(url) and re.search(r"CXS_[0-9]", urlsplit(url).query))
         return "codex" if named else None
     found = SECTION.match(path_of(url)) if host_in(url, ("ecfr.gov",)) else None
     if not found:
@@ -109,8 +110,9 @@ def standard_of(url):
     if title == 27 and found["letter"]:
         return None
     if title == 21 and 130 <= part <= 169:
-        # Subpart A of these parts holds definitions and general rules.
-        return None if subpart == "A" else "food"
+        # Subpart A of these parts holds definitions and general rules, in
+        # sections numbered below 100. The standards start at 100.
+        return None if subpart == "A" or number < 100 else "food"
     if (title, part) == (9, 319):
         return "food"
     if (title, part) == (27, 4) and 20 <= number <= 28 and subpart in (None, "C"):

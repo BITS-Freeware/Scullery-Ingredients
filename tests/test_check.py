@@ -40,6 +40,8 @@ class StandardTests(unittest.TestCase):
                      "title-21/chapter-I/subchapter-B/part-169/subpart-A/section-169.3",
                      "title-21/chapter-I/subchapter-B/part-164/subpart-B/section-169.140",
                      "title-21/section-169",
+                     "title-21/section-131.3",
+                     "title-21/section-130.10",
                      "title-21",
                      "title-9/chapter-III/subchapter-A/part-319",
                      "title-27/chapter-I/subchapter-A/part-4",
@@ -55,6 +57,8 @@ class StandardTests(unittest.TestCase):
         self.assertTrue(rules.is_standard(
             fao + "fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=CXS%2B117-1981%252FCXS_117e.pdf"))
         for page in ("fao-who-codexalimentarius/codex-texts/list-standards/en/",
+                     "fao-who-codexalimentarius/codex-texts/list-standards/en/?q=CXS_117",
+                     "fao-who-codexalimentarius/sh-proxy/en/?x=CXS",
                      "fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=guidelines",
                      "fao-who-codexalimentarius/about-codex/en/"):
             self.assertFalse(rules.is_standard(fao + page), page)
