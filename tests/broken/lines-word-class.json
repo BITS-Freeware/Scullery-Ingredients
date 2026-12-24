@@ -1,0 +1,10 @@
+{
+  "rule": "lines-word",
+  "why": "A word of an allergen class's name left over is a warning the app didn't give.",
+  "edits": [
+    {
+      "file": "tests/lines/preparation-words.txt",
+      "text": "shellfish\n"
+    }
+  ]
+}

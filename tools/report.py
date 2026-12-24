@@ -27,6 +27,7 @@ from decimal import Decimal, InvalidOperation
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build  # noqa: E402
 import catalogue  # noqa: E402
+import lines  # noqa: E402
 
 REPOSITORY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RANK = {None: 0, "may": 1, "contains": 2}
@@ -40,6 +41,7 @@ class Built:
 
     def __init__(self, root):
         build.build(root)  # raises ValueError when it can't be built
+        self.root = root
         cat = catalogue.Catalogue(root)
         self.entries, self.left_out = build.built_entries(cat)
         self.by_id = {entry["id"]: entry for entry in self.entries}
@@ -211,7 +213,8 @@ def compare(old, new):
     the maintainer's approval."""
     report = {key: [] for key in (
         "loosenings", "added", "aliasesAdded", "aliasesRemoved", "moved", "retired",
-        "leftOut", "grew", "readsDifferently", "noLongerRead", "weights", "swaps", "swapsRemoved")}
+        "leftOut", "grew", "readsDifferently", "noLongerRead", "weights", "swaps", "swapsRemoved",
+        "preparationWords")}
     loose = report["loosenings"]
     for identifier, entry in new.by_id.items():
         before = old.by_id.get(identifier)
@@ -296,6 +299,12 @@ def compare(old, new):
             if was != now and was:  # a name the last build left unread held nothing there
                 readings.append(("name", text, was, now))
     readings += [("line", *change) for change in changed_lines(old, new) if change[1]]
+    # The test lines of both sides, so that taking one out hides nothing.
+    told = {text for _, text, _, _ in readings}
+    for text in dict.fromkeys(lines.texts(old.root) + lines.texts(new.root)):
+        was, now = old.names.find(text), new.names.find(text)
+        if was != now and was and text not in told:
+            readings.append(("line", text, was, now))
     for what, text, was, now in readings:
         if not now:
             # A line that holds it beside another word reads as that word alone.
@@ -310,6 +319,11 @@ def compare(old, new):
         less = loosened(old.holds(was), new.holds(now), old.tree, new.by_id)
         if less:
             loose.append({"what": what, "name": text, "was": was, "now": now, **less})
+    # The tests are the net under all of this, so a weaker test is a
+    # loosening too.
+    loose += [{"what": "test line", **change} for change in lines.weakened(old.root, new.root)]
+    report["preparationWords"] = sorted(lines.preparation_words(new.root)[0]
+                                        - lines.preparation_words(old.root)[0])
     for key, extra in old.swaps.items():
         if key not in new.swaps:
             report["swapsRemoved"].append({"need": key[0], "use": key[1]})
@@ -368,6 +382,12 @@ def sentence(item):
     if what == "class":
         return (f"the class `{item['class']}` was shown as “{item['from']}” and is now "
                 + (f"“{item['to']}”" if item["to"] else "gone"))
+    if what == "test line":
+        if item.get("gone"):
+            return f"the test line “{item['name']}” is gone"
+        return (f"the test line “{item['name']}” no longer expects "
+                + "; ".join(f"{column}: {', '.join(items)}"
+                            for column, items in item["expects"].items()))
     parts = []
     if "allergens" in item:
         parts.append("allergens: " + levels(item["allergens"]))
@@ -426,9 +446,11 @@ def markdown(report):
                   "To approve them, the maintainer adds this label to the pull request:",
                   "", f"    {APPROVAL}{mark}", ""]
         warnings = [i for i in report["loosenings"] if "allergens" in i or i["what"] == "class"]
-        others = [i for i in report["loosenings"] if i not in warnings]
+        tests = [i for i in report["loosenings"] if i["what"] == "test line"]
+        others = [i for i in report["loosenings"] if i not in warnings and i not in tests]
         for title, items in (("Allergen warnings lost", warnings),
-                             ("Other contents lost, or a reading narrowed", others)):
+                             ("Other contents lost, or a reading narrowed", others),
+                             ("Test lines removed, or expecting less", tests)):
             if items:
                 lines += [f"## {title} ({len(items)})", ""]
                 lines += [f"- {sentence(item)}." for item in items] + [""]
@@ -454,6 +476,7 @@ def markdown(report):
          lambda i: f"“{i['name']}”: was {', '.join(i['was'])}, now {', '.join(i['now'])}"),
         ("Names no longer read", report["noLongerRead"],
          lambda i: f"“{i['name']}”: was {', '.join(i['was'])}"),
+        ("Preparation words added", report["preparationWords"], lambda i: f"“{i}”"),
         ("Substitutions whose `with` changed", report["swaps"],
          lambda i: f"`{i['use']}` for `{i['need']}`: with {', '.join(i['with']) or 'nothing'}"),
         ("Substitutions removed", report["swapsRemoved"],
@@ -479,9 +502,9 @@ def main():
     options = parser.parse_args()
     try:
         old, new = Built(options.base), Built(options.root)
+        report = compare(old, new)
     except ValueError as error:
         sys.exit(f"not compared: {error}")
-    report = compare(old, new)
     print(markdown(report), end="")
     if options.json:
         catalogue.write_json(options.json, report)

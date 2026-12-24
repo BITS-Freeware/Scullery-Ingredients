@@ -1,0 +1,10 @@
+{
+  "rule": "lines-contradiction",
+  "why": "A line can't both hold a thing and be barred from reading as it. One of the two is a mistake.",
+  "edits": [
+    {
+      "file": "tests/lines/cooks/a.tsv",
+      "text": "line\tholds\tmay hold\talso\treads\tnot\nalmond butter\ttree-nuts\t\t\talmond-butter\ttree-nuts\n"
+    }
+  ]
+}

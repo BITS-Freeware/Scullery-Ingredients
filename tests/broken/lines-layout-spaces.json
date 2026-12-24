@@ -1,0 +1,10 @@
+{
+  "rule": "lines-layout",
+  "why": "A line with a space at its end is another line to the eye and the same line to the reader.",
+  "edits": [
+    {
+      "file": "tests/lines/cooks/a.tsv",
+      "text": "line\tholds\tmay hold\talso\treads\tnot\nmayonnaise \tegg\t\t\tmayonnaise\t\n"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "rule": "lines-word",
+  "why": "A preparation word is one the score lets the app leave over. An ingredient's name there would let a food go unread and still count as read.",
+  "edits": [
+    {
+      "file": "tests/lines/preparation-words.txt",
+      "text": "oat\n"
+    }
+  ]
+}
