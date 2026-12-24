@@ -1,0 +1,24 @@
+{
+  "rule": "defined-unsourced",
+  "why": "Subpart A of a part holds definitions and general rules, and no food's standard.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries",
+        {
+          "id": "butter"
+        },
+        "sources"
+      ],
+      "set": [
+        {
+          "claim": "made-of",
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-131/subpart-A/section-131.3",
+          "title": "A standard of identity, for the test fixture",
+          "read": "2026-12-23"
+        }
+      ]
+    }
+  ]
+}

@@ -21,17 +21,17 @@ AGENCY_HOSTS = ("ecfr.gov", "govinfo.gov", "federalregister.gov", "fda.gov", "fs
 # A Codex standard: its page in the list of standards, or the standard's
 # own file, whose name starts CXS.
 CODEX = re.compile(r"/fao-who-codexalimentarius/(codex-texts|sh-proxy)/|/CXS_[0-9]")
-# The standards of identity: 21 CFR parts 130 to 169 and 9 CFR part 319.
-STANDARD = re.compile(
-    r"/title-21/(.*/)?(part-|section-)1[3-6][0-9]\b|/title-9/(.*/)?(part-|section-)319\b")
-# And for wine and distilled spirits, 27 CFR part 4, subpart C (sections 4.20
-# to 4.28) and part 5, subpart I (sections 5.141 to 5.166): the part, that
-# subpart, or a section of it. The sections on declaring allergens, 4.32a
-# and 5.82, are in other subparts and are no standard.
-TITLE_27 = r"^/(current|on/[0-9]{4}-[0-9]{2}-[0-9]{2})/title-27/(chapter-I/subchapter-A/)?"
-WINE = re.compile(TITLE_27 + r"(part-4(/subpart-C)?(/section-4\.2[0-8])?|section-4\.2[0-8])$")
-SPIRIT = re.compile(TITLE_27 + r"(part-5(/subpart-I)?(/SECTION)?|SECTION)$".replace(
-    "SECTION", r"section-5\.1(4[1-9]|5[0-9]|6[0-6])"))
+# A standard of identity is one section of the federal regulations: in 21
+# CFR parts 130 to 169, in 9 CFR part 319, or, for wine and distilled
+# spirits, in 27 CFR part 4, subpart C (sections 4.20 to 4.28) and part 5,
+# subpart I (sections 5.141 to 5.166). A part or a subpart is no standard:
+# it doesn't say which food. Nor are the sections on declaring allergens,
+# 4.32a and 5.82, which are in other subparts.
+SECTION = re.compile(
+    r"^/(current|on/[0-9]{4}-[0-9]{2}-[0-9]{2})/title-(?P<title>[0-9]+)/(?P<above>.*/)?"
+    r"section-(?P<part>[0-9]+)\.(?P<number>[0-9]+)(?P<letter>[a-z]?)$")
+ABOVE = r"(chapter-[IVX]+/subchapter-[A-Z]/)?part-%s/(subpart-(?P<subpart>[A-Z]+)/)?"
+WINE, SPIRIT = "wine", "spirit"
 WINE_MAY_HOLD = ("egg", "milk", "fish")
 # Trade names that must never be an entry's name or alias (rule 7). The
 # names in catalogue/trade-names.json count as well.
@@ -91,15 +91,46 @@ def is_codex(url):
     return host_in(url, ("fao.org",)) and CODEX.search(path_of(url)) is not None
 
 
+def standard_of(url):
+    """Which kind of standard of identity this page is: "codex", "food",
+    "wine", or "spirit", or None when it is no one standard."""
+    if is_codex(url):
+        # The standard's own file, or the Codex site's link to that file.
+        named = re.search(r"/CXS_[0-9]", path_of(url)) or (
+            "/sh-proxy/" in path_of(url) and re.search(r"CXS_[0-9]", urlsplit(url).query))
+        return "codex" if named else None
+    found = SECTION.match(path_of(url)) if host_in(url, ("ecfr.gov",)) else None
+    if not found:
+        return None
+    title, part, number = (int(found[key]) for key in ("title", "part", "number"))
+    above = re.fullmatch(ABOVE % part, found["above"]) if found["above"] else None
+    if found["above"] and not above:
+        return None
+    subpart = above["subpart"] if above else None
+    if title == 27 and found["letter"]:
+        return None
+    if title == 21 and 130 <= part <= 169:
+        # Subpart A of these parts holds definitions and general rules, in
+        # sections numbered below 100. The standards start at 100.
+        return None if subpart == "A" or number < 100 else "food"
+    if (title, part) == (9, 319):
+        return "food"
+    if (title, part) == (27, 4) and 20 <= number <= 28 and subpart in (None, "C"):
+        return WINE
+    if (title, part) == (27, 5) and 141 <= number <= 166 and subpart in (None, "I"):
+        return SPIRIT
+    return None
+
+
 def is_drink_standard(url, kind):
     """The federal standard for wine (WINE) or distilled spirits (SPIRIT)."""
-    return host_in(url, ("ecfr.gov",)) and kind.search(path_of(url)) is not None
+    return standard_of(url) == kind
 
 
 def is_standard(url):
-    """A federal standard of identity or a Codex standard."""
-    return is_codex(url) or is_drink_standard(url, WINE) or is_drink_standard(url, SPIRIT) or (
-        host_in(url, ("ecfr.gov",)) and STANDARD.search(path_of(url)) is not None)
+    """One federal standard of identity, by its section, or one Codex
+    standard."""
+    return standard_of(url) is not None
 
 
 def is_allowed_source(url):
@@ -261,8 +292,10 @@ def check_basis(ctx):
                 for source in entry.get("sources", []))
             if not cited:
                 ctx.report.fail("defined-unsourced", identifier,
-                                "a `defined` entry cites the standard that defines it, with a "
-                                "`made-of` or `contains` claim; its own name is no standard, "
+                                "a `defined` entry cites the standard that defines it, by its "
+                                "section or by the Codex standard's own file, with a `made-of` "
+                                "or `contains` claim; a whole part is no standard, nor is its "
+                                "own name, "
                                 "and a made food with neither a standard nor a survey stays "
                                 "`unknown`")
             check_drink(ctx, entry)

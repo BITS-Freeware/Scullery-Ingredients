@@ -47,7 +47,7 @@ An alias can’t be the entry’s own ID: the app refuses it. So an entry whose 
 | Basis | Use it for | What it needs |
 | --- | --- | --- |
 | `whole` | One plant, animal, or mineral food, or a plain cut or form of it | Nothing |
-| `defined` | A made food whose contents follow from a standard | The standard in `sources`, opened for this entry |
+| `defined` | A made food whose contents follow from a standard | The standard in `sources`, opened for this entry and cited by its own section, such as 21 CFR 169.140 for mayonnaise |
 | `surveyed` | A made food that makers make differently | A record in `evidence/`, written by `tools/survey.py` |
 | `unknown` | Not established yet | Nothing. The build keeps it and marks it, and the app can’t check its lines. |
 
@@ -158,13 +158,13 @@ Where the entry is headed, once its survey is on file:
   "sources": [
     {
       "claim": "contains:egg",
-      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-169",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-169/subpart-B/section-169.140",
       "title": "21 CFR 169.140, Mayonnaise",
       "read": "2026-12-24"
     },
     {
       "claim": "allergen:egg",
-      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-169",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-169/subpart-B/section-169.140",
       "title": "21 CFR 169.140, Mayonnaise",
       "read": "2026-12-24"
     }
@@ -193,7 +193,7 @@ Where the entry is headed, once its survey is on file:
   "sources": [
     {
       "claim": "made-of",
-      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-164",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-164/subpart-B/section-164.150",
       "title": "21 CFR 164.150, Peanut butter",
       "read": "2026-12-24"
     }

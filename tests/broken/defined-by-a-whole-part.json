@@ -1,0 +1,24 @@
+{
+  "rule": "defined-unsourced",
+  "why": "A whole part of the regulations holds many standards and doesn't say which food. A `defined` entry cites its own section.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries",
+        {
+          "id": "butter"
+        },
+        "sources"
+      ],
+      "set": [
+        {
+          "claim": "made-of",
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-131",
+          "title": "A standard of identity, for the test fixture",
+          "read": "2026-12-23"
+        }
+      ]
+    }
+  ]
+}

@@ -19,26 +19,55 @@ class StandardTests(unittest.TestCase):
     6)."""
     ECFR = "https://www.ecfr.gov/current/"
 
-    def test_the_parts_the_roadmap_names_are_standards(self):
-        for path in ("title-21/chapter-I/subchapter-B/part-169",
-                     "title-21/section-131.110",
-                     "title-9/chapter-III/subchapter-A/part-319",
-                     "title-27/chapter-I/subchapter-A/part-4",
+    def test_a_section_of_the_parts_the_roadmap_names_is_a_standard(self):
+        for path in ("title-21/section-131.110",
+                     "title-21/chapter-I/subchapter-B/part-169/subpart-B/section-169.140",
+                     "title-21/part-164/section-164.150",
+                     "title-9/chapter-III/subchapter-A/part-319/subpart-C/section-319.15",
                      "title-27/part-4/section-4.21",
                      "title-27/chapter-I/subchapter-A/part-4/subpart-C/section-4.28",
-                     "title-27/chapter-I/subchapter-A/part-5/subpart-I",
                      "title-27/section-5.143",
                      "title-27/part-5/section-5.166"):
             self.assertTrue(rules.is_standard(self.ECFR + path), path)
         self.assertTrue(rules.is_standard(
             "https://www.ecfr.gov/on/2026-12-01/title-27/section-4.21"))
 
+    def test_a_part_or_a_subpart_is_no_standard(self):
+        """It doesn't say which food. Nor does a section of general rules,
+        or a section named under another part."""
+        for path in ("title-21/chapter-I/subchapter-B/part-169",
+                     "title-21/chapter-I/subchapter-B/part-169/subpart-B",
+                     "title-21/chapter-I/subchapter-B/part-169/subpart-A/section-169.3",
+                     "title-21/chapter-I/subchapter-B/part-164/subpart-B/section-169.140",
+                     "title-21/section-169",
+                     "title-21/section-131.3",
+                     "title-21/section-130.10",
+                     "title-21",
+                     "title-9/chapter-III/subchapter-A/part-319",
+                     "title-27/chapter-I/subchapter-A/part-4",
+                     "title-27/chapter-I/subchapter-A/part-4/subpart-C",
+                     "title-27/chapter-I/subchapter-A/part-5/subpart-I",
+                     "title-27/section-4.21a"):
+            self.assertFalse(rules.is_standard(self.ECFR + path), path)
+        self.assertFalse(rules.is_standard("https://www.ecfr.gov/search/title-21/section-169.140"))
+
+    def test_a_codex_standard_is_its_own_file(self):
+        fao = "https://www.fao.org/"
+        self.assertTrue(rules.is_standard(fao + "input/download/standards/363/CXS_117e.pdf"))
+        self.assertTrue(rules.is_standard(
+            fao + "fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=CXS%2B117-1981%252FCXS_117e.pdf"))
+        for page in ("fao-who-codexalimentarius/codex-texts/list-standards/en/",
+                     "fao-who-codexalimentarius/codex-texts/list-standards/en/?q=CXS_117",
+                     "fao-who-codexalimentarius/sh-proxy/en/?x=CXS",
+                     "fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=guidelines",
+                     "fao-who-codexalimentarius/about-codex/en/"):
+            self.assertFalse(rules.is_standard(fao + page), page)
+
     def test_wine_and_spirits_have_their_own_standards(self):
         wine, spirit = self.ECFR + "title-27/section-4.21", self.ECFR + "title-27/section-5.143"
-        self.assertTrue(rules.is_drink_standard(wine, rules.WINE))
-        self.assertFalse(rules.is_drink_standard(wine, rules.SPIRIT))
-        self.assertTrue(rules.is_drink_standard(spirit, rules.SPIRIT))
-        self.assertFalse(rules.is_drink_standard(spirit, rules.WINE))
+        self.assertEqual(rules.standard_of(wine), rules.WINE)
+        self.assertEqual(rules.standard_of(spirit), rules.SPIRIT)
+        self.assertEqual(rules.standard_of(self.ECFR + "title-21/section-131.110"), "food")
 
     def test_other_pages_of_those_parts_are_no_standard(self):
         """The sections on declaring allergens, a search page, and paths
