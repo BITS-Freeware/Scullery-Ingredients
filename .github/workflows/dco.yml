@@ -1,0 +1,37 @@
+name: Sign-off
+
+# The check that runs is main's copy of tools/dco_check.py with main's
+# account list, so a pull request can't change either to pass. It reads the
+# commits through GitHub's API and runs nothing from the pull request. The
+# workflow itself is the pull request's copy, as shrank.yml explains.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: dco-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  dco:
+    name: dco
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          persist-credentials: false
+      - name: Check the sign-off on every commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          PULL_REQUEST: ${{ github.event.pull_request.number }}
+          OPENER: ${{ github.event.pull_request.user.id }}
+        run: python3 -I tools/dco_check.py --repo "$REPOSITORY" --pr "$PULL_REQUEST" --opener-id "$OPENER"
