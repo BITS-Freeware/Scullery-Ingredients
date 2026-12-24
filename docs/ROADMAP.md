@@ -160,7 +160,7 @@ The thresholds below were set by a pilot of 25 made foods on the download of 202
 - **A full survey:** at least 10 labels from at least 5 makers.
 - **A thin survey:** at least 3 labels from at least 3 makers that fall short of a full survey: 3 to 9 labels, or 10 or more labels from 3 or 4 makers. It can add warnings, and it can never clear a food. A few makers can share one recipe, so many labels from them say little about the rest.
 - **`contains`:** at least 95% of the labels in a full survey, or every label in a thin survey of 5 or more. The reviewer reads the exceptions, which are usually stand-ins.
-- **`mayContain`:** in a full survey, at least 5% of the labels, from at least 2 makers. In a thin survey, any label.
+- **`mayContain`:** in a full survey, at least 5% of the labels, from at least 2 makers. In a full survey of fewer than 20 labels, any label: one label there is already over 5%, and the survey is too small to set one maker’s label aside. In a thin survey, any label.
 - **Nothing to declare:** a full survey in which no class reaches the `mayContain` threshold. Without a full survey, an entry that carries no warning stays `unknown`.
 - **A survey never removes** what a definition, the seed, or an earlier survey records. That is a loosening, and it goes to the maintainer.
 

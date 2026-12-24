@@ -224,6 +224,25 @@ class SizeTests(unittest.TestCase):
         self.assertEqual(self.kind(40, 4, 40, 4), ("thin", {"soy": "contains"}))
         self.assertEqual(self.kind(40, 4, 39, 4), ("thin", {"soy": "may"}))
 
+    def test_a_full_survey_of_fewer_than_twenty_labels_keeps_every_class_a_label_declares(self):
+        """One label of thirteen is over 5%, and only the two-maker rule
+        dropped it."""
+        self.assertEqual(self.kind(13, 8, 1, 1), ("full", {"soy": "may"}))
+        self.assertEqual(self.kind(19, 19, 1, 1), ("full", {"soy": "may"}))
+        self.assertEqual(self.kind(10, 5, 1, 1), ("full", {"soy": "may"}))
+
+    def test_from_twenty_labels_on_one_makers_label_is_set_aside(self):
+        self.assertEqual(self.kind(20, 20, 1, 1), ("full", {}))
+        self.assertEqual(self.kind(20, 20, 2, 1), ("full", {}))
+        self.assertEqual(self.kind(20, 20, 2, 2), ("full", {"soy": "may"}))
+
+    def test_a_small_full_survey_still_says_contains_at_95_percent(self):
+        self.assertEqual(self.kind(13, 8, 13, 8), ("full", {"soy": "contains"}))
+        self.assertEqual(self.kind(13, 8, 12, 8), ("full", {"soy": "may"}))
+        self.assertEqual(self.kind(13, 8), ("full", {}))
+        none = {"labels": 13, "makers": 8, "classes": {"soy": {"labels": 0, "makers": 0}}}
+        self.assertEqual(rules.survey_levels(none), ("full", {}))
+
     def test_too_small_a_record_still_shows_its_warnings(self):
         self.assertEqual(self.kind(30, 2, 1, 1), (None, {"soy": "may"}))
 
@@ -363,7 +382,7 @@ class SurveyTests(unittest.TestCase):
             "soy": {"labels": 14, "makers": 8}})
         self.assertEqual(survey.summary(record),
                          "soy-sauce: 14 labels from 8 makers, full survey: contains soy; "
-                         "may contain wheat")
+                         "may contain milk, wheat")
         self.assertEqual([(key, number) for key, number, _ in survey.exceptions(record, counted)],
                          [])
 
@@ -385,12 +404,21 @@ class SurveyTests(unittest.TestCase):
                  "--root", root, "--data", data, "--write", "soy-sauce", "soy sauce"],
                 capture_output=True, text=True, check=False)
             self.assertEqual(done.returncode, 0, done.stderr)
-            self.assertIn("full survey: contains soy; may contain wheat", done.stdout)
+            self.assertIn("full survey: contains soy; may contain milk, wheat", done.stdout)
             report, _ = check.check(root)
             # The entry says nothing of milk, which one label in fourteen
-            # declares, from one maker: below the threshold, so no fault.
+            # declares. A full survey of fewer than twenty labels keeps
+            # that, so the entry has to say that it may contain milk.
             # It is listed as holding wheat for certain, and 13 labels in
             # 14 back only "may", so that listing now wants a source.
+            self.assertEqual(sorted((rule, entry, about)
+                                    for rule, entry, about, _ in report.failures),
+                             [("source-missing", "soy-sauce", "allergen:wheat"),
+                              ("survey-disagrees", "soy-sauce", "milk")])
+            helpers.apply(root, {"file": "catalogue/ingredients/pantry/staples.json",
+                                 "at": ["entries", {"id": "soy-sauce"}, "mayContain"],
+                                 "set": ["milk"]})
+            report, _ = check.check(root)
             self.assertEqual([(rule, entry, about) for rule, entry, about, _ in report.failures],
                              [("source-missing", "soy-sauce", "allergen:wheat")])
 
