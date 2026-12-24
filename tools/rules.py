@@ -447,6 +447,32 @@ def check_names(ctx):
                                     f"{folded!r}, not {raw[-1]!r}; list it as an alias")
 
 
+def check_parents(ctx):
+    """A plain parent may hold a class only when one of the class's own
+    entries sits under it. When a child holds a class any other way, a
+    line that names only the parent gives no warning of it, so the parent
+    should say so in its own `mayContain`."""
+    lacking = {}
+    for entry in ctx.ingredients:
+        identifier = entry["id"]
+        # A child left out of the build still tells what its parent may be.
+        held = ctx.tree.allergens(ctx.cat.classes(), [identifier])
+        for ancestor in ctx.tree.ancestors(identifier):
+            parent = ctx.cat.by_id.get(ancestor, {})
+            if (parent.get("kind") != "ingredient" or parent.get("status") == "retired"
+                    or ancestor in ctx.left_out):
+                continue
+            above = ctx.allergens(ancestor)
+            for allergen in held:
+                if allergen not in above:
+                    lacking.setdefault((ancestor, allergen), []).append(identifier)
+    for (parent, allergen), children in sorted(lacking.items()):
+        ctx.report.warn("parent-lacks", parent,
+                        f"{', '.join(children)} under it may hold {allergen}, and a line that "
+                        f"names only {parent!r} gives no warning; say `mayContain`, or move "
+                        f"a child that isn't a kind of {parent!r}")
+
+
 def check_rest(ctx):
     for entry in ctx.cat.entries:
         identifier = entry["id"]
@@ -521,32 +547,6 @@ def check_rest(ctx):
         ctx.report.fail("order", catalogue.TRADE_NAMES, "trade names are kept in order of name")
     if [a["id"] for a in ctx.classes] != catalogue.CLASSES:
         ctx.report.fail("order", catalogue.ALLERGENS, "the classes are out of their order")
-
-
-def check_parents(ctx):
-    """A plain parent may hold a class only when one of the class's own
-    entries sits under it. When a child holds a class any other way, a
-    line that names only the parent gives no warning of it, so the parent
-    should say so in its own `mayContain`."""
-    lacking = {}
-    for entry in ctx.ingredients:
-        identifier = entry["id"]
-        # A child left out of the build still tells what its parent may be.
-        held = ctx.tree.allergens(ctx.cat.classes(), [identifier])
-        for ancestor in ctx.tree.ancestors(identifier):
-            parent = ctx.cat.by_id.get(ancestor, {})
-            if (parent.get("kind") != "ingredient" or parent.get("status") == "retired"
-                    or ancestor in ctx.left_out):
-                continue
-            above = ctx.allergens(ancestor)
-            for allergen in held:
-                if allergen not in above:
-                    lacking.setdefault((ancestor, allergen), []).append(identifier)
-    for (parent, allergen), children in sorted(lacking.items()):
-        ctx.report.warn("parent-lacks", parent,
-                        f"{', '.join(children)} under it may hold {allergen}, and a line that "
-                        f"names only {parent!r} gives no warning; say `mayContain`, or move "
-                        f"a child that isn't a kind of {parent!r}")
 
 
 def check_all(cat, report, started=()):
