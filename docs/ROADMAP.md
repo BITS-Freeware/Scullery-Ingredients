@@ -207,7 +207,7 @@ A third required check, `reader`, downloads the program at a pinned SHA-256 and 
 
 ## The work, in phases
 
-A phase starts when the gate before it has passed. Record each gate in `STATUS.md` with the command that was run and its output.
+A phase starts when the gate before it has passed and the maintainer has merged the checkpoint held at that gate (see “Checkpoints”). Record each gate in `STATUS.md` with the command that was run and its output.
 
 ### Phase 0: Foundation
 
@@ -281,15 +281,68 @@ Run every survey again on the newest data. Add what the labels now declare, and 
 
 **Gate:** the maintainer approves the release.
 
+## Checkpoints
+
+A checkpoint is a planned stop. No entry is written during one. It reads the rules again against the work that was done, writes down what was learned, and corrects the plan before more work rests on it. A batch asks whether its entries are right. A checkpoint asks whether the rules, the checks, and the plan are right.
+
+### When
+
+| Phase | Checkpoints |
+| --- | --- |
+| 0. Foundation | After step 1, after step 4, and at the gate |
+| 1. Review the seed | After the first group, after every second group from then on, and at the gate |
+| 2. Weights | After step 1 and at the gate |
+| 3. New ingredients | After batch 1, after every second batch from then on, and at the gate |
+| 4. Substitutions | After the first 50 swaps and at the gate |
+| 5. First release | After the surveys are run again, and once more after the release |
+
+Never let more than 250 changed entries go by without one. Hold one at once, whatever the schedule says, when any of these happens:
+
+- a merged entry turns out to have hidden an allergen;
+- the same kind of fault turns up in two batches;
+- a score on either set of test lines falls;
+- a rule can be read two ways, or two rules disagree;
+- a tool gives a wrong answer that its tests didn’t catch;
+- a batch leaves more than one entry in five `unknown`, or sends more than one in five to the maintainer.
+
+### What it does
+
+Run it in a fresh session that starts from the files alone, so it reads the rules without the habits of the session that did the work. Take the steps in order.
+
+1. **Read the rules again, in full:** `CLAUDE.md`, “Rules that never bend,” “How to work,” and `docs/STYLE.md`.
+2. **Audit a sample.** Draw 20 entries at random from those merged since the last checkpoint and 10 from earlier work, and record how they were drawn so the draw can be repeated. Check each against the rules as they stand now, sources included. An entry that hides an allergen is fixed in its own pull request before anything else goes on.
+3. **Count.** Since the last checkpoint: faults by kind, and who caught each (a check, the reviewer, or the maintainer); the scores on both sets of test lines; entries left `unknown`, with the reason; `mayContain` items added on belief; what was sent to the maintainer and how each item was decided; and the time and cost of each batch.
+4. **Go through `docs/LESSONS.md`.** Each open line becomes a proposed rule, check, broken example, or worked example in the style guide, or it is dropped with a reason. A fault seen twice never stays a note.
+5. **Go through the rules.** For each one, ask whether it was broken, whether it got in the way of a right answer, and whether it was silent on a case that came up. Propose wording where it was.
+6. **Correct the plan.** Set the size and order of the next batches from the counts, and say what the next checkpoint should look at first.
+7. **List questions for the maintainer,** each with a recommendation.
+
+### What it writes
+
+One pull request that holds the report and nothing else: `docs/checkpoints/NN-<phase>-<slug>.md`, built from `docs/checkpoints/TEMPLATE.md` and no longer than two pages, plus the checkpoint’s line in `STATUS.md`. Each proposed change to a rule, a check, a threshold, the style guide, or this roadmap goes in its own pull request that names the checkpoint.
+
+A checkpoint proposes and never decides. No rule changes until the maintainer merges the change.
+
+### What waits
+
+- **At a gate:** the next phase waits until the maintainer has merged the report.
+- **Inside a phase:** once the report is open, work goes on, except on anything a proposed change would touch.
+- **After a hidden allergen:** all work waits until the fix is merged and the checkpoint has said how the entry got through.
+
+### Between checkpoints
+
+Write down anything learned that isn’t a rule yet as one dated line in `docs/LESSONS.md`: what happened, and what would have prevented it. Nothing in that file is a rule. It is the list the next checkpoint works through, and the next session starts from it.
+
 ## How to work
 
 - **One batch, one pull request.** Keep each under about 100 changed entries and inside one family or cuisine, so a person can read it. Never push to `main`.
 - **Writer and reviewer are different.** With two agents, one writes and the other reviews, and they trade roles by batch. With one, start the review in a fresh session that sees only the files, this roadmap, and the style guide.
 - **The reviewer checks the facts, not only the format.** Open the standard behind every `defined` entry, run the survey again for every `surveyed` one, and open the source behind every weight. For the rest, sample at least one entry in five, and the whole batch if one is wrong. Ask of each entry: would this hide something from someone with an allergy?
 - **Merge when `validate`, `reader`, and `shrank` are green and the review passes,** except for what waits on the maintainer (below).
-- **Keep `STATUS.md` current:** the phase, the last batch, scores on the test lines, open questions, entries left `unknown`, and `mayContain` items added on belief. The next session starts there.
+- **Keep `STATUS.md` current:** the phase, the last batch, the last checkpoint and the next one due, scores on the test lines, open questions, entries left `unknown`, and `mayContain` items added on belief. The next session starts there.
 - **Never weaken a check or change a test line to get a pass.** If a line’s expected reading is wrong, fix it in its own pull request and say why.
-- **Measure before the long run.** After Phase 0, one seed group, and the first batch, record the entries left `unknown`, the items sent to the maintainer, and the time and cost. Set the size and order of the rest from that.
+- **Stop at every checkpoint.** The schedule and the steps are in “Checkpoints.” The first three set the size and order of the long run, so don’t plan past them in detail.
+- **Write lessons down as they happen,** one line each in `docs/LESSONS.md`. The next session can’t see what this one learned.
 
 **Stop and ask the maintainer** about:
 
