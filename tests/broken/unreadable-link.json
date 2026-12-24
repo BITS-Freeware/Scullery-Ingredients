@@ -1,0 +1,10 @@
+{
+  "rule": "unreadable",
+  "why": "A link in place of a catalogue file could point one copy of the catalogue at another's, and a comparison of the two would find no difference.",
+  "edits": [
+    {
+      "file": "catalogue/allergens.json",
+      "link": "../../elsewhere/allergens.json"
+    }
+  ]
+}
