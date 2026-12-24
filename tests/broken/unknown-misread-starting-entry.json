@@ -1,0 +1,17 @@
+{
+  "rule": "unknown-misread",
+  "why": "An entry of the starting data read its own lines until now. Left out, \"rolled oat\" would read as plain oat, which is a change no one chose.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "porridge-flakes"
+        },
+        "basis"
+      ],
+      "set": "unknown"
+    }
+  ]
+}

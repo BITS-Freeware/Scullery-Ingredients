@@ -212,24 +212,61 @@ def check_basis(ctx):
                                 "would drop the swap", item)
 
 
-def check_unknown_names(ctx):
-    """An entry the build leaves out must leave its lines unread. When
-    its name still reads as other entries, the line is taken for those
-    foods, so they must warn of everything the entry itself would."""
+def check_unknown_names(ctx, started):
+    """An entry the build leaves out should leave its lines unread. It
+    doesn't when another entry's name sits inside its own: the app reads a
+    line as the names it finds, so a left-out "soy milk" reads as milk.
+
+    `started` maps each ID of the starting data to its node there. Until
+    there is a release, the starting data is the last build; after one,
+    the `shrank` check compares builds and covers the same ground.
+
+    - An entry of the starting data that holds or may hold an allergen
+      can't be left out: every line that names it would lose the warning,
+      such as "chocolate croissant" with croissant left out.
+    - An entry of the starting data can't be left out when one of its
+      names, or one it had in the starting data, would read as other
+      entries: its lines read as itself until now.
+    - A warning the entry records and that reading lacks is lost: refused
+      for any entry.
+    - A new entry changes nothing by being left out, since its lines read
+      as those other entries already. It gets a warning, because they are
+      not unread, as an `unknown` entry's lines are meant to be."""
     kept = [e for e in ctx.cat.entries if e["id"] not in ctx.left_out]
     names = catalogue.Names(kept, ctx.built)
     for identifier in sorted(ctx.left_out):
         entry = ctx.cat.by_id[identifier]
         own = ctx.tree.allergens(ctx.cat.classes(), [identifier])
-        for name in catalogue.names(entry):
+        before = started.get(identifier)
+        if before is not None and own:
+            ctx.report.fail("unknown-misread", identifier,
+                            f"it holds or may hold {', '.join(sorted(own))}, and every line "
+                            "that names it would lose the warning if it were left out of the "
+                            "build", "warnings")
+            continue
+        spellings = catalogue.names(entry) + (catalogue.names(before) if before else [])
+        spellings += [name.replace("-", " ") for name in spellings if "-" in name]
+        for name in dict.fromkeys(spellings):
             read_as = names.find(name)
             if not read_as:
                 continue
             found = ctx.built.allergens(ctx.classes, read_as)
-            for allergen in sorted(set(own) - set(found)):
+            lost = [a for a in sorted(own)
+                    if a not in found or (own[a] == "contains" and found[a] != "contains")]
+            reading = f"left out of the build, {name!r} reads as {', '.join(read_as)}"
+            for allergen in lost:
                 ctx.report.fail("unknown-misread", identifier,
-                                f"left out of the build, {name!r} reads as "
-                                f"{', '.join(read_as)}, with no {allergen} warning", allergen)
+                                f"{reading}, with a weaker {allergen} warning or none", allergen)
+            if lost:
+                continue
+            if before is not None:
+                ctx.report.fail("unknown-misread", identifier,
+                                f"{reading}; an entry of the starting data can't be left out "
+                                "when its lines would then read as other entries", name)
+            else:
+                ctx.report.warn("unknown-reads-as", identifier,
+                                f"{reading}, so its lines are not unread; establish its "
+                                "contents before any line counts as checked")
 
 
 def check_evidence(ctx):
@@ -528,11 +565,12 @@ def check_rest(ctx):
         ctx.report.fail("order", catalogue.ALLERGENS, "the classes are out of their order")
 
 
-def check_all(cat, report, started=()):
-    """`started` holds the IDs of the starting data."""
+def check_all(cat, report, started=None):
+    """`started` maps each ID of the starting data to its node there."""
+    started = started or {}
     ctx = Context(cat, report)
     check_basis(ctx)
-    check_unknown_names(ctx)
+    check_unknown_names(ctx, started)
     check_evidence(ctx)
     check_sources(ctx)
     check_may_restated(ctx, set(started))

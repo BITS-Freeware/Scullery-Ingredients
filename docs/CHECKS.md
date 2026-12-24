@@ -189,7 +189,7 @@ The list is empty at the end of Phase 1.
 
 `catalogue.Tree.allergens` works out what a line holds from the entries it names, as the app does. It doesn’t read lines: how a line splits into ingredients is the app’s business, and the app’s own reader program is the authority on it (see “The app’s own reader” in the roadmap).
 
-An entry left out of the build should leave its lines unread. It doesn’t when another name matches inside its own: with soy milk left out, “soy milk” reads as milk. The `unknown-misread` rule reads each left-out name against the built names, and fails when what it reads as lacks a warning the entry would give.
+An entry left out of the build should leave its lines unread. It doesn’t when another name matches inside its own: with soy milk left out, “soy milk” reads as milk. The `unknown-misread` rule guards this. An entry of the starting data can’t be left out when it holds or may hold an allergen, since a line such as “chocolate croissant” would lose the warning with croissant gone. Nor can it be left out when one of its names, or one it had in the starting data, would read as other entries. For any entry, the rule fails when what a name reads as lacks a warning the entry records. A new entry whose name reads as other entries gets the `unknown-reads-as` warning instead: leaving it out changes nothing, and its lines still aren’t unread. Once there is a release, the `shrank` check compares builds and covers entries added since the starting data.
 
 The rules that compare an entry with a survey or a trade name’s label work on the entries the build keeps. An entry whose basis is `unknown` is left out of the built files, so nothing is credited with a warning that only such an entry would bring.
 

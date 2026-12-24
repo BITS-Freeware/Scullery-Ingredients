@@ -29,6 +29,13 @@
       ]
     },
     {
+      "id": "cream",
+      "kind": "ingredient",
+      "name": "cream",
+      "parentId": "dairy",
+      "basis": "whole"
+    },
+    {
       "id": "eggs",
       "kind": "category",
       "name": "Eggs",
