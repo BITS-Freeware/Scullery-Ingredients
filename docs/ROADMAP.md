@@ -341,6 +341,9 @@ Write down anything learned that isn’t a rule yet as one dated line in `docs/L
 - **Merge when `validate`, `reader`, and `shrank` are green and the review passes,** except for what waits on the maintainer (below).
 - **Keep `STATUS.md` current:** the phase, the last batch, the last checkpoint and the next one due, scores on the test lines, open questions, entries left `unknown`, and `mayContain` items added on belief. The next session starts there.
 - **Never weaken a check or change a test line to get a pass.** If a line’s expected reading is wrong, fix it in its own pull request and say why.
+- **Ask of every check what the change it judges controls.** A pull request that can edit its judge, or a list its judge reads, isn’t judged. A workflow that can’t be tried before it is merged goes in alone, and its first run is watched.
+- **A change to how lines are read is reviewed with a reader that shares no code with the tools.** The app’s reader is one. A test built on the tools’ own reading shares their blind spots.
+- **A set of expectations is reviewed whole, never by sample.** One writer’s knowledge misses whole kinds of food, and a sample misses them too.
 - **Stop at every checkpoint.** The schedule and the steps are in “Checkpoints.” The first three set the size and order of the long run, so don’t plan past them in detail.
 - **Write lessons down as they happen,** one line each in `docs/LESSONS.md`. The next session can’t see what this one learned.
 
