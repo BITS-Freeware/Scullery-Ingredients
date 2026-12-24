@@ -125,7 +125,7 @@ class CheckTests(unittest.TestCase):
 
     def test_every_rule_has_a_broken_example(self):
         rules = set()
-        for name in ("check.py", "rules.py"):
+        for name in ("check.py", "rules.py", "lines.py"):
             with open(os.path.join(helpers.REPOSITORY, "tools", name), encoding="utf-8") as handle:
                 rules |= set(re.findall(r"\.(?:fail|warn)\(\s*\"([a-z-]+)\"", handle.read()))
         shown = {example["rule"] for _, example in helpers.examples()}
