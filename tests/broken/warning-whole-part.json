@@ -1,0 +1,27 @@
+{
+  "rule": "whole-part",
+  "warning": true,
+  "entries": [
+    "egg-yolk"
+  ],
+  "why": "Egg yolk is separated from egg and nothing more, so it may be `whole` and say that it contains egg. The checker can’t see how a part was made, so it warns of each one for the reviewer.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "egg-yolk",
+        "kind": "ingredient",
+        "name": "egg yolk",
+        "parentId": "eggs",
+        "basis": "whole",
+        "contains": [
+          "egg"
+        ],
+        "since": 3
+      }
+    }
+  ]
+}

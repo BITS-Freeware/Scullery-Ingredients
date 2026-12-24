@@ -1,0 +1,23 @@
+{
+  "rule": "unknown-used",
+  "also": [
+    "source-missing"
+  ],
+  "why": "A `defined` entry can't contain an `unknown` one: its own contents would no longer be established.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "almond-butter"
+        },
+        "contains"
+      ],
+      "set": [
+        "almond",
+        "mystery-paste"
+      ]
+    }
+  ]
+}

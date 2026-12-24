@@ -8,6 +8,7 @@
     "misread": 32,
     "correct": 672,
     "warnsOfMore": 70,
+    "unchecked": 0,
     "readersDiffer": 9
   },
   "library": {
@@ -19,6 +20,7 @@
     "misread": 0,
     "correct": 0,
     "warnsOfMore": 0,
+    "unchecked": 0,
     "readersDiffer": 0
   }
 }

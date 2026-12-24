@@ -25,7 +25,7 @@
       "set": [
         {
           "claim": "mayContain:milk",
-          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-131",
+          "url": "https://www.ecfr.gov/current/title-21/section-131.110",
           "title": "A standard of identity, for the test fixture",
           "read": "2026-12-23"
         }

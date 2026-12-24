@@ -1,18 +1,16 @@
 {
-  "rule": "retired",
-  "why": "A retired entry stays in the built files, so its ID never disappears.",
+  "why": "An entry of the starting data may become `unknown`: it stays in the build with its names, so “rolled oat” goes on reading as it.",
   "edits": [
     {
       "file": "catalogue/ingredients/pantry/staples.json",
       "at": [
         "entries",
         {
-          "id": "almond-meal"
+          "id": "porridge-flakes"
         },
         "basis"
       ],
       "set": "unknown"
     }
-  ],
-  "also": ["unknown-misread"]
+  ]
 }

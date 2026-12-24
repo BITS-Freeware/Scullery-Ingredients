@@ -1,0 +1,60 @@
+{
+  "why": "A wine is `defined` by its standard in 27 CFR part 4 when it warns of egg, milk, and fish.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "red-wine",
+        "kind": "ingredient",
+        "name": "red wine",
+        "parentId": "pantry",
+        "basis": "defined",
+        "sources": [
+          {
+            "claim": "made-of",
+            "url": "https://www.ecfr.gov/current/title-27/section-4.21",
+            "title": "A standard of identity, for the test fixture",
+            "read": "2026-12-24"
+          }
+        ],
+        "since": 3
+      }
+    },
+    {
+      "file": "catalogue/allergens.json",
+      "at": [
+        "classes",
+        {
+          "id": "egg"
+        },
+        "mayNodes"
+      ],
+      "append": "red-wine"
+    },
+    {
+      "file": "catalogue/allergens.json",
+      "at": [
+        "classes",
+        {
+          "id": "milk"
+        },
+        "mayNodes"
+      ],
+      "append": "red-wine"
+    },
+    {
+      "file": "catalogue/allergens.json",
+      "at": [
+        "classes",
+        {
+          "id": "fish"
+        },
+        "mayNodes"
+      ],
+      "append": "red-wine"
+    }
+  ]
+}

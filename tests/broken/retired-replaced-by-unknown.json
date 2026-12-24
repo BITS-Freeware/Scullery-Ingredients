@@ -1,11 +1,16 @@
 {
-  "rule": "unknown-used",
-  "why": "A retired entry can't be replaced by one the build leaves out.",
+  "rule": "retired",
+  "why": "An `unknown` entry may replace a retired one only when it warns of all that the retired one did. This one has no tree nut warning.",
   "edits": [
     {
       "file": "catalogue/ingredients/pantry/staples.json",
-      "at": ["entries"],
-      "move": [7, 12]
+      "at": [
+        "entries"
+      ],
+      "move": [
+        7,
+        12
+      ]
     },
     {
       "file": "catalogue/ingredients/pantry/staples.json",

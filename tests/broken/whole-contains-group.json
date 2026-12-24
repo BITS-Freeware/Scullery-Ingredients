@@ -1,0 +1,23 @@
+{
+  "rule": "whole-contains",
+  "why": "A part is a part of one food. “Nuts” is a group, and its name in the entry’s name says nothing of which nut.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "nut-sliver",
+        "kind": "ingredient",
+        "name": "nut sliver",
+        "parentId": "pantry",
+        "basis": "whole",
+        "contains": [
+          "nut"
+        ],
+        "since": 3
+      }
+    }
+  ]
+}

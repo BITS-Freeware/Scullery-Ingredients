@@ -1,0 +1,22 @@
+{
+  "rule": "unknown-used",
+  "also": [
+    "whole-may"
+  ],
+  "why": "A `whole` entry can't lean on an `unknown` one any more than a made food can.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "oat"
+        },
+        "mayContain"
+      ],
+      "set": [
+        "mystery-paste"
+      ]
+    }
+  ]
+}

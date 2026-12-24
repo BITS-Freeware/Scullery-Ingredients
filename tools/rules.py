@@ -21,9 +21,18 @@ AGENCY_HOSTS = ("ecfr.gov", "govinfo.gov", "federalregister.gov", "fda.gov", "fs
 # A Codex standard: its page in the list of standards, or the standard's
 # own file, whose name starts CXS.
 CODEX = re.compile(r"/fao-who-codexalimentarius/(codex-texts|sh-proxy)/|/CXS_[0-9]")
-# The standards of identity: 21 CFR parts 130 to 169, and 9 CFR part 319.
-STANDARD = re.compile(
-    r"/title-21/(.*/)?(part-|section-)1[3-6][0-9]\b|/title-9/(.*/)?(part-|section-)319\b")
+# A standard of identity is one section of the federal regulations: in 21
+# CFR parts 130 to 169, in 9 CFR part 319, or, for wine and distilled
+# spirits, in 27 CFR part 4, subpart C (sections 4.20 to 4.28) and part 5,
+# subpart I (sections 5.141 to 5.166). A part or a subpart is no standard:
+# it doesn't say which food. Nor are the sections on declaring allergens,
+# 4.32a and 5.82, which are in other subparts.
+SECTION = re.compile(
+    r"^/(current|on/[0-9]{4}-[0-9]{2}-[0-9]{2})/title-(?P<title>[0-9]+)/(?P<above>.*/)?"
+    r"section-(?P<part>[0-9]+)\.(?P<number>[0-9]+)(?P<letter>[a-z]?)$")
+ABOVE = r"(chapter-[IVX]+/subchapter-[A-Z]/)?part-%s/(subpart-(?P<subpart>[A-Z]+)/)?"
+WINE, SPIRIT = "wine", "spirit"
+WINE_MAY_HOLD = ("egg", "milk", "fish")
 # Trade names that must never be an entry's name or alias (rule 7). The
 # names in catalogue/trade-names.json count as well.
 BRANDS = ["cool whip", "crisco", "hondashi", "maldon", "nutella", "soyrizo"]
@@ -31,6 +40,7 @@ BRANDS = ["cool whip", "crisco", "hondashi", "maldon", "nutella", "soyrizo"]
 # noise. A reviewer adds a word here with the pull request that meets it.
 NO_PLURAL = {"agave", "asparagus", "brie", "couscous", "fraiche", "leche", "merguez", "ponzu",
              "roe", "schmaltz", "shoyu", "tofu"}
+ESTABLISHED = ("whole", "defined", "surveyed")
 CUP_ML = 236.5882365
 VOLUME = {"cup": 1, "tbsp": 16, "tsp": 48}
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
@@ -81,10 +91,46 @@ def is_codex(url):
     return host_in(url, ("fao.org",)) and CODEX.search(path_of(url)) is not None
 
 
+def standard_of(url):
+    """Which kind of standard of identity this page is: "codex", "food",
+    "wine", or "spirit", or None when it is no one standard."""
+    if is_codex(url):
+        # The standard's own file, or the Codex site's link to that file.
+        named = re.search(r"/CXS_[0-9]", path_of(url)) or (
+            "/sh-proxy/" in path_of(url) and re.search(r"CXS_[0-9]", urlsplit(url).query))
+        return "codex" if named else None
+    found = SECTION.match(path_of(url)) if host_in(url, ("ecfr.gov",)) else None
+    if not found:
+        return None
+    title, part, number = (int(found[key]) for key in ("title", "part", "number"))
+    above = re.fullmatch(ABOVE % part, found["above"]) if found["above"] else None
+    if found["above"] and not above:
+        return None
+    subpart = above["subpart"] if above else None
+    if title == 27 and found["letter"]:
+        return None
+    if title == 21 and 130 <= part <= 169:
+        # Subpart A of these parts holds definitions and general rules, in
+        # sections numbered below 100. The standards start at 100.
+        return None if subpart == "A" or number < 100 else "food"
+    if (title, part) == (9, 319):
+        return "food"
+    if (title, part) == (27, 4) and 20 <= number <= 28 and subpart in (None, "C"):
+        return WINE
+    if (title, part) == (27, 5) and 141 <= number <= 166 and subpart in (None, "I"):
+        return SPIRIT
+    return None
+
+
+def is_drink_standard(url, kind):
+    """The federal standard for wine (WINE) or distilled spirits (SPIRIT)."""
+    return standard_of(url) == kind
+
+
 def is_standard(url):
-    """A federal standard of identity or a Codex standard."""
-    return is_codex(url) or (
-        host_in(url, ("ecfr.gov",)) and STANDARD.search(path_of(url)) is not None)
+    """One federal standard of identity, by its section, or one Codex
+    standard."""
+    return standard_of(url) is not None
 
 
 def is_allowed_source(url):
@@ -146,19 +192,15 @@ class Context:
         self.names = catalogue.Names(cat.entries, self.tree)
         self.live = [e for e in cat.entries if e.get("status") != "retired"]
         self.ingredients = [e for e in self.live if e.get("kind") == "ingredient"]
-        # What ships: the build leaves out every entry whose basis is unknown,
-        # so nothing may be credited with what only such an entry holds.
-        self.left_out = {e["id"] for e in cat.entries if e.get("basis") == "unknown"}
-        self.built = catalogue.Tree([e for e in cat.entries if e["id"] not in self.left_out])
-        self.classes = [
-            {key: [i for i in value if i not in self.left_out] if isinstance(value, list) else value
-             for key, value in allergen.items()}
-            for allergen in cat.classes()
-        ]
+        # An entry whose basis is unknown is built like any other, with its
+        # names and its warnings, and the app reports its line as one it
+        # couldn't check. Its warnings count. What it holds beyond them isn't
+        # known, so no entry with an established basis may lean on it.
+        self.unknown = {e["id"] for e in cat.entries if e.get("basis") == "unknown"}
 
     def allergens(self, identifier):
         """What the built entry holds, as the app works it out."""
-        return self.built.allergens(self.classes, [identifier])
+        return self.tree.allergens(self.cat.classes(), [identifier])
 
     def named_in(self, entry, phrases):
         """True when one of the phrases appears as whole words in the
@@ -181,15 +223,39 @@ class Context:
         return found
 
 
+def check_drink(ctx, entry):
+    """A standard for wine or spirits says what the drink is, and not all
+    it was made with, and the maker needn't declare an allergen. So it
+    never shows that a drink holds none: a wine warns of what wine is
+    fined with, and a spirit with no warning at all is shown to the
+    reviewer."""
+    cited = [source["url"] for source in entry.get("sources", [])
+             if source["claim"].split(":")[0] in ("made-of", "contains")]
+    found = ctx.allergens(entry["id"])
+    if any(is_drink_standard(url, WINE) for url in cited):
+        for allergen in WINE_MAY_HOLD:
+            if allergen not in found:
+                ctx.report.fail("wine-fining", entry["id"],
+                                f"a wine may be fined with {allergen}, and its standard doesn't "
+                                "show otherwise; say `mayContain`", allergen)
+    elif any(is_drink_standard(url, SPIRIT) for url in cited) and not found:
+        ctx.report.warn("spirit-clear", entry["id"],
+                        "a distilled spirit with no warning at all: its standard says what it "
+                        "is, and not everything added to it, as in a cream liqueur; confirm "
+                        "that it holds none of the nine")
+
+
 def check_basis(ctx):
     for entry in ctx.cat.entries:
         identifier, basis = entry["id"], entry.get("basis")
-        if identifier not in ctx.left_out:
-            for key, item in ctx.references(entry):
-                if item in ctx.left_out:
-                    ctx.report.fail("unknown-used", identifier,
-                                    f"`{key}` names {item!r}, whose basis is unknown and which "
-                                    "the build leaves out", item)
+        if basis in ESTABLISHED:
+            # Whatever it contains or may contain, at any remove: through
+            # another entry or a group as much as in its own lists.
+            for item in sorted((ctx.tree.contents(identifier)[1] - {identifier}) & ctx.unknown):
+                ctx.report.fail("unknown-used", identifier,
+                                f"it contains or may contain {item!r}, whose basis is unknown: "
+                                f"what that holds isn't established, so a `{basis}` entry "
+                                "can't lean on it", item)
         if entry.get("kind") != "ingredient":
             if basis is not None:
                 ctx.report.fail("basis-group", identifier, "a group has no `basis`")
@@ -197,9 +263,22 @@ def check_basis(ctx):
         if basis is None:
             ctx.report.fail("basis-missing", identifier, "an ingredient states its `basis`")
         if basis == "whole" and "contains" in entry:
-            ctx.report.fail("whole-contains", identifier,
-                            "a `whole` entry is one food and holds no other entry; an entry "
-                            "that contains something is a made food")
+            # One exception: a plain part of one food, such as egg yolk,
+            # names that food. The checker can't see whether the part was
+            # only cut, separated, or dried, so it warns and a reviewer reads.
+            contents = catalogue.strings(entry, "contains")
+            of = ctx.cat.by_id.get(contents[0]) if len(contents) == 1 else None
+            if (of is None or of.get("basis") != "whole"
+                    or not ctx.named_in(entry, catalogue.names(of))):
+                ctx.report.fail("whole-contains", identifier,
+                                "a `whole` entry is one food. It may name the one `whole` "
+                                "food it is a part of, when its own name names that food "
+                                "too; an entry that contains anything else is a made food")
+            else:
+                ctx.report.warn("whole-part", identifier,
+                                f"`whole`, and it contains {contents[0]!r}: confirm that it "
+                                "is only cut, separated, or dried from that one food. A food "
+                                "that is ground, pressed, rendered, or mixed is a made food")
         if basis == "whole" and "mayContain" in entry:
             ctx.report.fail("whole-may", identifier,
                             "a `whole` entry is one food, so nothing else may be in it; an "
@@ -213,75 +292,21 @@ def check_basis(ctx):
                 for source in entry.get("sources", []))
             if not cited:
                 ctx.report.fail("defined-unsourced", identifier,
-                                "a `defined` entry cites the standard that defines it, with a "
-                                "`made-of` or `contains` claim; its own name is no standard, "
+                                "a `defined` entry cites the standard that defines it, by its "
+                                "section or by the Codex standard's own file, with a `made-of` "
+                                "or `contains` claim; a whole part is no standard, nor is its "
+                                "own name, "
                                 "and a made food with neither a standard nor a survey stays "
                                 "`unknown`")
+            check_drink(ctx, entry)
         if basis == "surveyed" and identifier not in ctx.cat.evidence:
             ctx.report.fail("survey-missing", identifier, f"no evidence/{identifier}.json")
     for swap in ctx.cat.swaps():
         for item in [swap["need"], swap["use"]] + catalogue.strings(swap, "with"):
-            if item in ctx.left_out:
+            if item in ctx.unknown:
                 ctx.report.fail("unknown-used", swap_name(swap),
-                                f"it names {item!r}, whose basis is unknown, so the build "
-                                "would drop the swap", item)
-
-
-def check_unknown_names(ctx, started):
-    """An entry the build leaves out should leave its lines unread. It
-    doesn't when another entry's name sits inside its own: the app reads a
-    line as the names it finds, so a left-out "soy milk" reads as milk.
-
-    `started` maps each ID of the starting data to its node there. Until
-    there is a release, the starting data is the last build; after one,
-    the `shrank` check compares builds and covers the same ground.
-
-    - An entry of the starting data that holds or may hold an allergen
-      can't be left out: every line that names it would lose the warning,
-      such as "chocolate croissant" with croissant left out.
-    - An entry of the starting data can't be left out when one of its
-      names, or one it had in the starting data, would read as other
-      entries: its lines read as itself until now.
-    - A warning the entry records and that reading lacks is lost: refused
-      for any entry.
-    - A new entry changes nothing by being left out, since its lines read
-      as those other entries already. It gets a warning, because they are
-      not unread, as an `unknown` entry's lines are meant to be."""
-    kept = [e for e in ctx.cat.entries if e["id"] not in ctx.left_out]
-    names = catalogue.Names(kept, ctx.built)
-    for identifier in sorted(ctx.left_out):
-        entry = ctx.cat.by_id[identifier]
-        own = ctx.tree.allergens(ctx.cat.classes(), [identifier])
-        before = started.get(identifier)
-        if before is not None and own:
-            ctx.report.fail("unknown-misread", identifier,
-                            f"it holds or may hold {', '.join(sorted(own))}, and every line "
-                            "that names it would lose the warning if it were left out of the "
-                            "build", "warnings")
-            continue
-        spellings = catalogue.names(entry) + (catalogue.names(before) if before else [])
-        spellings += [name.replace("-", " ") for name in spellings if "-" in name]
-        for name in dict.fromkeys(spellings):
-            read_as = names.find(name)
-            if not read_as:
-                continue
-            found = ctx.built.allergens(ctx.classes, read_as)
-            lost = [a for a in sorted(own)
-                    if a not in found or (own[a] == "contains" and found[a] != "contains")]
-            reading = f"left out of the build, {name!r} reads as {', '.join(read_as)}"
-            for allergen in lost:
-                ctx.report.fail("unknown-misread", identifier,
-                                f"{reading}, with a weaker {allergen} warning or none", allergen)
-            if lost:
-                continue
-            if before is not None:
-                ctx.report.fail("unknown-misread", identifier,
-                                f"{reading}; an entry of the starting data can't be left out "
-                                "when its lines would then read as other entries", name)
-            else:
-                ctx.report.warn("unknown-reads-as", identifier,
-                                f"{reading}, so its lines are not unread; establish its "
-                                "contents before any line counts as checked")
+                                f"it names {item!r}, whose basis is unknown: no swap offers "
+                                "a food whose contents aren't established", item)
 
 
 def check_evidence(ctx):
@@ -312,8 +337,6 @@ def check_evidence(ctx):
         if basis == "whole":
             ctx.report.fail("survey-disagrees", key,
                             "a food with a label survey is a made food, and never `whole`")
-        if basis == "unknown":
-            continue
         kind, levels = survey_levels(record)
         found = ctx.allergens(key)
         if basis == "surveyed" and kind is None:
@@ -396,8 +419,9 @@ def check_sources(ctx):
     for allergen in ctx.cat.classes():
         for item in catalogue.strings(allergen, "nodes"):
             entry = ctx.cat.by_id[item]
+            # An `unknown` entry keeps the warnings it has on belief.
             if (entry.get("kind") != "ingredient" or entry.get("basis") == "whole"
-                    or item in ctx.left_out):
+                    or item in ctx.unknown):
                 continue
             _, levels = ctx.survey(entry) if entry.get("basis") == "surveyed" else (None, {})
             claims = {source["claim"] for source in entry.get("sources", [])}
@@ -423,9 +447,9 @@ def check_may_restated(ctx, started):
             exact.setdefault(item, []).append(allergen["id"])
     for entry in ctx.cat.entries:
         identifier = entry["id"]
-        if identifier in started or identifier in ctx.left_out:
+        if identifier in started:
             continue
-        certain, roots, _ = ctx.built.contents(identifier)
+        certain, roots, _ = ctx.tree.contents(identifier)
         surveyed = ctx.survey(entry)[0] == "full"
         found = ctx.allergens(identifier)
         for ancestor in ctx.tree.ancestors(identifier):
@@ -515,12 +539,10 @@ def check_parents(ctx):
     lacking = {}
     for entry in ctx.ingredients:
         identifier = entry["id"]
-        # A child left out of the build still tells what its parent may be.
-        held = ctx.tree.allergens(ctx.cat.classes(), [identifier])
+        held = ctx.allergens(identifier)
         for ancestor in ctx.tree.ancestors(identifier):
             parent = ctx.cat.by_id.get(ancestor, {})
-            if (parent.get("kind") != "ingredient" or parent.get("status") == "retired"
-                    or ancestor in ctx.left_out):
+            if parent.get("kind") != "ingredient" or parent.get("status") == "retired":
                 continue
             above = ctx.allergens(ancestor)
             for allergen in held:
@@ -542,12 +564,10 @@ def check_rest(ctx):
                             "replacement in `replacedBy`")
         elif retired:
             replacement = ctx.cat.by_id.get(entry["replacedBy"], {})
-            if ("aliases" in entry or replacement.get("status") == "retired" or not replacement
-                    or identifier in ctx.left_out):
-                ctx.report.fail("retired", identifier, "a retired entry keeps no aliases and its "
-                                "place in the built files, and is replaced by an entry that "
-                                "exists and isn't retired")
-            elif entry["replacedBy"] not in ctx.left_out:
+            if "aliases" in entry or replacement.get("status") == "retired" or not replacement:
+                ctx.report.fail("retired", identifier, "a retired entry keeps no aliases, and "
+                                "is replaced by an entry that exists and isn't retired")
+            else:
                 covered = ctx.allergens(entry["replacedBy"])
                 for allergen in sorted(set(ctx.allergens(identifier)) - set(covered)):
                     ctx.report.fail("retired", identifier,
@@ -594,10 +614,10 @@ def check_rest(ctx):
             continue
         target = ctx.cat.by_id[line["entry"]]
         if (target.get("kind") != "ingredient" or target.get("status") == "retired"
-                or line["entry"] in ctx.left_out):
+                or line["entry"] in ctx.unknown):
             ctx.report.fail("trade-name-entry", line["name"],
-                            f"{line['entry']!r} must be an ingredient that is built and not "
-                            "retired")
+                            f"{line['entry']!r} must be an ingredient that isn't retired and "
+                            "whose basis isn't `unknown`")
             continue
         found = ctx.allergens(line["entry"])
         for allergen in record["declares"]:
@@ -610,7 +630,7 @@ def check_rest(ctx):
     names = [catalogue.words(line["name"]) for line in ctx.cat.trade_name_lines()]
     if names != sorted(names):
         ctx.report.fail("order", catalogue.TRADE_NAMES, "trade names are kept in order of name")
-    if [a["id"] for a in ctx.classes] != catalogue.CLASSES:
+    if [a["id"] for a in ctx.cat.classes()] != catalogue.CLASSES:
         ctx.report.fail("order", catalogue.ALLERGENS, "the classes are out of their order")
 
 
@@ -619,7 +639,6 @@ def check_all(cat, report, started=None):
     started = started or {}
     ctx = Context(cat, report)
     check_basis(ctx)
-    check_unknown_names(ctx, started)
     check_evidence(ctx)
     check_sources(ctx)
     check_may_restated(ctx, set(started))

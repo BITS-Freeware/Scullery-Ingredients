@@ -46,10 +46,10 @@ The starting data is in [`seed/`](../seed). It is original data, written for the
 2. **The parent test.** Put B under A only when a recipe that asks for A is satisfied by B. Chicken thighs pass under chicken; almond flour fails under flour. When it fails, use a group as the parent, and say what the item contains.
 3. **Never loosen an allergen quietly.** A change that makes any ingredient stop holding, or stop possibly holding, one of the nine allergens needs a cited source and the maintainer’s approval. So does a change that drops a `contains`. A move that fails the parent test and loses only the old parent itself needs the approval and the reason, not a source. The same holds when the old parent loses a warning as well, as long as the moved entry was that warning’s only cause and keeps the allergen itself: plain flour’s tree-nut warning comes only from almond flour.
 4. **When unsure, say “may contain.”** Use `contains` for what the item always holds, and `mayContain` for what common versions hold. Never write that anything is safe or free from an allergen.
-5. **Memory is not a source, and a missing source never clears a food.** Every ingredient states the basis of its contents: `whole`, `defined`, `surveyed`, or `unknown` (see “The basis of an entry’s contents”). A `contains`, a weight, and the finding that a made food holds none of the nine allergens each come from a definition or a survey recorded for this work. A `mayContain` may be added on belief alone; it is listed in `STATUS.md`, and only a source removes it. An entry whose basis is `unknown` stays out of the built files. A name can back a `contains`. It never shows that a made food holds nothing else.
+5. **Memory is not a source, and a missing source never clears a food.** Every ingredient states the basis of its contents: `whole`, `defined`, `surveyed`, or `unknown` (see “The basis of an entry’s contents”). A `contains`, a weight, and the finding that a made food holds none of the nine allergens each come from a definition or a survey recorded for this work. A `mayContain` may be added on belief alone; it is listed in `STATUS.md`, and only a source removes it. An entry whose basis is `unknown` is built with a mark, and no release holds one until the app reads the mark (see “An `unknown` entry in the build”). A name can back a `contains`. It never shows that a made food holds nothing else.
 6. **Use only sources that allow it.**
    - **Weights:** the USDA’s FoodData Central, which is [public domain](https://fdc.nal.usda.gov/api-guide).
-   - **Contents, in this order:** the federal standards of identity (21 CFR parts 130 to 169, such as [part 169](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-169), and [9 CFR part 319](https://www.ecfr.gov/current/title-9/chapter-III/subchapter-A/part-319)); Codex Alimentarius standards, for foods the federal ones don’t cover; and a survey of FoodData Central’s Branded Foods, made with `tools/survey.py` and cited by food number.
+   - **Contents, in this order:** the federal standards of identity (21 CFR parts 130 to 169, such as [part 169](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-169), [9 CFR part 319](https://www.ecfr.gov/current/title-9/chapter-III/subchapter-A/part-319), and 27 CFR parts 4 and 5 for wine and distilled spirits); Codex Alimentarius standards, for foods the federal ones don’t cover; and a survey of FoodData Central’s Branded Foods, made with `tools/survey.py` and cited by food number.
    - **Names:** [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) (CC0), for names and other names only.
    - **Facts, not text.** Take the fact a federal agency’s page or a standard states, and never its wording or its tables.
    - **Never the source of data:** Open Food Facts, whose [share-alike terms](https://support.openfoodfacts.org/help/en-gb/12-api-data-reuse/94-are-there-conditions-to-use-the-api) would bind the whole catalogue, Wikipedia text, cookbooks, shops, makers’ sites, the USDA’s survey recipes (FNDDS), and another app’s ingredient list or weight chart. Those may be read to understand an ingredient. What they suggest can go in as a `mayContain` under rule 5, and as nothing else.
@@ -136,15 +136,25 @@ A test line that the two read differently is listed in `tests/lines/differ.tsv` 
 | Basis | Meaning | What it needs |
 | --- | --- | --- |
 | `whole` | One plant, animal, or mineral food, or a plain cut or form of it | Nothing |
-| `defined` | Its contents follow from a standard | The standard, in `sources` |
+| `defined` | Its contents follow from a standard | The standard, in `sources`: its own section of the regulations, or the Codex standard’s own file. A whole part is no standard |
 | `surveyed` | Makers differ, and the contents come from labels | A record in `evidence/` |
-| `unknown` | Not established yet | Nothing. The build leaves it out. Its line stays unread only when no other entry’s name sits inside its own. |
+| `unknown` | Not established yet | Nothing. The build keeps it, with its names and the warnings it has, and its `basis` marks it. The app reports its line as one it couldn’t check. |
+
+**A part of one food.** A `whole` entry holds no other entry, with one exception. A part that is only cut, separated, or dried from one `whole` food, and that fails the parent test under it, sits under a group and names that food in one `contains`: egg yolk contains egg, and chicken liver contains chicken. Its own name names the food too. A food that is ground, pressed, or rendered, such as almond flour, a nut oil, or lard, is a made food and needs a standard or a survey. The checker can’t see how a part was made, so it warns of each such entry (`whole-part`), and the reviewer says in the pull request why each is a plain part.
 
 A made food is anything with a recipe of its own: a sauce, paste, mix, dough, baked good, cured meat, or stand-in. It is never `whole`. Every made food needs a standard or a survey, even one whose name says what is in it: peanut butter has a federal standard, and the entry cites it. A made food with neither stays `unknown`.
 
-**An `unknown` entry in the build.** Leaving an entry out has a cost: with “chili oil” left out, the line reads as chile and oil. The maintainer decided on 2026-12-24 that the build will keep such an entry’s names and mark the entry as unknown, and that the app will report its line as one it couldn’t check. That needs a new field in the built file, which is approved, and the app has to know the mark before a build ships it. The app’s half is its work for version 1.1. Until both halves exist, the build goes on leaving the entry out, and the checker goes on refusing an `unknown` entry whose names would read as other entries.
+**An `unknown` entry in the build.** The build keeps an `unknown` entry like any other, with its names and its warnings, and the entry’s `basis` in the built file is the mark. The app reports a line that names it as one it couldn’t check. Leaving such an entry out would cost more: with “chili oil” left out, the line reads as chile and oil. The maintainer decided this on 2026-12-24, and that the catalogue’s half is built now. What follows from it:
+
+- **It keeps every warning it has.** A warning on an `unknown` entry needs no source, since a warning only tightens. One it loses is a loosening, as for any entry. With a survey on file, it says at least what the labels show.
+- **Nothing established leans on it.** A `whole`, `defined`, or `surveyed` entry can’t contain or may-contain an `unknown` one, in its own lists or through another entry or a group, since what that entry holds isn’t known. No swap names one, and no trade name sits on one. A group, a parent, or another `unknown` entry may name it. So a new entry under a parent that may contain an `unknown` entry can’t be established before that entry is, unless a full survey answers for it.
+- **Its lines aren’t checked.** A test line read as an `unknown` entry counts as one that couldn’t be checked. It is never read in full and never correct.
+- **No release ships one before the app reads the mark.** An app that doesn’t know the mark reads the entry as checked. The app’s half is its work for version 1.1. `tools/build.py --release` refuses to build while any entry is `unknown`, until it is told that the app’s released version reads the mark.
+- **Giving it a basis is listed.** When an `unknown` entry becomes `whole`, `defined`, or `surveyed`, the app starts to check its lines, and to clear them where the entry warns of nothing. The change report lists each such entry with what it now holds.
 
 **A definition** sets `contains` for what the standard requires, and `mayContain` for optional ingredients it names.
+
+**A wine or a distilled spirit** is `defined` by its standard in 27 CFR part 4 or part 5. Those standards say what the drink is, and not everything it was made with. A wine may be fined with a major food allergen, and federal rules leave declaring it to the maker (27 CFR 4.32a and 5.82). So such a standard never shows that a drink holds none of the nine allergens, and no label survey can show it either. Wine keeps a `mayContain` for egg, milk, and fish, added on belief, and the checker refuses a wine that cites its standard and lacks any of the three (`wine-fining`). It warns of a spirit that cites its standard and carries no warning at all (`spirit-clear`), since a liqueur may hold cream, egg, or nuts, and the reviewer confirms each one. The standard is the part itself, its subpart of standards (part 4, subpart C, and part 5, subpart I), or a section of that subpart. Beer has no standard of identity in those parts, and stays `unknown`.
 
 **A survey** is run by `tools/survey.py`. It reads a dated copy of the Branded Foods download, counts the US labels for the food itself, and writes `evidence/<id>.json`: the data’s date, the search terms, how many labels and makers it counted, how many declared each allergen, and the records’ numbers. It records no brand name. The reviewer runs it again and compares.
 
@@ -219,10 +229,11 @@ Three things follow from how the app splits words:
 
 A second required check, `shrank`, fails while the report lists a loosening and the maintainer hasn’t approved the pull request.
 
-**What needs the approval.** A lost allergen, a lost `contains`, anything else a reading held that isn’t covered below, and a test line that is removed or expects less. Two things go to the reviewer’s list and need no approval:
+**What needs the approval.** A lost allergen, a lost `contains`, anything else a reading held that isn’t covered below, and a test line that is removed or expects less. Three things go to the reviewer’s list and need no approval:
 
 - **A reading that only became more exact.** It lost no allergen and nothing it certainly was or held. Every entry it reads as now sits under one it read as before. And all it lost is that it might have been another entry under those: “egg bread” as brioche no longer may be a bagel. A `mayContain` that the broader entry lists is never lost this way.
-- **A test line whose `reads` or `also` changes as the approved Phase 1 table says.** The report can tell that only once the table is on `main`, so until then such a line needs the approval.
+- **What a move of the approved Phase 1 table loses.** The report reads the table from `main`, never from the pull request, so the table counts only once it is approved and merged. A row counts when the pull request carries it out in full: the entry had the old parent, has the new one, contains at least what the row gives, and is listed in each class the row names. Then a loss is excused when the table’s moves alone, made to the last catalogue with nothing else changed, would lose at least as much from the same entries. A lost allergen is excused only when the row itself states that loss, with its levels. Anything further that the same pull request loses still needs the approval. So does the table itself: a pull request that adds it, changes it, or removes it needs the label, and approving that pull request approves the table as it stands there.
+- **A test line whose `reads` or `also` changes as that table says.** It may stop expecting only what the moves alone make untrue. A line that is removed, or that expects less of an allergen, still needs the approval.
 
 **The app’s own reader.** The public [Scullery-Recipes](https://github.com/BITS-Freeware/Scullery-Recipes) repository has a Linux program, `scullery-library-check`, in its `tools-v1` release. It reads lines with the app’s code and keeps its data in separate files. Copy the program’s folder, and replace both `ingredient-taxonomy.json` and `allergen-table.json` in `SculleryKit_RecipeCore.bundle` with the built ones. Put each test line in a recipe of its own, and run it with `--readings readings.tsv --report report.json`. The readings show what the app reads in each line and what it leaves over. The report shows the allergens the app finds in it. This was tried on 2026-12-23 with an added entry, and it works. Ignore its recipe findings, such as missing temperatures. A crash at startup means the tree is invalid.
 
@@ -247,13 +258,25 @@ Once the gate has passed, set `version.json` to 3 (the app ships version 2). Fro
 
 ### Phase 1: Review the seed
 
-Before changing anything, list every entry that fails the parent test in one table: the entry, its parent now, the proposed parent or new group, what it stops holding, each warning the old parent loses, and the `contains` that replaces it. The maintainer approves the table and the new groups once. Later pull requests that follow the table need no further approval for those moves.
+Before changing anything, list every entry that fails the parent test in one table, kept as a tab-separated file in `docs/phase-1/`: the entry, its parent now, the proposed parent or new group, its second parents, what it stops holding, each warning the old parent loses, the `contains` that replaces it, and the test lines that name it. The maintainer approves the table and the new groups once. Later pull requests that follow the table need no further approval for those moves.
 
 One new group is approved already: `alcohol`, under `drink`, as a second parent of `wine`, `beer`, and `spirit`. No one entry stood for alcohol, so a test line had to name wine, beer, or a spirit. The group arrives with version 3, as every new entry does.
 
-Then go through all 605 ingredients, one group at a time: Produce, Meat, Seafood, Dairy and Eggs, Nuts and Seeds, Pantry, Spices, then Drinks. For each entry, apply the parent test, set its `basis`, then check its names, contents, allergens, and aisle, and add sources. For each made food, establish what it is made of even when the entry lists nothing: an entry with no contents is a claim too. Move the six trade names to `trade-names.json`.
+Then go through all 605 ingredients, one batch to a pull request, in this order:
 
-A seed entry that ends the phase as `unknown` will stop reading in the release. List each one for the maintainer.
+1. Vegetables (72 entries), then fruit and herbs (49). Only a few are made foods.
+2. Flours and sweeteners (26), ahead of the rest of Pantry, so that the first checkpoint sees standards, surveys, and moves.
+3. Meat (71) and Seafood (34), then Dairy and Eggs (57) and Nuts and Seeds (19).
+4. The rest of Pantry (208), with a checkpoint halfway.
+5. Spices (47), then Drinks (22).
+
+A batch holds up to 75 entries where most are whole foods, and up to 30 where most are made foods. The trial at the Phase 0 gate sorted 313 of the 605 as made foods, and not the 200 first guessed: 82 probably have a federal standard, 17 are alcoholic drinks, and 214 need a survey. Record the time and the cost of each batch in `STATUS.md`, so that a checkpoint can weigh them.
+
+**Surveys first.** In 49 test lines the app reads the food and misses a class. Survey the foods behind those lines before their batch, even where a standard exists: breads, crackers, chocolates, tortillas, stocks, imitation crab, gochujang, oyster sauce, chili oil, and za’atar. Add a `mayContain` on belief where the survey isn’t full.
+
+For each entry, apply the parent test, set its `basis`, then check its names, contents, allergens, and aisle, and add sources. For each made food, establish what it is made of even when the entry lists nothing: an entry with no contents is a claim too. Move the six trade names to `trade-names.json`.
+
+A seed entry that ends the phase as `unknown` stays in the release with its warnings, and the app reports its lines as ones it couldn’t check. List each one for the maintainer.
 
 **Gate:** every seed entry is marked reviewed in `STATUS.md` and has a `basis`; `tests/seed-faults.json` is empty; no entry fails the parent test; and the maintainer has cleared every item in the “shrank” part of the change reports.
 
@@ -290,7 +313,7 @@ Add them in batches of 50 to 100, in this order. The numbers are guides.
 
 Add an ingredient only when a cook would write it in a recipe and the catalogue would otherwise read it wrongly or not at all. A mix or sauce gets `contains` for what it always holds and `mayContain` for what common versions hold. Use native names as aliases, in the usual romanization.
 
-An entry may be written while its basis is `unknown`. It counts as unread until its contents are established, so the gate below measures lines the app can check. The app reads a line as the names it finds in it, so a left-out “soy milk” reads as milk. An entry from the last build never becomes `unknown` when its line would then read as other entries, and a new one is listed for the reviewer.
+An entry may be written while its basis is `unknown`. A line that names it counts as one that couldn’t be checked until its contents are established, so the gate below measures lines the app can check. The change report lists each entry whose basis becomes `unknown` for the reviewer.
 
 **Gate:** the app’s reader reads at least 98% of the 1,200 lines and of the 300 hidden lines in full, and no line in any set lacks an allergen or an ingredient its expected reading names.
 
@@ -306,9 +329,9 @@ Grow the 28 swaps to about 150 that work in ordinary cooking. Say when a swap fa
 
 ### Phase 5: First release
 
-Run every survey again on the newest data. Add what the labels now declare, and list what they no longer declare with the “shrank” items. Build the release files and a summary of what changed, with the count of entries left `unknown` and of `mayContain` items added on belief. Run every gate again on the final data.
+Run every survey again on the newest data. Add what the labels now declare, and list what they no longer declare with the “shrank” items. Build the release files with `tools/build.py --release`, and a summary of what changed, with the count of entries left `unknown` and of `mayContain` items added on belief. Run every gate again on the final data.
 
-**Gate:** the maintainer approves the release.
+**Gate:** the maintainer approves the release. It holds no `unknown` entry unless the app’s released version reads the mark.
 
 ## Checkpoints
 
@@ -319,7 +342,7 @@ A checkpoint is a planned stop. No entry is written during one. It reads the rul
 | Phase | Checkpoints |
 | --- | --- |
 | 0. Foundation | After step 1, after step 4, and at the gate |
-| 1. Review the seed | After the first group, after every second group from then on, and at the gate |
+| 1. Review the seed | After flours and sweeteners, after every second group from then on, halfway through the rest of Pantry, and at the gate |
 | 2. Weights | After step 1 and at the gate |
 | 3. New ingredients | After batch 1, after every second batch from then on, and at the gate |
 | 4. Substitutions | After the first 50 swaps and at the gate |
@@ -397,13 +420,13 @@ Keep working on other batches while you wait.
 
 ## Releases, and what comes after
 
-`tools/build.py` writes three files into `dist/`, with a SHA-256 for each: `ingredient-taxonomy.json` (every entry, each after all of its parents, with trade names added as aliases and `unknown` entries left out), `allergen-table.json`, and `substitutions.json`. Each keeps the top-level fields the seed’s file has, the `version` among them. Entries under one parent keep the order of their source file, because the app lists them in that order. The same source always gives the same bytes. A published release never changes; a correction is the next version.
+`tools/build.py` writes three files into `dist/`, with a SHA-256 for each: `ingredient-taxonomy.json` (every entry, each after all of its parents, with trade names added as aliases, and each `unknown` entry marked by its `basis`), `allergen-table.json`, and `substitutions.json`. Each keeps the top-level fields the seed’s file has, the `version` among them. Entries under one parent keep the order of their source file, because the app lists them in that order. The same source always gives the same bytes. A published release never changes; a correction is the next version.
 
 The app ships one release inside each app version and doesn’t download updates on its own. Recipes keep the words and amounts they were written with, so a new release changes how a recipe is read, never what it says.
 
 The Scullery project does the rest, in this order:
 
-1. **The app adopts the catalogue** in version 1.1: weights, aisles, and substitutions all come from the release. Three things to raise with it: treating a curly apostrophe as a straight one; how a line picks a weight’s form; and reading the mark on an `unknown` entry, so that the entry is kept for the pantry and shopping list and its line is reported as one that couldn’t be checked (see “An `unknown` entry in the build”).
+1. **The app adopts the catalogue** in version 1.1: weights, aisles, and substitutions all come from the release. Three things to raise with it: treating a curly apostrophe as a straight one; how a line picks a weight’s form; and reading the mark on an `unknown` entry, so that the entry is kept for the pantry and shopping list and its line is reported as one that couldn’t be checked, with the warnings the entry has (see “An `unknown` entry in the build”).
 2. **Custom ingredients** in the app: a household adds its own, or changes one of ours, and catalogue updates still reach whatever it left alone.
 3. **Public pages** on scullery.cc, made from the same files: a page per ingredient, search, and a “Suggest a change” link. They wait for the first release, since they show its data.
 4. **Suggestions from the app,** sent only when the person chooses to. Each becomes an issue for review, never a direct change.
@@ -415,6 +438,7 @@ The Scullery project does the rest, in this order:
 - [FoodData Central downloads](https://fdc.nal.usda.gov/download-datasets/): SR Legacy, April 2018, is the set with household measures; food and cup counts come from that file. Branded Foods is the set with label ingredient statements.
 - [Branded Foods documentation](https://fdc.nal.usda.gov/docs/Branded_Foods_Documentation_Update_Dec2026.pdf): where the label data comes from, and how often it changes
 - [21 CFR part 169](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-169) and [9 CFR part 319](https://www.ecfr.gov/current/title-9/chapter-III/subchapter-A/part-319): examples of the federal standards of identity
+- [27 CFR part 4](https://www.ecfr.gov/current/title-27/part-4) and [part 5](https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-5): the standards of identity for wine, in subpart C, and for distilled spirits, in subpart I
 - [Codex Alimentarius standards](https://www.fao.org/fao-who-codexalimentarius/codex-texts/list-standards/en/): international standards for foods the federal ones don’t cover
 - [FDA, Food Allergies](https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies): the nine major allergens
 - [The FDA’s questions and answers on allergen labeling](https://www.fda.gov/food/food-allergensgluten-free-guidance-documents-regulatory-information/frequently-asked-questions-food-allergen-labeling-guidance-industry): coconut and the tree nuts

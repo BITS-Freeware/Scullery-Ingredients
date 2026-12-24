@@ -1,0 +1,27 @@
+{
+  "rule": "parent-lacks",
+  "warning": true,
+  "entries": [
+    "mystery-paste"
+  ],
+  "why": "An `unknown` parent is built, so it is warned like any other when a child under it holds a class it doesn't warn of.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "mystery-egg-paste",
+        "kind": "ingredient",
+        "name": "mystery egg paste",
+        "parentId": "mystery-paste",
+        "basis": "unknown",
+        "contains": [
+          "egg"
+        ],
+        "since": 3
+      }
+    }
+  ]
+}
