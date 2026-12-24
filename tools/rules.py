@@ -27,6 +27,10 @@ STANDARD = re.compile(
 # Trade names that must never be an entry's name or alias (rule 7). The
 # names in catalogue/trade-names.json count as well.
 BRANDS = ["cool whip", "crisco", "hondashi", "maldon", "nutella", "soyrizo"]
+# Words nobody writes in the plural, so the plural warning would only be
+# noise. A reviewer adds a word here with the pull request that meets it.
+NO_PLURAL = {"agave", "asparagus", "brie", "couscous", "fraiche", "leche", "merguez", "ponzu",
+             "roe", "schmaltz", "shoyu", "tofu"}
 CUP_ML = 236.5882365
 VOLUME = {"cup": 1, "tbsp": 16, "tsp": 48}
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
@@ -434,14 +438,17 @@ def check_names(ctx):
                                     "in catalogue/trade-names.json", name)
     for entry in ctx.ingredients:
         own = {tuple(catalogue.words(name)) for name in catalogue.names(entry)}
+        warned = set()  # one warning for each word, however many names end in it
         for name in catalogue.names(entry):
             raw = [w for w in re.split(r"[^\w'-]+", catalogue.fold(name)) if w]
-            if not raw or catalogue.singular(raw[-1]) != raw[-1]:
+            if (not raw or catalogue.singular(raw[-1]) != raw[-1] or raw[-1] in NO_PLURAL
+                    or raw[-1] in warned):
                 continue
             head = [catalogue.singular(word) for word in raw[:-1]]
             for plural in catalogue.plural_guesses(raw[-1]):
                 folded = catalogue.singular(plural)
                 if folded != raw[-1] and tuple(head + [folded]) not in own:
+                    warned.add(raw[-1])
                     ctx.report.warn("plural", entry["id"],
                                     f"{' '.join(raw[:-1] + [plural])!r} folds to "
                                     f"{folded!r}, not {raw[-1]!r}; list it as an alias")

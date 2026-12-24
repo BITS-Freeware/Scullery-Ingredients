@@ -47,6 +47,18 @@ class CheckTests(unittest.TestCase):
                 report, _ = check.check(root)
                 self.assertEqual(report.failures, [])
 
+    def test_the_plural_warning_is_given_once_and_not_for_mass_nouns(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = helpers.copy_fixture(folder)
+            helpers.apply(root, {
+                "file": "catalogue/ingredients/pantry/staples.json",
+                "at": ["entries", {"id": "almond-butter"}, "aliases"],
+                "set": ["almond cookie", "nut cookie", "almond tofu"]})
+            report, _ = check.check(root)
+        plural = [warning for warning in report.warnings if warning[0] == "plural"]
+        self.assertEqual(len(plural), 1)
+        self.assertIn("cookies", plural[0][2])
+
     def test_every_rule_has_a_broken_example(self):
         rules = set()
         for name in ("check.py", "rules.py"):
