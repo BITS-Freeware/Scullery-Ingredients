@@ -125,10 +125,51 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(item["allergens"],
                          {"soy": ["contains", None], "wheat": ["contains", None]})
 
-    def test_names_are_joined_on_either_side(self):
-        spellings = {"a b": ("a", "b"), "b c": ("b", "c"), "c d": ("c", "d"), "b": ("b",)}
-        self.assertEqual(report.joined_lines(["b c"], spellings), ["a b c", "b c d"])
-        self.assertEqual(report.joined_lines(["b"], spellings), [])
+    def test_lines_are_joined_with_names_on_either_side(self):
+        names = {("a", "b"), ("b", "c"), ("c", "d"), ("b",), ("x", "b", "c"), ("b", "c", "y", "z")}
+        self.assertEqual(report.joined_lines({("b", "c")}, names),
+                         {("a", "b", "c"), ("b", "c", "d"), ("b", "c", "y", "z"),
+                          ("x", "b", "c")} - names | {("a", "b", "c"), ("b", "c", "d")})
+        self.assertEqual(report.joined_lines({("b",)}, names), set())
+        two = report.joined_lines({("p", "b", "c")}, names)  # an overlap of two words
+        self.assertIn(("p", "b", "c", "y", "z"), two)
+        self.assertIn(("p", "b", "c", "d"), two)
+
+    def test_a_removed_alias_changes_the_lines_beside_it(self):
+        """"plain flour" reads as flour with or without the alias. But with
+        it gone, "plain flour cake" is cut after "plain", and reads as the
+        entry named "flour cake"."""
+        before = [staple("oat", "aliases", set=["flour cake"])]
+        found = changed(staple("flour", "aliases", delete=True), before=before)
+        self.assertEqual(found["noLongerRead"], [])
+        line = only(found, "line")
+        self.assertEqual((line["name"], line["was"], line["now"]),
+                         ("plain flour cake", ["flour"], ["oat"]))
+        self.assertEqual(line["allergens"], {"wheat": ["may", None]})
+        self.assertEqual(len(found["loosenings"]), 1)
+
+    def test_an_overlap_is_followed_from_name_to_name(self):
+        """"extra sweet" alone changes nothing that matters, and neither
+        does "extra sweet soy". The loss is two names on."""
+        before = [staple("oat", "aliases", set=["sweet soy"])]
+        found = changed(staple("almond", "aliases", set=["extra sweet"]), before=before)
+        lines = {item["name"]: item for item in found["loosenings"] if item["what"] == "line"}
+        self.assertIn("extra sweet soy sauce", lines)
+        self.assertEqual(lines["extra sweet soy sauce"]["now"], ["almond", "soy-sauce"])
+        self.assertEqual(lines["extra sweet soy sauce"]["was"], ["oat"])
+
+    def test_every_new_name_is_tried(self):
+        found = changed(staple("oat", "aliases", set=["rolled oat", "sweet soy"]),
+                        staple("almond", "aliases", set=["raw wheat"]))
+        self.assertEqual({item["name"] for item in found["loosenings"] if item["what"] == "line"},
+                         {"sweet soy sauce", "raw wheat flour"})
+
+    def test_a_name_with_a_mark_is_read_without_it_too(self):
+        """A comma stops the new name from matching as written, and a cook
+        writes it without."""
+        found = changed(staple("oat", "aliases", set=["soy, sauce cake"]))
+        self.assertTrue(any(item["name"] == "soy sauce cake" and item["now"] == ["oat"]
+                            for item in found["loosenings"]))
 
     def test_a_removed_alias_that_reads_as_less_is_a_loosening(self):
         """Without the alias, "wholemeal flour" reads as plain flour, which
@@ -185,6 +226,51 @@ class ReportTests(unittest.TestCase):
         like = changed(staple("wheat-flour", "status", set="retired"),
                        staple("wheat-flour", "replacedBy", set="soy-sauce"))
         self.assertNotIn("allergens", only(like, "retired"))
+
+    def test_a_retired_entry_given_another_replacement_is_compared_again(self):
+        retired = [staple("soy-sauce", "status", set="retired"),
+                   staple("soy-sauce", "replacedBy", set="wheat-flour")]
+        found = changed(staple("soy-sauce", "replacedBy", set="oat"), before=retired)
+        self.assertEqual(found["retired"], [])
+        self.assertEqual(only(found, "retired")["allergens"], {"wheat": ["contains", None]})
+
+    def test_an_entry_edited_while_out_of_the_build_is_compared(self):
+        egg = [staple("mystery-paste", "contains", set=["egg"])]
+        found = changed(staple("mystery-paste", "contains", delete=True), before=egg)
+        item = only(found, "out of the build")
+        self.assertEqual(item["allergens"], {"egg": ["contains", None]})
+        self.assertIn("is out of the build", report.markdown(found))
+
+    def test_a_swap_listed_twice_is_not_compared(self):
+        twice = {"file": SWAPS, "at": ["substitutions"], "append": {
+            "need": "butter", "use": "almond-butter", "note": "Use the same amount."}}
+        with tempfile.TemporaryDirectory() as folder:
+            root = helpers.copy_fixture(folder)
+            helpers.apply(root, twice)
+            with self.assertRaisesRegex(ValueError, "listed twice"):
+                report.Built(root)
+
+    def test_a_swap_that_changes_what_goes_with_it_is_compared(self):
+        found = changed({"file": SWAPS, "at": ["substitutions", {"need": "butter"}, "with"],
+                         "set": ["oat"]})
+        self.assertEqual(only(found, "swap")["allergens"], {"milk": ["contains", "may"]})
+        gone = changed({"file": SWAPS, "at": ["substitutions", {"need": "butter"}],
+                        "delete": True})
+        self.assertEqual(gone["swapsRemoved"], [{"need": "butter", "use": "almond-butter"}])
+
+    def test_a_class_that_goes_away_is_a_loosening(self):
+        found = changed({"file": ALLERGENS, "at": ["classes", {"id": "fish"}], "delete": True})
+        self.assertEqual(found["loosenings"],
+                         [{"what": "class", "class": "fish", "from": "Fish", "to": None}])
+        self.assertIn("## Allergen warnings lost (1)", report.markdown(found))
+
+    def test_a_name_cannot_hide_the_rest_of_the_report(self):
+        found = changed(staple("oat", "aliases", set=["<!-- milk `oat` [x](y)"]),
+                        staple("mayonnaise", "contains", delete=True))
+        text = report.markdown(found)
+        self.assertNotIn("<!--", text)
+        self.assertNotIn("](", text)
+        self.assertIn("&lt;!-- milk 'oat' &#91;x&#93;(y)", text)
 
     def test_a_swap_that_lists_less_to_use_is_a_loosening(self):
         found = changed({"file": SWAPS, "at": ["substitutions", {"need": "butter"}, "with"],

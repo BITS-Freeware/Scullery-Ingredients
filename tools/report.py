@@ -9,8 +9,8 @@ It builds both catalogues and says what a cook's line would lose or gain.
 Each loosening needs the maintainer's approval. With --approval it reads
 the pull request's labels from the PULL_REQUEST_LABELS variable, a JSON
 list of names, and fails while a loosening is listed and no label is the
-one the report asks for. Only someone who may write to the repository can
-label a pull request. The label names a fingerprint of the list, so an
+one the report asks for. Labelling a pull request takes triage access to
+the repository or more. The label names a fingerprint of the list, so an
 approval stops counting when the list changes.
 
 Python 3 standard library only.
@@ -31,6 +31,8 @@ import catalogue  # noqa: E402
 REPOSITORY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RANK = {None: 0, "may": 1, "contains": 2}
 APPROVAL = "loosening approved "
+ROUNDS = 6    # how many names deep a chain of overlapping names is followed
+LONGEST = 16  # words in the longest line that is tried
 
 
 class Built:
@@ -51,9 +53,13 @@ class Built:
         self.names = catalogue.Names(self.entries, self.tree)
         self.ingredients = {e["id"]: e for e in self.entries if e.get("kind") == "ingredient"}
         self.under = descendants(self.entries, self.tree)
-        self.swaps = {(swap["need"], swap["use"]): swap.get("with", []) for swap in cat.swaps()
-                      if all(i in self.by_id for i in [swap["need"], swap["use"]]
-                             + swap.get("with", []))}
+        self.swaps = {}
+        for swap in cat.swaps():
+            key, extra = (swap.get("need"), swap.get("use")), catalogue.strings(swap, "with")
+            if all(item in self.by_id for item in [*key, *extra]):
+                if key in self.swaps:
+                    raise ValueError(f"the swap of {key[1]} for {key[0]} is listed twice")
+                self.swaps[key] = extra
         # The source, with the entries the build leaves out: what an entry
         # said before it came back into the build.
         self.source = {entry["id"]: entry for entry in cat.entries}
@@ -119,11 +125,12 @@ def worth_showing(dropped, tree):
     return [key for key in dropped if not any(told(key, up) for up in tree.ancestors(key))]
 
 
-def loosened(before, after, old, new):
-    """What a reading held in the old build that it doesn't in the new,
-    given (contents, allergens) for each. Contents are compared only for
-    entries a filter can still name."""
-    still = {key: level for key, level in before[0].items() if key in new.by_id}
+def loosened(before, after, tree, exists):
+    """What a reading held before that it doesn't now, given (contents,
+    allergens) for each. `tree` is the tree of the reading before. Contents
+    are compared only for the entries in `exists`: the ones a filter can
+    still name."""
+    still = {key: level for key, level in before[0].items() if key in exists}
     found = {}
     allergens = lost(before[1], after[1])
     contents = lost(still, after[0])
@@ -131,7 +138,7 @@ def loosened(before, after, old, new):
         found["allergens"] = allergens
     if contents:
         found["contents"] = contents
-        found["shown"] = worth_showing(contents, old.tree)
+        found["shown"] = worth_showing(contents, tree)
     return found
 
 
@@ -145,25 +152,59 @@ def weights(entry):
     return found
 
 
-def joined_lines(added, spellings):
-    """Lines in which a new name overlaps another name: "sweet soy" and
-    "soy sauce" meet in "sweet soy sauce". A new name can take words that a
-    longer line gave to the other one."""
+def joined_lines(lines, names):
+    """Each line joined with each name that overlaps it at either end:
+    ("sweet", "soy") and ("soy", "sauce") meet in ("sweet", "soy",
+    "sauce"). All of them are tuples of folded words."""
     by_first, by_last = {}, {}
-    for key in set(spellings.values()):
+    for key in names:
         by_first.setdefault(key[0], set()).add(key)
         by_last.setdefault(key[-1], set()).add(key)
-    lines = set()
-    for name in added:
-        new = spellings[name]
-        for size in range(1, len(new) + 1):
-            for other in by_first.get(new[-size], ()):  # the new name, then the other
-                if other[:size] == new[-size:] and size < len(other) and size < len(new):
-                    lines.add(new + other[size:])
-            for other in by_last.get(new[size - 1], ()):  # the other, then the new name
-                if other[-size:] == new[:size] and size < len(other) and size < len(new):
-                    lines.add(other + new[size:])
-    return [" ".join(line) for line in sorted(lines)]
+    joined = set()
+    for line in lines:
+        for size in range(1, len(line)):
+            for other in by_first.get(line[-size], ()):  # the line, then the name
+                if size < len(other) and other[:size] == line[-size:]:
+                    joined.add(line + other[size:])
+            for other in by_last.get(line[size - 1], ()):  # the name, then the line
+                if size < len(other) and other[-size:] == line[:size]:
+                    joined.add(other + line[size:])
+    return joined
+
+
+def changed_lines(old, new):
+    """Lines, longer than any one name, that the two builds read
+    differently: [(text, IDs before, IDs now)].
+
+    A name is never alone in a recipe. When a name is added or removed, a
+    line that holds it beside another name can be cut up differently:
+    with "sweet soy" added, "sweet soy sauce" stops reading as soy sauce.
+    The word that is left can then meet the next name, so every line that
+    changed is joined again with the names that overlap it, until nothing
+    new changes."""
+    names = set(old.spellings().values()) | set(new.spellings().values())
+
+    def differs(line):
+        text = " ".join(line)
+        before, after = old.names.spans(text), new.names.spans(text)
+        if before == after:
+            return None
+        return text, [i for _, _, i in before], [i for _, _, i in after]
+
+    frontier = {key for key in names if differs(key)}
+    seen, found = set(names), []
+    for _ in range(ROUNDS):
+        lines = {line for line in joined_lines(frontier, names) - seen if len(line) <= LONGEST}
+        seen |= lines
+        frontier = set()
+        for line in sorted(lines):
+            change = differs(line)
+            if change:
+                frontier.add(line)
+                found.append(change)
+        if not frontier:
+            break
+    return found
 
 
 def compare(old, new):
@@ -171,7 +212,7 @@ def compare(old, new):
     the maintainer's approval."""
     report = {key: [] for key in (
         "loosenings", "added", "aliasesAdded", "aliasesRemoved", "moved", "retired",
-        "leftOut", "grew", "readsDifferently", "noLongerRead", "weights", "swaps")}
+        "leftOut", "grew", "readsDifferently", "noLongerRead", "weights", "swaps", "swapsRemoved")}
     loose = report["loosenings"]
     for identifier, entry in new.by_id.items():
         before = old.by_id.get(identifier)
@@ -179,7 +220,8 @@ def compare(old, new):
             report["added"].append(identifier)
             if identifier in old.source and identifier in new.ingredients:
                 # Back in the build: compare with what it said when it left.
-                less = loosened(old.source_holds([identifier]), new.holds([identifier]), old, new)
+                less = loosened(old.source_holds([identifier]), new.holds([identifier]),
+                                old.source_tree, new.by_id)
                 if less:
                     loose.append({"what": "returned", "entry": identifier, **less})
             continue
@@ -199,18 +241,26 @@ def compare(old, new):
                                           "from": str(then[key]), "to": str(now[key])})
         if identifier not in new.ingredients or identifier not in old.ingredients:
             continue
-        less = loosened(old.holds([identifier]), new.holds([identifier]), old, new)
+        less = loosened(old.holds([identifier]), new.holds([identifier]), old.tree, new.by_id)
         if less:
             loose.append({"what": "entry", "entry": identifier, **less})
         more = lost(new.holds([identifier])[1], old.holds([identifier])[1])
         if more:
             report["grew"].append({"entry": identifier, "allergens": {
                 key: [now_level, then_level] for key, (now_level, then_level) in more.items()}})
-        if entry.get("status") == "retired" and before.get("status") != "retired":
-            report["retired"].append(identifier)
+        if entry.get("status") == "retired":
             # Its lines are to read as what replaces it.
+            fresh = before.get("status") != "retired"
             instead = [entry["replacedBy"]] if entry.get("replacedBy") in new.by_id else []
-            less = loosened(old.holds([identifier]), new.holds(instead), old, new)
+            if fresh:
+                report["retired"].append(identifier)
+                then = old.holds([identifier])
+            elif before.get("replacedBy") != entry.get("replacedBy"):
+                then = old.holds([before["replacedBy"]] if before.get("replacedBy") in old.by_id
+                                 else [])
+            else:
+                continue
+            less = loosened(then, new.holds(instead), old.tree, new.by_id)
             if less:
                 loose.append({"what": "retired", "entry": identifier, "now": instead, **less})
     for identifier in old.by_id:
@@ -219,35 +269,41 @@ def compare(old, new):
             if identifier in old.ingredients:
                 # Its lines no longer read as it. A line that names it with
                 # another word reads as that word alone.
-                less = loosened(old.holds([identifier]), ({}, {}), old, old)
+                less = loosened(old.holds([identifier]), ({}, {}), old.tree, old.by_id)
                 loose.append({"what": "left out", "entry": identifier, **less})
-    was_spelled, now_spelled = old.spellings(), new.spellings()
-    for name in {**was_spelled, **now_spelled}:
-        was, now = old.names.find(name), new.names.find(name)
-        if was == now or not was:
-            continue  # a name the last build left unread held nothing there
+    for identifier in old.source:
+        if identifier in new.source and not (identifier in old.by_id or identifier in new.by_id):
+            # Out of the build on both sides: what it says now is what it
+            # will hold when it comes back.
+            less = loosened(old.source_holds([identifier]), new.source_holds([identifier]),
+                            old.source_tree, new.source)
+            if less:
+                loose.append({"what": "out of the build", "entry": identifier, **less})
+    readings = []
+    for name, key in {**old.spellings(), **new.spellings()}.items():
+        for text in dict.fromkeys([name, " ".join(key)]):  # as written, and without marks
+            was, now = old.names.find(text), new.names.find(text)
+            if was != now and was:  # a name the last build left unread held nothing there
+                readings.append(("name", text, was, now))
+    readings += [("line", *change) for change in changed_lines(old, new) if change[1]]
+    for what, text, was, now in readings:
         if not now:
-            # A line that names it with another word reads as that word alone.
-            report["noLongerRead"].append({"name": name, "was": was})
+            # A line that holds it beside another word reads as that word alone.
+            report["noLongerRead"].append({"name": text, "was": was})
             if all(identifier not in new.by_id for identifier in was):
                 continue  # listed above, with the entry that left the build
-            less = loosened(old.holds(was), ({}, {}), old, old)
-            loose.append({"what": "name gone", "name": name, "was": was, **less})
+            less = loosened(old.holds(was), ({}, {}), old.tree, old.by_id)
+            loose.append({"what": "name gone", "name": text, "was": was, **less})
             continue
-        report["readsDifferently"].append({"name": name, "was": was, "now": now})
-        less = loosened(old.holds(was), new.holds(now), old, new)
+        if what == "name":
+            report["readsDifferently"].append({"name": text, "was": was, "now": now})
+        less = loosened(old.holds(was), new.holds(now), old.tree, new.by_id)
         if less:
-            loose.append({"what": "name", "name": name, "was": was, "now": now, **less})
-    added = [name for name in now_spelled if name not in was_spelled]
-    for line in joined_lines(added, now_spelled):
-        was, now = old.names.find(line), new.names.find(line)
-        if was == now or not was:
-            continue
-        less = loosened(old.holds(was), new.holds(now), old, new)
-        if less:
-            loose.append({"what": "line", "name": line, "was": was, "now": now, **less})
+            loose.append({"what": what, "name": text, "was": was, "now": now, **less})
     for key, extra in old.swaps.items():
-        if key in new.swaps and new.swaps[key] != extra:
+        if key not in new.swaps:
+            report["swapsRemoved"].append({"need": key[0], "use": key[1]})
+        elif new.swaps[key] != extra:
             less = lost(old.holds([key[1], *extra])[1], new.holds([key[1], *new.swaps[key]])[1])
             report["swaps"].append({"need": key[0], "use": key[1], "with": new.swaps[key]})
             if less:
@@ -317,6 +373,9 @@ def sentence(item):
     if what == "name gone":
         return (f"“{item['name']}” read as {', '.join(item['was'])} and now reads as nothing, "
                 f"so a line with another word in it reads as that word alone. It held {loss}")
+    if what == "out of the build":
+        return (f"`{item['entry']}` is out of the build, and its entry no longer says it "
+                f"holds {loss}")
     if what == "returned":
         return f"`{item['entry']}` is back in the build and no longer holds {loss}"
     if what == "retired":
@@ -329,8 +388,25 @@ def sentence(item):
             f"{', '.join(item['now'])}, which doesn't hold {loss}")
 
 
+def plain(value):
+    """The report's own data with nothing in it that Markdown or HTML would
+    act on: a name is text someone else wrote."""
+    if isinstance(value, dict):
+        return {plain(key): plain(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [plain(item) for item in value]
+    if isinstance(value, str):
+        value = "".join(char if char.isprintable() else " " for char in value)
+        for char, safe in (("&", "&amp;"), ("<", "&lt;"), (">", "&gt;"), ("`", "'"),
+                           ("[", "&#91;"), ("]", "&#93;"), ("*", "&#42;"), ("_", "&#95;"),
+                           ("|", "&#124;"), ("\\", "&#92;")):
+            value = value.replace(char, safe)
+    return value
+
+
 def markdown(report):
     mark = fingerprint(report["loosenings"])
+    report = plain(report)
     lines = ["# Change report", ""]
     if mark:
         lines += [f"**{len(report['loosenings'])} loosenings need the maintainer's approval.** "
@@ -367,6 +443,8 @@ def markdown(report):
          lambda i: f"“{i['name']}”: was {', '.join(i['was'])}"),
         ("Substitutions whose `with` changed", report["swaps"],
          lambda i: f"`{i['use']}` for `{i['need']}`: with {', '.join(i['with']) or 'nothing'}"),
+        ("Substitutions removed", report["swapsRemoved"],
+         lambda i: f"`{i['use']}` for `{i['need']}`"),
         ("Weights changed by more than 10%", report["weights"],
          lambda i: f"`{i['entry']}`, 1 {i['unit']}" + (f", {i['form']}" if i["form"] else "")
                    + f": {i['from']} g to {i['to']} g"),
