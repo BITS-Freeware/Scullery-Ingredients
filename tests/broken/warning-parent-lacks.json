@@ -5,14 +5,18 @@
   "edits": [
     {
       "file": "catalogue/ingredients/pantry/staples.json",
-      "at": ["entries"],
+      "at": [
+        "entries"
+      ],
       "append": {
         "id": "oat-cake",
         "kind": "ingredient",
         "name": "oat cake",
         "parentId": "oat",
         "basis": "defined",
-        "contains": ["egg"],
+        "contains": [
+          "egg"
+        ],
         "sources": [
           {
             "claim": "contains:egg",
@@ -24,5 +28,8 @@
         "since": 3
       }
     }
+  ],
+  "entries": [
+    "oat"
   ]
 }

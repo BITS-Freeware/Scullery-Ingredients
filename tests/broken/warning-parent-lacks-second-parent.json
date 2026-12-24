@@ -1,0 +1,39 @@
+{
+  "rule": "parent-lacks",
+  "warning": true,
+  "entries": [
+    "oat",
+    "soy-sauce"
+  ],
+  "why": "An entry filed a second time, under soy sauce, makes a line that says only \"soy sauce\" one that may hold egg.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "oat-cake",
+        "kind": "ingredient",
+        "name": "oat cake",
+        "parentId": "oat",
+        "alsoUnder": [
+          "soy-sauce"
+        ],
+        "basis": "defined",
+        "contains": [
+          "egg"
+        ],
+        "sources": [
+          {
+            "claim": "contains:egg",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-136",
+            "title": "A standard of identity, for the test fixture",
+            "read": "2026-12-23"
+          }
+        ],
+        "since": 3
+      }
+    }
+  ]
+}

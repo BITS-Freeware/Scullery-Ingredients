@@ -1,0 +1,27 @@
+{
+  "rule": "parent-lacks",
+  "warning": true,
+  "entries": [
+    "flour"
+  ],
+  "why": "A child left out of the build as unknown still tells what its parent may be: a line that says only \"flour\" may be the egg flour.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "egg-flour",
+        "kind": "ingredient",
+        "name": "egg flour",
+        "parentId": "flour",
+        "alsoUnder": [
+          "egg"
+        ],
+        "basis": "unknown",
+        "since": 3
+      }
+    }
+  ]
+}

@@ -531,9 +531,8 @@ def check_parents(ctx):
     lacking = {}
     for entry in ctx.ingredients:
         identifier = entry["id"]
-        if identifier in ctx.left_out:
-            continue
-        held = ctx.allergens(identifier)
+        # A child left out of the build still tells what its parent may be.
+        held = ctx.tree.allergens(ctx.cat.classes(), [identifier])
         for ancestor in ctx.tree.ancestors(identifier):
             parent = ctx.cat.by_id.get(ancestor, {})
             if (parent.get("kind") != "ingredient" or parent.get("status") == "retired"
@@ -546,7 +545,8 @@ def check_parents(ctx):
     for (parent, allergen), children in sorted(lacking.items()):
         ctx.report.warn("parent-lacks", parent,
                         f"{', '.join(children)} under it may hold {allergen}, and a line that "
-                        f"names only {parent!r} gives no warning; say `mayContain`")
+                        f"names only {parent!r} gives no warning; say `mayContain`, or move "
+                        f"a child that isn't a kind of {parent!r}")
 
 
 def check_all(cat, report, started=()):
