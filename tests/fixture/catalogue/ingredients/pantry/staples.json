@@ -48,6 +48,14 @@
       "basis": "whole"
     },
     {
+      "id": "porridge-flakes",
+      "kind": "ingredient",
+      "name": "porridge flakes",
+      "parentId": "pantry",
+      "aliases": ["rolled oat"],
+      "basis": "whole"
+    },
+    {
       "id": "nut",
       "kind": "category",
       "name": "Nuts",

@@ -1,6 +1,6 @@
 # How to write an entry
 
-[ROADMAP.md](ROADMAP.md) has the rules. This page shows how to apply them when you name, place, and source an entry, with ten worked examples at the end. Where the two disagree, the roadmap wins, and the disagreement is a line for [LESSONS.md](LESSONS.md).
+[ROADMAP.md](ROADMAP.md) has the rules. This page shows how to apply them when you name, place, and source an entry, with worked examples at the end. Where the two disagree, the roadmap wins, and the disagreement is a line for [LESSONS.md](LESSONS.md).
 
 The examples show the shape of an entry and the reasoning behind it. They aren’t data. Each fact in them says where it came from, and nothing goes from this page into the catalogue: an entry’s own sources are opened for that entry.
 
@@ -18,13 +18,14 @@ Ask one question of every entry: would this hide something from someone with an 
 - **`id`:** lowercase words joined by hyphens, from the US English name, singular. An ID is permanent. Seed IDs stay as they are, odd ones included.
 - **`name`:** the US English name, singular, as a cook writes it.
 - **`aliases`:** what else cooks write for the same food: regional names, other spellings, and common romanized names. An alias is the same food. A food that differs in what it holds is another entry.
-- **Leave out** an alias that only adds a preparation word, such as “minced garlic”. The app skips those words.
+- **Leave out** an alias that only adds a preparation word, such as “minced garlic”. The app skips those words. Such an alias also takes the words a longer name needs (example 11).
 - **One name, one entry.** When cooks use one word for two foods, US usage wins: “coriander” is the seed and “cilantro” the leaf. When the word truly can’t say, the entry is a general one that lists what it may be in `mayContain`.
 
 Three things follow from how the app splits words:
 
 - **Hyphens and straight apostrophes are part of a word.** Give both spellings of a hyphenated name: “half-and-half” and “half and half”.
-- **Any other mark ends the word in this catalogue’s reading, a curly apostrophe included.** A name with an apostrophe also gets an alias with a space in its place and one with nothing: “za’atar”, “za atar”, and “zaatar”. The app’s own reader is more forgiving of a curly apostrophe and a period than this catalogue’s tools are, so the `reader` check, not this page, has the last word on such a name.
+- **Seven marks end a name:** a comma, a semicolon, a slash, parentheses, square brackets, a plus sign, and an ampersand. No name is read across one, so a name never holds one, and the checker refuses it. “Half & half” can’t be made to read by listing it.
+- **Any other mark is read as a space, a curly apostrophe included.** A name with an apostrophe also gets an alias with a space in its place and one with nothing: “za’atar”, “za atar”, and “zaatar”. A phone’s curly “za’atar” then reads as “za atar”.
 - **Some plurals fold to a word the singular doesn’t.** “Olives” becomes “olif”, and “cookies” becomes “cooky”. List the plural as an alias. The checker warns when one is missing.
 
 A new alias on an older entry is listed in `aliasesSince` with the catalogue version that added it, so that an older app, which doesn’t have the alias, isn’t told it does.
@@ -56,7 +57,7 @@ An alias can’t be the entry’s own ID: the app refuses it. So an entry whose 
 - **A `contains` needs a source,** unless a name of what it holds appears as whole words in the entry’s own name.
 - **A listing in a class’s `nodes` needs a source too,** with the claim `allergen:` and the class, unless the class is named in the entry’s name. A listing in `mayNodes` may rest on belief.
 - **Nothing here says a food is safe or free from anything.** An entry with no warning is a whole food, or a made food whose definition or full survey shows nothing to declare.
-- **`unknown` is not a place to park a seed entry.** Left out of the build, its lines read as whatever other names they hold. The checker refuses this only when the entry’s names would then read as other foods that lack its warning. When they would read as nothing, only the change report shows it: it lists every entry that leaves the build.
+- **`unknown` is not a place to park a seed entry.** Left out of the build, its lines read as whatever other names they hold. The checker refuses it for an entry of the starting data that holds or may hold an allergen, or whose names would then read as other entries, and for any entry whose warning that other reading lacks. The change report lists every entry that leaves the build.
 
 Sources, in the roadmap’s order: a federal standard of identity; a Codex standard where there is none; a label survey. A source is a link, its title, the date it was read, and the claim it backs: `contains:egg`, `mayContain:pork`, `allergen:wheat`, `allergen-may:milk`, or `made-of`. Take the fact and never the wording.
 
@@ -73,7 +74,7 @@ The roadmap’s list under “How to work” is the full one. Stop and ask befor
 
 A new group is the one to watch here: “the parent becomes a group” means a group that exists. The `shrank` check holds a pull request until the maintainer has added the label its report names.
 
-## Ten worked examples
+## Worked examples
 
 ### 1. A whole food, and its plural: olive
 
@@ -271,3 +272,15 @@ The seed lists “nutella” as an alias of its hazelnut spread. It is a brand.
 - **The entry must cover the product.** The name ships only when its entry holds, or may hold, everything that record declares. Where the product holds more, the entry gains a `mayContain`, or the product gets its own generically named entry.
 - **Who decides:** the maintainer reviews every trade name before it is added. A word that has become the ordinary name of a food is an alias like any other, and the maintainer decides which words those are.
 - **Where the facts come from:** the roadmap’s section on trade names, and the seed.
+
+### 11. An alias that takes a longer name’s words: unsweetened coconut
+
+The seed lists “unsweetened coconut” as an alias of `coconut`.
+
+- **What it does:** the app takes the longest name at each word. In “unsweetened coconut milk” it finds “unsweetened coconut” first, and “milk” is left to read on its own. So the line reads as coconut and milk, and warns of milk, though `coconut-milk` is an entry.
+- **What the alias adds:** nothing. Without it the app still reads “unsweetened coconut” as coconut, since it skips the first word.
+- **The fix:** the alias comes out. “Unsweetened coconut milk” then reads as coconut milk.
+- **What the change report says:** tried on a copy, with the seed’s “blanched almond” taken out as well, it lists 71 loosenings. Each is a line that read as two foods and now reads as the one it names: “unsweetened coconut cream” no longer holds milk, and “blanched almond flour” no longer may hold wheat. Every one of those losses is right, and every one still needs the maintainer’s label. The pull request says, for each kind, why the old reading was wrong.
+- **What it doesn’t fix:** “blanched” isn’t a word the app skips, so “blanched almonds” then reads as almond with a word left over. The warning stays.
+- **The test lines catch these.** A line such as “unsweetened coconut milk”, with milk in its `not` column, is misread until the alias is gone.
+- **Where the facts come from:** the seed’s entries, the app’s reader, and the change report, each run on 2026-12-24.

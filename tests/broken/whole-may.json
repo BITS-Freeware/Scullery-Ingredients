@@ -1,0 +1,17 @@
+{
+  "rule": "whole-may",
+  "why": "One plant, animal, or mineral food holds nothing else. An entry that may contain egg isn't `whole`.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "oat"
+        },
+        "mayContain"
+      ],
+      "set": ["egg"]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "rule": "parent-lacks",
+  "warning": true,
+  "entries": [
+    "flour",
+    "wheat-flour"
+  ],
+  "why": "An egg dough under wheat flour is also under flour, so a line that says only \"flour\" may be it. Both parents are warned about.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "egg-dough",
+        "kind": "ingredient",
+        "name": "egg dough",
+        "parentId": "wheat-flour",
+        "basis": "defined",
+        "contains": [
+          "egg"
+        ],
+        "sources": [
+          {
+            "claim": "contains:egg",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-136",
+            "title": "A standard of identity, for the test fixture",
+            "read": "2026-12-23"
+          }
+        ],
+        "since": 3
+      }
+    }
+  ]
+}

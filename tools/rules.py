@@ -27,6 +27,10 @@ STANDARD = re.compile(
 # Trade names that must never be an entry's name or alias (rule 7). The
 # names in catalogue/trade-names.json count as well.
 BRANDS = ["cool whip", "crisco", "hondashi", "maldon", "nutella", "soyrizo"]
+# Words nobody writes in the plural, so the plural warning would only be
+# noise. A reviewer adds a word here with the pull request that meets it.
+NO_PLURAL = {"agave", "asparagus", "brie", "couscous", "fraiche", "leche", "merguez", "ponzu",
+             "roe", "schmaltz", "shoyu", "tofu"}
 CUP_ML = 236.5882365
 VOLUME = {"cup": 1, "tbsp": 16, "tsp": 48}
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
@@ -185,6 +189,14 @@ def check_basis(ctx):
             continue
         if basis is None:
             ctx.report.fail("basis-missing", identifier, "an ingredient states its `basis`")
+        if basis == "whole" and "contains" in entry:
+            ctx.report.fail("whole-contains", identifier,
+                            "a `whole` entry is one food and holds no other entry; an entry "
+                            "that contains something is a made food")
+        if basis == "whole" and "mayContain" in entry:
+            ctx.report.fail("whole-may", identifier,
+                            "a `whole` entry is one food, so nothing else may be in it; an "
+                            "entry that may contain something is a made food or a general one")
         if basis == "defined":
             contents = catalogue.strings(entry, "contains")
             by_name = contents and all(
@@ -212,24 +224,61 @@ def check_basis(ctx):
                                 "would drop the swap", item)
 
 
-def check_unknown_names(ctx):
-    """An entry the build leaves out must leave its lines unread. When
-    its name still reads as other entries, the line is taken for those
-    foods, so they must warn of everything the entry itself would."""
+def check_unknown_names(ctx, started):
+    """An entry the build leaves out should leave its lines unread. It
+    doesn't when another entry's name sits inside its own: the app reads a
+    line as the names it finds, so a left-out "soy milk" reads as milk.
+
+    `started` maps each ID of the starting data to its node there. Until
+    there is a release, the starting data is the last build; after one,
+    the `shrank` check compares builds and covers the same ground.
+
+    - An entry of the starting data that holds or may hold an allergen
+      can't be left out: every line that names it would lose the warning,
+      such as "chocolate croissant" with croissant left out.
+    - An entry of the starting data can't be left out when one of its
+      names, or one it had in the starting data, would read as other
+      entries: its lines read as itself until now.
+    - A warning the entry records and that reading lacks is lost: refused
+      for any entry.
+    - A new entry changes nothing by being left out, since its lines read
+      as those other entries already. It gets a warning, because they are
+      not unread, as an `unknown` entry's lines are meant to be."""
     kept = [e for e in ctx.cat.entries if e["id"] not in ctx.left_out]
     names = catalogue.Names(kept, ctx.built)
     for identifier in sorted(ctx.left_out):
         entry = ctx.cat.by_id[identifier]
         own = ctx.tree.allergens(ctx.cat.classes(), [identifier])
-        for name in catalogue.names(entry):
+        before = started.get(identifier)
+        if before is not None and own:
+            ctx.report.fail("unknown-misread", identifier,
+                            f"it holds or may hold {', '.join(sorted(own))}, and every line "
+                            "that names it would lose the warning if it were left out of the "
+                            "build", "warnings")
+            continue
+        spellings = catalogue.names(entry) + (catalogue.names(before) if before else [])
+        spellings += [name.replace("-", " ") for name in spellings if "-" in name]
+        for name in dict.fromkeys(spellings):
             read_as = names.find(name)
             if not read_as:
                 continue
             found = ctx.built.allergens(ctx.classes, read_as)
-            for allergen in sorted(set(own) - set(found)):
+            lost = [a for a in sorted(own)
+                    if a not in found or (own[a] == "contains" and found[a] != "contains")]
+            reading = f"left out of the build, {name!r} reads as {', '.join(read_as)}"
+            for allergen in lost:
                 ctx.report.fail("unknown-misread", identifier,
-                                f"left out of the build, {name!r} reads as "
-                                f"{', '.join(read_as)}, with no {allergen} warning", allergen)
+                                f"{reading}, with a weaker {allergen} warning or none", allergen)
+            if lost:
+                continue
+            if before is not None:
+                ctx.report.fail("unknown-misread", identifier,
+                                f"{reading}; an entry of the starting data can't be left out "
+                                "when its lines would then read as other entries", name)
+            else:
+                ctx.report.warn("unknown-reads-as", identifier,
+                                f"{reading}, so its lines are not unread; establish its "
+                                "contents before any line counts as checked")
 
 
 def check_evidence(ctx):
@@ -398,6 +447,10 @@ def check_names(ctx):
                 ctx.report.fail("name-empty", entry["id"], f"{name!r} has no words to match",
                                 name)
                 continue
+            if any(kind == "mark" for kind, _ in catalogue.split_words(name)):
+                ctx.report.fail("name-mark", entry["id"],
+                                f"{name!r} holds a mark at which the app ends a name, so no "
+                                "line would ever read as it", name)
             if entry["id"] not in owners.setdefault(key, []):
                 owners[key].append(entry["id"])
             spaced = re.sub(r"(?<=\w)[-'\u2019](?=\w)", " ", name)
@@ -434,17 +487,46 @@ def check_names(ctx):
                                     "in catalogue/trade-names.json", name)
     for entry in ctx.ingredients:
         own = {tuple(catalogue.words(name)) for name in catalogue.names(entry)}
+        warned = set()  # one warning for each word, however many names end in it
         for name in catalogue.names(entry):
             raw = [w for w in re.split(r"[^\w'-]+", catalogue.fold(name)) if w]
-            if not raw or catalogue.singular(raw[-1]) != raw[-1]:
+            if (not raw or catalogue.singular(raw[-1]) != raw[-1] or raw[-1] in NO_PLURAL
+                    or raw[-1] in warned):
                 continue
             head = [catalogue.singular(word) for word in raw[:-1]]
             for plural in catalogue.plural_guesses(raw[-1]):
                 folded = catalogue.singular(plural)
                 if folded != raw[-1] and tuple(head + [folded]) not in own:
+                    warned.add(raw[-1])
                     ctx.report.warn("plural", entry["id"],
                                     f"{' '.join(raw[:-1] + [plural])!r} folds to "
                                     f"{folded!r}, not {raw[-1]!r}; list it as an alias")
+
+
+def check_parents(ctx):
+    """A plain parent may hold a class only when one of the class's own
+    entries sits under it. When a child holds a class any other way, a
+    line that names only the parent gives no warning of it, so the parent
+    should say so in its own `mayContain`."""
+    lacking = {}
+    for entry in ctx.ingredients:
+        identifier = entry["id"]
+        # A child left out of the build still tells what its parent may be.
+        held = ctx.tree.allergens(ctx.cat.classes(), [identifier])
+        for ancestor in ctx.tree.ancestors(identifier):
+            parent = ctx.cat.by_id.get(ancestor, {})
+            if (parent.get("kind") != "ingredient" or parent.get("status") == "retired"
+                    or ancestor in ctx.left_out):
+                continue
+            above = ctx.allergens(ancestor)
+            for allergen in held:
+                if allergen not in above:
+                    lacking.setdefault((ancestor, allergen), []).append(identifier)
+    for (parent, allergen), children in sorted(lacking.items()):
+        ctx.report.warn("parent-lacks", parent,
+                        f"{', '.join(children)} under it may hold {allergen}, and a line that "
+                        f"names only {parent!r} gives no warning; say `mayContain`, or move "
+                        f"a child that isn't a kind of {parent!r}")
 
 
 def check_rest(ctx):
@@ -528,15 +610,17 @@ def check_rest(ctx):
         ctx.report.fail("order", catalogue.ALLERGENS, "the classes are out of their order")
 
 
-def check_all(cat, report, started=()):
-    """`started` holds the IDs of the starting data."""
+def check_all(cat, report, started=None):
+    """`started` maps each ID of the starting data to its node there."""
+    started = started or {}
     ctx = Context(cat, report)
     check_basis(ctx)
-    check_unknown_names(ctx)
+    check_unknown_names(ctx, started)
     check_evidence(ctx)
     check_sources(ctx)
     check_may_restated(ctx, set(started))
     check_names(ctx)
+    check_parents(ctx)
     check_rest(ctx)
 
 

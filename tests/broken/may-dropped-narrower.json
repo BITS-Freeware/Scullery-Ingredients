@@ -22,7 +22,6 @@
         "name": "oat flour",
         "parentId": "flour",
         "basis": "whole",
-        "mayContain": ["wheat-flour"],
         "since": 3
       }
     },
@@ -36,7 +35,7 @@
         "parentId": "mayonnaise",
         "basis": "defined",
         "contains": ["egg"],
-        "mayContain": ["oat"],
+        "mayContain": ["oat-flour"],
         "sources": [
           {
             "claim": "contains:egg",
