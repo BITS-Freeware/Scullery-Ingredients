@@ -25,7 +25,7 @@ Three things follow from how the app splits words:
 
 - **Hyphens and straight apostrophes are part of a word.** Give both spellings of a hyphenated name: “half-and-half” and “half and half”.
 - **Seven marks end a name:** a comma, a semicolon, a slash, parentheses, square brackets, a plus sign, and an ampersand. No name is read across one, so a name never holds one, and the checker refuses it. “Half & half” can’t be made to read by listing it.
-- **Any other mark is read as a space, a curly apostrophe included.** A name with an apostrophe also gets an alias with a space in its place and one with nothing: “za’atar”, “za atar”, and “zaatar”. A phone’s curly “za’atar” then reads as “za atar”.
+- **Any other mark is read as a space, a curly apostrophe included.** A phone types a curly one. Where a line with the curly one would go unread or lose its food, the name gets an alias with a space in its place, and one with nothing if cooks write it so: “za’atar”, “za atar”, and “zaatar”. A phone’s curly “za’atar” then reads as “za atar”. Where the food is read anyway, leave the spaced alias out (example 3).
 - **Some plurals fold to a word the singular doesn’t.** “Olives” becomes “olif”, and “cookies” becomes “cooky”. List the plural as an alias. The checker warns when one is missing.
 
 A new alias on an older entry is listed in `aliasesSince` with the catalogue version that added it, so that an older app, which doesn’t have the alias, isn’t told it does.
@@ -130,18 +130,17 @@ Where the entry is headed, once its survey is on file:
   "kind": "ingredient",
   "name": "milk",
   "parentId": "dairy",
-  "aliases": ["dairy milk", "cow's milk", "cow s milk"],
+  "aliases": ["dairy milk", "cow's milk"],
   "basis": "whole",
-  "since": 1,
-  "aliasesSince": {"cow s milk": 3}
+  "since": 1
 }
 ```
 
 - **The wish:** a more exact name, “cow’s milk”, since oat milk and soy milk are entries too.
 - **Why the name stays:** renamed, the entry would need “milk” as an alias so that the plain line still reads. The app refuses an alias that is the entry’s own ID, and the ID can’t change. So the name stays “milk”, and the exact name is an alias.
-- **The apostrophe:** “cow s milk” is there for the curly one, as the roadmap asks.
-- **What the new alias costs:** a longer name is taken first, so a line such as “cow s milk powder”, which read as milk powder, now reads as milk with “powder” left over. The milk warning stays, and the reading is narrower. The change report lists four such lines, so this alias waits for the maintainer’s label. Read the report for every new alias that ends in a word other names begin with.
-- **Where the facts come from:** the checker’s rule `alias-is-id`, which mirrors the app, and the change report run on this edit.
+- **The apostrophe:** no alias with a space. A phone’s curly “cow’s milk” reads as “cow s milk”, and the app finds milk in it and leaves “cow s” over. The food is read, so the alias isn’t needed.
+- **What the alias would cost:** a longer name is taken first, so a line such as “cow s milk powder”, which reads as milk powder, would read as milk with “powder” left over. The milk warning would stay, and the reading would be narrower. The change report listed four such lines when the alias was tried. Read the report for every new alias that ends in a word other names begin with.
+- **Where the facts come from:** the checker’s rule `alias-is-id`, which mirrors the app, the app’s reader run on both lines, and the change report run on the alias when it was tried.
 
 ### 4. A made food with a standard: mayonnaise
 
