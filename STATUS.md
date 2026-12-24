@@ -3,9 +3,9 @@
 - **Phase:** 0, Foundation ([docs/ROADMAP.md](docs/ROADMAP.md)). Steps 1 to 6 are done, and every item of the gate was met on `main` on 2026-12-24: see “The gate” below. The checkpoint held at the gate comes next.
 - **Last done:** Phase 0, step 5, the hidden lines, after step 6, the survey tool. Before them, step 4. `tests/lines/cooks/` holds 1,200 test lines, `tools/reader.py` scores them with the app’s reader, and the first score is recorded. [docs/CHECKS.md](docs/CHECKS.md) says how the lines are written and scored.
 - **Scores on the test lines:** 672 of 1,200 correct on the untouched seed (2026-12-24), and 19 of the 300 hidden lines. The first figure was 673 until the line for plain bagels was corrected to expect what plain bread does. The second set, the public recipe library’s lines, is empty, since the library holds no recipe yet.
-- **Next step:** the checkpoint held at the Phase 0 gate, in a fresh session. Phase 1 starts once its report is merged, and `catalogue/version.json` goes to 3 then. Phase 1’s first act is the table of every entry that fails the parent test.
+- **Next step:** the maintainer’s answers to the five questions of [checkpoint 03](docs/checkpoints/03-phase-0-gate.md), and the changes it proposes that need no answer, each as its own pull request. Phase 1 starts with `catalogue/version.json` at 3 and the table of every entry that fails the parent test, which the maintainer approves.
 - **Waiting on the maintainer:** making `validate`, `reader`, `shrank`, and `dco` required checks, and allowing `pull_request_target`, both asked for. On 2026-12-24 the maintainer asked that the open pull requests be merged for him, and new ones as they become available, rule changes included. Still his alone: the label that approves a loosening, and everything [docs/ROADMAP.md](docs/ROADMAP.md) lists under “How to work” as a reason to stop and ask.
-- **Checkpoints:** the first was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The last was [02](docs/checkpoints/02-phase-0-step-4.md), held 2026-12-24 after step 4. The next is due at the Phase 0 gate.
+- **Checkpoints:** the first was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The last was [03](docs/checkpoints/03-phase-0-gate.md), held 2026-12-24 at the Phase 0 gate; its report isn’t merged yet. The next is due after the first group of Phase 1.
 
 ## Phase 0 so far
 
@@ -167,8 +167,9 @@ The license, the contribution terms, and the wording about allergens came on 202
 | --- | --- | --- | --- |
 | 01 | 2026-12-23 | [Phase 0, after step 1](docs/checkpoints/01-phase-0-step-1.md) | Yes |
 | 02 | 2026-12-24 | [Phase 0, after step 4](docs/checkpoints/02-phase-0-step-4.md) | Yes |
+| 03 | 2026-12-24 | [Phase 0, at the gate](docs/checkpoints/03-phase-0-gate.md) | No |
 
-The next is due at the Phase 0 gate.
+The next is due after the first group of Phase 1.
 
 ## Entries left `unknown`
 
