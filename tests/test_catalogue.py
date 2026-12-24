@@ -1,9 +1,12 @@
 """Folding, the file layout, and contents and allergens as the app works
 them out (docs/ROADMAP.md, "The data" and "The checks")."""
 
+import os
+import tempfile
 import unittest
 
 import helpers
+import catalogue
 from catalogue import Names, Tree, dumps, singular, words
 
 
@@ -150,6 +153,43 @@ class NamesTests(unittest.TestCase):
     def test_groups_are_never_found(self):
         entries = [entry("dairy", kind="category"), entry("milk", "dairy")]
         self.assertEqual(Names(entries, Tree(entries)).find("dairy milk"), ["milk"])
+
+
+class LinkTests(unittest.TestCase):
+    """One copy of the catalogue can't be pointed at another's files."""
+
+    def test_a_path_that_leaves_the_folder_is_outside(self):
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, "catalogue"))
+            self.assertFalse(catalogue.outside(root, "catalogue/allergens.json"))
+            self.assertTrue(catalogue.outside(root, "catalogue/../../allergens.json"))
+            self.assertTrue(catalogue.outside(root, "/etc/hostname"))
+
+    def test_a_link_anywhere_on_the_way_is_outside(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root, other = os.path.join(folder, "one"), os.path.join(folder, "two")
+            os.makedirs(os.path.join(other, "ingredients"))
+            os.makedirs(root)
+            os.symlink(other, os.path.join(root, "catalogue"))
+            self.assertTrue(catalogue.outside(root, "catalogue/ingredients/index.json"))
+            self.assertTrue(catalogue.outside(root, "catalogue"))
+
+    def test_folded_words_are_read_as_words(self):
+        entries = [entry("corn", aliases=["farmer's corn"])]
+        names = Names(entries, Tree(entries))
+        folded = words("farmer's corn")
+        self.assertEqual(folded, ["farmer'", "corn"])
+        self.assertNotEqual(words(" ".join(folded)), folded)  # a second fold changes it
+        self.assertEqual([i for _, _, i in names.read_words(folded)], ["corn"])
+        self.assertEqual([length for _, length, _ in names.read_words(folded)], [2])
+
+    def test_spans_say_where_each_name_is(self):
+        tree = catalogue.Tree(catalogue.Catalogue(helpers.FIXTURE).entries)
+        names = catalogue.Names(catalogue.Catalogue(helpers.FIXTURE).entries, tree)
+        self.assertEqual(names.find("2 cups plain flour, with soy sauce"), ["flour", "soy-sauce"])
+        self.assertEqual([(length, entry) for _, length, entry
+                          in names.spans("2 cups plain flour, with soy sauce")],
+                         [(2, "flour"), (2, "soy-sauce")])
 
 
 if __name__ == "__main__":
