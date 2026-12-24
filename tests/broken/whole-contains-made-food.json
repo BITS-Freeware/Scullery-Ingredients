@@ -1,0 +1,23 @@
+{
+  "rule": "whole-contains",
+  "why": "Butter is a made food, so a piece of it is one too.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "butter-curl",
+        "kind": "ingredient",
+        "name": "butter curl",
+        "parentId": "dairy",
+        "basis": "whole",
+        "contains": [
+          "butter"
+        ],
+        "since": 3
+      }
+    }
+  ]
+}

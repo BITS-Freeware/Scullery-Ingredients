@@ -1,0 +1,26 @@
+{
+  "rule": "whole-contains",
+  "also": [
+    "source-missing"
+  ],
+  "why": "A part’s own name names the food it comes from. “Golden strands” doesn’t say egg, and a reader of the entry can’t see why it is one food.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "golden-strands",
+        "kind": "ingredient",
+        "name": "golden strands",
+        "parentId": "eggs",
+        "basis": "whole",
+        "contains": [
+          "egg"
+        ],
+        "since": 3
+      }
+    }
+  ]
+}

@@ -52,6 +52,7 @@ An alias can’t be the entry’s own ID: the app refuses it. So an entry whose 
 | `unknown` | Not established yet | Nothing. The build leaves it out. |
 
 - **A made food is never `whole`.** It has a recipe of its own: a sauce, paste, mix, dough, baked good, cured meat, or stand-in.
+- **A plain part of one food may be `whole` and say what it contains.** Egg yolk is separated from egg and nothing more, so it is `whole`, sits under the group for eggs, and has `contains: ["egg"]`. That takes one `contains`, of a `whole` food that the entry’s own name names. It holds only for a part that is cut, separated, or dried. Ground, pressed, and rendered foods are made foods. The checker warns of each such entry (`whole-part`), and the pull request says why it is a plain part.
 - **Every made food needs a standard or a survey,** even one whose name says what is in it. One with neither stays `unknown`.
 - **`contains`** is what the food always holds. **`mayContain`** is what common versions hold. When unsure, say `mayContain`.
 - **A `mayContain` may be added on belief.** It is listed in `STATUS.md`, and only a source removes it.

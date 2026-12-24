@@ -1,0 +1,37 @@
+{
+  "rule": "whole-contains",
+  "also": [
+    "basis-missing"
+  ],
+  "why": "The food a part comes from has to be `whole` itself, and an entry with no basis yet isn’t known to be.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries",
+        {
+          "id": "egg"
+        },
+        "basis"
+      ],
+      "delete": true
+    },
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "egg-yolk",
+        "kind": "ingredient",
+        "name": "egg yolk",
+        "parentId": "eggs",
+        "basis": "whole",
+        "contains": [
+          "egg"
+        ],
+        "since": 3
+      }
+    }
+  ]
+}
