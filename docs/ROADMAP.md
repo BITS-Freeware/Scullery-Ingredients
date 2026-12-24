@@ -44,7 +44,7 @@ The starting data is in [`seed/`](../seed). It is original data, written for the
 
 1. **An ID is permanent.** People’s saved filters and dietary needs store IDs. Never delete, rename, or reuse one, and never change what one means. An entry that turns out wrong is retired and names its replacement.
 2. **The parent test.** Put B under A only when a recipe that asks for A is satisfied by B. Chicken thighs pass under chicken; almond flour fails under flour. When it fails, use a group as the parent, and say what the item contains.
-3. **Never loosen an allergen quietly.** A change that makes any ingredient stop holding, or stop possibly holding, one of the nine allergens needs a cited source and the maintainer’s approval. So does a change that drops a `contains`. A move that fails the parent test and loses only the old parent itself needs the approval and the reason, not a source.
+3. **Never loosen an allergen quietly.** A change that makes any ingredient stop holding, or stop possibly holding, one of the nine allergens needs a cited source and the maintainer’s approval. So does a change that drops a `contains`. A move that fails the parent test and loses only the old parent itself needs the approval and the reason, not a source. The same holds when the old parent loses a warning as well, as long as the moved entry was that warning’s only cause and keeps the allergen itself: plain flour’s tree-nut warning comes only from almond flour.
 4. **When unsure, say “may contain.”** Use `contains` for what the item always holds, and `mayContain` for what common versions hold. Never write that anything is safe or free from an allergen.
 5. **Memory is not a source, and a missing source never clears a food.** Every ingredient states the basis of its contents: `whole`, `defined`, `surveyed`, or `unknown` (see “The basis of an entry’s contents”). A `contains`, a weight, and the finding that a made food holds none of the nine allergens each come from a definition or a survey recorded for this work. A `mayContain` may be added on belief alone; it is listed in `STATUS.md`, and only a source removes it. An entry whose basis is `unknown` stays out of the built files. A name can back a `contains`. It never shows that a made food holds nothing else.
 6. **Use only sources that allow it.**
@@ -204,7 +204,7 @@ Three things follow from how the app splits words:
 
 - A hyphen or a straight apostrophe inside a word is part of it. Give both spellings of a hyphenated name.
 - A comma, a semicolon, a slash, parentheses, square brackets, a plus sign, and an ampersand end a name: no name is read across one, so no name may hold one.
-- Any other mark is read as a space, a curly apostrophe included, and phones type curly ones. A name with an apostrophe also gets an alias with a space in its place (“za atar”).
+- Any other mark is read as a space, a curly apostrophe included, and phones type curly ones. A name with an apostrophe gets an alias with a space in its place only where a line that has the curly one would otherwise go unread or lose its food, as with “za atar”. Where the food is read anyway, as milk is in “cow’s milk”, the alias is left out, since it narrows other lines.
 - Some plurals fold to a word the singular doesn’t: “olives” becomes “olif”, and “cookies” becomes “cooky”. List the plural as an alias.
 
 **The change report.** Each pull request gets a report, made by comparing the built catalogue with the last one on `main`:
@@ -242,7 +242,9 @@ Once the gate has passed, set `version.json` to 3 (the app ships version 2). Fro
 
 ### Phase 1: Review the seed
 
-Before changing anything, list every entry that fails the parent test in one table: the entry, its parent now, the proposed parent or new group, what it stops holding, and the `contains` that replaces it. The maintainer approves the table and the new groups once. Later pull requests that follow the table need no further approval for those moves.
+Before changing anything, list every entry that fails the parent test in one table: the entry, its parent now, the proposed parent or new group, what it stops holding, each warning the old parent loses, and the `contains` that replaces it. The maintainer approves the table and the new groups once. Later pull requests that follow the table need no further approval for those moves.
+
+One new group is approved already: `alcohol`, under `drink`, as a second parent of `wine`, `beer`, and `spirit`. No one entry stood for alcohol, so a test line had to name wine, beer, or a spirit. The group arrives with version 3, as every new entry does.
 
 Then go through all 605 ingredients, one group at a time: Produce, Meat, Seafood, Dairy and Eggs, Nuts and Seeds, Pantry, Spices, then Drinks. For each entry, apply the parent test, set its `basis`, then check its names, contents, allergens, and aisle, and add sources. For each made food, establish what it is made of even when the entry lists nothing: an entry with no contents is a claim too. Move the six trade names to `trade-names.json`.
 
