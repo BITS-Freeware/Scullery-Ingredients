@@ -56,7 +56,7 @@ An alias can’t be the entry’s own ID: the app refuses it. So an entry whose 
 - **A `contains` needs a source,** unless a name of what it holds appears as whole words in the entry’s own name.
 - **A listing in a class’s `nodes` needs a source too,** with the claim `allergen:` and the class, unless the class is named in the entry’s name. A listing in `mayNodes` may rest on belief.
 - **Nothing here says a food is safe or free from anything.** An entry with no warning is a whole food, or a made food whose definition or full survey shows nothing to declare.
-- **`unknown` is not a place to park a seed entry.** Left out of the build, its lines read as whatever other names they hold. The checker refuses this only when the entry’s names would then read as other foods that lack its warning. When they would read as nothing, only the change report shows it: it lists every entry that leaves the build.
+- **`unknown` is not a place to park a seed entry.** Left out of the build, its lines read as whatever other names they hold. The checker refuses it for an entry of the starting data that holds or may hold an allergen, or whose names would then read as other entries, and for any entry whose warning that other reading lacks. The change report lists every entry that leaves the build.
 
 Sources, in the roadmap’s order: a federal standard of identity; a Codex standard where there is none; a label survey. A source is a link, its title, the date it was read, and the claim it backs: `contains:egg`, `mayContain:pork`, `allergen:wheat`, `allergen-may:milk`, or `made-of`. Take the fact and never the wording.
 
