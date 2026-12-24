@@ -136,7 +136,7 @@ A test line that the two read differently is listed in `tests/lines/differ.tsv` 
 | Basis | Meaning | What it needs |
 | --- | --- | --- |
 | `whole` | One plant, animal, or mineral food, or a plain cut or form of it | Nothing |
-| `defined` | Its contents follow from a standard | The standard, in `sources` |
+| `defined` | Its contents follow from a standard | The standard, in `sources`: its own section of the regulations, or the Codex standard’s own file. A whole part is no standard |
 | `surveyed` | Makers differ, and the contents come from labels | A record in `evidence/` |
 | `unknown` | Not established yet | Nothing. The build keeps it, with its names and the warnings it has, and its `basis` marks it. The app reports its line as one it couldn’t check. |
 
