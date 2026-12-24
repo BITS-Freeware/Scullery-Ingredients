@@ -47,11 +47,12 @@ An alias can’t be the entry’s own ID: the app refuses it. So an entry whose 
 | Basis | Use it for | What it needs |
 | --- | --- | --- |
 | `whole` | One plant, animal, or mineral food, or a plain cut or form of it | Nothing |
-| `defined` | A made food whose contents follow from a standard, or from its own name | The standard in `sources`, opened for this entry. Nothing, when its own name says everything it is known to contain. |
+| `defined` | A made food whose contents follow from a standard | The standard in `sources`, opened for this entry |
 | `surveyed` | A made food that makers make differently | A record in `evidence/`, written by `tools/survey.py` |
 | `unknown` | Not established yet | Nothing. The build leaves it out. |
 
 - **A made food is never `whole`.** It has a recipe of its own: a sauce, paste, mix, dough, baked good, cured meat, or stand-in.
+- **Every made food needs a standard or a survey,** even one whose name says what is in it. One with neither stays `unknown`.
 - **`contains`** is what the food always holds. **`mayContain`** is what common versions hold. When unsure, say `mayContain`.
 - **A `mayContain` may be added on belief.** It is listed in `STATUS.md`, and only a source removes it.
 - **A `contains` needs a source,** unless a name of what it holds appears as whole words in the entry’s own name.
@@ -189,12 +190,22 @@ Where the entry is headed, once its survey is on file:
   "aliases": ["creamy peanut butter", "natural peanut butter"],
   "basis": "defined",
   "contains": ["peanut"],
+  "sources": [
+    {
+      "claim": "made-of",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-164",
+      "title": "21 CFR 164.150, Peanut butter",
+      "read": "2026-12-24"
+    }
+  ],
   "since": 1
 }
 ```
 
-- **Basis:** “peanut” appears as a whole word in the entry’s own name, so `contains` needs no source and the entry is `defined` by its name. The checker passes it and warns `named-only`, so that a reviewer looks.
-- **What the name doesn’t settle:** anything else in the jar. Peanut butter has a standard of identity, 21 CFR 164.150, which allows seasoning and stabilizing ingredients up to a tenth of the weight. Citing it would back the entry with more than its name, and the reviewer decides whether those ingredients call for a `mayContain`.
+- **What the name settles:** “peanut” appears as a whole word in the entry’s own name, so `contains` needs no source of its own.
+- **What the name doesn’t settle:** anything else in the jar. A name never shows that a made food holds nothing else, so the name alone doesn’t make the entry `defined`, and the checker refuses one that rests on it.
+- **Basis:** peanut butter has a standard of identity, 21 CFR 164.150, and the entry cites it with the claim `made-of`. The standard allows seasoning and stabilizing ingredients up to a tenth of the weight, and the reviewer decides whether those call for a `mayContain`.
+- **With no standard:** a food named for what it holds that has no standard needs a label survey. Until it has one, it stays `unknown`.
 - **A name can also mislead.** “Butter” is in the name too, and the entry is not under butter and doesn’t contain it. The parent test and `contains` decide what an entry holds, never the words of its name.
 - **Where the facts come from:** the standard’s page, and the roadmap’s rule on names.
 

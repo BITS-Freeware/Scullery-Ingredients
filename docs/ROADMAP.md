@@ -124,11 +124,11 @@ Record what a food contains as a plain fact even where no US class uses it: barl
 | Basis | Meaning | What it needs |
 | --- | --- | --- |
 | `whole` | One plant, animal, or mineral food, or a plain cut or form of it | Nothing |
-| `defined` | Its contents follow from a standard or from its own name | The standard, in `sources` |
+| `defined` | Its contents follow from a standard | The standard, in `sources` |
 | `surveyed` | Makers differ, and the contents come from labels | A record in `evidence/` |
 | `unknown` | Not established yet | Nothing. The build leaves it out. Its line stays unread only when no other entry’s name sits inside its own. |
 
-A made food is anything with a recipe of its own: a sauce, paste, mix, dough, baked good, cured meat, or stand-in. It is never `whole`.
+A made food is anything with a recipe of its own: a sauce, paste, mix, dough, baked good, cured meat, or stand-in. It is never `whole`. Every made food needs a standard or a survey, even one whose name says what is in it: peanut butter has a federal standard, and the entry cites it. A made food with neither stays `unknown`.
 
 **A definition** sets `contains` for what the standard requires, and `mayContain` for optional ingredients it names.
 
