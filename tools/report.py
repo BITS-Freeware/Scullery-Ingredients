@@ -144,6 +144,21 @@ def loosened(before, after, tree, exists):
     return found
 
 
+def narrowed(less, was, now, old, new):
+    """True when a reading only became more exact, which the reviewer reads
+    and the maintainer needn't approve (docs/ROADMAP.md, rule 3). It lost
+    no allergen and nothing it certainly was or held. Every entry it reads
+    as now sits under one it read as before. And each thing it lost is
+    another entry under those, which the broader reading might have been:
+    "egg bread" as brioche no longer may be a bagel."""
+    if "allergens" in less or not now:
+        return False
+    under = set().union(*(old.under.get(identifier, set()) for identifier in was))
+    return (all(any(identifier in new.tree.lineage(item) for identifier in was) for item in now)
+            and all(before == "may" and key in under  # lost from "may" is lost outright
+                    for key, (before, _) in less.get("contents", {}).items()))
+
+
 def weights(entry):
     found = {}
     for weight in entry.get("weights", []):
@@ -252,7 +267,7 @@ def compare(old, new):
     report = {key: [] for key in (
         "loosenings", "added", "aliasesAdded", "aliasesRemoved", "moved", "retired",
         "leftOut", "grew", "readsDifferently", "noLongerRead", "weights", "swaps", "swapsRemoved",
-        "preparationWords")}
+        "preparationWords", "narrowed")}
     loose = report["loosenings"]
     for identifier, entry in new.by_id.items():
         before = old.by_id.get(identifier)
@@ -356,11 +371,14 @@ def compare(old, new):
             report["readsDifferently"].append({"name": text, "was": was, "now": now})
         less = loosened(old.holds(was), new.holds(now), old.tree, new.by_id)
         if less:
-            loose.append({"what": what, "name": text, "was": was, "now": now, **less})
+            item = {"what": what, "name": text, "was": was, "now": now, **less}
+            (report["narrowed"] if narrowed(less, was, now, old, new) else loose).append(item)
     # The tests are the net under all of this, so a weaker test is a
     # loosening too.
     loose += [{"what": "test line", **change} for change in lines.weakened(old.root, new.root)]
-    loose += app_readings(old, new)
+    for item in app_readings(old, new):
+        exact = item["what"] == "app line" and narrowed(item, item["was"], item["now"], old, new)
+        (report["narrowed"] if exact else loose).append(item)
     report["preparationWords"] = sorted(lines.preparation_words(new.root)[0]
                                         - lines.preparation_words(old.root)[0])
     for key, extra in old.swaps.items():
@@ -527,6 +545,8 @@ def markdown(report):
          lambda i: f"“{i['name']}”: was {', '.join(i['was'])}, now {', '.join(i['now'])}"),
         ("Names no longer read", report["noLongerRead"],
          lambda i: f"“{i['name']}”: was {', '.join(i['was'])}"),
+        ("Readings narrowed inside one parent, for the reviewer", report["narrowed"],
+         lambda i: sentence(i) + "."),
         ("Preparation words added", report["preparationWords"], lambda i: f"“{i}”"),
         ("Substitutions whose `with` changed", report["swaps"],
          lambda i: f"`{i['use']}` for `{i['need']}`: with {', '.join(i['with']) or 'nothing'}"),

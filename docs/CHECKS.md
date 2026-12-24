@@ -72,7 +72,9 @@ While the report lists a loosening, the check fails until the pull request carri
 
 The printed list is shorter than the list the fingerprint covers. It leaves out an item when a group above it was lost in the same way, and cuts a long run of items. `--json FILE` writes all of it. Names are printed with anything Markdown or HTML would act on taken out, so a name can’t hide the lines after it.
 
-A more exact name always rules something out. With “egg bread” added as a name for brioche, the line no longer may be a bagel, and the report lists that under “Other contents lost, or a reading narrowed”. Lost allergen warnings come first, under their own heading. A narrowing is listed because a wrong one is how a warning gets lost.
+A more exact name always rules something out. With “egg bread” added as a name for brioche, the line no longer may be a bagel. When that is all a reading lost, the report lists it under “Readings narrowed inside one parent, for the reviewer”, and it needs no label. That takes four things: the reading lost no allergen; it lost nothing it certainly was or held; every entry it reads as now sits under one it read as before; and each thing it lost is another entry under those. The same holds for a test line that the app’s recorded reading shows as more exact. A wrong narrowing is how a warning gets lost, so the reviewer reads that list.
+
+Anything more is a loosening. A broader reading is one: with a longer name given to a parent, a line stops being the child for certain. So is a parent’s `mayContain` that a new entry under it doesn’t repeat. Both come under “Other contents lost, or a reading narrowed”. Lost allergen warnings come first, under their own heading.
 
 `shrank` runs `main`’s copy of `tools/report.py`, never the pull request’s, so a pull request can’t change the tool that judges its data. The tools refuse a symbolic link and a path that leaves the catalogue, so the pull request’s copy can’t be pointed at `main`’s.
 

@@ -344,6 +344,29 @@ class AppReadingTests(unittest.TestCase):
             return ([item for item in found["loosenings"]
                      if item["what"] in ("app line", "app readings")], report.markdown(found))
 
+    def test_a_line_the_app_reads_more_exactly_goes_to_the_reviewer(self):
+        """The app read "plain oats" as oat, which might have been steel-cut
+        oat, and now reads it as jumbo oat."""
+        new = {"kind": "ingredient", "parentId": "oat", "basis": "whole", "since": 3}
+        after = self.BEFORE.replace(reading("plain oats", "oat"),
+                                    reading("plain oats", "jumbo-oat"))
+        with tempfile.TemporaryDirectory() as folder:
+            base = helpers.copy_fixture(os.path.join(folder, "base"))
+            head = helpers.copy_fixture(os.path.join(folder, "head"))
+            for root, text in ((base, self.BEFORE), (head, after)):
+                for identifier in ("steel-cut-oat", "jumbo-oat"):
+                    helpers.apply(root, {
+                        "file": "catalogue/ingredients/pantry/staples.json", "at": ["entries"],
+                        "append": dict(new, id=identifier, name=identifier.replace("-", " "))})
+                write(root, "tests/lines/cooks/a.tsv", self.LINES)
+                write(root, lines.READINGS, READINGS_HEADER + text)
+            found = report.compare(report.Built(base), report.Built(head))
+        self.assertEqual(found["loosenings"], [])
+        self.assertEqual(found["narrowed"], [{
+            "what": "app line", "name": "plain oats", "was": ["oat"], "now": ["jumbo-oat"],
+            "contents": {"steel-cut-oat": ["may", None]}, "shown": ["steel-cut-oat"]}])
+        self.assertIn("for the reviewer (1)", report.markdown(found))
+
     def test_the_same_readings_on_both_sides_loosen_nothing(self):
         self.assertEqual(self.compare(READINGS_HEADER + self.BEFORE)[0], [])
 
