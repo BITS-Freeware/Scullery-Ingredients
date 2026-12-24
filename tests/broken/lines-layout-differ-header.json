@@ -1,0 +1,14 @@
+{
+  "rule": "lines-layout",
+  "why": "The first row names the columns, so a list that starts with a line would lose it.",
+  "edits": [
+    {
+      "file": "tests/lines/cooks/a.tsv",
+      "text": "line\tholds\tmay hold\talso\treads\tnot\nmayonnaise\tegg\tsoy wheat\t\tmayonnaise\t\nvegan mayonnaise\t\t\t\t\t\n"
+    },
+    {
+      "file": "tests/lines/differ.tsv",
+      "text": "cooks\tvegan mayonnaise\tstand-in\n"
+    }
+  ]
+}

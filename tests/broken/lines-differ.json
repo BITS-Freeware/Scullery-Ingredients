@@ -1,0 +1,14 @@
+{
+  "rule": "lines-differ",
+  "why": "A reason outside the list would let any difference between the app and the tools pass with a word of the writer's own.",
+  "edits": [
+    {
+      "file": "tests/lines/cooks/a.tsv",
+      "text": "line\tholds\tmay hold\talso\treads\tnot\nmayonnaise\tegg\tsoy wheat\t\tmayonnaise\t\nvegan mayonnaise\t\t\t\t\t\n"
+    },
+    {
+      "file": "tests/lines/differ.tsv",
+      "text": "set\tline\twhy\ncooks\tvegan mayonnaise\tthe app knows better\n"
+    }
+  ]
+}

@@ -16,7 +16,10 @@ each line, and fails when:
 - the program finds other allergens in a name than tools/catalogue.py does;
 - the score on the test lines (tools/lines.py) isn't the one recorded in
   tests/lines/score.json, or a line isn't read as tests/lines/readings.tsv
-  records. `--record` writes both.
+  records. `--record` writes both;
+- tools/catalogue.py reads a test line otherwise than the program does, and
+  tests/lines/differ.tsv doesn't list the line with a reason that it shows,
+  or that file lists a line that the two now read the same.
 
 Python 3 standard library only. The program runs on Linux, x86-64.
 """
@@ -185,13 +188,47 @@ def show(allergens):
     return ", ".join(f"{key} ({level})" for key, level in sorted(allergens.items())) or "none"
 
 
+def fits(why, text, got, expected, left):
+    """Whether a line that the two readers read differently shows the mark
+    of the reason given for it. `got` is what the app read, `expected` what
+    tools/catalogue.py reads, and `left` what the app left over."""
+    if why == "stand-in":
+        return bool(left.strip()) and set(got) <= set(expected)
+    if why == "turned":
+        return any(mark in text for mark in ",;/()[]") and bool(set(got) - set(expected))
+    if why == "or":
+        return "or" in catalogue.words(text)
+    return True
+
+
+def unexplained(apart, listed):
+    """What is wrong between the lines that the two readers read
+    differently, {(set, line): (got, expected, left)}, and the list of
+    them with reasons, {(set, line): why}."""
+    problems = []
+    for key, reading in apart.items():
+        why = listed.get(key)
+        if why is None:
+            problems.append(f"the app and tools/catalogue.py read the test line “{key[1]}” "
+                            f"differently, and {test_lines.DIFFER} doesn't list it with a reason")
+        elif not fits(why, key[1], *reading):
+            problems.append(f"{test_lines.DIFFER} gives “{why}” as the reason for “{key[1]}”, "
+                            f"and the line doesn't show it: {test_lines.WAYS[why]}")
+    for key in listed:
+        if key not in apart:
+            problems.append(f"{test_lines.DIFFER} lists “{key[1]}”, which the app and "
+                            "tools/catalogue.py now read the same; take it off the list")
+    return problems
+
+
 def score_tests(cat, tests, first, read, found):
-    """The score of each set of test lines, and how each line was read.
+    """The score of each set of test lines, how each line was read, and
+    the lines that tools/catalogue.py reads otherwise than the app.
     `first` is the number of the first test line among the recipes."""
     entries, tree, classes = built(cat)
     names = catalogue.Names(entries, tree)
     skipped = test_lines.preparation_words(cat.root)[0]
-    scores, details = {}, {}
+    scores, details, apart = {}, {}, {}
     for name in test_lines.SETS:
         readings, differ = [], []
         for line in tests[name]:
@@ -209,9 +246,11 @@ def score_tests(cat, tests, first, read, found):
                     and found[identifier] == tree.allergens(classes, expected))
             readings.append((got, left, found[identifier], same))
             differ.append("" if same else "differs")
+            if not same:
+                apart[name, line.text] = (got, expected, left)
         scores[name], rows = test_lines.score(tests[name], readings, tree, skipped)
         details[name] = [(*row, other) for row, other in zip(rows, differ)]
-    return scores, details
+    return scores, details, apart
 
 
 def readings_text(details):
@@ -237,8 +276,10 @@ def check(root, program=None, record=False):
     if not lines:
         raise Refused("the build holds no ingredient for the program to read")
     tests, unreadable = test_lines.read(root)
-    if unreadable:
-        raise Refused(f"{unreadable[0][1]} {unreadable[0][2]}; run tools/check.py")
+    listed, unlistable = test_lines.differences(root, tests)
+    if unreadable or unlistable:
+        problem = (unreadable + unlistable)[0]
+        raise Refused(f"{problem[1]} {problem[2]}; run tools/check.py")
     extra = [(line.text, [], {}) for name in test_lines.SETS for line in tests[name]]
     with tempfile.TemporaryDirectory() as folder:
         program = find_program(program) if program else fetch(folder)
@@ -247,7 +288,8 @@ def check(root, program=None, record=False):
     if version != cat.version:
         problems.insert(0, f"the program read version {version} of the tree, and this "
                            f"catalogue is version {cat.version}")
-    scores, how = score_tests(cat, tests, len(lines), read, found)
+    scores, how, apart = score_tests(cat, tests, len(lines), read, found)
+    problems += unexplained(apart, listed)
     text = readings_text(how)
     kept = {}
     for relative in (test_lines.SCORE, test_lines.READINGS):
@@ -291,6 +333,10 @@ def main():
     print(f"{count} names read by the app's reader; problems: {len(problems)}")
     for name, measures in scores.items():
         print(test_lines.sentence(name, measures))
+    reasons = list(test_lines.differences(options.root)[0].values())
+    if reasons:
+        print("the lines read differently, by the reason listed: " + "; ".join(
+            f"{why} {reasons.count(why)}" for why in test_lines.WAYS if why in reasons))
     sys.exit(1 if problems else 0)
 
 

@@ -3,8 +3,8 @@
 - **Phase:** 0, Foundation ([docs/ROADMAP.md](docs/ROADMAP.md)). Steps 1 to 6 are done. The gate isn’t passed: see “The gate” below.
 - **Last done:** Phase 0, step 5, the hidden lines, after step 6, the survey tool. Before them, step 4. `tests/lines/cooks/` holds 1,200 test lines, `tools/reader.py` scores them with the app’s reader, and the first score is recorded. [docs/CHECKS.md](docs/CHECKS.md) says how the lines are written and scored.
 - **Scores on the test lines:** 673 of 1,200 correct on the untouched seed (2026-12-24), and 19 of the 300 hidden lines. The second set, the public recipe library’s lines, is empty, since the library holds no recipe yet.
-- **Next step:** the Phase 0 gate, which waits for the maintainer’s answer on how the two readers must agree.
-- **Waiting on the maintainer:** the license, the contribution terms, and the wording about allergens. The data work goes ahead without them. Pull requests from outside contributors and the first release wait. Also waiting: making `validate`, `reader`, and `shrank` required checks once they exist, and whether the hidden test lines stay where they are, in the maintainer’s private files.
+- **Next step:** the Phase 0 gate. The maintainer answered on 2026-12-24 how the two readers must agree: a test line may be read differently where the app reads in one of its own three ways and the line is listed with that reason. Two lines are still listed as faults of the tools, and the hidden lines that differ have no reasons yet.
+- **Waiting on the maintainer:** making `validate`, `reader`, `shrank`, and `dco` required checks, and whether the hidden test lines stay where they are, in the maintainer’s private files. The license, the contribution terms, and the wording about allergens have come: see “Answers from counsel” below.
 - **Checkpoints:** the first was due after step 1 of Phase 0. Its report waits for the maintainer in its own pull request. The second is due now, after step 4.
 
 ## Phase 0 so far
@@ -41,7 +41,7 @@ Step 4, written on 2026-12-24:
 - 49 lines are read and still lack an allergen class the line expects. Some are disagreements to settle with a source in Phase 1: plain bread with neither milk nor egg; flour tortillas with wheat only as possible; chocolate with no soy; imitation crab with neither wheat nor egg; and za’atar with no sesame. Others are read as the wrong food: fish sticks as fish; spring roll wrappers as rice paper; amaretto as a liqueur; and chili crisp as chili oil.
 - 32 lines read as something they must not. Among them: “unsweetened coconut milk” reads as coconut and milk, “egg replacer” as egg, “nut butter” as nuts and butter, “crab apples” as crab, “head cheese” as cheese, and “cream of wheat” as cream.
 - One line is read as nothing with nothing left over: “half & half”. It looks read and carries no milk warning. It has its own count and isn’t correct.
-- The two readers differ on 11 lines. The gate needs none, and the tools read as the roadmap says the app does, which isn’t all the app does. [docs/LESSONS.md](docs/LESSONS.md) lists what the lines showed, for the checkpoint.
+- The two readers differ on 11 lines. The gate needed none when this was written, and the tools read as the roadmap said the app does, which isn’t all the app does. [docs/LESSONS.md](docs/LESSONS.md) lists what the lines showed, for the checkpoint. Since then the lines are listed with their reasons in `tests/lines/differ.tsv` (see “The gate” below).
 - Two reviewers who didn’t write the lines read them, the first all 1,200. 95 lines were corrected: 74 gained an allergen class, 48 of them soy in packaged food. The reviews also found that counts alone could hide a change, that a test could be weakened or removed unseen, that a comma added to a line made it another line to the app and the same line to the report, and that the preparation words had no rule of their own. Each is closed: the readings are recorded line by line, the change report lists a weaker or changed test as a loosening, and the checker refuses a preparation word that changes a food.
 - `python3 -m unittest discover -s tests` runs 139 tests, with 19 new broken examples for the lines’ own rules. `python3 tools/check.py` ends with `0 errors, 59 warnings, 702 known faults of the starting data`.
 
@@ -80,12 +80,13 @@ Phase 0’s gate, item by item, on 2026-12-24:
 | Building the untouched seed gives the same tree, entry for entry | Yes | A test builds it and compares it byte for byte |
 | The app’s reader accepts it | Yes | The `reader` check, on every pull request |
 | `check.py` gives the same contents and allergens as the app’s reader for every seed entry | Yes | 1,455 names, no difference |
-| The same for every test line | No | The two readers differ on 11 of the 1,200 lines and on 6 of the hidden 300. The second checkpoint’s report, which waits in its own pull request, says why for the first set and asks what the gate should require. |
+| The same for every test line, or the line is listed with one of the app’s three ways of reading as its reason, and none as a fault of the tools | No | The two readers differ on 11 of the 1,200 lines. `tests/lines/differ.tsv` lists them: 6 for a stand-in word, 2 for parts turned round, 1 for “or”, and 2 as faults of the tools, which end a name at a mark where the app doesn’t. A fix for those two waits in its own pull request. |
+| The reviewer who scores the hidden lines has given each that differs one of the three reasons | No | The two readers differ on 6 of the hidden 300. The reasons are still to be given. |
 | Every broken example is refused | Yes | A test runs each one |
 | The first score on both sets of lines is recorded | Yes | `tests/lines/score.json`, and the hidden set’s score above. The recipe library’s set is empty. |
 | `survey.py` passes its tests | Yes | `tests/test_survey.py` |
 
-The gate waits on one item, and that item waits for the maintainer. The catalogue’s version stays at 2 until the gate is passed.
+The maintainer chose on 2026-12-24 to let the gate pass where the two readers differ for a listed reason, and the gate’s wording in the roadmap follows that answer. The gate now waits on the two faults of the tools and on the hidden lines’ reasons. The catalogue’s version stays at 2 until the gate is passed.
 
 ## Needs the maintainer
 

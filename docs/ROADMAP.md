@@ -117,6 +117,14 @@ Record what a food contains as a plain fact even where no US class uses it: barl
 - It may hold a class when the same is true of a `mayNodes` entry, when something it may contain holds the class, or when the line names an `exactMayNodes` entry itself.
 - A plain parent may hold whatever sits under it. Plain “oil” may hold peanuts, because peanut oil is under it. So moving an entry changes its old parent as well.
 
+**How the app reads a line.** It takes the longest name it finds at each word, and so do the tools. The app also reads a line in three ways that the tools don’t copy. They were seen only from outside, in the app’s reader, and may change with the app.
+
+- **A stand-in word.** With “vegan”, “vegetarian”, “dairy-free”, “plant-based”, “mock”, or a like word before a food, and no entry for the two together, the app doesn’t read the food and leaves the word over.
+- **Parts turned round.** The app also tries the parts of a line the other way round, so “butter (unsalted)” reads as unsalted butter too.
+- **“Or.”** With “or” between foods, a class is certain only when every one of them holds it. Otherwise it is possible.
+
+A test line that the two read differently is listed in `tests/lines/differ.tsv` with its reason: one of these three, or a fault of the tools. `reader` fails on a difference that isn’t listed, on a listed line that the two now read the same, and on a reason that the line doesn’t show. A fault of the tools is there to be fixed, and no gate passes while one is listed.
+
 **A substitution** has `need`, `use`, and a one-sentence `note` in fresh words that says how much to use and what changes. A swap that needs more than one ingredient lists the others in `with`. The build works out which allergens a swap adds; the writer doesn’t.
 
 ### The basis of an entry’s contents
@@ -218,7 +226,7 @@ A phase starts when the gate before it has passed and the maintainer has merged 
 5. A second session writes 300 more lines. Those are kept outside this repository, and only the reviewer scores them and records the result.
 6. Write `tools/survey.py` and its tests, with a label for each way of reading one wrongly. Run it on the pilot’s 25 foods, and record any food whose result differs from the pilot’s. This needs FoodData Central’s Branded Foods download.
 
-**Gate:** building the untouched seed gives the same tree, entry for entry; the app’s reader accepts it; `check.py` gives the same contents and allergens as the app’s reader for every seed entry and every test line; every broken example is refused; the first score on both sets of lines is recorded; and `survey.py` passes its tests.
+**Gate:** building the untouched seed gives the same tree, entry for entry; the app’s reader accepts it; `check.py` gives the same contents and allergens as the app’s reader for every seed entry; it gives the same for every test line too, or the line is listed in `tests/lines/differ.tsv` with one of the app’s three ways of reading as its reason, and none is listed as a fault of the tools; the reviewer who scores the hidden lines has given each of them that differs one of the three reasons as well, and has recorded the count for each; every broken example is refused; the first score on both sets of lines is recorded; and `survey.py` passes its tests.
 
 Once the gate has passed, set `version.json` to 3 (the app ships version 2). From then on every new entry carries `since` 3, and every new alias on an older entry is listed in `aliasesSince`. The app’s reader refuses a tree whose entries are newer than its version.
 

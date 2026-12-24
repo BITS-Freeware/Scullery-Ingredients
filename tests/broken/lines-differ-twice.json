@@ -1,0 +1,14 @@
+{
+  "rule": "lines-differ",
+  "why": "A line listed twice could carry two reasons, and only the last would be read.",
+  "edits": [
+    {
+      "file": "tests/lines/cooks/a.tsv",
+      "text": "line\tholds\tmay hold\talso\treads\tnot\nmayonnaise\tegg\tsoy wheat\t\tmayonnaise\t\nvegan mayonnaise\t\t\t\t\t\n"
+    },
+    {
+      "file": "tests/lines/differ.tsv",
+      "text": "set\tline\twhy\ncooks\tvegan mayonnaise\ttools\ncooks\tvegan mayonnaise\tstand-in\n"
+    }
+  ]
+}
