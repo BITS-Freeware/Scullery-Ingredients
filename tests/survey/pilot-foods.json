@@ -1,0 +1,42 @@
+{
+  "mayonnaise": ["mayonnaise"],
+  "ketchup": ["ketchup", "catsup", "tomato ketchup"],
+  "worcestershire-sauce": ["worcestershire sauce", "worcestershire"],
+  "soy-sauce": ["soy sauce", "naturally brewed soy sauce", "dark soy sauce"],
+  "pesto": ["pesto", "basil pesto", "pesto alla genovese"],
+  "ranch-dressing": ["ranch dressing", "buttermilk ranch dressing"],
+  "graham-cracker": ["graham crackers", "graham cracker", "honey graham crackers"],
+  "chicken-bouillon": [
+    "chicken bouillon", "chicken bouillon cubes", "chicken bouillon cube",
+    "granulated chicken bouillon", "instant chicken bouillon", "chicken bouillon powder"
+  ],
+  "hot-sauce": ["hot sauce", "red pepper hot sauce", "louisiana hot sauce", "cayenne hot sauce"],
+  "barbecue-sauce": [
+    "barbecue sauce", "bbq sauce", "sweet barbecue sauce", "smoky barbecue sauce",
+    "hickory barbecue sauce", "honey barbecue sauce"
+  ],
+  "kimchi": ["kimchi", "kimchee", "napa cabbage kimchi"],
+  "fish-sauce": ["fish sauce", "anchovy fish sauce", "thai fish sauce", "vietnamese fish sauce"],
+  "hoisin-sauce": ["hoisin sauce", "hoisin"],
+  "tahini": ["tahini", "sesame tahini"],
+  "harissa": ["harissa", "moroccan harissa", "tunisian harissa", "red chili pepper harissa"],
+  "sambal-oelek": ["sambal oelek", "chili sambal oelek", "chilli sambal oelek"],
+  "miso": [
+    "miso paste", "miso", "white miso", "red miso", "yellow miso", "shiro miso", "aka miso",
+    "soybean miso"
+  ],
+  "red-curry-paste": ["red curry paste", "thai red curry paste"],
+  "furikake": ["furikake", "nori komi furikake", "rice furikake"],
+  "hummus": ["hummus", "hommus", "chickpea hummus"],
+  "za-atar": ["za'atar", "zaatar", "za atar"],
+  "gochujang": ["gochujang", "korean gochujang", "fermented red chili pepper gochujang"],
+  "imitation-crab": [
+    "imitation crab", "surimi", "crab sticks", "imitation crab meat", "imitation crab flakes",
+    "imitation crab flake", "imitation crab legs", "imitation crab leg", "imitation crab stick",
+    "seafood sticks"
+  ],
+  "chili-crisp": [
+    "chili crisp", "chilli crisp", "chili crunch", "crunchy garlic chili crisp", "chili crisp oil"
+  ],
+  "oyster-sauce": ["oyster sauce", "oyster flavored sauce", "oyster flavoured sauce"]
+}
