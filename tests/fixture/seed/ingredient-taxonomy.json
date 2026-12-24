@@ -5,7 +5,7 @@
     {"id" : "flour", "kind" : "ingredient", "name" : "flour", "parentId" : "pantry", "aliases" : ["plain flour"]},
     {"id" : "wheat-flour", "kind" : "ingredient", "name" : "wheat flour", "parentId" : "flour", "aliases" : ["all-purpose flour", "all purpose flour"]},
     {"id" : "oat", "kind" : "ingredient", "name" : "oat", "parentId" : "pantry"},
-    {"id" : "rolled-oat", "kind" : "ingredient", "name" : "rolled oat", "parentId" : "pantry"},
+    {"id" : "porridge-flakes", "kind" : "ingredient", "name" : "porridge flakes", "parentId" : "pantry", "aliases" : ["rolled oat"]},
     {"id" : "nut", "kind" : "category", "name" : "Nuts", "parentId" : "pantry"},
     {"id" : "almond", "kind" : "ingredient", "name" : "almond", "parentId" : "nut"},
     {"id" : "almond-meal", "kind" : "ingredient", "name" : "almond meal", "parentId" : "nut", "aliases" : ["ground almond"]},
@@ -13,6 +13,7 @@
     {"id" : "dairy", "kind" : "category", "name" : "Dairy", "aisle" : "Dairy & Eggs"},
     {"id" : "milk", "kind" : "ingredient", "name" : "milk", "parentId" : "dairy"},
     {"id" : "butter", "kind" : "ingredient", "name" : "butter", "parentId" : "dairy"},
+    {"id" : "cream", "kind" : "ingredient", "name" : "cream", "parentId" : "dairy"},
     {"id" : "eggs", "kind" : "category", "name" : "Eggs", "aisle" : "Dairy & Eggs"},
     {"id" : "egg", "kind" : "ingredient", "name" : "egg", "parentId" : "eggs"}
   ]

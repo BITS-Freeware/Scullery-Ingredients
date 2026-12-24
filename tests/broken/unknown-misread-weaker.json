@@ -1,17 +1,29 @@
 {
   "rule": "unknown-misread",
-  "why": "Left out, \"wheat flour\" would read as plain flour, which only may hold wheat.",
+  "why": "Left out, a new \"strong flour\" that holds wheat would read as plain flour, which only may hold it.",
   "edits": [
     {
       "file": "catalogue/ingredients/pantry/staples.json",
+      "at": ["entries"],
+      "append": {
+        "id": "strong-flour",
+        "kind": "ingredient",
+        "name": "strong flour",
+        "parentId": "flour",
+        "basis": "unknown",
+        "since": 3
+      }
+    },
+    {
+      "file": "catalogue/allergens.json",
       "at": [
-        "entries",
+        "classes",
         {
-          "id": "wheat-flour"
+          "id": "wheat"
         },
-        "basis"
+        "nodes"
       ],
-      "set": "unknown"
+      "append": "strong-flour"
     }
   ]
 }
