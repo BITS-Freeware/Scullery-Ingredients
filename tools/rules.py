@@ -105,6 +105,9 @@ def contains_run(haystack, needle):
         haystack[index:index + size] == needle for index in range(len(haystack) - size + 1))
 
 
+SMALL = 20  # a full survey of fewer labels keeps every class a label declares
+
+
 def survey_levels(record):
     """What a survey shows, by the roadmap's thresholds: (kind, levels),
     where kind is "full", "thin", or None, and levels maps a class to
@@ -123,7 +126,10 @@ def survey_levels(record):
         if kind == "full":
             if count["labels"] * 100 >= 95 * labels:
                 levels[allergen] = "contains"
-            elif count["labels"] * 100 >= 5 * labels and count["makers"] >= 2:
+            elif count["labels"] and (labels < SMALL or (
+                    count["labels"] * 100 >= 5 * labels and count["makers"] >= 2)):
+                # Under 20 labels one label is already over 5%, and the
+                # survey is too small for one maker's label to be set aside.
                 levels[allergen] = "may"
         elif labels >= 5 and makers >= 3 and count["labels"] == labels:
             levels[allergen] = "contains"

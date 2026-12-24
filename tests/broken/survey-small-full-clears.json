@@ -1,0 +1,50 @@
+{
+  "rule": "survey-disagrees",
+  "why": "One label of thirteen lists egg. A full survey that small keeps every class a label declares, so the entry can’t be cleared of egg.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mystery-paste"
+        },
+        "basis"
+      ],
+      "set": "surveyed"
+    },
+    {
+      "file": "evidence/mystery-paste.json",
+      "write": {
+        "id": "mystery-paste",
+        "dataDate": "2026-10-29",
+        "terms": [
+          "mystery paste"
+        ],
+        "labels": 13,
+        "makers": 8,
+        "classes": {
+          "egg": {
+            "labels": 1,
+            "makers": 1
+          }
+        },
+        "records": [
+          501,
+          502,
+          503,
+          504,
+          505,
+          506,
+          507,
+          508,
+          509,
+          510,
+          511,
+          512,
+          513
+        ]
+      }
+    }
+  ]
+}
