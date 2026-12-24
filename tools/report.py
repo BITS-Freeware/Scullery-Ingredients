@@ -208,6 +208,34 @@ def changed_lines(old, new):
     return found
 
 
+def app_readings(old, new):
+    """Test lines that the app itself reads as less than it did, by the
+    readings each side records (tests/lines/readings.tsv). The app reads
+    some lines in ways the tools don't copy, so the tools' own reading of
+    a line can stay as it was while the app's loses an allergen. Each is a
+    loosening. Nothing is compared while the old side records no reading."""
+    before, after = lines.recorded(old.root), lines.recorded(new.root)
+    if not before:
+        return []
+    if after is None:
+        return [{"what": "app readings", "gone": True}]
+    still = {(name, line.text) for name, found in lines.read(new.root)[0].items()
+             for line in found}
+    found = []
+    for key, (was, had) in before.items():
+        if key not in after:
+            if key in still:  # a line that is gone is listed as a weaker test
+                found.append({"what": "app readings", "name": key[1]})
+            continue
+        now, has = after[key]
+        then = old.holds([i for i in was if i in old.by_id])[0]
+        today = new.holds([i for i in now if i in new.by_id])[0]
+        less = loosened((then, had), (today, has), old.tree, new.by_id)
+        if less:
+            found.append({"what": "app line", "name": key[1], "was": was, "now": now, **less})
+    return found
+
+
 def compare(old, new):
     """The report as a dict of lists. `loosenings` is the list that needs
     the maintainer's approval."""
@@ -322,6 +350,7 @@ def compare(old, new):
     # The tests are the net under all of this, so a weaker test is a
     # loosening too.
     loose += [{"what": "test line", **change} for change in lines.weakened(old.root, new.root)]
+    loose += app_readings(old, new)
     report["preparationWords"] = sorted(lines.preparation_words(new.root)[0]
                                         - lines.preparation_words(old.root)[0])
     for key, extra in old.swaps.items():
@@ -388,6 +417,11 @@ def sentence(item):
         return (f"the test line “{item['name']}” no longer expects "
                 + "; ".join(f"{column}: {', '.join(items)}"
                             for column, items in item["expects"].items()))
+    if what == "app readings":
+        if item.get("gone"):
+            return ("the app's recorded readings of the test lines, tests/lines/readings.tsv, "
+                    "are gone or can't be read")
+        return f"the test line “{item['name']}” has no recorded reading by the app any more"
     parts = []
     if "allergens" in item:
         parts.append("allergens: " + levels(item["allergens"]))
@@ -416,6 +450,10 @@ def sentence(item):
                 f"{', '.join(item['now']) or 'nothing'}, which doesn't hold {loss}")
     if what == "entry":
         return f"`{item['entry']}` no longer holds {loss}"
+    if what == "app line":
+        return (f"the app read the test line “{item['name']}” as "
+                f"{', '.join(item['was']) or 'nothing'} and now reads it as "
+                f"{', '.join(item['now']) or 'nothing'}, which doesn't hold {loss}")
     kind = "the line " if what == "line" else ""
     return (f"{kind}“{item['name']}” read as {', '.join(item['was'])} and now reads as "
             f"{', '.join(item['now'])}, which doesn't hold {loss}")
@@ -447,10 +485,13 @@ def markdown(report):
                   "", f"    {APPROVAL}{mark}", ""]
         warnings = [i for i in report["loosenings"] if "allergens" in i or i["what"] == "class"]
         tests = [i for i in report["loosenings"] if i["what"] == "test line"]
-        others = [i for i in report["loosenings"] if i not in warnings and i not in tests]
+        records = [i for i in report["loosenings"] if i["what"] == "app readings"]
+        others = [i for i in report["loosenings"]
+                  if i not in warnings and i not in tests and i not in records]
         for title, items in (("Allergen warnings lost", warnings),
                              ("Other contents lost, or a reading narrowed", others),
-                             ("Test lines removed, or expecting less", tests)):
+                             ("Test lines removed, or expecting less", tests),
+                             ("Test lines with no recorded reading by the app", records)):
             if items:
                 lines += [f"## {title} ({len(items)})", ""]
                 lines += [f"- {sentence(item)}." for item in items] + [""]
