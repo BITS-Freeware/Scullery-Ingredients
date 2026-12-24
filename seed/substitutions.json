@@ -1,0 +1,144 @@
+{
+  "substitutions": [
+    {
+      "need": "buttermilk",
+      "use": "milk",
+      "note": "Stir 1 tbsp lemon juice or vinegar into each cup of milk and let it stand 5 minutes."
+    },
+    {
+      "need": "buttermilk",
+      "use": "yogurt",
+      "note": "Thin plain yogurt with a little milk or water to pouring consistency."
+    },
+    {
+      "need": "heavy-cream",
+      "use": "half-and-half",
+      "note": "Half-and-half works in sauces and soups; it will not whip."
+    },
+    {
+      "need": "sour-cream",
+      "use": "greek-yogurt",
+      "note": "Use the same amount of Greek yogurt."
+    },
+    {
+      "need": "greek-yogurt",
+      "use": "sour-cream",
+      "note": "Use the same amount of sour cream."
+    },
+    {
+      "need": "butter",
+      "use": "oil",
+      "note": "For cooking, use about three quarters as much oil; not for baking that creams butter."
+    },
+    {
+      "need": "shallot",
+      "use": "onion",
+      "note": "Use a little less onion than the shallot asked for."
+    },
+    {
+      "need": "red-onion",
+      "use": "onion",
+      "note": "Any onion works; red onion is milder raw."
+    },
+    {
+      "need": "yellow-onion",
+      "use": "onion",
+      "note": "Any onion works cooked."
+    },
+    {
+      "need": "scallion",
+      "use": "onion",
+      "note": "Use a small amount of finely chopped onion."
+    },
+    {
+      "need": "lemon-juice",
+      "use": "lemon",
+      "note": "One lemon gives about 3 tbsp of juice."
+    },
+    {
+      "need": "lime-juice",
+      "use": "lime",
+      "note": "One lime gives about 2 tbsp of juice."
+    },
+    {
+      "need": "lemon-juice",
+      "use": "lime-juice",
+      "note": "Use the same amount of lime juice."
+    },
+    {
+      "need": "lemon",
+      "use": "lime",
+      "note": "Limes are smaller and sharper; use a little more."
+    },
+    {
+      "need": "lime",
+      "use": "lemon",
+      "note": "Use the same amount of lemon."
+    },
+    {
+      "need": "chicken-stock",
+      "use": "stock",
+      "note": "Any stock works; vegetable stock keeps it lighter."
+    },
+    {
+      "need": "vegetable-stock",
+      "use": "stock",
+      "note": "Any stock works if the dish need not be vegetarian."
+    },
+    {
+      "need": "beef-stock",
+      "use": "stock",
+      "note": "Any stock works; the flavor will be lighter."
+    },
+    {
+      "need": "brown-sugar",
+      "use": "granulated-sugar",
+      "note": "Use the same amount of white sugar, plus 1 tbsp maple syrup or honey per cup if you have it."
+    },
+    {
+      "need": "bread-flour",
+      "use": "all-purpose-flour",
+      "note": "Bread will be a little less chewy."
+    },
+    {
+      "need": "honey",
+      "use": "maple-syrup",
+      "note": "Use the same amount of maple syrup."
+    },
+    {
+      "need": "maple-syrup",
+      "use": "honey",
+      "note": "Use the same amount of honey."
+    },
+    {
+      "need": "cilantro",
+      "use": "parsley",
+      "note": "Parsley gives the green without the cilantro flavor."
+    },
+    {
+      "need": "olive-oil",
+      "use": "vegetable-oil",
+      "note": "Fine for cooking; use olive oil where it is a finishing flavor."
+    },
+    {
+      "need": "vegetable-oil",
+      "use": "olive-oil",
+      "note": "Fine for most cooking; not for very high heat."
+    },
+    {
+      "need": "canned-tomatoes",
+      "use": "tomato",
+      "note": "Use about 1 1/2 lb fresh tomatoes, chopped and cooked down, per 28 oz can."
+    },
+    {
+      "need": "rice",
+      "use": "rice",
+      "note": "Another rice works; adjust the water and the time to the package."
+    },
+    {
+      "need": "pasta",
+      "use": "pasta",
+      "note": "Another shape works; cook it to its own package time."
+    }
+  ]
+}
