@@ -1,0 +1,10 @@
+{
+  "rule": "unreadable",
+  "why": "A catalogue with no allergen table isn't one with no allergens.",
+  "edits": [
+    {
+      "file": "catalogue/allergens.json",
+      "remove": true
+    }
+  ]
+}
