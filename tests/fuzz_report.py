@@ -84,7 +84,8 @@ def main():
         by_last.setdefault(key[-1], []).append(key)
     entries = sorted(old.ingredients.values(), key=lambda entry: entry["id"])
     with_aliases = [entry for entry in entries if entry.get("aliases")]
-    edits = tried = explained = escaped = 0
+    children = [entry for entry in entries if entry.get("parentId") in old.ingredients]
+    edits = tried = explained = escaped = wrong = 0
     with tempfile.TemporaryDirectory() as folder:
         while edits < options.edits:
             if rng.random() < 0.34:
@@ -93,6 +94,19 @@ def main():
                 seed = tuple(catalogue.words(alias))
                 what = f"remove “{alias}” from {entry['id']}"
                 root = edited_copy(folder, entry["id"], lambda a: [n for n in a if n != alias])
+            elif rng.random() < 0.3:
+                # A more exact name: the parent's own name with a word before
+                # it, given to one of its children. That narrows a reading,
+                # and it loses a warning where the parent had one the child
+                # lacks.
+                entry = rng.choice(children)
+                parent = old.ingredients[entry["parentId"]]
+                seed = (rng.choice(words),) + tuple(catalogue.words(parent["name"]))
+                if seed in keys:
+                    continue
+                alias = " ".join(seed)
+                what = f"add “{alias}” to {entry['id']}"
+                root = edited_copy(folder, entry["id"], lambda a: a + [alias])
             else:
                 entry, near = rng.choice(entries), rng.choice(keys)
                 if rng.random() < 0.5:
@@ -114,8 +128,21 @@ def main():
             edits += 1
             # A loosening names a line as folded words, and a name as it is
             # written. Take each both ways: folding twice can change a word.
+            found = report.compare(old, new)
+            # The reviewer's list needs no approval, so nothing on it may
+            # have lost an allergen or anything it certainly held.
+            for item in found["narrowed"]:
+                before = old.holds([i for i in item["was"] if i in old.by_id])
+                after = new.holds([i for i in item["now"] if i in new.by_id])
+                certain = [key for key, (level, _) in report.lost(before[0], after[0]).items()
+                           if level == "contains" and key in new.by_id]
+                if report.lost(before[1], after[1]) or certain:
+                    wrong += 1
+                    if wrong <= 10:
+                        print(f"wrongly narrowed: {what}: “{item['name']}” read as "
+                              f"{item['was']} and reads as {item['now']}")
             listed = [(key, item.get("allergens", {}))
-                      for item in report.compare(old, new)["loosenings"] if "name" in item
+                      for item in found["loosenings"] if "name" in item
                       for key in {tuple(item["name"].split()), tuple(catalogue.words(item["name"]))}]
             seen = set()
             for _ in range(options.lines):
@@ -148,8 +175,8 @@ def main():
                 if escaped <= 10:
                     print(f"escaped: {what}: “{text}” read as {was} and reads as {now}")
     print(f"{edits} edits, {tried} lines, {explained} losses the report lists, "
-          f"{escaped} it doesn't")
-    sys.exit(1 if escaped else 0)
+          f"{escaped} it doesn't, {wrong} readings wrongly left to the reviewer")
+    sys.exit(1 if escaped or wrong else 0)
 
 
 if __name__ == "__main__":

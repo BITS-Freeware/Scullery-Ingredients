@@ -150,10 +150,12 @@ def narrowed(less, was, now, old, new):
     no allergen and nothing it certainly was or held. Every entry it reads
     as now sits under one it read as before. And each thing it lost is
     another entry under those, which the broader reading might have been:
-    "egg bread" as brioche no longer may be a bagel."""
+    "egg bread" as brioche no longer may be a bagel. What an entry lists
+    in `mayContain` is never such a thing, wherever it sits."""
     if "allergens" in less or not now:
         return False
     under = set().union(*(old.under.get(identifier, set()) for identifier in was))
+    under -= set().union(*(old.tree.contents(identifier)[2] for identifier in was))
     return (all(any(identifier in new.tree.lineage(item) for identifier in was) for item in now)
             and all(before == "may" and key in under  # lost from "may" is lost outright
                     for key, (before, _) in less.get("contents", {}).items()))
@@ -433,8 +435,9 @@ def levels(dropped, shown=None, most=6):
     return "; ".join(parts)
 
 
-def sentence(item):
-    """One loosening in words."""
+def sentence(item, whole=False):
+    """One loosening in words. `whole` prints every lost item: the
+    reviewer's list has no fingerprint behind it, so nothing is cut."""
     what = item["what"]
     if what == "class":
         return (f"the class `{item['class']}` was shown as “{item['from']}” and is now "
@@ -454,7 +457,8 @@ def sentence(item):
     if "allergens" in item:
         parts.append("allergens: " + levels(item["allergens"]))
     if "contents" in item:
-        parts.append("contents: " + levels(item["contents"], item["shown"]))
+        parts.append("contents: " + (levels(item["contents"], most=len(item["contents"]))
+                                     if whole else levels(item["contents"], item["shown"])))
     loss = "; ".join(parts) or "nothing but itself"
     if what == "swap":
         return (f"the swap of `{item['use']}` for `{item['need']}` lists less to use with "
@@ -524,6 +528,12 @@ def markdown(report):
                 lines += [f"## {title} ({len(items)})", ""]
                 lines += [f"- {sentence(item)}." for item in items] + [""]
         del lines[-1]
+    elif report["narrowed"]:
+        count = len(report["narrowed"])
+        lines.append("No loosening needs the maintainer's approval. "
+                     + ("**1 reading became more exact**, and it is"
+                        if count == 1 else f"**{count} readings became more exact**, and they are")
+                     + " listed below for the reviewer to read.")
     else:
         lines.append("No loosening: no ingredient and no name holds less than it did.")
     sections = [
@@ -546,7 +556,7 @@ def markdown(report):
         ("Names no longer read", report["noLongerRead"],
          lambda i: f"“{i['name']}”: was {', '.join(i['was'])}"),
         ("Readings narrowed inside one parent, for the reviewer", report["narrowed"],
-         lambda i: sentence(i) + "."),
+         lambda i: sentence(i, whole=True) + "."),
         ("Preparation words added", report["preparationWords"], lambda i: f"“{i}”"),
         ("Substitutions whose `with` changed", report["swaps"],
          lambda i: f"`{i['use']}` for `{i['need']}`: with {', '.join(i['with']) or 'nothing'}"),

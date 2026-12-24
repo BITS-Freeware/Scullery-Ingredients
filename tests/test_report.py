@@ -411,7 +411,9 @@ class NarrowedTests(unittest.TestCase):
             "what": "name", "name": "jumbo oat", "was": ["oat"], "now": ["jumbo-oat"],
             "contents": {"steel-cut-oat": ["may", None]}, "shown": ["steel-cut-oat"]}])
         text = report.markdown(found)
-        self.assertIn("No loosening", text)
+        self.assertIn("No loosening needs the maintainer's approval. **1 reading became more "
+                      "exact**, and it is listed below for the reviewer to read.", text)
+        self.assertNotIn("no name holds less", text)
         self.assertIn("## Readings narrowed inside one parent, for the reviewer (1)", text)
         self.assertIn("- “jumbo oat” read as oat and now reads as jumbo-oat, which doesn't hold "
                       "contents: maybe steel-cut-oat.", text)
@@ -439,6 +441,33 @@ class NarrowedTests(unittest.TestCase):
         self.assertEqual(item["contents"], {"porridge-flakes": ["may", None],
                                             "steel-cut-oat": ["may", None]})
         self.assertEqual(found["narrowed"], [])
+
+    def test_a_may_contain_that_sits_under_the_parent_needs_the_label_too(self):
+        """Oat says outright that it may contain steel-cut oat. The new
+        entry doesn't, so that is a warning lost and no mere narrowing."""
+        may = staple("oat", "mayContain", set=["steel-cut-oat"])
+        found = changed(self.JUMBO, before=[self.CHILD, may])
+        self.assertEqual(only(found, "name")["contents"], {"steel-cut-oat": ["may", None]})
+        self.assertEqual(found["narrowed"], [])
+
+    def test_the_reviewers_list_prints_every_lost_item(self):
+        """A loosening's long list is cut for reading, since the fingerprint
+        covers it. Nothing covers the reviewer's list but the reading."""
+        more = [{"file": STAPLES, "at": ["entries"], "append": dict(
+            NEW, id=f"oat-{n}", name=f"{word} oat", parentId="oat")}
+                for n, word in enumerate("red blue green black white grey pink gold tan".split())]
+        found = changed(self.JUMBO, before=[self.CHILD, *more])
+        self.assertEqual(len(found["narrowed"][0]["contents"]), 10)
+        text = report.markdown(found)
+        self.assertIn("maybe oat-8; maybe steel-cut-oat.", text)
+        self.assertNotIn("more.", text)
+        self.assertEqual(found["loosenings"], [])
+
+    def test_several_narrowed_readings_are_counted(self):
+        other = {"file": STAPLES, "at": ["entries"], "append": dict(
+            NEW, id="giant-oat", name="giant oat", parentId="oat")}
+        text = report.markdown(changed(self.JUMBO, other, before=[self.CHILD]))
+        self.assertIn("**2 readings became more exact**, and they are listed below", text)
 
     def test_a_broader_reading_needs_the_label(self):
         """With "fine steel-cut oat" a name for oat, the line stops being
