@@ -2,6 +2,7 @@
 `shrank` check holds until the maintainer approves that very list."""
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -11,24 +12,36 @@ import helpers
 import report
 
 STAPLES = "catalogue/ingredients/pantry/staples.json"
+DAIRY = "catalogue/ingredients/dairy/dairy.json"
 ALLERGENS = "catalogue/allergens.json"
+SWAPS = "catalogue/substitutions.json"
+NEW = {"id": "egg-flour", "kind": "ingredient", "name": "egg flour", "parentId": "flour",
+       "basis": "whole", "since": 3}
 
 
-def changed(*edits):
-    """The report for the fixture with these edits made to it."""
+def changed(*edits, before=()):
+    """The report for the fixture with these edits made to it. `before`
+    holds edits made to both sides first."""
     with tempfile.TemporaryDirectory() as folder:
-        root = helpers.copy_fixture(folder)
+        base = helpers.copy_fixture(os.path.join(folder, "base"))
+        root = helpers.copy_fixture(os.path.join(folder, "head"))
+        for edit in before:
+            helpers.apply(base, edit)
+            helpers.apply(root, edit)
         for edit in edits:
             helpers.apply(root, edit)
-        return report.compare(report.Built(helpers.FIXTURE), report.Built(root))
+        return report.compare(report.Built(base), report.Built(root))
 
 
 def staple(identifier, key, **edit):
     return {"file": STAPLES, "at": ["entries", {"id": identifier}, key], **edit}
 
 
-NEW = {"id": "egg-flour", "kind": "ingredient", "name": "egg flour", "parentId": "flour",
-       "basis": "whole", "since": 3}
+def only(found, what):
+    """The one loosening of this kind."""
+    items = [item for item in found["loosenings"] if item["what"] == what]
+    assert len(items) == 1, found["loosenings"]
+    return items[0]
 
 
 class ReportTests(unittest.TestCase):
@@ -47,21 +60,38 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(found["loosenings"], [{
             "what": "entry", "entry": "mayonnaise",
             "allergens": {"egg": ["contains", None]},
-            "contents": {"eggs": ["contains", None]}}])
+            "contents": {"egg": ["contains", None], "eggs": ["contains", None]},
+            "shown": ["eggs"]}])
 
     def test_contains_made_into_may_is_a_loosening(self):
         found = changed(staple("mayonnaise", "contains", delete=True),
                         staple("mayonnaise", "mayContain", set=["soy-sauce", "egg"]))
-        self.assertEqual(found["loosenings"][0]["allergens"], {"egg": ["contains", "may"]})
+        self.assertEqual(only(found, "entry")["allergens"], {"egg": ["contains", "may"]})
 
-    def test_an_entry_left_out_is_a_loosening(self):
+    def test_an_entry_left_out_is_one_loosening_with_what_it_held(self):
         found = changed(staple("mayonnaise", "basis", set="unknown"))
         self.assertEqual(found["leftOut"], ["mayonnaise"])
         self.assertEqual(found["noLongerRead"], [{"name": "mayonnaise", "was": ["mayonnaise"]}])
-        self.assertEqual(found["loosenings"], [{
-            "what": "left out", "entry": "mayonnaise",
-            "allergens": {"egg": ["contains", None], "soy": ["may", None],
-                          "wheat": ["may", None]}}])
+        self.assertEqual(len(found["loosenings"]), 1)
+        item = only(found, "left out")
+        self.assertEqual(item["allergens"], {"egg": ["contains", None], "soy": ["may", None],
+                                             "wheat": ["may", None]})
+        self.assertEqual(item["contents"]["soy-sauce"], ["may", None])
+
+    def test_an_entry_left_out_is_not_counted_against_its_parent(self):
+        """Plain flour may no longer be the wheat flour that left, and
+        nothing can filter on an entry that isn't there."""
+        found = changed(staple("wheat-flour", "basis", set="unknown"))
+        self.assertEqual({item["what"] for item in found["loosenings"]}, {"left out", "name"})
+
+    def test_an_entry_that_returns_is_compared_with_what_it_said(self):
+        egg = [staple("mystery-paste", "contains", set=["egg"])]
+        found = changed(staple("mystery-paste", "basis", set="whole"),
+                        staple("mystery-paste", "contains", delete=True), before=egg)
+        self.assertEqual(found["added"], ["mystery-paste"])
+        self.assertEqual(only(found, "returned")["allergens"], {"egg": ["contains", None]})
+        same = changed(staple("mystery-paste", "basis", set="defined"), before=egg)
+        self.assertEqual(same["loosenings"], [])
 
     def test_a_new_name_is_read_as_the_last_build_read_it(self):
         """"egg flour" read as egg and flour. The new entry holds no egg, and
@@ -70,9 +100,7 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(found["added"], ["egg-flour"])
         self.assertEqual(found["readsDifferently"],
                          [{"name": "egg flour", "was": ["egg", "flour"], "now": ["egg-flour"]}])
-        names = [item for item in found["loosenings"] if item["what"] == "name"]
-        self.assertEqual(len(names), 1)
-        self.assertEqual(names[0]["allergens"],
+        self.assertEqual(only(found, "name")["allergens"],
                          {"egg": ["contains", None], "wheat": ["may", None]})
 
     def test_a_new_name_that_read_as_nothing_is_no_loosening(self):
@@ -80,11 +108,27 @@ class ReportTests(unittest.TestCase):
         found = changed({"file": STAPLES, "at": ["entries"], "append": new})
         self.assertEqual(found["added"], ["rye"])
         self.assertEqual(found["loosenings"], [])
+        self.assertEqual(found["readsDifferently"], [])
 
     def test_a_new_alias_is_read_the_same_way(self):
         found = changed(staple("oat", "aliases", set=["milk oat"]))
         self.assertEqual(found["aliasesAdded"], [{"entry": "oat", "names": ["milk oat"]}])
-        self.assertEqual(found["loosenings"][0]["allergens"], {"milk": ["contains", None]})
+        self.assertEqual(only(found, "name")["allergens"], {"milk": ["contains", None]})
+
+    def test_a_new_name_that_takes_words_from_a_longer_line_is_a_loosening(self):
+        """With "sweet soy" a name for oat, "sweet soy sauce" stops reading
+        as soy sauce."""
+        found = changed(staple("oat", "aliases", set=["sweet soy"]))
+        item = only(found, "line")
+        self.assertEqual((item["name"], item["was"], item["now"]),
+                         ("sweet soy sauce", ["soy-sauce"], ["oat"]))
+        self.assertEqual(item["allergens"],
+                         {"soy": ["contains", None], "wheat": ["contains", None]})
+
+    def test_names_are_joined_on_either_side(self):
+        spellings = {"a b": ("a", "b"), "b c": ("b", "c"), "c d": ("c", "d"), "b": ("b",)}
+        self.assertEqual(report.joined_lines(["b c"], spellings), ["a b c", "b c d"])
+        self.assertEqual(report.joined_lines(["b"], spellings), [])
 
     def test_a_removed_alias_that_reads_as_less_is_a_loosening(self):
         """Without the alias, "wholemeal flour" reads as plain flour, which
@@ -94,10 +138,16 @@ class ReportTests(unittest.TestCase):
                         staple("wheat-flour", "aliasesSince", delete=True))
         self.assertEqual(found["aliasesRemoved"],
                          [{"entry": "wheat-flour", "names": ["wholemeal flour"]}])
-        self.assertEqual(found["loosenings"], [{
-            "what": "name", "name": "wholemeal flour", "was": ["wheat-flour"], "now": ["flour"],
-            "allergens": {"wheat": ["contains", "may"]},
-            "contents": {"wheat-flour": ["contains", "may"]}}])
+        item = only(found, "name")
+        self.assertEqual((item["name"], item["was"], item["now"]),
+                         ("wholemeal flour", ["wheat-flour"], ["flour"]))
+        self.assertEqual(item["allergens"], {"wheat": ["contains", "may"]})
+
+    def test_a_name_that_now_reads_as_nothing_is_a_loosening(self):
+        """A line such as "egg and butter" would read as butter alone."""
+        found = changed({"file": DAIRY, "at": ["entries", {"id": "egg"}, "name"], "set": "ovum"})
+        self.assertEqual(found["noLongerRead"], [{"name": "egg", "was": ["egg"]}])
+        self.assertEqual(only(found, "name gone")["allergens"], {"egg": ["contains", None]})
 
     def test_a_moved_entry_loosens_itself_and_its_old_parent(self):
         found = changed(staple("wheat-flour", "parentId", set="pantry"))
@@ -111,15 +161,37 @@ class ReportTests(unittest.TestCase):
         found = changed({"file": ALLERGENS, "at": ["classes", {"id": "egg"}, "nodes"], "set": []})
         self.assertEqual({item["entry"] for item in found["loosenings"]}, {"egg", "mayonnaise"})
 
+    def test_a_class_shown_under_another_name_is_a_loosening(self):
+        found = changed({"file": ALLERGENS, "at": ["classes", {"id": "egg"}, "name"],
+                         "set": "Milk"})
+        self.assertEqual(found["loosenings"],
+                         [{"what": "class", "class": "egg", "from": "Egg", "to": "Milk"}])
+        self.assertIn("“Egg” and is now “Milk”", report.markdown(found))
+
     def test_growth_is_listed_and_is_no_loosening(self):
         found = changed(staple("oat", "contains", set=["milk"]))
         self.assertEqual(found["loosenings"], [])
         self.assertEqual(found["grew"],
                          [{"entry": "oat", "allergens": {"milk": ["contains", None]}}])
 
-    def test_a_retired_entry_is_listed(self):
-        found = changed(staple("oat", "status", set="retired"))
-        self.assertEqual(found["retired"], ["oat"])
+    def test_a_retired_entry_is_compared_with_what_replaces_it(self):
+        found = changed(staple("soy-sauce", "status", set="retired"),
+                        staple("soy-sauce", "replacedBy", set="oat"))
+        self.assertEqual(found["retired"], ["soy-sauce"])
+        item = only(found, "retired")
+        self.assertEqual(item["now"], ["oat"])
+        self.assertEqual(item["allergens"],
+                         {"soy": ["contains", None], "wheat": ["contains", None]})
+        like = changed(staple("wheat-flour", "status", set="retired"),
+                       staple("wheat-flour", "replacedBy", set="soy-sauce"))
+        self.assertNotIn("allergens", only(like, "retired"))
+
+    def test_a_swap_that_lists_less_to_use_is_a_loosening(self):
+        found = changed({"file": SWAPS, "at": ["substitutions", {"need": "butter"}, "with"],
+                         "delete": True})
+        self.assertEqual(found["swaps"],
+                         [{"need": "butter", "use": "almond-butter", "with": []}])
+        self.assertEqual(only(found, "swap")["allergens"], {"milk": ["contains", "may"]})
 
     def test_a_weight_that_moves_by_more_than_a_tenth_is_listed(self):
         flour = ["entries", {"id": "flour"}, "weights", {"unit": "cup", "grams": "125"}, "grams"]
@@ -127,6 +199,8 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(found["weights"], [{"entry": "flour", "unit": "cup", "form": None,
                                              "from": "125", "to": "140"}])
         self.assertEqual(changed({"file": STAPLES, "at": flour, "set": "130"})["weights"], [])
+        zero = [{"file": STAPLES, "at": flour, "set": "0"}]
+        self.assertEqual(changed(staple("oat", "aisle", set="Baking"), before=zero)["weights"], [])
 
     def test_a_catalogue_that_cannot_be_built_is_not_compared(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -135,19 +209,60 @@ class ReportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 report.Built(root)
 
+    def test_a_link_to_another_copy_is_not_compared(self):
+        """A pull request can't point its files at main's."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = helpers.copy_fixture(folder)
+            path = os.path.join(root, ALLERGENS)
+            os.remove(path)
+            os.symlink(os.path.join(helpers.FIXTURE, ALLERGENS), path)
+            with self.assertRaises(ValueError):
+                report.Built(root)
+            os.remove(path)
+            with self.assertRaises(ValueError):  # and a missing table isn't an empty one
+                report.Built(root)
+
+    def test_the_fingerprint_covers_what_the_words_leave_out(self):
+        """Two losses that print alike up to a shared parent are two lists."""
+        gone = staple("almond-butter", "contains", delete=True)
+        one = changed(gone, staple("almond-butter", "mayContain", set=["almond"]))
+        two = changed(gone, staple("almond-butter", "mayContain", set=["almond-meal"]))
+        self.assertNotEqual(report.fingerprint(one["loosenings"]),
+                            report.fingerprint(two["loosenings"]))
+        self.assertEqual(only(one, "entry")["shown"], ["nut"])
+        self.assertEqual(only(two, "entry")["shown"], ["almond", "nut"])
+
+    def test_only_a_loss_a_group_already_tells_is_left_unprinted(self):
+        tree = report.Built(helpers.FIXTURE).tree
+        gone, weaker = ["contains", None], ["contains", "may"]
+        self.assertEqual(report.worth_showing({"egg": gone, "eggs": gone}, tree), ["eggs"])
+        self.assertEqual(report.worth_showing({"egg": gone, "eggs": ["may", None]}, tree),
+                         ["egg", "eggs"])
+        self.assertEqual(report.worth_showing({"egg": gone, "eggs": weaker}, tree),
+                         ["egg", "eggs"])
+        one = [{"what": "entry", "entry": "x", "contents": {"egg": gone, "eggs": gone},
+                "shown": ["eggs"]}]
+        two = [{"what": "entry", "entry": "x", "contents": {"milk": gone, "eggs": gone},
+                "shown": ["eggs"]}]
+        self.assertNotEqual(report.fingerprint(one), report.fingerprint(two))
+
     def test_the_approval_names_the_list(self):
         one = changed(staple("mayonnaise", "contains", delete=True))["loosenings"]
         two = changed(staple("mayonnaise", "basis", set="unknown"))["loosenings"]
         mark = report.fingerprint(one)
-        self.assertRegex(mark, r"^[0-9a-f]{12}$")
+        self.assertRegex(mark, r"^[0-9a-f]{30}$")
         self.assertNotEqual(mark, report.fingerprint(two))
         label = "loosening approved " + mark
+        self.assertLessEqual(len(label), 50)  # GitHub's limit for a label
         self.assertTrue(report.approved(json.dumps(["bug", label]), mark))
         self.assertTrue(report.approved(json.dumps([" Loosening  Approved " + mark]), mark))
         self.assertFalse(report.approved(json.dumps([label]), report.fingerprint(two)))
         self.assertFalse(report.approved(json.dumps(["loosening approved"]), mark))
         self.assertFalse(report.approved(json.dumps(["not " + label]), mark))
+        self.assertFalse(report.approved(json.dumps([label[:-1]]), mark))
         self.assertFalse(report.approved(json.dumps(label), mark))
+        self.assertFalse(report.approved(json.dumps({label: True}), mark))
+        self.assertFalse(report.approved(json.dumps([7, None]), mark))
         self.assertFalse(report.approved(label, mark))
         self.assertFalse(report.approved("", mark))
         self.assertFalse(report.approved(None, mark))
@@ -168,17 +283,24 @@ class ReportTests(unittest.TestCase):
 
             self.assertEqual(run([]).returncode, 1)
             self.assertIn("shrank: 1 loosenings wait", run([]).stderr)
-            self.assertEqual(run(["loosening approved 000000000000"]).returncode, 1)
+            self.assertEqual(run(["loosening approved " + "0" * 30]).returncode, 1)
             self.assertEqual(run(["loosening approved " + mark]).returncode, 0)
             self.assertEqual(run([], helpers.FIXTURE).returncode, 0)
             helpers.apply(root, staple("soy-sauce", "basis", set="unknown"))
             self.assertEqual(run(["loosening approved " + mark]).returncode, 1)
 
-    def test_the_report_in_words_asks_for_the_label(self):
-        found = changed(staple("mayonnaise", "contains", delete=True))
+    def test_the_report_in_words(self):
+        found = changed(staple("mayonnaise", "contains", delete=True),
+                        staple("wheat-flour", "parentId", set="pantry"))
         text = report.markdown(found)
         self.assertIn("loosening approved " + report.fingerprint(found["loosenings"]), text)
-        self.assertIn("`mayonnaise` no longer: contains egg", text)
+        self.assertIn("- `mayonnaise` no longer holds allergens: egg; contents: eggs.", text)
+        self.assertIn("- `flour` no longer holds contents: maybe wheat-flour.", text)
+        self.assertLess(text.index("## Allergen warnings lost (1)"),
+                        text.index("## Other contents lost, or a reading narrowed (2)"))
+        weaker = changed(staple("mayonnaise", "contains", delete=True),
+                         staple("mayonnaise", "mayContain", set=["soy-sauce", "egg"]))
+        self.assertIn("allergens: egg for certain (it still may)", report.markdown(weaker))
 
 
 if __name__ == "__main__":

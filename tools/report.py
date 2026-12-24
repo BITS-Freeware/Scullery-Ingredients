@@ -47,28 +47,60 @@ class Built:
              for key, value in allergen.items()}
             for allergen in cat.classes()
         ]
+        self.class_names = {c["id"]: c.get("name") for c in self.classes}
         self.names = catalogue.Names(self.entries, self.tree)
         self.ingredients = {e["id"]: e for e in self.entries if e.get("kind") == "ingredient"}
-        self.under = {}
-        for entry in self.entries:
-            for item in self.tree.lineage(entry["id"]):
-                self.under.setdefault(item, set()).add(entry["id"])
+        self.under = descendants(self.entries, self.tree)
+        self.swaps = {(swap["need"], swap["use"]): swap.get("with", []) for swap in cat.swaps()
+                      if all(i in self.by_id for i in [swap["need"], swap["use"]]
+                             + swap.get("with", []))}
+        # The source, with the entries the build leaves out: what an entry
+        # said before it came back into the build.
+        self.source = {entry["id"]: entry for entry in cat.entries}
+        self.source_tree = catalogue.Tree(cat.entries)
+        self.source_classes = cat.classes()
+        self.source_under = descendants(cat.entries, self.source_tree)
 
     def holds(self, identifiers):
         """What a line that names these entries holds: a dict from each
         entry it is, contains, or may be to "contains" or "may", and the
         same for the allergen classes."""
-        contents = {}
-        for identifier in identifiers:
-            certain, roots, possible = self.tree.contents(identifier)
-            may = set(possible)
-            for root in roots:
-                may |= self.under.get(root, set())
-            for item in may:
-                contents.setdefault(item, "may")
-            for item in certain:
-                contents[item] = "contains"
-        return contents, self.tree.allergens(self.classes, identifiers)
+        return held(self.tree, self.classes, self.under, identifiers)
+
+    def source_holds(self, identifiers):
+        return held(self.source_tree, self.source_classes, self.source_under, identifiers)
+
+    def spellings(self):
+        """Every name of every ingredient, with its folded words."""
+        found = {}
+        for entry in self.ingredients.values():
+            for name in catalogue.names(entry):
+                key = tuple(catalogue.words(name))
+                if key:
+                    found.setdefault(name, key)
+        return found
+
+
+def descendants(entries, tree):
+    under = {}
+    for entry in entries:
+        for item in tree.lineage(entry["id"]):
+            under.setdefault(item, set()).add(entry["id"])
+    return under
+
+
+def held(tree, classes, under, identifiers):
+    contents = {}
+    for identifier in identifiers:
+        certain, roots, possible = tree.contents(identifier)
+        may = set(possible)
+        for root in roots:
+            may |= under.get(root, set())
+        for item in may:
+            contents.setdefault(item, "may")
+        for item in certain:
+            contents[item] = "contains"
+    return contents, tree.allergens(classes, identifiers)
 
 
 def lost(before, after):
@@ -77,25 +109,29 @@ def lost(before, after):
             if RANK[after.get(key)] < RANK[level]}
 
 
-def top_only(dropped, tree):
-    """Leave out an item when one of its ancestors is listed too."""
-    return {key: value for key, value in dropped.items()
-            if not any(up in dropped for up in tree.ancestors(key))}
+def worth_showing(dropped, tree):
+    """The items to print. One is left out when an ancestor's loss says as
+    much: the ancestor was held at least as firmly and is held no more
+    firmly now. The fingerprint covers every item all the same."""
+    def told(key, up):
+        return (up in dropped and RANK[dropped[up][0]] >= RANK[dropped[key][0]]
+                and RANK[dropped[up][1]] <= RANK[dropped[key][1]])
+    return [key for key in dropped if not any(told(key, up) for up in tree.ancestors(key))]
 
 
-def loosened(old, new, was, now):
-    """What a reading held in the old build that it doesn't in the new.
-    Contents are compared only for entries a filter can still name."""
-    old_contents, old_allergens = old.holds(was)
-    new_contents, new_allergens = new.holds(now)
-    still = {key: level for key, level in old_contents.items() if key in new.by_id}
+def loosened(before, after, old, new):
+    """What a reading held in the old build that it doesn't in the new,
+    given (contents, allergens) for each. Contents are compared only for
+    entries a filter can still name."""
+    still = {key: level for key, level in before[0].items() if key in new.by_id}
     found = {}
-    allergens = lost(old_allergens, new_allergens)
-    contents = top_only(lost(still, new_contents), old.tree)
+    allergens = lost(before[1], after[1])
+    contents = lost(still, after[0])
     if allergens:
         found["allergens"] = allergens
     if contents:
         found["contents"] = contents
+        found["shown"] = worth_showing(contents, old.tree)
     return found
 
 
@@ -109,16 +145,43 @@ def weights(entry):
     return found
 
 
+def joined_lines(added, spellings):
+    """Lines in which a new name overlaps another name: "sweet soy" and
+    "soy sauce" meet in "sweet soy sauce". A new name can take words that a
+    longer line gave to the other one."""
+    by_first, by_last = {}, {}
+    for key in set(spellings.values()):
+        by_first.setdefault(key[0], set()).add(key)
+        by_last.setdefault(key[-1], set()).add(key)
+    lines = set()
+    for name in added:
+        new = spellings[name]
+        for size in range(1, len(new) + 1):
+            for other in by_first.get(new[-size], ()):  # the new name, then the other
+                if other[:size] == new[-size:] and size < len(other) and size < len(new):
+                    lines.add(new + other[size:])
+            for other in by_last.get(new[size - 1], ()):  # the other, then the new name
+                if other[-size:] == new[:size] and size < len(other) and size < len(new):
+                    lines.add(other + new[size:])
+    return [" ".join(line) for line in sorted(lines)]
+
+
 def compare(old, new):
     """The report as a dict of lists. `loosenings` is the list that needs
     the maintainer's approval."""
     report = {key: [] for key in (
         "loosenings", "added", "aliasesAdded", "aliasesRemoved", "moved", "retired",
-        "leftOut", "grew", "readsDifferently", "noLongerRead", "weights")}
+        "leftOut", "grew", "readsDifferently", "noLongerRead", "weights", "swaps")}
+    loose = report["loosenings"]
     for identifier, entry in new.by_id.items():
         before = old.by_id.get(identifier)
         if before is None:
             report["added"].append(identifier)
+            if identifier in old.source and identifier in new.ingredients:
+                # Back in the build: compare with what it said when it left.
+                less = loosened(old.source_holds([identifier]), new.holds([identifier]), old, new)
+                if less:
+                    loose.append({"what": "returned", "entry": identifier, **less})
             continue
         gained = [n for n in catalogue.names(entry) if n not in catalogue.names(before)]
         dropped = [n for n in catalogue.names(before) if n not in catalogue.names(entry)]
@@ -129,8 +192,6 @@ def compare(old, new):
         if catalogue.parents(before) != catalogue.parents(entry):
             report["moved"].append({"entry": identifier, "from": catalogue.parents(before),
                                     "to": catalogue.parents(entry)})
-        if entry.get("status") == "retired" and before.get("status") != "retired":
-            report["retired"].append(identifier)
         then, now = weights(before), weights(entry)
         for key in sorted(set(then) & set(now), key=str):
             if then[key] and abs(now[key] - then[key]) / then[key] > Decimal("0.1"):
@@ -138,40 +199,64 @@ def compare(old, new):
                                           "from": str(then[key]), "to": str(now[key])})
         if identifier not in new.ingredients or identifier not in old.ingredients:
             continue
-        less = loosened(old, new, [identifier], [identifier])
+        less = loosened(old.holds([identifier]), new.holds([identifier]), old, new)
         if less:
-            report["loosenings"].append({"what": "entry", "entry": identifier, **less})
+            loose.append({"what": "entry", "entry": identifier, **less})
         more = lost(new.holds([identifier])[1], old.holds([identifier])[1])
         if more:
             report["grew"].append({"entry": identifier, "allergens": {
                 key: [now_level, then_level] for key, (now_level, then_level) in more.items()}})
+        if entry.get("status") == "retired" and before.get("status") != "retired":
+            report["retired"].append(identifier)
+            # Its lines are to read as what replaces it.
+            instead = [entry["replacedBy"]] if entry.get("replacedBy") in new.by_id else []
+            less = loosened(old.holds([identifier]), new.holds(instead), old, new)
+            if less:
+                loose.append({"what": "retired", "entry": identifier, "now": instead, **less})
     for identifier in old.by_id:
         if identifier not in new.by_id:
             report["leftOut"].append(identifier)
             if identifier in old.ingredients:
                 # Its lines no longer read as it. A line that names it with
                 # another word reads as that word alone.
-                report["loosenings"].append({
-                    "what": "left out", "entry": identifier,
-                    "allergens": {key: [level, None] for key, level
-                                  in sorted(old.holds([identifier])[1].items())}})
-    spellings = {}
-    for side in (old, new):
-        for entry in side.ingredients.values():
-            for name in catalogue.names(entry):
-                spellings.setdefault(name, None)
-    for name in spellings:
+                less = loosened(old.holds([identifier]), ({}, {}), old, old)
+                loose.append({"what": "left out", "entry": identifier, **less})
+    was_spelled, now_spelled = old.spellings(), new.spellings()
+    for name in {**was_spelled, **now_spelled}:
         was, now = old.names.find(name), new.names.find(name)
         if was == now or not was:
             continue  # a name the last build left unread held nothing there
         if not now:
+            # A line that names it with another word reads as that word alone.
             report["noLongerRead"].append({"name": name, "was": was})
+            if all(identifier not in new.by_id for identifier in was):
+                continue  # listed above, with the entry that left the build
+            less = loosened(old.holds(was), ({}, {}), old, old)
+            loose.append({"what": "name gone", "name": name, "was": was, **less})
             continue
         report["readsDifferently"].append({"name": name, "was": was, "now": now})
-        less = loosened(old, new, was, now)
+        less = loosened(old.holds(was), new.holds(now), old, new)
         if less:
-            report["loosenings"].append({"what": "name", "name": name, "was": was, "now": now,
-                                         **less})
+            loose.append({"what": "name", "name": name, "was": was, "now": now, **less})
+    added = [name for name in now_spelled if name not in was_spelled]
+    for line in joined_lines(added, now_spelled):
+        was, now = old.names.find(line), new.names.find(line)
+        if was == now or not was:
+            continue
+        less = loosened(old.holds(was), new.holds(now), old, new)
+        if less:
+            loose.append({"what": "line", "name": line, "was": was, "now": now, **less})
+    for key, extra in old.swaps.items():
+        if key in new.swaps and new.swaps[key] != extra:
+            less = lost(old.holds([key[1], *extra])[1], new.holds([key[1], *new.swaps[key]])[1])
+            report["swaps"].append({"need": key[0], "use": key[1], "with": new.swaps[key]})
+            if less:
+                loose.append({"what": "swap", "need": key[0], "use": key[1], "allergens": less})
+    for identifier, name in old.class_names.items():
+        if new.class_names.get(identifier) != name:
+            # The app shows this name with the warning.
+            loose.append({"what": "class", "class": identifier, "from": name,
+                          "to": new.class_names.get(identifier)})
     return report
 
 
@@ -179,7 +264,7 @@ def fingerprint(loosenings):
     if not loosenings:
         return None
     text = json.dumps(loosenings, sort_keys=True, ensure_ascii=False)
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:30]
 
 
 def approved(labels, mark):
@@ -196,16 +281,52 @@ def approved(labels, mark):
                for name in names)
 
 
-def levels(dropped, most=6):
+def levels(dropped, shown=None, most=6):
     """The list in words. A long one is cut for reading; the fingerprint
     still covers every item."""
     parts = []
-    for key, (before, after) in dropped.items():
-        verb = "contains" if before == "contains" else "may contain"
-        parts.append(f"{verb} {key}" + (", now only may" if after else ""))
+    for key in dropped if shown is None else shown:
+        before, after = dropped[key]
+        if after:
+            parts.append(f"{key} for certain (it still may)")
+        else:
+            parts.append(key if before == "contains" else f"maybe {key}")
     if len(parts) > most:
-        parts = parts[:most] + [f"and {len(parts) - most} more (see the JSON report)"]
+        parts = parts[:most] + [f"and {len(parts) - most} more"]
     return "; ".join(parts)
+
+
+def sentence(item):
+    """One loosening in words."""
+    what = item["what"]
+    if what == "class":
+        return (f"the class `{item['class']}` was shown as “{item['from']}” and is now "
+                + (f"“{item['to']}”" if item["to"] else "gone"))
+    parts = []
+    if "allergens" in item:
+        parts.append("allergens: " + levels(item["allergens"]))
+    if "contents" in item:
+        parts.append("contents: " + levels(item["contents"], item["shown"]))
+    loss = "; ".join(parts) or "nothing but itself"
+    if what == "swap":
+        return (f"the swap of `{item['use']}` for `{item['need']}` lists less to use with "
+                f"it, and no longer adds {loss}")
+    if what == "left out":
+        return (f"`{item['entry']}` leaves the build, so its lines no longer read as it. "
+                f"It held {loss}")
+    if what == "name gone":
+        return (f"“{item['name']}” read as {', '.join(item['was'])} and now reads as nothing, "
+                f"so a line with another word in it reads as that word alone. It held {loss}")
+    if what == "returned":
+        return f"`{item['entry']}` is back in the build and no longer holds {loss}"
+    if what == "retired":
+        return (f"`{item['entry']}` is retired in favor of "
+                f"{', '.join(item['now']) or 'nothing'}, which doesn't hold {loss}")
+    if what == "entry":
+        return f"`{item['entry']}` no longer holds {loss}"
+    kind = "the line " if what == "line" else ""
+    return (f"{kind}“{item['name']}” read as {', '.join(item['was'])} and now reads as "
+            f"{', '.join(item['now'])}, which doesn't hold {loss}")
 
 
 def markdown(report):
@@ -215,19 +336,14 @@ def markdown(report):
         lines += [f"**{len(report['loosenings'])} loosenings need the maintainer's approval.** "
                   "To approve them, the maintainer adds this label to the pull request:",
                   "", f"    {APPROVAL}{mark}", ""]
-        for item in report["loosenings"]:
-            if item["what"] == "left out":
-                held = levels(item["allergens"]) or "no allergen"
-                lines.append(f"- `{item['entry']}` leaves the build, so its lines no longer "
-                             f"read as it. It held: {held}.")
-                continue
-            if item["what"] == "entry":
-                head = f"`{item['entry']}` no longer"
-            else:
-                head = (f"“{item['name']}” read as {', '.join(item['was'])} and now reads as "
-                        f"{', '.join(item['now'])}, which no longer")
-            parts = [levels(item[key]) for key in ("allergens", "contents") if key in item]
-            lines.append(f"- {head}: {'; '.join(parts)}.")
+        warnings = [i for i in report["loosenings"] if "allergens" in i or i["what"] == "class"]
+        others = [i for i in report["loosenings"] if i not in warnings]
+        for title, items in (("Allergen warnings lost", warnings),
+                             ("Other contents lost, or a reading narrowed", others)):
+            if items:
+                lines += [f"## {title} ({len(items)})", ""]
+                lines += [f"- {sentence(item)}." for item in items] + [""]
+        del lines[-1]
     else:
         lines.append("No loosening: no ingredient and no name holds less than it did.")
     sections = [
@@ -249,6 +365,8 @@ def markdown(report):
          lambda i: f"“{i['name']}”: was {', '.join(i['was'])}, now {', '.join(i['now'])}"),
         ("Names no longer read", report["noLongerRead"],
          lambda i: f"“{i['name']}”: was {', '.join(i['was'])}"),
+        ("Substitutions whose `with` changed", report["swaps"],
+         lambda i: f"`{i['use']}` for `{i['need']}`: with {', '.join(i['with']) or 'nothing'}"),
         ("Weights changed by more than 10%", report["weights"],
          lambda i: f"`{i['entry']}`, 1 {i['unit']}" + (f", {i['form']}" if i["form"] else "")
                    + f": {i['from']} g to {i['to']} g"),
