@@ -48,7 +48,7 @@ open(readings, "w", encoding="utf-8").write("\n".join(rows) + "\n")
 json.dump({"findings": [], "modules": [{"recipes": found}],
            "taxonomyVersion": answers.get("version", version)},
           open(report, "w", encoding="utf-8"))
-sys.exit(1)
+sys.exit(answers.get("exit", 1))
 '''
 
 
@@ -146,6 +146,11 @@ class ReaderTests(unittest.TestCase):
     def test_a_program_that_writes_nothing_is_refused(self):
         with self.assertRaisesRegex(reader.Refused, "refused the tree .exit 1."):
             self.problems(silent=True)
+
+    def test_a_program_that_ends_badly_is_refused_even_with_its_files(self):
+        with self.assertRaisesRegex(reader.Refused, "exit 2"):
+            self.problems(exit=2)
+        self.assertEqual(self.problems(exit=0)[1], [])
 
     def test_a_line_read_twice_is_refused(self):
         with self.assertRaisesRegex(reader.Refused, "twice"):

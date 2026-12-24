@@ -2,6 +2,7 @@ name: Checks
 
 on:
   pull_request:
+    branches: [main]
     types: [opened, edited, synchronize, reopened]
 
 permissions:
@@ -29,12 +30,19 @@ jobs:
           git -C head worktree add --detach "$GITHUB_WORKSPACE/base" 'HEAD^1'
       - name: Run the tools' own tests
         working-directory: head
-        run: python3 -I -m unittest discover -s tests
+        run: |
+          status=0
+          python3 -I -m unittest discover -s tests > "$RUNNER_TEMP/tests.txt" 2>&1 || status=$?
+          token="$(python3 -I -c 'import secrets; print(secrets.token_hex(16))')"
+          echo "::stop-commands::$token"
+          tail -n 200 "$RUNNER_TEMP/tests.txt"
+          echo "::$token::"
+          exit "$status"
       - name: Check the catalogue
         working-directory: head
         run: |
           status=0
-          python3 -I tools/check.py --base ../base > "$RUNNER_TEMP/check.txt" || status=$?
+          python3 -I tools/check.py --base ../base > "$RUNNER_TEMP/check.txt" 2>&1 || status=$?
           # What a pull request names is printed as text, never as a command.
           token="$(python3 -I -c 'import secrets; print(secrets.token_hex(16))')"
           echo "::stop-commands::$token"
@@ -62,7 +70,7 @@ jobs:
       - name: Read every name with the app's own reader
         run: |
           status=0
-          python3 -I tools/reader.py > "$RUNNER_TEMP/reader.txt" || status=$?
+          python3 -I tools/reader.py > "$RUNNER_TEMP/reader.txt" 2>&1 || status=$?
           token="$(python3 -I -c 'import secrets; print(secrets.token_hex(16))')"
           echo "::stop-commands::$token"
           cat "$RUNNER_TEMP/reader.txt"

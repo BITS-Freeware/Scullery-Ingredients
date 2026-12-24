@@ -22,7 +22,8 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 - 2026-12-24: A check that runs the pull request’s own copy of a tool, or of its workflow, lets the pull request change the judge. `shrank` now runs from `main` and takes the pull request as data. `validate` and `reader` can’t, since they test changes to the tools. Ask of every check what the thing it judges controls.
 - 2026-12-24: The first change report read each name alone. A reviewer added “sweet soy” as a name for corn, and “sweet soy sauce” lost its soy and wheat warnings with nothing listed. A name is never read alone in a recipe. Test every rule about names on lines that hold the name with other words.
 - 2026-12-24: The report printed a short form of each loss and took the approval’s fingerprint from the short form, so a loss of pork and a weaker loss shared one approval. Take a fingerprint from everything it stands for, and shorten only what is printed.
-- 2026-12-24: Step 2’s review found five holes, after step 1’s two reviews found eleven. Every piece of checking code so far has failed its first attack. Plan a review and a round of fixes into every step that writes a check.
+- 2026-12-24: The fix for that read each new name joined with one neighbor. The second review removed an alias instead of adding one, and chained two overlaps, and both got through. A fix shaped like the attack that prompted it closes that attack only. Ask what the whole family is: here, any line the two builds cut up differently.
+- 2026-12-24: Step 2’s two reviews found eight holes, after step 1’s two found eleven. Every piece of checking code so far has failed its first attack, and the first round of fixes has failed its own. Plan two reviews and two rounds of fixes into every step that writes a check, and try random edits against it where a rule is about lines.
 
 ## Settled
 

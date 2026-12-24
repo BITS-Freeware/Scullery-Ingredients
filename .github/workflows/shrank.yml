@@ -4,6 +4,7 @@ name: Shrank
 # request's. The pull request is fetched as data and nothing in it is run.
 on:
   pull_request_target:
+    branches: [main]
     types: [opened, edited, synchronize, reopened, labeled, unlabeled]
 
 permissions:
@@ -28,6 +29,16 @@ jobs:
         env:
           NUMBER: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          # The files are taken as git stores them. No filter is run on
+          # them, so nothing in the pull request can send for other bytes.
+          GIT_LFS_SKIP_SMUDGE: "1"
+          GIT_CONFIG_COUNT: "3"
+          GIT_CONFIG_KEY_0: filter.lfs.smudge
+          GIT_CONFIG_VALUE_0: ""
+          GIT_CONFIG_KEY_1: filter.lfs.process
+          GIT_CONFIG_VALUE_1: ""
+          GIT_CONFIG_KEY_2: filter.lfs.required
+          GIT_CONFIG_VALUE_2: "false"
         run: |
           # GitHub makes the merge a moment after a push. Wait for the one
           # that holds this push, so an older one is never judged instead.
@@ -50,7 +61,7 @@ jobs:
         run: |
           status=0
           python3 -I main/tools/report.py --base base --root head --approval \
-            > "$RUNNER_TEMP/report.md" || status=$?
+            > "$RUNNER_TEMP/report.md" 2>&1 || status=$?
           # What a pull request names is printed as text, never as a command.
           token="$(python3 -I -c 'import secrets; print(secrets.token_hex(16))')"
           echo "::stop-commands::$token"
