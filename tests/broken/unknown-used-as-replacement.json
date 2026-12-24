@@ -1,0 +1,22 @@
+{
+  "rule": "unknown-used",
+  "why": "A retired entry can't be replaced by one the build leaves out.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": ["entries"],
+      "move": [6, 11]
+    },
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "almond-meal"
+        },
+        "replacedBy"
+      ],
+      "set": "mystery-paste"
+    }
+  ]
+}

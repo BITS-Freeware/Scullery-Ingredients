@@ -1,0 +1,17 @@
+{
+  "rule": "name-empty",
+  "why": "A name with no letters matches nothing.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mystery-paste"
+        },
+        "aliases"
+      ],
+      "set": ["…"]
+    }
+  ]
+}

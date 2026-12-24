@@ -1,0 +1,10 @@
+{
+  "rule": "private-link",
+  "why": "A shared document is private unless shown otherwise.",
+  "edits": [
+    {
+      "file": "docs/NOTE.md",
+      "text": "The plan is at https://docs.google.com/document/d/abc/edit.\n"
+    }
+  ]
+}

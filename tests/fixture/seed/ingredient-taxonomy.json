@@ -3,7 +3,7 @@
   "nodes" : [
     {"id" : "pantry", "kind" : "category", "name" : "Pantry", "aisle" : "Dry goods"},
     {"id" : "flour", "kind" : "ingredient", "name" : "flour", "parentId" : "pantry", "aliases" : ["plain flour"]},
-    {"id" : "wheat-flour", "kind" : "ingredient", "name" : "wheat flour", "parentId" : "flour", "aliases" : ["all-purpose flour"]},
+    {"id" : "wheat-flour", "kind" : "ingredient", "name" : "wheat flour", "parentId" : "flour", "aliases" : ["all-purpose flour", "all purpose flour"]},
     {"id" : "oat", "kind" : "ingredient", "name" : "oat", "parentId" : "pantry"},
     {"id" : "nut", "kind" : "category", "name" : "Nuts", "parentId" : "pantry"},
     {"id" : "almond", "kind" : "ingredient", "name" : "almond", "parentId" : "nut"},

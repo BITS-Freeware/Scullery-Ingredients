@@ -1,0 +1,11 @@
+{
+  "rule": "trade-name-entry",
+  "why": "A trade name on an `unknown` entry would silently disappear.",
+  "edits": [
+    {
+      "file": "catalogue/trade-names.json",
+      "at": ["tradeNames", 0, "entry"],
+      "set": "mystery-paste"
+    }
+  ]
+}

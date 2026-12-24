@@ -1,0 +1,17 @@
+{
+  "rule": "unknown-used",
+  "why": "A group that names an `unknown` entry would point at nothing once built.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "nut"
+        },
+        "mayContain"
+      ],
+      "set": ["mystery-paste"]
+    }
+  ]
+}

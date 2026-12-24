@@ -68,6 +68,14 @@ def build(root):
         raise ValueError("; ".join(f"{path}: {problem}" for path, problem in cat.problems))
     entries, left_out = built_entries(cat)
     kept = {entry["id"] for entry in entries}
+    for entry in entries:
+        named = [entry.get("parentId"), entry.get("replacedBy")]
+        for key in ("alsoUnder", "contains", "mayContain"):
+            named += entry.get(key, [])
+        missing = [item for item in named if item is not None and item not in kept]
+        if missing:
+            raise ValueError(f"{entry['id']} names {missing}, which the build leaves out; "
+                             "run tools/check.py")
     table = dict(cat.allergens)
     table["classes"] = [
         {key: [item for item in value if item in kept] if isinstance(value, list) else value
@@ -92,7 +100,10 @@ def main():
     parser.add_argument("--out")
     options = parser.parse_args()
     out = options.out or os.path.join(options.root, "dist")
-    files, left_out = build(options.root)
+    try:
+        files, left_out = build(options.root)
+    except ValueError as error:
+        sys.exit(f"not built: {error}")
     os.makedirs(out, exist_ok=True)
     for name, text in files.items():
         data = text.encode("utf-8")

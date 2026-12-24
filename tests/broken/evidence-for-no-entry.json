@@ -1,0 +1,18 @@
+{
+  "rule": "evidence-record",
+  "why": "A survey that belongs to no entry is evidence nothing uses.",
+  "edits": [
+    {
+      "file": "evidence/tamari.json",
+      "write": {
+        "id": "tamari",
+        "dataDate": "2026-10-29",
+        "terms": ["tamari"],
+        "labels": 3,
+        "makers": 3,
+        "classes": {},
+        "records": [1, 2, 3]
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "rule": "unknown-used",
+  "why": "An entry with no basis yet still can't lean on an `unknown` one.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "oat"
+        },
+        "basis"
+      ],
+      "delete": true
+    },
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "oat"
+        },
+        "mayContain"
+      ],
+      "set": ["mystery-paste"]
+    },
+    {
+      "file": "tests/seed-faults.json",
+      "write": {
+        "faults": [
+          {
+            "entry": "oat",
+            "rule": "basis-missing"
+          }
+        ]
+      }
+    }
+  ]
+}

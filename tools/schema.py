@@ -44,6 +44,14 @@ def is_type(value, name):
     return isinstance(value, TYPES[name])
 
 
+def matches(pattern, value):
+    """As JSON Schema's `pattern`, except that `$` means the very end: a
+    trailing newline never slips through."""
+    if pattern.endswith("$") and not pattern.endswith("\\$"):
+        pattern = pattern[:-1] + "\\Z"
+    return re.search(pattern, value) is not None
+
+
 def validate(value, schema, root=None, path=""):
     """A list of (path, message) for everything in `value` that breaks the
     schema; empty when it fits."""
@@ -65,7 +73,7 @@ def validate(value, schema, root=None, path=""):
     if isinstance(value, str):
         if len(value) < schema.get("minLength", 0):
             problems.append((path, "is too short"))
-        if "pattern" in schema and not re.search(schema["pattern"], value):
+        if "pattern" in schema and not matches(schema["pattern"], value):
             problems.append((path, f"{value!r} doesn't fit {schema['pattern']}"))
     if is_type(value, "integer") and "minimum" in schema and value < schema["minimum"]:
         problems.append((path, f"must be at least {schema['minimum']}"))

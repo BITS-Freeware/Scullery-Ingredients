@@ -1,0 +1,19 @@
+{
+  "rule": "date",
+  "why": "A day that doesn't exist was never the day a source was read.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mayonnaise"
+        },
+        "sources",
+        0,
+        "read"
+      ],
+      "set": "2026-99-99"
+    }
+  ]
+}

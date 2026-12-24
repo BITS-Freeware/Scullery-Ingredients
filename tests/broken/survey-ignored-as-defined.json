@@ -1,0 +1,46 @@
+{
+  "rule": "survey-disagrees",
+  "why": "A survey on file counts whatever the basis: a definition can add to it and never take away.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "soy-sauce"
+        },
+        "basis"
+      ],
+      "set": "defined"
+    },
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "soy-sauce"
+        },
+        "sources"
+      ],
+      "set": [
+        {
+          "claim": "made-of",
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-131",
+          "title": "A standard of identity, for the test fixture",
+          "read": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "file": "catalogue/allergens.json",
+      "at": [
+        "classes",
+        {
+          "id": "wheat"
+        },
+        "nodes"
+      ],
+      "set": ["wheat-flour"]
+    }
+  ]
+}

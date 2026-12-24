@@ -1,0 +1,10 @@
+{
+  "rule": "unreadable",
+  "why": "Starting data that can't be read is reported, not crashed on.",
+  "edits": [
+    {
+      "file": "seed/ingredient-taxonomy.json",
+      "text": "{\n"
+    }
+  ]
+}

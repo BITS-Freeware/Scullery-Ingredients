@@ -35,16 +35,32 @@ To add a rule: write the broken example first, watch the test fail, then write t
 
 ## The starting data’s faults
 
-The untouched seed breaks some rules: no entry has a `basis`, six aliases are trade names, two groups sit in `exactMayNodes`, 77 claims have no source, and nine substitution notes name an ingredient the swap doesn’t list. `tests/seed-faults.json` lists each one by entry, rule, and the part of the entry that breaks the rule. The checker lets exactly those through.
+The untouched seed breaks some rules: no entry has a `basis`, six aliases are trade names, two groups sit in `exactMayNodes`, 77 claims have no source, and ten substitution notes name an ingredient the swap doesn’t list. `tests/seed-faults.json` lists each one by entry, rule, and the part of the entry that breaks the rule. The checker lets exactly those through.
 
 - A fault that is fixed must come off the list, or the check fails.
-- Nothing may be added. `--base-faults` compares the list with an older copy and fails when it has grown.
+- Nothing may be added. `--base-faults` compares the list with an older copy and fails when it has grown. The `validate` workflow must pass it the copy from `main`; until that workflow exists, a reviewer compares the list by hand.
 - A listed fault covers one part of one entry. A new unsourced claim on the same entry still fails.
 
 The list is empty at the end of Phase 1.
+
+`seed/densities.json` has no place in the new layout, so it stays in `seed/` alone. Phase 2 replaces its figures with sourced weights on the entries.
+
+## What the checker can’t see yet
+
+- **A quiet loosening.** Taking an entry out of an allergen class, or dropping a `contains`, passes `tools/check.py`. The `shrank` check in Phase 0, step 2 is what catches it, by comparing the built catalogue with the last one on `main`. Until it exists, the reviewer does.
+- **A brand name it hasn’t been told about.** `brand-name` knows the names in `tools/rules.py` and in `catalogue/trade-names.json`. A reviewer who meets another adds it there.
+- **A made food marked `whole`.** Nothing but a label survey on file says an entry is a made food.
 
 ## Allergens
 
 `catalogue.Tree.allergens` works out what a line holds from the entries it names, as the app does. It doesn’t read lines: how a line splits into ingredients is the app’s business, and the app’s own reader program is the authority on it (see “The app’s own reader” in the roadmap).
 
-One thing to know: a plain parent may hold a class only when one of the class’s own entries sits under it. A child that holds the class through `contains` alone doesn’t reach its parent. Plain “oil” may hold peanuts because peanut oil is listed under peanuts. Plain “bread” gives no egg warning, though brioche contains egg, until bread says `mayContain`.
+The rules that compare an entry with a survey or a trade name’s label work on the entries the build keeps. An entry whose basis is `unknown` is left out of the built files, so nothing is credited with a warning that only such an entry would bring.
+
+One thing to know: a plain parent may hold a class only when an entry in the class’s `nodes` sits under it. Three kinds of child don’t reach their parent:
+
+- a child that holds the class through `contains` alone;
+- a child listed in the class’s `mayNodes`;
+- a child whose only tie to the class is a second parent.
+
+Plain “oil” may hold peanuts because peanut oil is listed under peanuts. Plain “bread” gives no egg warning, though brioche contains egg, until bread says `mayContain`.

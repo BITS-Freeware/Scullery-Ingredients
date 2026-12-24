@@ -34,7 +34,7 @@
       "kind": "ingredient",
       "name": "wheat flour",
       "parentId": "flour",
-      "aliases": ["all-purpose flour", "wholemeal flour"],
+      "aliases": ["all-purpose flour", "all purpose flour", "wholemeal flour"],
       "basis": "whole",
       "aliasesSince": {
         "wholemeal flour": 3

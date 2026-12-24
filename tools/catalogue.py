@@ -161,10 +161,9 @@ class Catalogue:
         self.entries = []
         self.file_of = {}
         index = self.read(INDEX, {"files": []})
-        self.index = index.get("files", []) if isinstance(index, dict) else []
+        listed = index.get("files", []) if isinstance(index, dict) else []
+        self.index = [n for n in listed if isinstance(n, str)] if isinstance(listed, list) else []
         for name in self.index:
-            if not isinstance(name, str):
-                continue
             path = INGREDIENTS + "/" + name
             data = self.read(path, None)
             if data is None:
@@ -189,7 +188,7 @@ class Catalogue:
             for name in sorted(os.listdir(folder)):
                 if name.endswith(".json"):
                     record = self.read(EVIDENCE + "/" + name, None)
-                    if record is not None:
+                    if isinstance(record, dict):
                         self.evidence[name[:-5]] = record
 
     def read(self, path, default):
@@ -200,8 +199,8 @@ class Catalogue:
             return default
         try:
             return read_json(full)
-        except (ValueError, UnicodeDecodeError) as error:
-            self.problems.append((path, f"not valid JSON: {error}"))
+        except (ValueError, OSError, RecursionError) as error:
+            self.problems.append((path, f"can't be read as JSON: {type(error).__name__}"))
             return default
 
     def classes(self):

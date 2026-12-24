@@ -55,6 +55,15 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn("mystery-paste", files["allergen-table.json"])
         self.assertNotIn("mystery-paste", files["substitutions.json"])
 
+    def test_the_build_refuses_a_reference_to_an_entry_it_leaves_out(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = helpers.copy_fixture(folder)
+            helpers.apply(root, {"file": "catalogue/ingredients/pantry/staples.json",
+                                 "at": ["entries", {"id": "mayonnaise"}, "mayContain"],
+                                 "set": ["mystery-paste"]})
+            with self.assertRaises(ValueError):
+                build.build(root)
+
     def test_every_entry_comes_after_its_parents(self):
         nodes = json.loads(build.build(helpers.FIXTURE)[0]["ingredient-taxonomy.json"])["nodes"]
         seen = set()

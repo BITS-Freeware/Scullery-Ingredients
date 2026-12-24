@@ -1,0 +1,10 @@
+{
+  "rule": "unreadable",
+  "why": "Without the starting data, no ID can be checked.",
+  "edits": [
+    {
+      "file": "seed/ingredient-taxonomy.json",
+      "remove": true
+    }
+  ]
+}

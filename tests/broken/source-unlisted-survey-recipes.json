@@ -1,0 +1,22 @@
+{
+  "rule": "source-unlisted",
+  "why": "A FoodData Central page is not a source for contents: the survey recipes are barred, and a label survey is a record in evidence/.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mayonnaise"
+        },
+        "sources"
+      ],
+      "append": {
+        "claim": "made-of",
+        "url": "https://fdc.nal.usda.gov/food-details/0000000/nutrients",
+        "title": "A standard of identity, for the test fixture",
+        "read": "2026-12-23"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "rule": "email",
+  "why": "Every file is read for email addresses, workflows included.",
+  "edits": [
+    {
+      "file": ".github/workflows/note.yml",
+      "text": "# ask alice@example.com\n"
+    }
+  ]
+}

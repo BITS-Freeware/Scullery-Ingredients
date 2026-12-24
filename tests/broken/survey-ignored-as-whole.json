@@ -1,0 +1,17 @@
+{
+  "rule": "survey-disagrees",
+  "why": "A food with a label survey can't be called `whole` to drop what the labels show.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "soy-sauce"
+        },
+        "basis"
+      ],
+      "set": "whole"
+    }
+  ]
+}

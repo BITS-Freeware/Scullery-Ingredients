@@ -98,9 +98,9 @@ def check_files(cat, report):
             continue
         try:
             data = catalogue.read_json(full)
-        except (ValueError, UnicodeDecodeError):
-            sound = False  # already reported as unreadable, or reported here
-            report.fail("unreadable", path, "not valid JSON")
+        except (ValueError, OSError, RecursionError):
+            sound = False
+            report.fail("unreadable", path, "can't be read as JSON")
             continue
         rule = load_schema(name)
         problems = schema.validate(data, rule)
@@ -134,9 +134,14 @@ def check_ids(cat, report):
         if entry["id"] in seen:
             report.fail("id-repeated", entry["id"], "two entries have this ID")
         seen.add(entry["id"])
-    path = os.path.join(cat.root, catalogue.BASELINE)
-    baseline = catalogue.read_json(path) if os.path.exists(path) else {"version": 0, "nodes": []}
-    before = {node["id"]: node for node in baseline["nodes"]}
+    try:
+        baseline = catalogue.read_json(os.path.join(cat.root, catalogue.BASELINE))
+        before = {node["id"]: node for node in baseline["nodes"]}
+        started = baseline["version"]
+    except (ValueError, OSError, RecursionError, KeyError, TypeError):
+        report.fail("unreadable", catalogue.BASELINE,
+                    "the starting data can't be read, so no ID can be checked against it")
+        return set()
     for identifier, old in before.items():
         entry = cat.by_id.get(identifier)
         if entry is None:
@@ -148,23 +153,28 @@ def check_ids(cat, report):
         if entry.get("since", 1) != old.get("since", 1):
             report.fail("id-reused", identifier,
                         "the ID was in the starting data with another `since`")
+        kept = {tuple(catalogue.words(name)) for name in catalogue.names(entry)}
+        if tuple(catalogue.words(old["name"])) not in kept:
+            report.fail("id-reused", identifier,
+                        f"its name was {old['name']!r} in the starting data; an ID never "
+                        "changes what it means, so the old name stays as the name or an alias")
     for entry in cat.entries:
         identifier = entry["id"]
         since = entry.get("since", 1)
         old = before.get(identifier)
         if since > cat.version:
             report.fail("since", identifier, f"`since` {since} is past the version {cat.version}")
-        elif old is None and before and (since != cat.version or since <= baseline["version"]):
+        elif old is None and since <= started:
             report.fail(
                 "since", identifier,
-                f"a new entry carries the catalogue's version in `since`, and that version "
-                f"must be past the starting data's ({baseline['version']})")
+                f"a new entry's `since` is past the starting data's version ({started}), "
+                "which no new entry can carry until the catalogue's own version is past it")
         aliases = catalogue.strings(entry, "aliases")
         added = entry.get("aliasesSince", {})
         for alias, version in added.items():
             if alias not in aliases:
                 report.fail("since", identifier, f"`aliasesSince` names {alias!r}, not an alias")
-            elif version > cat.version or version <= since:
+            elif version > cat.version or version <= max(since, started if old else 0):
                 report.fail("since", identifier,
                             f"alias {alias!r} can't have been added in version {version}")
         if old is not None:
@@ -172,6 +182,7 @@ def check_ids(cat, report):
                 if alias not in old.get("aliases", []) and alias not in added:
                     report.fail("since", identifier,
                                 f"new alias {alias!r} must be listed in `aliasesSince`")
+    return set(before)
 
 
 def check_tree(cat, report):
@@ -224,6 +235,9 @@ def check_tree(cat, report):
     for line in cat.trade_name_lines():
         if line.get("entry") not in cat.by_id:
             report.fail("reference", str(line.get("name")), f"{line.get('entry')!r} doesn't exist")
+    for entry in cat.entries:
+        if "replacedBy" in entry and entry["replacedBy"] not in cat.by_id:
+            report.fail("reference", entry["id"], f"{entry['replacedBy']!r} doesn't exist")
 
 
 def fault_keys(data):
@@ -235,11 +249,14 @@ def check(root, base_faults=None):
     failures the seed-faults list lets through."""
     report = Report()
     cat = catalogue.Catalogue(root)
+    complete = False  # whether every rule could run
     if check_files(cat, report):
-        check_ids(cat, report)
+        started = check_ids(cat, report)
         check_tree(cat, report)
-        if not any(f[0] in ("reference", "loop", "id-repeated") for f in report.failures):
-            rules.check_all(cat, report)
+        blocking = ("unreadable", "reference", "loop", "id-repeated")
+        if not any(f[0] in blocking for f in report.failures):
+            rules.check_all(cat, report, started)
+            complete = True
     rules.check_private(root, report)
     listed = set()
     path = os.path.join(root, FAULTS)
@@ -248,7 +265,7 @@ def check(root, base_faults=None):
     found = {(entry, rule, about) for rule, entry, about, _ in report.failures}
     allowed = [f for f in report.failures if (f[1], f[0], f[2]) in listed]
     report.failures = [f for f in report.failures if f not in allowed]
-    for entry, rule, about in sorted(listed - found):
+    for entry, rule, about in sorted(listed - found) if complete else []:
         report.fail("fault-stale", entry, f"listed in {FAULTS} for `{rule}`, and it no longer "
                     "breaks that rule; take it off the list", f"{rule} {about}".strip())
     if base_faults is not None:

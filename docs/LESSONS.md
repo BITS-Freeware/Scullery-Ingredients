@@ -12,6 +12,8 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 - 2026-12-23: A list of known faults keyed by entry and rule would have let a new unsourced `contains` hide behind an old one on the same entry. Each fault now names the part of the entry it covers. Ask of every allowance what else it lets through.
 - 2026-12-23: A substitution note is read for names as a line is, so “baking that creams butter” reads as cream. The rule can’t tell a verb from an ingredient. Notes that trip it are reworded, which the roadmap asks for in any case.
 - 2026-12-23: The plural warning fires on words nobody writes in the plural, such as “couscouses” and “tofus”, 22 times in the seed. A warning that is mostly noise stops being read. Decide at the first checkpoint whether mass nouns need a way to say so.
+- 2026-12-23: The first review found that a rule about `unknown` entries was skipped for every entry with no basis, which was all 605. A rule placed after an early exit ran for none of the data it was written for. Run each new rule against the real catalogue with a planted fault, not only against the fixture.
+- 2026-12-23: Checks that compare an entry with its evidence worked on the source files, where an `unknown` child still lent its parent a warning. The app sees only what is built. Work out anything the app will act on from the built entries.
 
 ## Settled
 

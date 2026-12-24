@@ -583,6 +583,11 @@
       "rule": "basis-missing"
     },
     {
+      "entry": "chicken-stock>stock",
+      "rule": "swap-note",
+      "about": "vegetable-stock"
+    },
+    {
       "entry": "chicken-thigh",
       "rule": "basis-missing"
     },

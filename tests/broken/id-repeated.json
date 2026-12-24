@@ -3,13 +3,13 @@
   "why": "Two entries can't share an ID.",
   "edits": [
     {
-      "file": "catalogue/ingredients/dairy/dairy.json",
+      "file": "catalogue/ingredients/pantry/staples.json",
       "at": ["entries"],
       "append": {
         "id": "oat",
         "kind": "ingredient",
-        "name": "rolled oat",
-        "parentId": "dairy",
+        "name": "oat",
+        "parentId": "pantry",
         "basis": "whole"
       }
     }
