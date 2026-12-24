@@ -1,11 +1,11 @@
 # Status
 
-- **Phase:** 0, Foundation ([docs/ROADMAP.md](docs/ROADMAP.md)). Steps 1 to 6 are done, and every item of the gate was met on `main` on 2026-12-24: see “The gate” below. The checkpoint held at the gate comes next.
+- **Phase:** 0, Foundation ([docs/ROADMAP.md](docs/ROADMAP.md)), is done: every item of its gate was met on `main` on 2026-12-24 (“The gate” below), and the checkpoint held at the gate is merged with the maintainer’s answers. Phase 1, the review of every seed entry, starts with its table.
 - **Last done:** Phase 0, step 5, the hidden lines, after step 6, the survey tool. Before them, step 4. `tests/lines/cooks/` holds 1,200 test lines, `tools/reader.py` scores them with the app’s reader, and the first score is recorded. [docs/CHECKS.md](docs/CHECKS.md) says how the lines are written and scored.
 - **Scores on the test lines:** 672 of 1,200 correct on the untouched seed (2026-12-24), and 19 of the 300 hidden lines. The first figure was 673 until the line for plain bagels was corrected to expect what plain bread does. The second set, the public recipe library’s lines, is empty, since the library holds no recipe yet.
-- **Next step:** the maintainer’s answers to the five questions of [checkpoint 03](docs/checkpoints/03-phase-0-gate.md), and the changes it proposes that need no answer, each as its own pull request. Phase 1 starts with `catalogue/version.json` at 3 and the table of every entry that fails the parent test, which the maintainer approves.
+- **Next step:** the three changes of [checkpoint 03](docs/checkpoints/03-phase-0-gate.md) that are still to write: the roadmap’s order and sizes for Phase 1, the check that a `defined` entry’s source names its section, and the change report reading the Phase 1 table. Then the table of every entry that fails the parent test, as a tab-separated file on `main`, which the maintainer approves before the first entry changes. Surveys come first for the foods behind the test lines that are read but lack a class.
 - **Waiting on the maintainer:** making `validate`, `reader`, `shrank`, and `dco` required checks, and allowing `pull_request_target`, both asked for. On 2026-12-24 the maintainer asked that the open pull requests be merged for him, and new ones as they become available, rule changes included. Still his alone: the label that approves a loosening, and everything [docs/ROADMAP.md](docs/ROADMAP.md) lists under “How to work” as a reason to stop and ask.
-- **Checkpoints:** the first was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The last was [03](docs/checkpoints/03-phase-0-gate.md), held 2026-12-24 at the Phase 0 gate; its report isn’t merged yet. The next is due after the first group of Phase 1.
+- **Checkpoints:** the first was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The last was [03](docs/checkpoints/03-phase-0-gate.md), held 2026-12-24 at the Phase 0 gate, and its report is merged. The next is due after the first group of Phase 1.
 
 ## Phase 0 so far
 
@@ -93,6 +93,7 @@ The maintainer chose on 2026-12-24 to let the gate pass where the two readers di
 - **Make `validate`, `shrank`, and `reader` required checks**, with `serial comma`, and require a branch to be up to date with `main` before it merges. Both are repository settings under the rules for `main`.
 - **Approving a loosening.** When `shrank` fails, its report names a label: `loosening approved` and a fingerprint. Adding that label to the pull request is the approval. Nobody else adds it. GitHub lets anyone with triage access add a label, so this is a rule the check can’t enforce.
 - **Allowing `pull_request_target`.** Approved on 2026-12-24 and asked for, and not set yet. With it, `shrank` takes its workflow from `main`, and a pull request can’t edit the check that judges it. Once it is set, put the workflow that uses it back from commit 71b2c41, in a pull request of its own whose first run is watched. Until then, a pull request that edits `.github/workflows/shrank.yml` is caught only by review.
+- **One sentence in `CLAUDE.md`** is out of date since pull request 47: “One whose basis is `unknown` stays out of the built files.” It is the maintainer’s file to change. The roadmap’s rule 5 now says that such an entry is built with a mark.
 - **Who may change `.github/` and `tools/`.** A pull request that changes them changes its own `validate` and `reader`. Today a reviewer reads such a change line by line. A stricter setting is the maintainer’s to choose.
 
 ## Answers from the maintainer
@@ -120,6 +121,18 @@ On 2026-12-24 the maintainer accepted both checkpoint reports and every recommen
 6. **The label** is needed for a lost allergen, a lost `contains`, and a test line that is removed or expects less. A reading narrowed inside one parent with neither lost, and a `reads` or `also` that changes as the approved Phase 1 table says, go to the reviewer’s list. Merged as pull request 35 for a narrowed reading. A test line that changes as the Phase 1 table says comes with that table, and needs the label until then.
 7. **“Plain bagels”** expects what plain bread does, as possible, in its own pull request. Merged as pull request 34.
 8. **Settings.** Allow `pull_request_target`, and make the checks required. Both are asked for.
+
+**Checkpoint 03**
+
+On 2026-12-24 the maintainer accepted all five recommendations of the report, in the words “Use all five”.
+
+1. **Foods with no basis.** The 87 seed entries with no standard and no usable survey stay in the build, marked `unknown`, with their warnings. The first release waits until the app reads the mark. Merged as pull request 47: the build keeps such an entry, its `basis` is the mark, and `tools/build.py --release` refuses one until it is told that the app reads the mark.
+2. **Small surveys.** In a full survey of fewer than 20 labels, any allergen a label declares stays a `mayContain`. Merged as pull request 43.
+3. **Wine and spirits.** 27 CFR parts 4 and 5 count as standards. Wine keeps a `mayContain` for egg, milk, and fish, and beer stays `unknown`. Merged as pull request 44, which also has the checker refuse a wine that lacks one of the three.
+4. **Plain parts.** A part that is only cut, separated, or dried, such as egg yolk, may be `whole` and say the one `whole` food it contains. Ground, pressed, and rendered foods still need a standard or a survey. Merged as pull request 45.
+5. **Who decides.** The maintainer decides loosenings, the “Stop and ask” list, and every question a report asks. Anything else is merged once its checks pass and a separate reviewer agrees. Merged as pull request 46.
+
+The report’s changes that needed no answer: the four rules of work (pull request 40), the style guide’s stale passages (41), version 3 (39), and the lessons (42) are merged. Still to write: the roadmap’s order and sizes for Phase 1, the check on a `defined` entry’s source, and the change report reading the Phase 1 table.
 
 ### What the app’s code says
 
@@ -167,7 +180,7 @@ The license, the contribution terms, and the wording about allergens came on 202
 | --- | --- | --- | --- |
 | 01 | 2026-12-23 | [Phase 0, after step 1](docs/checkpoints/01-phase-0-step-1.md) | Yes |
 | 02 | 2026-12-24 | [Phase 0, after step 4](docs/checkpoints/02-phase-0-step-4.md) | Yes |
-| 03 | 2026-12-24 | [Phase 0, at the gate](docs/checkpoints/03-phase-0-gate.md) | No |
+| 03 | 2026-12-24 | [Phase 0, at the gate](docs/checkpoints/03-phase-0-gate.md) | Yes |
 
 The next is due after the first group of Phase 1.
 
