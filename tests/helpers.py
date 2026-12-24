@@ -39,6 +39,17 @@ def apply(root, edit):
     if edit.get("remove"):
         os.remove(path)
         return
+    if "link" in edit:  # put a symbolic link in the file's or folder's place
+        if os.path.isdir(path):
+            shutil.rmtree(path)
+        elif os.path.exists(path):
+            os.remove(path)
+        os.symlink(edit["link"], path)
+        return
+    if "after" in edit:
+        with open(path, "a", encoding="utf-8") as handle:
+            handle.write(edit["after"])
+        return
     if "text" in edit:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as handle:

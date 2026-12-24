@@ -1,0 +1,14 @@
+{
+  "rule": "seed-changed",
+  "base": true,
+  "also": [
+    "unreadable"
+  ],
+  "why": "A file taken out of seed/ is a change to the starting data.",
+  "edits": [
+    {
+      "file": "seed/ingredient-taxonomy.json",
+      "remove": true
+    }
+  ]
+}

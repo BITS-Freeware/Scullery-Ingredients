@@ -1,0 +1,13 @@
+{
+  "rule": "unreadable",
+  "why": "Without the index no ingredient file is read, and a catalogue with no ingredients isn't an empty one.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/index.json",
+      "remove": true
+    }
+  ],
+  "also": [
+    "index"
+  ]
+}

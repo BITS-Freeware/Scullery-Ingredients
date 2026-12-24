@@ -1,0 +1,11 @@
+{
+  "rule": "seed-changed",
+  "base": true,
+  "why": "A file added to seed/ is a change to the starting data too.",
+  "edits": [
+    {
+      "file": "seed/more.json",
+      "text": "{}\n"
+    }
+  ]
+}

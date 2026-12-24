@@ -1,0 +1,29 @@
+{
+  "rule": "fault-added",
+  "base": true,
+  "why": "When main has no list of known faults, it has none, and a pull request can't start one.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "oat"
+        },
+        "basis"
+      ],
+      "delete": true
+    },
+    {
+      "file": "tests/seed-faults.json",
+      "write": {
+        "faults": [
+          {
+            "entry": "oat",
+            "rule": "basis-missing"
+          }
+        ]
+      }
+    }
+  ]
+}
