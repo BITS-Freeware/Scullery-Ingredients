@@ -162,7 +162,9 @@ class Expected:
         entries, self.classes = moves.expected(rows, old, new)
         self.tree = catalogue.Tree(entries)
         self.under = descendants(entries, self.tree)
-        self.warnings = set().union(*(row["warnings"] for row in rows))
+        self.warnings = {}
+        for row in rows:
+            self.warnings.update(row["warnings"])
 
     def holds(self, identifiers):
         return held(self.tree, self.classes, self.under, identifiers)
@@ -175,8 +177,9 @@ def follows_table(item, old, new, expect):
 
     A reading must be of the same entries as before, since a move changes
     no name. Everything it lost, the moves alone would have lost at least
-    as far. An allergen counts only when the table's own row states that
-    loss for an entry of the reading. A test line may expect less in
+    as far, from at least as high a level. An allergen counts only when
+    the table's own row states that loss, with its levels, for an entry of
+    the reading. A test line may expect less in
     `also` or `reads`, and only of what the moves alone make untrue."""
     what = item["what"]
     if what == "test line":
@@ -197,12 +200,19 @@ def follows_table(item, old, new, expect):
         return False
     alone = loosened(old.holds(read), expect.holds(read), old.tree, new.by_id)
     for kind in ("allergens", "contents"):
-        for key, (_, now) in item.get(kind, {}).items():
+        for key, (was, now) in item.get(kind, {}).items():
             there = alone.get(kind, {}).get(key)
-            if there is None or RANK[there[1]] > RANK[now]:
+            # The app's recorded reading can hold more than the tools work
+            # out, so the level before counts as much as the level now.
+            if there is None or RANK[there[1]] > RANK[now] or RANK[there[0]] < RANK[was]:
                 return False
-    return all(any((identifier, allergen) in expect.warnings for identifier in read)
-               for allergen in item.get("allergens", {}))
+
+    def stated(allergen, was, now):
+        rows = [expect.warnings.get((identifier, allergen)) for identifier in read]
+        return any(row and RANK[row[0]] >= RANK[was] and RANK[row[1]] <= RANK[now]
+                   for row in rows)
+    return all(stated(allergen, was, now)
+               for allergen, (was, now) in item.get("allergens", {}).items())
 
 
 def weights(entry):
@@ -436,6 +446,13 @@ def compare(old, new):
             # The app shows this name with the warning.
             loose.append({"what": "class", "class": identifier, "from": name,
                           "to": new.class_names.get(identifier)})
+    # The table is what the maintainer approved. A pull request that adds
+    # it, changes it, or removes it needs the approval for the table as it
+    # then stands, and the fingerprint covers its every byte.
+    table = moves.digest(new.root)
+    if table != moves.digest(old.root):
+        loose.append({"what": "table", "sha256": table,
+                      "rows": len(moves.read(new.root)) if table else 0})
     # The table is main's own, so a pull request can't approve itself.
     rows = moves.carried_out(moves.read(old.root), old, new)
     if rows:
@@ -494,6 +511,12 @@ def sentence(item, whole=False):
         return (f"the test line “{item['name']}” no longer expects "
                 + "; ".join(f"{column}: {', '.join(items)}"
                             for column, items in item["expects"].items()))
+    if what == "table":
+        if not item["sha256"]:
+            return f"the approved Phase 1 table, {moves.TABLE}, is removed"
+        return (f"the Phase 1 table, {moves.TABLE}, is new or changed, and holds "
+                f"{item['rows']} moves. Approving this pull request approves the table as it "
+                "stands here, and every loss its rows state")
     if what == "app readings":
         if item.get("gone"):
             return ("the app's recorded readings of the test lines, tests/lines/readings.tsv, "
@@ -559,9 +582,12 @@ def markdown(report):
         warnings = [i for i in report["loosenings"] if "allergens" in i or i["what"] == "class"]
         tests = [i for i in report["loosenings"] if i["what"] == "test line"]
         records = [i for i in report["loosenings"] if i["what"] == "app readings"]
+        tables = [i for i in report["loosenings"] if i["what"] == "table"]
         others = [i for i in report["loosenings"]
-                  if i not in warnings and i not in tests and i not in records]
-        for title, items in (("Allergen warnings lost", warnings),
+                  if i not in warnings and i not in tests and i not in records
+                  and i not in tables]
+        for title, items in (("The Phase 1 table", tables),
+                             ("Allergen warnings lost", warnings),
                              ("Other contents lost, or a reading narrowed", others),
                              ("Test lines removed, or expecting less", tests),
                              ("Test lines with no recorded reading by the app", records)):
@@ -611,7 +637,11 @@ def markdown(report):
          lambda i: f"“{i['name']}”: was {', '.join(i['was'])}"),
         ("Readings narrowed inside one parent, for the reviewer", report["narrowed"],
          lambda i: sentence(i, whole=True) + "."),
-        ("Changes that follow the approved Phase 1 table, for the reviewer", report["byTable"],
+        ("Allergen warnings lost as the approved Phase 1 table states, for the reviewer",
+         [i for i in report["byTable"] if "allergens" in i],
+         lambda i: sentence(i, whole=True) + "."),
+        ("Other changes that follow the approved Phase 1 table, for the reviewer",
+         [i for i in report["byTable"] if "allergens" not in i],
          lambda i: sentence(i, whole=True) + "."),
         ("Preparation words added", report["preparationWords"], lambda i: f"“{i}”"),
         ("Substitutions whose `with` changed", report["swaps"],

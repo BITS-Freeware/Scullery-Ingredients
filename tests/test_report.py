@@ -466,6 +466,31 @@ class TableTests(unittest.TestCase):
         self.assertTrue(found["loosenings"])
         self.assertEqual(found["byTable"], [])
 
+    def test_the_table_itself_needs_the_approval(self):
+        """Adding it, changing it, and removing it each wait for the
+        maintainer, and the label covers the table's every byte."""
+        other = ("soy-sauce", "sauce", "pantry", "none", "none", "none")
+        new = changed(table(self.ROW))
+        self.assertEqual([item["what"] for item in new["loosenings"]], ["table"])
+        self.assertEqual(new["loosenings"][0]["rows"], 1)
+        self.assertIn("Approving this pull request approves the table", report.markdown(new))
+        more = changed(table(self.ROW, other), before=[table(self.ROW)])
+        self.assertEqual([item["what"] for item in more["loosenings"]], ["table"])
+        self.assertNotEqual(report.fingerprint(new["loosenings"]),
+                            report.fingerprint(more["loosenings"]))
+        gone = changed({"file": "docs/phase-1/moves.tsv", "remove": True},
+                       before=[table(self.ROW)])
+        self.assertEqual(gone["loosenings"], [{"what": "table", "sha256": None, "rows": 0}])
+        self.assertEqual(changed(before=[table(self.ROW)])["loosenings"], [])
+        # A changed table still excuses nothing by itself: main's rows count.
+        both = changed(self.MOVE, table(other), before=[table(self.ROW)])
+        self.assertEqual([item["what"] for item in both["loosenings"]], ["table"])
+
+    def test_a_row_cannot_contain_an_entry_main_lacks(self):
+        row = ("wheat-flour", "flour", "pantry", "none", "new-thing", "none")
+        with self.assertRaises(ValueError):
+            changed(self.MOVE, before=[table(row)])
+
     def test_a_move_to_another_parent_is_not_the_tables(self):
         found = changed(staple("wheat-flour", "parentId", set="sauce"), before=[table(self.ROW)])
         self.assertTrue(found["loosenings"])
@@ -542,10 +567,41 @@ class TableTests(unittest.TestCase):
         found = changed(self.BACK, before=[table(stated)] + self.NUTTY)
         self.assertEqual(found["loosenings"], [])
         self.assertTrue(any("allergens" in item for item in found["byTable"]))
-        silent = ("almond-butter", "flour", "pantry", "none", "almond", "none")
-        found = changed(self.BACK, before=[table(silent)] + self.NUTTY)
-        self.assertTrue(found["loosenings"])
-        self.assertTrue(all("allergens" in item for item in found["loosenings"]))
+        self.assertIn("## Allergen warnings lost as the approved Phase 1 table states",
+                      report.markdown(found))
+        for cell in ("none", "flour: tree-nuts (contains) becomes may",
+                     "flour: soy (may) becomes no warning",
+                     "oat: tree-nuts (may) becomes no warning"):
+            silent = ("almond-butter", "flour", "pantry", cell, "almond", "none")
+            found = changed(self.BACK, before=[table(silent)] + self.NUTTY)
+            self.assertTrue(found["loosenings"], cell)
+            self.assertTrue(all("allergens" in item for item in found["loosenings"]), cell)
+
+    def test_a_loss_from_a_higher_level_than_the_move_loses_is_not_the_tables(self):
+        """The app's recorded reading can hold `contains` where the tools
+        work out `may`. The move loses the `may`, and no more."""
+        stated = ("almond-butter", "flour", "pantry",
+                  "flour: tree-nuts (may) becomes no warning", "almond", "none")
+        with tempfile.TemporaryDirectory() as folder:
+            base = helpers.copy_fixture(os.path.join(folder, "base"))
+            root = helpers.copy_fixture(os.path.join(folder, "head"))
+            for edit in [table(stated)] + self.NUTTY:
+                helpers.apply(base, edit)
+            for edit in self.NUTTY + [self.BACK]:
+                helpers.apply(root, edit)
+            old, new = report.Built(base), report.Built(root)
+            rows = report.moves.carried_out(report.moves.read(base), old, new)
+            expect = report.Expected(rows, old, new)
+            line = {"what": "app line", "name": "mystery flour", "was": ["flour"],
+                    "now": ["flour"]}
+            self.assertTrue(report.follows_table(
+                {**line, "allergens": {"tree-nuts": ["may", None]}}, old, new, expect))
+            self.assertFalse(report.follows_table(
+                {**line, "allergens": {"tree-nuts": ["contains", None]}}, old, new, expect))
+            self.assertTrue(report.follows_table(
+                {**line, "contents": {"almond-butter": ["may", None]}}, old, new, expect))
+            self.assertFalse(report.follows_table(
+                {**line, "contents": {"almond-butter": ["contains", None]}}, old, new, expect))
 
     LINES = ("line\tholds\tmay hold\talso\treads\tnot\n")
 

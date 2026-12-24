@@ -9,6 +9,7 @@ would do to the last catalogue.
 """
 import copy
 import csv
+import hashlib
 import os
 import re
 
@@ -27,6 +28,19 @@ def items(text):
     return [part.strip().split(" (")[0] for part in text.split(",")]
 
 
+def digest(root):
+    """The SHA-256 of the table in this copy, or None when it has none.
+    The table is what the maintainer approved, so any change to it is one
+    for the maintainer."""
+    path = os.path.join(root, TABLE)
+    if not os.path.lexists(path):
+        return None
+    if os.path.islink(path) or not os.path.isfile(path):
+        raise ValueError(f"{TABLE} isn't a plain file")
+    with open(path, "rb") as handle:
+        return hashlib.sha256(handle.read()).hexdigest()
+
+
 def read(root):
     """The rows of the table in this copy, or [] when it has none. A table
     that can't be read stops the comparison: nothing may be excused by it."""
@@ -41,11 +55,13 @@ def read(root):
     for number, row in enumerate(found, 2):
         if any(not isinstance(row.get(column), str) for column in COLUMNS):
             raise ValueError(f"{TABLE} on main, line {number}: a column is missing")
-        warnings = set()
+        warnings = {}
         for part in row["each warning the old parent loses"].split(";"):
             stated = WARNING.fullmatch(part.strip())
             if stated:
-                warnings.add((stated[1], stated[2]))
+                # (entry, class): the level before, and the level after.
+                warnings[stated[1], stated[2]] = (stated[3],
+                                                  None if stated[4] == "no warning" else "may")
             elif part.strip() not in ("", "none"):
                 raise ValueError(f"{TABLE} on main, line {number}: {part.strip()!r} isn't a "
                                  "warning lost as the table states one")
@@ -66,6 +82,11 @@ def carried_out(rows, old, new):
     move of the table's."""
     done = []
     for row in rows:
+        for item in row["contains"]:
+            if item not in old.by_id:
+                # Otherwise the pull request could say what that entry is.
+                raise ValueError(f"{TABLE} on main gives {row['entry']} a `contains` of "
+                                 f"{item}, which main's catalogue lacks")
         before, after = old.by_id.get(row["entry"]), new.by_id.get(row["entry"])
         if not before or not after:
             continue
