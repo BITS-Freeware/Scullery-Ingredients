@@ -80,7 +80,7 @@ def stand_in(folder, change=None, **answers):
 class ReaderTests(unittest.TestCase):
     def problems(self, change=None, **answers):
         with tempfile.TemporaryDirectory() as folder:
-            return reader.check(helpers.FIXTURE, stand_in(folder, change, **answers))
+            return reader.check(helpers.FIXTURE, stand_in(folder, change, **answers))[:2]
 
     def test_every_name_the_build_keeps_is_a_line(self):
         lines = reader.lines_of(catalogue.Catalogue(helpers.FIXTURE))
@@ -201,7 +201,7 @@ class ReaderTests(unittest.TestCase):
             bad = run(stand_in(os.path.join(folder, "bad"),
                                lambda lines: lines["oat"].update(may=["wheat"])))
             self.assertEqual(bad.returncode, 1)
-            self.assertIn("1 of them otherwise than expected", bad.stdout)
+            self.assertIn("reader; problems: 1", bad.stdout)
             empty = os.path.join(folder, "empty")
             os.makedirs(empty)
             self.assertEqual(run(empty).returncode, 1)

@@ -1,0 +1,10 @@
+{
+  "rule": "lines-entry",
+  "why": "A line names only entries that exist. A misspelled ID would count as something the catalogue lacks.",
+  "edits": [
+    {
+      "file": "tests/lines/cooks/a.tsv",
+      "text": "line\tholds\tmay hold\talso\treads\tnot\nmayonnaise\tegg\t\t\tmayonaise\t\n"
+    }
+  ]
+}
