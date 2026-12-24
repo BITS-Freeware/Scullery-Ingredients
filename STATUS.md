@@ -3,9 +3,9 @@
 - **Phase:** 0, Foundation ([docs/ROADMAP.md](docs/ROADMAP.md)). Steps 1 to 4 are done.
 - **Last done:** Phase 0, step 4. `tests/lines/cooks/` holds 1,200 test lines, `tools/reader.py` scores them with the app’s reader, and the first score is recorded. [docs/CHECKS.md](docs/CHECKS.md) says how the lines are written and scored.
 - **Scores on the test lines:** 673 of 1,200 correct on the untouched seed (2026-12-24). The second set, the public recipe library’s lines, is empty, since the library holds no recipe yet.
-- **Next step:** the checkpoint due after step 4. Then step 5, the 300 hidden lines, which needs a place outside this repository, and step 6, `tools/survey.py`.
+- **Next step:** step 5, the 300 hidden lines, which needs a place outside this repository, and step 6, `tools/survey.py`. Checkpoint 02 asks that the tools’ reading of marks be fixed before the gate.
 - **Waiting on the maintainer:** the license, the contribution terms, and the wording about allergens. The data work goes ahead without them. Pull requests from outside contributors and the first release wait. Also waiting: making `validate`, `reader`, and `shrank` required checks once they exist, and a place outside this repository for the 300 hidden test lines.
-- **Checkpoints:** the first was due after step 1 of Phase 0. Its report waits for the maintainer in its own pull request. The second is due now, after step 4.
+- **Checkpoints:** the first was due after step 1 of Phase 0. Its report waits for the maintainer in its own pull request. The last was [02](docs/checkpoints/02-phase-0-step-4.md), held 2026-12-24 after step 4. The next is due at the Phase 0 gate.
 
 ## Phase 0 so far
 
