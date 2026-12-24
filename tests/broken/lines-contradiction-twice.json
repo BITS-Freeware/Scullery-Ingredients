@@ -1,0 +1,10 @@
+{
+  "rule": "lines-contradiction",
+  "why": "A class is held for certain or held by common versions, not both.",
+  "edits": [
+    {
+      "file": "tests/lines/cooks/a.tsv",
+      "text": "line\tholds\tmay hold\talso\treads\tnot\nmayonnaise\tegg\tegg\t\t\t\n"
+    }
+  ]
+}

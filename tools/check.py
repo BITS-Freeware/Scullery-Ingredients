@@ -27,6 +27,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import catalogue  # noqa: E402
+import lines  # noqa: E402
 import rules  # noqa: E402
 import schema  # noqa: E402
 
@@ -313,6 +314,7 @@ def check(root, base_faults=None, base=None):
         blocking = ("unreadable", "reference", "loop", "id-repeated")
         if not any(f[0] in blocking for f in report.failures):
             rules.check_all(cat, report, started)
+            lines.check(cat, report)
             complete = True
     rules.check_private(root, report)
     listed = set()
