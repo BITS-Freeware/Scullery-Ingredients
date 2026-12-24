@@ -81,6 +81,8 @@ The workflow file is another matter. `shrank` was written to run on `pull_reques
 
 The reader has limits. It reads each name alone, so it can’t see a line that two names share; the report’s joined lines are for that. It compares two readings of one allergen table, so a class emptied by mistake passes it; `shrank` catches that. A retired entry’s names are left out, since the program doesn’t know `status` yet.
 
+**`dco`** runs `main`’s copy of `tools/dco_check.py` with `main`’s copy of `.github/dco-accounts.json`. It reads the pull request’s commits through GitHub’s API and fails when one lacks a `Signed-off-by` line that matches its author ([CONTRIBUTING.md](../CONTRIBUTING.md#sign-off)). A pull request that a company account opened, holding only commits by the accounts on that list, needs no sign-off. Its workflow file is the pull request’s own copy, with the same limits as `shrank`.
+
 Three settings belong to the maintainer: making the checks required, requiring a branch to be up to date with `main` before it merges, and deciding who may change `.github/` and `tools/`. Two pull requests that each pass can loosen something together, which only an up-to-date branch shows.
 
 ## The test lines
