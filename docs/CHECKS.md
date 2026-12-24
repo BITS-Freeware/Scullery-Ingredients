@@ -38,7 +38,7 @@ To add a rule: write the broken example first, watch the test fail, then write t
 
 ## The checks on a pull request
 
-Two workflow files hold three jobs. They run on GitHub’s hosted Linux runner, with read-only permissions and the checkout action pinned to a commit. Each compares the pull request as GitHub merges it into `main` with `main` as that merge found it.
+Two workflow files hold three jobs. They run on GitHub’s hosted Linux runner, with read-only permissions and the checkout action pinned to a commit. Each compares the pull request as GitHub merges it into `main` with `main` as that merge found it. Both are laid out with git’s attributes switched off, so a `.gitattributes` in the pull request can’t make a file read differently from the bytes that were committed.
 
 **`validate`** runs the tools’ own tests, then `tools/check.py --base` with the copy of `main`, then the build. Given `--base`, the checker also:
 
@@ -68,7 +68,9 @@ The printed list is shorter than the list the fingerprint covers. It leaves out 
 
 A more exact name always rules something out. With “egg bread” added as a name for brioche, the line no longer may be a bagel, and the report lists that under “Other contents lost, or a reading narrowed”. Lost allergen warnings come first, under their own heading. A narrowing is listed because a wrong one is how a warning gets lost.
 
-`shrank` runs on `pull_request_target`, for pull requests into `main` only. GitHub then takes the workflow file and the tools from `main`, and the pull request is fetched as data: nothing in it is run, and git’s filters and attributes are switched off so its files are the bytes that were committed. So a pull request can’t change this file or `tools/report.py` to pass its own data. The tools refuse a symbolic link and a path that leaves the catalogue, so the pull request’s copy can’t be pointed at `main`’s. Two things remain that only review catches. A pull request can add another workflow with a job of the same name. And `validate` and `reader` run the pull request’s own copy of the workflow and the tools, as they must to test a change to them. A pull request that touches `.github/` or `tools/` is read line by line.
+`shrank` runs `main`’s copy of `tools/report.py`, never the pull request’s, so a pull request can’t change the tool that judges its data. The tools refuse a symbolic link and a path that leaves the catalogue, so the pull request’s copy can’t be pointed at `main`’s.
+
+The workflow file is another matter. `shrank` was written to run on `pull_request_target`, where GitHub takes the workflow from `main` as well and the pull request is only fetched as data. GitHub restricts that trigger on public repositories unless an Actions policy allows it, and the workflow failed to start. So it runs on `pull_request`, where the pull request’s own copy of the workflow is the one that runs. Three things remain that only review catches. A pull request can edit `.github/workflows/shrank.yml`. It can add another workflow with a job of the same name. And `validate` and `reader` run the pull request’s own copy of the workflow and the tools, as they must to test a change to them. A pull request that touches `.github/` or `tools/` is read line by line. The stronger form of `shrank` is in the history of `.github/workflows/shrank.yml`, in commit 71b2c41, which added the checks. Allowing the trigger doesn’t switch it on: that workflow has to be put back as well.
 
 **`reader`** runs `tools/reader.py`. It downloads the app’s reader program, unpacks it only when its SHA-256 is the pinned one, gives it the built tree and allergen table, and has it read every name and alias of every ingredient the build keeps. It fails when the program refuses the tree, when a name doesn’t read as its own entry or leaves a word over, or when the program and `tools/catalogue.py` find different allergens in a line. The test lines of Phase 0, step 4 will go through the same run.
 

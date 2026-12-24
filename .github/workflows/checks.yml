@@ -21,13 +21,20 @@ jobs:
       - name: Check out the pull request, merged into main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: head
+          path: repo
           fetch-depth: 2
           persist-credentials: false
-      - name: Check out main as that merge found it
+      - name: Lay out the pull request and main as git stores them
         run: |
-          git -C head rev-parse --verify --quiet 'HEAD^2' > /dev/null
-          git -C head worktree add --detach "$GITHUB_WORKSPACE/base" 'HEAD^1'
+          if ! git -C repo rev-parse --verify --quiet 'HEAD^2' > /dev/null; then
+            echo "This isn't a merge of the pull request into main, so there is no main to compare with."
+            exit 1
+          fi
+          # No attribute a pull request sets may rewrite a file on the way out.
+          mkdir -p repo/.git/info
+          echo '* -text -eol -ident -filter -working-tree-encoding' > repo/.git/info/attributes
+          git -C repo worktree add --detach "$GITHUB_WORKSPACE/head" HEAD
+          git -C repo worktree add --detach "$GITHUB_WORKSPACE/base" 'HEAD^1'
       - name: Run the tools' own tests
         working-directory: head
         run: |
@@ -66,8 +73,22 @@ jobs:
       - name: Check out the pull request, merged into main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          path: repo
+          fetch-depth: 2
           persist-credentials: false
+      - name: Lay out the pull request and main as git stores them
+        run: |
+          if ! git -C repo rev-parse --verify --quiet 'HEAD^2' > /dev/null; then
+            echo "This isn't a merge of the pull request into main, so there is no main to compare with."
+            exit 1
+          fi
+          # No attribute a pull request sets may rewrite a file on the way out.
+          mkdir -p repo/.git/info
+          echo '* -text -eol -ident -filter -working-tree-encoding' > repo/.git/info/attributes
+          git -C repo worktree add --detach "$GITHUB_WORKSPACE/head" HEAD
+          git -C repo worktree add --detach "$GITHUB_WORKSPACE/base" 'HEAD^1'
       - name: Read every name with the app's own reader
+        working-directory: head
         run: |
           status=0
           python3 -I tools/reader.py > "$RUNNER_TEMP/reader.txt" 2>&1 || status=$?
