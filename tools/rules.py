@@ -185,6 +185,10 @@ def check_basis(ctx):
             continue
         if basis is None:
             ctx.report.fail("basis-missing", identifier, "an ingredient states its `basis`")
+        if basis == "whole" and "contains" in entry:
+            ctx.report.fail("whole-contains", identifier,
+                            "a `whole` entry is one food and holds no other entry; an entry "
+                            "that contains something is a made food")
         if basis == "whole" and "mayContain" in entry:
             ctx.report.fail("whole-may", identifier,
                             "a `whole` entry is one food, so nothing else may be in it; an "
