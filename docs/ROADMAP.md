@@ -196,6 +196,7 @@ Three things follow from how the app splits words:
 - entries and aliases added, moved, or retired;
 - **every ingredient whose full set of contents or allergens shrank**, worked out as the app does, which needs the maintainer’s approval;
 - **every new name or alias, read as the last build would have read it.** Whatever that earlier reading held or might have held that the new entry doesn’t is listed with the “shrank” items;
+- **every test line that the app’s reader reads as less than it did,** by the readings recorded on `main` and in the pull request. It is listed with the “shrank” items, since the app reads some lines in ways the tools don’t;
 - ingredients whose allergens grew because of a new or moved child, for the reviewer to read;
 - names that now resolve to a different entry;
 - weights that changed by more than 10%.

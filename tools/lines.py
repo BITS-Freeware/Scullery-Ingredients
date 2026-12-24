@@ -304,6 +304,36 @@ def weakened(old_root, new_root):
     return found
 
 
+def recorded(root):
+    """How the app read each test line, as tests/lines/readings.tsv
+    records it: {(set, line): (entry IDs, {class: "contains" or "may"})}.
+    None when the file is missing, is behind a link, or can't be read as
+    tools/reader.py writes it."""
+    path = os.path.join(root, READINGS)
+    if catalogue.outside(root, READINGS) or not os.path.isfile(path):
+        return None
+    try:
+        with open(path, encoding="utf-8", newline="") as handle:
+            rows = [row.split("\t") for row in handle.read().split("\n")]
+    except (UnicodeDecodeError, OSError):
+        return None
+    if rows.pop() != [""] or not rows or rows[0][:5] != ["set", "line", "reads as", "left over",
+                                                         "allergens"]:
+        return None
+    found = {}
+    for row in rows[1:]:
+        if len(row) != len(rows[0]) or (row[0], row[1]) in found:
+            return None
+        allergens = {}
+        for part in row[4].split(", ") if row[4] != "none" else []:
+            name, _, level = part.partition(" (")
+            if level not in ("contains)", "may)") or not name or name in allergens:
+                return None
+            allergens[name] = level[:-1]
+        found[row[0], row[1]] = (row[2].split(), allergens)
+    return found
+
+
 def library_lines(folder):
     """Every ingredient of every recipe under the folder, each once, in
     order. A recipe is a JSON file that holds `ingredientSections`. The
