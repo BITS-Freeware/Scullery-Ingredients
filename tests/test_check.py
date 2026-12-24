@@ -34,7 +34,10 @@ class CheckTests(unittest.TestCase):
                 failed = {failure[0] for failure in report.failures}
                 if example.get("warning"):
                     self.assertEqual(failed, set())
-                    self.assertIn(example["rule"], {warning[0] for warning in report.warnings})
+                    warned = {w[1] for w in report.warnings if w[0] == example["rule"]}
+                    self.assertTrue(warned)
+                    if "entries" in example:
+                        self.assertEqual(warned, set(example["entries"]))
                 else:
                     self.assertIn(example["rule"], failed)
                     self.assertEqual(failed - set(example.get("also", [])), {example["rule"]})
