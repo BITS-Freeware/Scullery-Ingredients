@@ -1,0 +1,9 @@
+{
+  "about": "Accounts for the dco check (tools/dco_check.py), matched by GitHub account ID, never by name or email. A pull request needs no sign-off only when a company account opened it and every commit's author is a company account or a tool account.",
+  "company": [
+    {"login": "Zyniker13", "id": 6224660, "role": "maintainer"}
+  ],
+  "tools": [
+    {"login": "claude", "id": 81847, "role": "the maintainer's coding assistant; counts only in a pull request a company account opened"}
+  ]
+}
