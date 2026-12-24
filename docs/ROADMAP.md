@@ -287,6 +287,10 @@ An entry may be written while its basis is `unknown`. It counts as unread until 
 
 **Gate:** the app’s reader reads at least 98% of the 1,200 lines and of the 300 hidden lines in full, and no line in any set lacks an allergen or an ingredient its expected reading names.
 
+- **“In full”** means all but preparation words: every word the app leaves over is in `tests/lines/preparation-words.txt`. The app leaves some such words over, such as “sifted”, and no entry can change that.
+- **No line in any set is misread, or read as nothing,** unless the maintainer has listed it here as the app’s to fix. A line that is read as nothing leaves no word over, so it would otherwise count as read. Listed so far: “half & half”, where the app ends a name at `&`.
+- **Amounts, units, and package sizes don’t count against a hidden line.** The app takes the amount and the unit off a recipe’s line before it reads the ingredient, so the reviewer scores the hidden lines with all three removed.
+
 ### Phase 4: Substitutions
 
 Grow the 28 swaps to about 150 that work in ordinary cooking. Say when a swap fails, such as in baking or whipping. Never offer one as an answer to an allergy.
