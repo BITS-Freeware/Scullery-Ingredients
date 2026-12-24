@@ -1,6 +1,6 @@
 # How to write an entry
 
-[ROADMAP.md](ROADMAP.md) has the rules. This page shows how to apply them when you name, place, and source an entry, with ten worked examples at the end. Where the two disagree, the roadmap wins, and the disagreement is a line for [LESSONS.md](LESSONS.md).
+[ROADMAP.md](ROADMAP.md) has the rules. This page shows how to apply them when you name, place, and source an entry, with worked examples at the end. Where the two disagree, the roadmap wins, and the disagreement is a line for [LESSONS.md](LESSONS.md).
 
 The examples show the shape of an entry and the reasoning behind it. They aren’t data. Each fact in them says where it came from, and nothing goes from this page into the catalogue: an entry’s own sources are opened for that entry.
 
@@ -18,7 +18,7 @@ Ask one question of every entry: would this hide something from someone with an 
 - **`id`:** lowercase words joined by hyphens, from the US English name, singular. An ID is permanent. Seed IDs stay as they are, odd ones included.
 - **`name`:** the US English name, singular, as a cook writes it.
 - **`aliases`:** what else cooks write for the same food: regional names, other spellings, and common romanized names. An alias is the same food. A food that differs in what it holds is another entry.
-- **Leave out** an alias that only adds a preparation word, such as “minced garlic”. The app skips those words.
+- **Leave out** an alias that only adds a preparation word, such as “minced garlic”. The app skips those words. Such an alias also takes the words a longer name needs (example 11).
 - **One name, one entry.** When cooks use one word for two foods, US usage wins: “coriander” is the seed and “cilantro” the leaf. When the word truly can’t say, the entry is a general one that lists what it may be in `mayContain`.
 
 Three things follow from how the app splits words:
@@ -74,7 +74,7 @@ The roadmap’s list under “How to work” is the full one. Stop and ask befor
 
 A new group is the one to watch here: “the parent becomes a group” means a group that exists. The `shrank` check holds a pull request until the maintainer has added the label its report names.
 
-## Ten worked examples
+## Worked examples
 
 ### 1. A whole food, and its plural: olive
 
@@ -272,3 +272,15 @@ The seed lists “nutella” as an alias of its hazelnut spread. It is a brand.
 - **The entry must cover the product.** The name ships only when its entry holds, or may hold, everything that record declares. Where the product holds more, the entry gains a `mayContain`, or the product gets its own generically named entry.
 - **Who decides:** the maintainer reviews every trade name before it is added. A word that has become the ordinary name of a food is an alias like any other, and the maintainer decides which words those are.
 - **Where the facts come from:** the roadmap’s section on trade names, and the seed.
+
+### 11. An alias that takes a longer name’s words: unsweetened coconut
+
+The seed lists “unsweetened coconut” as an alias of `coconut`.
+
+- **What it does:** the app takes the longest name at each word. In “unsweetened coconut milk” it finds “unsweetened coconut” first, and “milk” is left to read on its own. So the line reads as coconut and milk, and warns of milk, though `coconut-milk` is an entry.
+- **What the alias adds:** nothing. Without it the app still reads “unsweetened coconut” as coconut, since it skips the first word.
+- **The fix:** the alias comes out. “Unsweetened coconut milk” then reads as coconut milk.
+- **What the change report says:** tried on a copy, with the seed’s “blanched almond” taken out as well, it lists 71 loosenings. Each is a line that read as two foods and now reads as the one it names: “unsweetened coconut cream” no longer holds milk, and “blanched almond flour” no longer may hold wheat. Every one of those losses is right, and every one still needs the maintainer’s label. The pull request says, for each kind, why the old reading was wrong.
+- **What it doesn’t fix:** “blanched” isn’t a word the app skips, so “blanched almonds” then reads as almond with a word left over. The warning stays.
+- **The test lines catch these.** A line such as “unsweetened coconut milk”, with milk in its `not` column, is misread until the alias is gone.
+- **Where the facts come from:** the seed’s entries, the app’s reader, and the change report, each run on 2026-12-24.
