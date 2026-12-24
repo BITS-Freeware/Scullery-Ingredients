@@ -262,6 +262,7 @@ class DifferTests(unittest.TestCase):
 
     def test_a_stand_in_needs_a_known_word_left_over_and_fewer_entries(self):
         self.assertTrue(self.shows("stand-in", "vegan mayonnaise", answer([], left="vegan")))
+        self.assertTrue(self.shows("stand-in", "veggie mayonnaise", answer([], left="veggie")))
         self.assertTrue(self.shows("stand-in", "Egg-Free mayonnaise and oats",
                                    answer(["oat"], left="Egg-Free")))
         self.assertFalse(self.shows("stand-in", "vegan mayonnaise", answer([], left="")))
@@ -273,26 +274,27 @@ class DifferTests(unittest.TestCase):
         self.assertFalse(self.shows("stand-in", "vegan mayonnaise", answer(
             ["mayonnaise"], left="vegan", may=["soy", "wheat"])))
 
-    def test_turned_needs_a_mark_or_a_joining_word(self):
+    def test_a_carried_word_needs_a_mark_or_a_word_that_splits_the_line(self):
         more = answer(["mayonnaise", "oat", "almond-butter"], contains=["egg", "tree-nuts"],
                       may=["soy", "wheat", "milk"])
         for text in ("mayonnaise, oats", "mayonnaise; oats", "mayonnaise/oats",
                      "mayonnaise (oats)", "mayonnaise [oats]", "mayonnaise & oats",
-                     "mayonnaise and oats", "mayonnaise with oats"):
+                     "mayonnaise + oats", "mayonnaise and oats", "mayonnaise plus oats",
+                     "mayonnaise with oats", "mayonnaise or oats"):
             with self.subTest(text):
-                self.assertTrue(self.shows("turned", text, more))
+                self.assertTrue(self.shows("carried", text, more))
         for text in ("mayonnaise oats", "mayonnaise - oats", "mayonnaise: oats",
-                     "sandy mayonnaise oats"):
+                     "sandy mayonnaise oats", "surplus mayonnaise for oats"):
             with self.subTest(text):
-                self.assertFalse(self.shows("turned", text, more))
+                self.assertFalse(self.shows("carried", text, more))
 
-    def test_turned_needs_every_entry_the_tools_read_and_one_more(self):
-        self.assertFalse(self.shows("turned", "mayonnaise, oats", answer(
+    def test_a_carried_word_needs_every_entry_the_tools_read_and_one_more(self):
+        self.assertFalse(self.shows("carried", "mayonnaise, oats", answer(
             ["mayonnaise"], left="oats", **self.BOTH)))
-        self.assertFalse(self.shows("turned", "mayonnaise, oats", answer(
+        self.assertFalse(self.shows("carried", "mayonnaise, oats", answer(
             ["mayonnaise", "almond-butter"], contains=["egg", "tree-nuts"],
             may=["soy", "wheat", "milk"])))
-        self.assertFalse(self.shows("turned", "mayonnaise, oats", answer(
+        self.assertFalse(self.shows("carried", "mayonnaise, oats", answer(
             ["mayonnaise", "oat"], may=["egg", "soy", "wheat"])))
 
     def test_a_list_that_cannot_be_read_stops_the_reader(self):

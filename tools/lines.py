@@ -51,9 +51,9 @@ KNOWN = set(SETS) | {os.path.basename(path) for path in (WORDS, SCORE, READINGS,
 # The first three are the app's own ways of reading a line, which the tools
 # don't copy. The last is a fault of the tools, which no gate allows.
 WAYS = {
-    "stand-in": "a word such as “vegan” stands before a food, so the app doesn't read the food",
-    "turned": "the app also tries the parts of the line the other way round",
-    "or": "the app takes foods joined by “or” as a choice",
+    "stand-in": "a word such as “vegan” stands with a food, so the app doesn't read the food",
+    "carried": "the app carries the last word of a food over to another part of the line",
+    "or": "the app takes foods joined by “or” or a slash as a choice",
     "tools": "the tools read the line wrongly, which is a fault to fix",
 }
 MEASURES = ("lines", "readInFull", "readButForPreparation", "nothingRead", "lacking", "misread",

@@ -188,14 +188,18 @@ def show(allergens):
     return ", ".join(f"{key} ({level})" for key, level in sorted(allergens.items())) or "none"
 
 
-# What the app's reader was seen to do, from outside. A word here before a
-# food stops the app from reading the food, and the hyphen matters: it
-# reads the yogurt in “dairy free yogurt”.
-STAND_INS = {"vegan", "vegetarian", "plant-based", "dairy-free", "non-dairy", "nondairy", "mock",
-             "faux", "imitation", "meatless", "meat-free", "eggless", "egg-free", "nut-free"}
-# The marks and words at which the app also tries a line's parts the other
-# way round, and the ones it takes as a choice between foods.
-PART_MARKS, PART_WORDS = ",;/()[]&", {"and", "with"}
+# How the app reads a line beyond the longest name at each word, as
+# STATUS.md records it from the app's code and as the reader program shows.
+# A word here in the same part of a line as a food stops the app from
+# reading the food, and the hyphen matters: it reads the yogurt in “dairy
+# free yogurt”.
+STAND_INS = {"vegan", "vegetarian", "veggie", "dairy-free", "non-dairy", "nondairy",
+             "plant-based", "meatless", "meat-free", "egg-free", "eggless", "nut-free",
+             "imitation", "faux", "mock"}
+# What splits a line into parts. The app tries the last word of the last
+# food it found after the words of each other part.
+PART_MARKS, PART_WORDS = ",;()[]+&/", {"and", "plus", "with", "or"}
+# What starts another choice between foods.
 CHOICE_MARK, CHOICE_WORD = "/", "or"
 RANK = {None: 0, "may": 1, "contains": 2}
 
@@ -211,8 +215,9 @@ def fits(why, text, got, expected, left, found, tools):
     if why == "stand-in":
         # The app reads less: the food after the word is missing.
         return set(got) < set(expected) and bool(STAND_INS & set(left.lower().split()))
-    if why == "turned":
-        # The app reads more: everything the tools read, and a part turned round.
+    if why == "carried":
+        # The app reads more: everything the tools read, and a part that
+        # took a word from another food.
         return set(expected) < set(got) and (any(mark in text for mark in PART_MARKS)
                                              or bool(PART_WORDS & set(words)))
     if why == "or":

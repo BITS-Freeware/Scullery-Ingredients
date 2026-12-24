@@ -4,8 +4,8 @@
 - **Last done:** Phase 0, step 5, the hidden lines, after step 6, the survey tool. Before them, step 4. `tests/lines/cooks/` holds 1,200 test lines, `tools/reader.py` scores them with the app’s reader, and the first score is recorded. [docs/CHECKS.md](docs/CHECKS.md) says how the lines are written and scored.
 - **Scores on the test lines:** 673 of 1,200 correct on the untouched seed (2026-12-24), and 19 of the 300 hidden lines. The second set, the public recipe library’s lines, is empty, since the library holds no recipe yet.
 - **Next step:** the Phase 0 gate. The maintainer answered on 2026-12-24 how the two readers must agree: a test line may be read differently where the app reads in one of its own three ways and the line is listed with that reason. Nine lines of the first set are listed, each with one of the three. The gate’s items are to be run again on `main` and recorded, and the gate’s checkpoint follows.
-- **Waiting on the maintainer:** making `validate`, `reader`, `shrank`, and `dco` required checks, and whether the hidden test lines stay where they are, in the maintainer’s private files. The license, the contribution terms, and the wording about allergens have come: see “Answers from counsel” below.
-- **Checkpoints:** the last was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The next is due now, after Phase 0, step 4.
+- **Waiting on the maintainer:** making `validate`, `reader`, `shrank`, and `dco` required checks, and allowing `pull_request_target`, both asked for. The license, the contribution terms, and the wording about allergens have come: see “Answers from counsel” below. The maintainer’s answers to the first two checkpoints are under “Answers from the maintainer”.
+- **Checkpoints:** the first was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The last was [02](docs/checkpoints/02-phase-0-step-4.md), held 2026-12-24 after step 4. The next is due at the Phase 0 gate.
 
 ## Phase 0 so far
 
@@ -80,7 +80,7 @@ Phase 0’s gate, item by item, on 2026-12-24:
 | Building the untouched seed gives the same tree, entry for entry | Yes | A test builds it and compares it byte for byte |
 | The app’s reader accepts it | Yes | The `reader` check, on every pull request |
 | `check.py` gives the same contents and allergens as the app’s reader for every seed entry | Yes | 1,455 names, no difference |
-| The same for every test line, or the line is listed with one of the app’s three ways of reading as its reason, and none as a fault of the tools | Yes | The two readers differ on 9 of the 1,200 lines. `tests/lines/differ.tsv` lists them: 6 for a stand-in word, 2 for parts turned round, and 1 for “or”. None is a fault of the tools: the two that were are fixed, since the tools now end a name only where the app does. |
+| The same for every test line, or the line is listed with one of the app’s three ways of reading as its reason, and none as a fault of the tools | Yes | The two readers differ on 9 of the 1,200 lines. `tests/lines/differ.tsv` lists them: 6 for a stand-in word, 2 for a word carried over to another part of the line, and 1 for a choice. None is a fault of the tools: the two that were are fixed, since the tools now end a name only where the app does. |
 | The reviewer who scores the hidden lines has given each that differs one of the three reasons | Yes, on a trial | The two readers differ on 4 of the hidden 300, each for a stand-in word. That was scored on 2026-12-24 on a trial that held this list and the fix for the two faults together. It is to be run again on `main` for the gate’s record. |
 | Every broken example is refused | Yes | A test runs each one |
 | The first score on both sets of lines is recorded | Yes | `tests/lines/score.json`, and the hidden set’s score above. The recipe library’s set is empty. |
@@ -92,8 +92,45 @@ The maintainer chose on 2026-12-24 to let the gate pass where the two readers di
 
 - **Make `validate`, `shrank`, and `reader` required checks**, with `serial comma`, and require a branch to be up to date with `main` before it merges. Both are repository settings under the rules for `main`.
 - **Approving a loosening.** When `shrank` fails, its report names a label: `loosening approved` and a fingerprint. Adding that label to the pull request is the approval. Nobody else adds it. GitHub lets anyone with triage access add a label, so this is a rule the check can’t enforce.
-- **Whether to allow `pull_request_target`.** With it, `shrank` takes its workflow from `main`, and a pull request can’t edit the check that judges it. It is an Actions policy in the repository’s or the organization’s settings. The workflow that uses it ran nothing from the pull request and had read-only permissions. Until it is allowed, and the workflow that uses it is put back from commit 71b2c41, a pull request that edits `.github/workflows/shrank.yml` is caught only by review.
+- **Allowing `pull_request_target`.** Approved on 2026-12-24 and asked for, and not set yet. With it, `shrank` takes its workflow from `main`, and a pull request can’t edit the check that judges it. Once it is set, put the workflow that uses it back from commit 71b2c41, in a pull request of its own whose first run is watched. Until then, a pull request that edits `.github/workflows/shrank.yml` is caught only by review.
 - **Who may change `.github/` and `tools/`.** A pull request that changes them changes its own `validate` and `reader`. Today a reviewer reads such a change line by line. A stricter setting is the maintainer’s to choose.
+
+## Answers from the maintainer
+
+On 2026-12-24 the maintainer accepted both checkpoint reports and every recommendation in them, with two additions. Each line below that changes the roadmap, the style guide, a check, or a test line still needs its own pull request that names the checkpoint, unless it says that the change is merged.
+
+**Checkpoint 01**
+
+1. **Merging.** The go-ahead to merge doesn’t cover rule changes. Those wait for the maintainer.
+2. **Foods with unknown contents.** The app will report them as unchecked. **Addition:** the build keeps such an entry’s names and marks the entry as unknown, instead of leaving it out, so that “chili oil” never reads as chile and oil. The new field is approved. The app has to know the mark before a build ships it, and that half is the app’s work for its version 1.1. Until both halves exist, the build goes on leaving the entry out, and the `unknown-misread` rule stays as strict as it is.
+3. **Survey size.** Ten or more labels from 3 or 4 makers are a thin survey. It can add a warning and never clears a food.
+4. **Made foods.** Every made food needs a standard or a survey, even one whose name says what is in it. Peanut butter has a federal standard. An entry with neither, as drippings may prove to be, stays `unknown` under answer 2 and isn’t made `whole`.
+5. **Ruling an item out.** No new claim. A full survey does it.
+6. **Swap notes** may name the ingredient they replace and a broader word for what they use.
+7. **Accepted as built:** the index file, the evidence shapes, the source hosts, unsourced `whole` listings, the GitHub links, and the allergen table’s own version.
+8. **Weight forms.** Wait for Phase 2’s first checkpoint.
+
+**Checkpoint 02**
+
+1. **The two readers.** The tools don’t have to read every line as the app does. They agree on every name, each line that differs has a written reason, and `shrank` compares the app’s recorded readings.
+2. **“In full”** means all but preparation words. No line may be misread, or read as nothing, unless the maintainer has listed it as the app’s to fix, and “half & half” is the first. **Addition:** amounts, units, and package sizes don’t count against a hidden line, since the app takes amounts and units off before it reads the ingredient. Score those lines with all three removed.
+3. **Alcohol.** Add the group `alcohol` under `drink`, as a second parent of `wine`, `beer`, and `spirit`, in version 3.
+4. **Apostrophes.** Add the spaced alias only where the line would go unread or lose its food, as with za’atar.
+5. **A moved entry.** No source is needed when the old parent loses a warning whose only cause was the moved entry, and that entry keeps the allergen itself. The approval and the reason are still needed.
+6. **The label** is needed for a lost allergen, a lost `contains`, and a test line that is removed or expects less. A reading narrowed inside one parent with neither lost, and a `reads` or `also` that changes as the approved Phase 1 table says, go to the reviewer’s list.
+7. **“Plain bagels”** expects what plain bread does, as possible, in its own pull request.
+8. **Settings.** Allow `pull_request_target`, and make the checks required. Both are asked for.
+
+### What the app’s code says
+
+Checked on 2026-12-24 against the app’s code, and tried with its reader program. Two sentences in the open pull request for the Phase 0 gate need it.
+
+- **The stand-in words** are fifteen: “vegan”, “vegetarian”, “veggie”, “dairy-free”, “non-dairy”, “nondairy”, “plant-based”, “meatless”, “meat-free”, “egg-free”, “eggless”, “nut-free”, “imitation”, “faux”, and “mock”. “Veggie” is the one that hadn’t been seen: “veggie sausage” reads as nothing and leaves “veggie”. The word counts anywhere in its own part of the line, not only before the food.
+- **“Parts turned round”** isn’t what the app does. It takes the last word of the last food it found in the line and tries it after the words of each other part. When that makes a name the tree knows, the part reads as that name. So “butter plus unsalted” reads as butter and unsalted butter, and “green onions, white and green parts” gives “white onion”. A part that already holds two foods, or that ends with that word, is left alone.
+- **What splits a line into parts:** a comma, a semicolon, parentheses, square brackets, “+”, “&”, “and”, “plus”, and “with”. A slash and “or” start another choice.
+- **Marks:** the seven that end a name are right as `docs/STYLE.md` lists them. A straight apostrophe and a hyphen stay inside a word, and a curly apostrophe is a space.
+- **Taking the amount off a hidden line:** the pinned reader program already does it. Give it a recipe line whose `text` is the whole line. When the fields don’t match the text, its `LINE_FIELDS` finding ends with the item the app reads: “2 (14.5 ounce) cans diced tomatoes, drained” gives “cans diced tomatoes”. The package word stays, so the score has to forgive it.
+- **The app’s to fix:** “half & half”, which reads as nothing, and “one or two eggs”, which holds egg only as possible.
 
 ## Answers from counsel
 
@@ -128,9 +165,10 @@ The license, the contribution terms, and the wording about allergens came on 202
 
 | No. | Held | Report | Merged |
 | --- | --- | --- | --- |
-| 01 | 2026-12-23 | [Phase 0, after step 1](docs/checkpoints/01-phase-0-step-1.md) | No |
+| 01 | 2026-12-23 | [Phase 0, after step 1](docs/checkpoints/01-phase-0-step-1.md) | Yes |
+| 02 | 2026-12-24 | [Phase 0, after step 4](docs/checkpoints/02-phase-0-step-4.md) | Yes |
 
-The next is due after Phase 0, step 4.
+The next is due at the Phase 0 gate.
 
 ## Entries left `unknown`
 
@@ -142,18 +180,4 @@ None listed yet.
 
 ## Open questions
 
-For the first checkpoint to put to the maintainer, each with a recommendation:
-
-- `catalogue/ingredients/index.json` is a file the roadmap’s layout doesn’t show. It fixes the order the build reads the files in, which is what keeps the seed’s order.
-- The shape of the records in `evidence/` is set by `schemas/evidence-survey.schema.json` and `schemas/evidence-label.schema.json`, ahead of `tools/survey.py`. A trade name’s label is kept as `evidence/fdc-<number>.json`.
-- A `defined` entry needs no standard when its own name names everything it contains, as “peanut butter” does. The roadmap’s table allows this, and rule 5 could be read as asking for more.
-- Where a source may come from is listed in `tools/rules.py`: the standards of identity at ecfr.gov, Codex standards at fao.org, and the pages of the FDA and two USDA agencies. Only a standard of identity or a Codex standard makes an entry `defined`. A FoodData Central page is refused as a source of contents.
-- A `whole` entry and a group need no source to be listed under an allergen. A survey backs a `contains` only when the labels all but always declare what the item holds and the item brings nothing else.
-- A substitution’s note may name the ingredient it replaces and a broader word for what it uses. The roadmap’s wording allows only `use` and `with`.
-- A new entry under a parent that says `mayContain` must restate each item. The roadmap also lets it cite a source that rules the item out, and no field can say that yet. That needs the maintainer, since it is a new kind of claim.
-- A survey with 10 or more labels from 3 or 4 makers is neither full nor thin by the thresholds as written, so the checker treats it as no survey.
-- A weight’s `form` is one of chopped, packed, or sifted. Phase 2 will meet others, such as sliced and grated.
-- A plain parent doesn’t warn about what a child holds through `contains` alone (see [docs/CHECKS.md](docs/CHECKS.md)). Bread, pasta, and fish are affected in the seed.
-- On GitHub, only links to this project’s public home and to GitHub’s own actions pass the private-link rule.
-- The allergen table keeps its own `version`, 1, apart from the catalogue’s.
-- The two warnings are noisy on the seed: 59 in all, many for words nobody writes that way.
+None listed. The first checkpoint took up the thirteen that stood here, and the maintainer answered them on 2026-12-24.
