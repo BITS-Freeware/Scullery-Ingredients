@@ -133,10 +133,10 @@ class TheFoodItselfTests(unittest.TestCase):
         self.assertFalse(self.itself("Pesto Alfredo Sauce, Pesto", terms=("pesto",)))
 
     def test_a_brand_word_is_not_counted_and_still_rules_a_label_out(self):
-        self.assertTrue(self.itself("Tsubi White Miso", terms=("miso", "white miso"),
-                                    brand=("tsubi", "soup")))
+        self.assertTrue(self.itself("Acme White Miso", terms=("miso", "white miso"),
+                                    brand=("acme", "soup")))
         self.assertFalse(self.itself("White Miso Soup", terms=("miso", "white miso"),
-                                     brand=("tsubi", "soup")))
+                                     brand=("acme", "soup")))
 
     def test_a_longer_term_brings_its_own_words(self):
         self.assertFalse(self.itself("Thai Red Curry Paste Kit", terms=("red curry paste",)))
