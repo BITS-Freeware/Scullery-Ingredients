@@ -1,8 +1,8 @@
 # Status
 
-- **Phase:** 0, Foundation ([docs/ROADMAP.md](docs/ROADMAP.md)). Step 1 is done.
-- **Last done:** Phase 0, step 1. The seed is in `catalogue/`, moved by `tools/migrate_seed.py` with nothing changed. The schemas, `tools/check.py`, `tools/build.py`, and their tests are written, with a broken example for each rule in `tests/broken/`. [docs/CHECKS.md](docs/CHECKS.md) says how they fit together.
-- **Next step:** the checkpoint due after step 1, then Phase 0, step 2: the `validate`, `shrank`, and `reader` workflows, and the change report.
+- **Phase:** 0, Foundation ([docs/ROADMAP.md](docs/ROADMAP.md)). Steps 1 and 2 are done.
+- **Last done:** Phase 0, step 2. The `validate`, `shrank`, and `reader` workflows run on every pull request, and `tools/report.py` writes the change report. [docs/CHECKS.md](docs/CHECKS.md) says how they fit together.
+- **Next step:** Phase 0, step 3: `docs/STYLE.md`, with 10 worked examples.
 - **Waiting on the maintainer:** the license, the contribution terms, and the wording about allergens. The data work goes ahead without them. Pull requests from outside contributors and the first release wait. Also waiting: making `validate`, `reader`, and `shrank` required checks once they exist, and a place outside this repository for the 300 hidden test lines.
 - **Checkpoints:** none held yet. The next is due now, after Phase 0, step 1.
 
@@ -15,6 +15,17 @@ Step 1, run on 2026-12-23:
 - `python3 -m unittest discover -s tests` runs 42 tests, among them 108 broken examples that are each refused for the rule they name and no other, and 9 ordinary edits that must pass.
 - A reviewer who didn’t write the change checked it twice before it was merged. The seed move was exact. The two reviews found eleven ways past the checker, each now closed with a broken example. The most serious: an `unknown` entry could leave dangling references in the built files, or leave its line reading as a food with fewer warnings; a survey on file was ignored for an entry with no basis; and a narrower `mayContain` on a child could drop its parent’s warning.
 - Tried ahead of the gate: the app’s reader program accepts the built tree, reads each of the 605 seed ingredients’ names as that ingredient, and finds the same allergens for each as `tools/catalogue.py` does. The gate repeats this in the `reader` workflow.
+
+Step 2, run on 2026-12-24:
+
+- `python3 tools/reader.py` ends with `1455 lines read by the app's reader, 0 of them otherwise than expected`. Those are every name and alias of the 605 seed ingredients. Each reads as its own entry and leaves no word over, and the program finds the same allergens as `tools/catalogue.py` in every one.
+- `python3 tools/report.py --base` with a copy of `main` ends with `No loosening`. On a trial copy with five edits it listed nine loosenings, among them “ice cream” reading as ice and cream once its entry was left out.
+- `python3 -m unittest discover -s tests` runs 74 tests. The reader’s tests use a stand-in for the program, since the real one is a download.
+
+## Needs the maintainer
+
+- **Make `validate`, `shrank`, and `reader` required checks**, with `serial comma`. All three exist now. It is a repository setting under the rules for `main`.
+- **Approving a loosening.** When `shrank` fails, its report names a label, such as `loosening approved 1a2b3c4d5e6f`. Adding that label to the pull request is the approval. Nobody else adds it.
 
 ## Gates
 

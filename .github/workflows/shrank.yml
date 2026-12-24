@@ -1,0 +1,44 @@
+name: Shrank
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shrank-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  shrank:
+    name: shrank
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: head
+          persist-credentials: false
+      - name: Check out main as the pull request found it
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - name: Report what the change loosens
+        env:
+          PULL_REQUEST_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        run: |
+          # The report is main's own copy when main has one, so a pull
+          # request can't change the judge of its own data.
+          tools=head/tools
+          if [ -f base/tools/report.py ]; then tools=base/tools; fi
+          status=0
+          python3 -I "$tools/report.py" --base base --root head --approval \
+            > "$RUNNER_TEMP/report.md" || status=$?
+          cat "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
