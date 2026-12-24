@@ -1,0 +1,317 @@
+{
+  "entries": [
+    {
+      "id": "rice",
+      "kind": "ingredient",
+      "name": "rice",
+      "parentId": "pantry",
+      "aliases": ["cooked rice"]
+    },
+    {
+      "id": "white-rice",
+      "kind": "ingredient",
+      "name": "white rice",
+      "parentId": "rice",
+      "aliases": ["long-grain rice", "long grain rice"]
+    },
+    {
+      "id": "brown-rice",
+      "kind": "ingredient",
+      "name": "brown rice",
+      "parentId": "rice"
+    },
+    {
+      "id": "basmati-rice",
+      "kind": "ingredient",
+      "name": "basmati rice",
+      "parentId": "rice",
+      "aliases": ["basmati"]
+    },
+    {
+      "id": "jasmine-rice",
+      "kind": "ingredient",
+      "name": "jasmine rice",
+      "parentId": "rice",
+      "aliases": ["jasmine"]
+    },
+    {
+      "id": "arborio-rice",
+      "kind": "ingredient",
+      "name": "arborio rice",
+      "parentId": "rice",
+      "aliases": ["risotto rice", "carnaroli"]
+    },
+    {
+      "id": "sushi-rice",
+      "kind": "ingredient",
+      "name": "sushi rice",
+      "parentId": "rice",
+      "aliases": ["short-grain rice"]
+    },
+    {
+      "id": "wild-rice",
+      "kind": "ingredient",
+      "name": "wild rice",
+      "parentId": "rice"
+    },
+    {
+      "id": "grain",
+      "kind": "category",
+      "name": "Grains",
+      "parentId": "pantry"
+    },
+    {
+      "id": "oats",
+      "kind": "ingredient",
+      "name": "oats",
+      "parentId": "grain",
+      "aliases": ["rolled oat", "old-fashioned oat", "quick oat", "steel-cut oat", "oatmeal"]
+    },
+    {
+      "id": "quinoa",
+      "kind": "ingredient",
+      "name": "quinoa",
+      "parentId": "grain"
+    },
+    {
+      "id": "couscous",
+      "kind": "ingredient",
+      "name": "couscous",
+      "parentId": "grain",
+      "aliases": ["pearl couscous", "israeli couscous"]
+    },
+    {
+      "id": "barley",
+      "kind": "ingredient",
+      "name": "barley",
+      "parentId": "grain",
+      "aliases": ["pearl barley"]
+    },
+    {
+      "id": "bulgur",
+      "kind": "ingredient",
+      "name": "bulgur",
+      "parentId": "grain",
+      "aliases": ["bulgur wheat"]
+    },
+    {
+      "id": "farro",
+      "kind": "ingredient",
+      "name": "farro",
+      "parentId": "grain"
+    },
+    {
+      "id": "cornmeal",
+      "kind": "ingredient",
+      "name": "cornmeal",
+      "parentId": "grain",
+      "aliases": ["polenta", "grits", "corn meal"]
+    },
+    {
+      "id": "pasta",
+      "kind": "ingredient",
+      "name": "pasta",
+      "parentId": "pantry",
+      "aliases": ["dried pasta", "short pasta"]
+    },
+    {
+      "id": "spaghetti",
+      "kind": "ingredient",
+      "name": "spaghetti",
+      "parentId": "pasta"
+    },
+    {
+      "id": "penne",
+      "kind": "ingredient",
+      "name": "penne",
+      "parentId": "pasta"
+    },
+    {
+      "id": "macaroni",
+      "kind": "ingredient",
+      "name": "macaroni",
+      "parentId": "pasta",
+      "aliases": ["elbow macaroni"]
+    },
+    {
+      "id": "fettuccine",
+      "kind": "ingredient",
+      "name": "fettuccine",
+      "parentId": "pasta"
+    },
+    {
+      "id": "linguine",
+      "kind": "ingredient",
+      "name": "linguine",
+      "parentId": "pasta"
+    },
+    {
+      "id": "rigatoni",
+      "kind": "ingredient",
+      "name": "rigatoni",
+      "parentId": "pasta"
+    },
+    {
+      "id": "fusilli",
+      "kind": "ingredient",
+      "name": "fusilli",
+      "parentId": "pasta",
+      "aliases": ["rotini"]
+    },
+    {
+      "id": "farfalle",
+      "kind": "ingredient",
+      "name": "farfalle",
+      "parentId": "pasta",
+      "aliases": ["bow tie pasta"]
+    },
+    {
+      "id": "orzo",
+      "kind": "ingredient",
+      "name": "orzo",
+      "parentId": "pasta"
+    },
+    {
+      "id": "lasagna-noodle",
+      "kind": "ingredient",
+      "name": "lasagna noodle",
+      "parentId": "pasta",
+      "aliases": ["lasagna", "lasagne", "lasagna sheet"]
+    },
+    {
+      "id": "orecchiette",
+      "kind": "ingredient",
+      "name": "orecchiette",
+      "parentId": "pasta"
+    },
+    {
+      "id": "ziti",
+      "kind": "ingredient",
+      "name": "ziti",
+      "parentId": "pasta"
+    },
+    {
+      "id": "angel-hair",
+      "kind": "ingredient",
+      "name": "angel hair pasta",
+      "parentId": "pasta",
+      "aliases": ["angel hair", "capellini"]
+    },
+    {
+      "id": "bucatini",
+      "kind": "ingredient",
+      "name": "bucatini",
+      "parentId": "pasta"
+    },
+    {
+      "id": "fresh-pasta",
+      "kind": "ingredient",
+      "name": "fresh pasta",
+      "parentId": "pasta",
+      "mayContain": ["egg"]
+    },
+    {
+      "id": "egg-noodle",
+      "kind": "ingredient",
+      "name": "egg noodle",
+      "parentId": "pasta",
+      "contains": ["egg"]
+    },
+    {
+      "id": "gnocchi",
+      "kind": "ingredient",
+      "name": "gnocchi",
+      "parentId": "pasta",
+      "aliases": ["potato gnocchi"],
+      "mayContain": ["egg", "dairy"]
+    },
+    {
+      "id": "tortellini",
+      "kind": "ingredient",
+      "name": "tortellini",
+      "parentId": "pasta",
+      "aliases": ["cheese tortellini"],
+      "mayContain": ["egg", "dairy", "meat"]
+    },
+    {
+      "id": "ravioli",
+      "kind": "ingredient",
+      "name": "ravioli",
+      "parentId": "pasta",
+      "aliases": ["cheese ravioli"],
+      "mayContain": ["egg", "dairy", "meat"]
+    },
+    {
+      "id": "noodle",
+      "kind": "category",
+      "name": "Asian noodles and wrappers",
+      "parentId": "pantry"
+    },
+    {
+      "id": "rice-noodle",
+      "kind": "ingredient",
+      "name": "rice noodle",
+      "parentId": "noodle",
+      "aliases": ["rice stick", "rice vermicelli", "pad thai noodle"]
+    },
+    {
+      "id": "udon",
+      "kind": "ingredient",
+      "name": "udon",
+      "parentId": "noodle"
+    },
+    {
+      "id": "soba",
+      "kind": "ingredient",
+      "name": "soba",
+      "parentId": "noodle"
+    },
+    {
+      "id": "ramen-noodle",
+      "kind": "ingredient",
+      "name": "ramen noodle",
+      "parentId": "noodle",
+      "aliases": ["ramen", "instant ramen"],
+      "mayContain": ["egg"]
+    },
+    {
+      "id": "lo-mein",
+      "kind": "ingredient",
+      "name": "lo mein noodle",
+      "parentId": "noodle",
+      "aliases": ["chow mein noodle", "lo mein"],
+      "mayContain": ["egg"]
+    },
+    {
+      "id": "glass-noodle",
+      "kind": "ingredient",
+      "name": "glass noodle",
+      "parentId": "noodle",
+      "aliases": ["cellophane noodle", "bean thread", "mung bean noodle"]
+    },
+    {
+      "id": "wonton-wrapper",
+      "kind": "ingredient",
+      "name": "wonton wrapper",
+      "parentId": "noodle",
+      "aliases": ["dumpling wrapper", "gyoza wrapper", "potsticker wrapper"],
+      "mayContain": ["egg"],
+      "aisle": "Produce"
+    },
+    {
+      "id": "egg-roll-wrapper",
+      "kind": "ingredient",
+      "name": "egg roll wrapper",
+      "parentId": "noodle",
+      "contains": ["egg"],
+      "aisle": "Produce"
+    },
+    {
+      "id": "rice-paper",
+      "kind": "ingredient",
+      "name": "rice paper",
+      "parentId": "noodle",
+      "aliases": ["spring roll wrapper"]
+    }
+  ]
+}

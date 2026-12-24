@@ -1,0 +1,16 @@
+{
+  "rule": "order",
+  "why": "Trade names are kept in order of name.",
+  "edits": [
+    {
+      "file": "catalogue/trade-names.json",
+      "at": ["tradeNames"],
+      "append": {
+        "name": "aardvark spread",
+        "entry": "almond-butter",
+        "record": "fdc:42",
+        "since": 3
+      }
+    }
+  ]
+}

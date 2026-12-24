@@ -1,0 +1,18 @@
+{
+  "rule": "schema",
+  "why": "An ID with a line break hidden at its end is not the ID it looks like.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": ["entries"],
+      "append": {
+        "id": "rye\n",
+        "kind": "ingredient",
+        "name": "rye",
+        "parentId": "pantry",
+        "basis": "whole",
+        "since": 3
+      }
+    }
+  ]
+}

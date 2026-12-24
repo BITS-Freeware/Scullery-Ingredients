@@ -1,0 +1,22 @@
+{
+  "rule": "source-unlisted",
+  "why": "Open Food Facts' terms would bind the whole catalogue.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mayonnaise"
+        },
+        "sources"
+      ],
+      "append": {
+        "claim": "made-of",
+        "url": "https://world.openfoodfacts.org/product/0000000000000",
+        "title": "A product page",
+        "read": "2026-12-23"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "rule": "private-link",
+  "why": "A link to a repository outside this project's public home may be private.",
+  "edits": [
+    {
+      "file": "docs/NOTE.md",
+      "text": "See https://github.com/example-private/app for the reader.\n"
+    }
+  ]
+}

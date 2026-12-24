@@ -1,0 +1,17 @@
+{
+  "rule": "retired",
+  "why": "A retired entry stays in the built files, so its ID never disappears.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "almond-meal"
+        },
+        "basis"
+      ],
+      "set": "unknown"
+    }
+  ]
+}

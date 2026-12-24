@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One label",
+  "description": "evidence/fdc-<number>.json, written by tools/survey.py: the allergen classes one Branded Foods record declares. A trade name points at one.",
+  "type": "object",
+  "required": ["record", "dataDate", "declares"],
+  "additionalProperties": false,
+  "properties": {
+    "record": {
+      "type": "string",
+      "pattern": "^fdc:[1-9][0-9]*$"
+    },
+    "dataDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "declares": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["milk", "egg", "fish", "crustacean-shellfish", "tree-nuts", "peanuts", "wheat", "soy", "sesame"]
+      }
+    }
+  }
+}

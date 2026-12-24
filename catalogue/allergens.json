@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "source": {
+    "title": "Food Allergies, U.S. Food and Drug Administration",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+    "checked": "2026-12-08",
+    "note": "The nine major food allergens: eight named by the Food Allergen Labeling and Consumer Protection Act of 2004, and sesame added by the FASTER Act of 2021, in force from 2023-01-01. FDA's allergen guidance, edition 5 (January 2025), narrowed the tree nuts labels must declare and dropped coconut. This table follows the ingredient tree's tree nuts, which keep chestnut and leave coconut out."
+  },
+  "classes": [
+    {
+      "id": "milk",
+      "name": "Milk",
+      "nodes": ["dairy", "milk-chocolate", "white-chocolate"],
+      "mayNodes": [
+        "chocolate", "chocolate-chips", "margarine", "non-dairy-creamer", "cream-soup",
+        "whipped-topping"
+      ],
+      "exactMayNodes": []
+    },
+    {
+      "id": "egg",
+      "name": "Egg",
+      "nodes": ["eggs", "mayonnaise", "aioli"],
+      "mayNodes": ["pasta"],
+      "exactMayNodes": ["noodle"]
+    },
+    {
+      "id": "fish",
+      "name": "Fish",
+      "nodes": ["fish", "fish-sauce", "fish-stock"],
+      "mayNodes": [
+        "worcestershire-sauce", "seafood-stock", "seafood-mix", "dashi", "curry-paste", "xo-sauce"
+      ],
+      "exactMayNodes": []
+    },
+    {
+      "id": "crustacean-shellfish",
+      "name": "Crustacean shellfish",
+      "nodes": ["crustacean", "shrimp-paste", "shrimp-stock", "xo-sauce"],
+      "mayNodes": ["seafood-stock", "seafood-mix", "curry-paste"],
+      "exactMayNodes": []
+    },
+    {
+      "id": "tree-nuts",
+      "name": "Tree nuts",
+      "nodes": [
+        "tree-nut", "almond-flour", "almond-milk", "cashew-milk", "almond-butter", "walnut-oil",
+        "hazelnut-spread"
+      ],
+      "mayNodes": [
+        "almond-extract", "non-dairy-milk", "plant-butter", "vegan-cheese", "mixed-nuts"
+      ],
+      "exactMayNodes": ["plant-milk"]
+    },
+    {
+      "id": "peanuts",
+      "name": "Peanuts",
+      "nodes": ["peanut", "peanut-oil", "peanut-butter"],
+      "mayNodes": ["mixed-nuts", "curry-paste"],
+      "exactMayNodes": []
+    },
+    {
+      "id": "wheat",
+      "name": "Wheat",
+      "nodes": [
+        "all-purpose-flour", "bread-flour", "whole-wheat-flour", "cake-flour", "self-rising-flour",
+        "semolina", "couscous", "bulgur", "farro", "seitan", "pasta", "bread", "breadcrumbs",
+        "crouton", "graham-cracker", "pastry-dough", "pie-crust", "puff-pastry", "phyllo-dough",
+        "pizza-dough", "udon", "ramen-noodle", "lo-mein", "wonton-wrapper", "egg-roll-wrapper",
+        "soy-sauce", "teriyaki-sauce"
+      ],
+      "mayNodes": ["soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce"],
+      "exactMayNodes": ["flour", "noodle", "tortilla", "cracker"]
+    },
+    {
+      "id": "soy",
+      "name": "Soy",
+      "nodes": [
+        "soybean", "soy-sauce", "soy-milk", "miso", "gochujang", "teriyaki-sauce", "hoisin-sauce"
+      ],
+      "mayNodes": [
+        "vegan-mayo", "plant-butter", "non-dairy-milk", "vegan-cheese", "margarine", "ponzu"
+      ],
+      "exactMayNodes": ["plant-milk"]
+    },
+    {
+      "id": "sesame",
+      "name": "Sesame",
+      "nodes": ["sesame-seed", "tahini", "sesame-oil"],
+      "mayNodes": ["bagel", "bun"],
+      "exactMayNodes": []
+    }
+  ]
+}

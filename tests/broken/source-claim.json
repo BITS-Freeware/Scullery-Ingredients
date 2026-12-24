@@ -1,0 +1,22 @@
+{
+  "rule": "source-claim",
+  "why": "A source that backs something the entry doesn't say is a sign the entry lost it.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mayonnaise"
+        },
+        "sources"
+      ],
+      "append": {
+        "claim": "contains:milk",
+        "url": "https://www.ecfr.gov/current/title-21",
+        "title": "A standard, for the test",
+        "read": "2026-12-23"
+      }
+    }
+  ]
+}

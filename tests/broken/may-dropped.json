@@ -1,0 +1,27 @@
+{
+  "rule": "may-dropped",
+  "why": "Children don't inherit `mayContain`, so a new entry under mayonnaise must say whether it may hold soy sauce.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": ["entries"],
+      "append": {
+        "id": "light-mayonnaise",
+        "kind": "ingredient",
+        "name": "light mayonnaise",
+        "parentId": "mayonnaise",
+        "basis": "defined",
+        "contains": ["egg"],
+        "sources": [
+          {
+            "claim": "contains:egg",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-169",
+            "title": "A standard of identity, for the test fixture",
+            "read": "2026-12-23"
+          }
+        ],
+        "since": 3
+      }
+    }
+  ]
+}

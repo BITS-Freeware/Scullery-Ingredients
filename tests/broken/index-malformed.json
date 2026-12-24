@@ -1,0 +1,11 @@
+{
+  "rule": "schema",
+  "why": "An index that isn't a list of files is reported, not crashed on.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/index.json",
+      "text": "{\n  \"files\": null\n}\n"
+    }
+  ],
+  "also": ["index"]
+}

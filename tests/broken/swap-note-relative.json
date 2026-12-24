@@ -1,0 +1,15 @@
+{
+  "rule": "swap-note",
+  "why": "A more exact ingredient than the swap lists can bring an allergen the swap doesn't show.",
+  "edits": [
+    {
+      "file": "catalogue/substitutions.json",
+      "at": ["substitutions"],
+      "append": {
+        "need": "butter",
+        "use": "flour",
+        "note": "Use wheat flour."
+      }
+    }
+  ]
+}

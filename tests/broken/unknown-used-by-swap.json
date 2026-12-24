@@ -1,0 +1,15 @@
+{
+  "rule": "unknown-used",
+  "why": "A swap that names an `unknown` entry would silently drop out of the build.",
+  "edits": [
+    {
+      "file": "catalogue/substitutions.json",
+      "at": ["substitutions"],
+      "append": {
+        "need": "butter",
+        "use": "mystery-paste",
+        "note": "Use the same amount."
+      }
+    }
+  ]
+}

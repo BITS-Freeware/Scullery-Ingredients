@@ -1,0 +1,25 @@
+{
+  "rule": "source-unlisted",
+  "why": "Only the Codex standards themselves count, not the pages about Codex.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries",
+        {
+          "id": "butter"
+        },
+        "sources"
+      ],
+      "set": [
+        {
+          "claim": "made-of",
+          "url": "https://www.fao.org/fao-who-codexalimentarius/about-codex/en/",
+          "title": "A standard of identity, for the test fixture",
+          "read": "2026-12-23"
+        }
+      ]
+    }
+  ],
+  "also": ["defined-unsourced"]
+}

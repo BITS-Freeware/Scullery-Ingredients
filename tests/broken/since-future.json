@@ -1,0 +1,17 @@
+{
+  "rule": "since",
+  "why": "Nothing can have arrived in a version the catalogue hasn't reached.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mayonnaise"
+        },
+        "since"
+      ],
+      "set": 4
+    }
+  ]
+}

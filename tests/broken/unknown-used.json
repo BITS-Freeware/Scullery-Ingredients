@@ -1,0 +1,17 @@
+{
+  "rule": "unknown-used",
+  "why": "The build leaves an `unknown` entry out, so nothing that is built may lean on one.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mayonnaise"
+        },
+        "mayContain"
+      ],
+      "set": ["mystery-paste"]
+    }
+  ]
+}

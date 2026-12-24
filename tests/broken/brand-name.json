@@ -1,0 +1,17 @@
+{
+  "rule": "brand-name",
+  "why": "No brand name appears in an entry.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "almond-butter"
+        },
+        "aliases"
+      ],
+      "set": ["nutella"]
+    }
+  ]
+}

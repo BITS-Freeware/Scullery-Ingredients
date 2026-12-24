@@ -1,0 +1,11 @@
+{
+  "rule": "evidence-record",
+  "why": "A class can't be on more labels than the survey counted.",
+  "edits": [
+    {
+      "file": "evidence/soy-sauce.json",
+      "at": ["classes", "soy", "labels"],
+      "set": 400
+    }
+  ]
+}

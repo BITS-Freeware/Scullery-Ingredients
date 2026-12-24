@@ -1,0 +1,19 @@
+{
+  "rule": "exact-may-child",
+  "warning": true,
+  "why": "Plain flour may be wheat, and a new flour under it that says nothing of wheat needs a reviewer's eye.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": ["entries"],
+      "append": {
+        "id": "pasta-flour",
+        "kind": "ingredient",
+        "name": "pasta flour",
+        "parentId": "flour",
+        "basis": "whole",
+        "since": 3
+      }
+    }
+  ]
+}

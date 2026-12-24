@@ -1,0 +1,17 @@
+{
+  "rule": "source-missing",
+  "why": "A `contains` the entry's name doesn't show needs a source.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "soy-sauce"
+        },
+        "contains"
+      ],
+      "set": ["milk"]
+    }
+  ]
+}

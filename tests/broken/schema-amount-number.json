@@ -1,0 +1,19 @@
+{
+  "rule": "schema",
+  "why": "Amounts are strings, so no decimal is rounded on the way through.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "flour"
+        },
+        "weights",
+        0,
+        "grams"
+      ],
+      "set": 125
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "rule": "trade-name-cover",
+  "why": "A warning that comes only from an `unknown` child isn't in the built files, so it covers nothing.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": ["entries"],
+      "append": {
+        "id": "spread",
+        "kind": "ingredient",
+        "name": "spread",
+        "parentId": "pantry",
+        "basis": "whole",
+        "since": 3
+      }
+    },
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": ["entries"],
+      "append": {
+        "id": "nutty-zed",
+        "kind": "ingredient",
+        "name": "nutty zed",
+        "parentId": "spread",
+        "basis": "unknown",
+        "sources": [
+          {
+            "claim": "allergen:tree-nuts",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-131",
+            "title": "A standard of identity, for the test fixture",
+            "read": "2026-12-23"
+          }
+        ],
+        "since": 3
+      }
+    },
+    {
+      "file": "catalogue/allergens.json",
+      "at": [
+        "classes",
+        {
+          "id": "tree-nuts"
+        },
+        "nodes"
+      ],
+      "append": "nutty-zed"
+    },
+    {
+      "file": "catalogue/allergens.json",
+      "at": [
+        "classes",
+        {
+          "id": "milk"
+        },
+        "mayNodes"
+      ],
+      "append": "spread"
+    },
+    {
+      "file": "catalogue/trade-names.json",
+      "at": ["tradeNames"],
+      "append": {
+        "name": "zed spread",
+        "entry": "spread",
+        "record": "fdc:42",
+        "since": 3
+      }
+    }
+  ]
+}

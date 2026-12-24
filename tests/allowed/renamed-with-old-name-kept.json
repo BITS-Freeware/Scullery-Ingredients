@@ -1,0 +1,41 @@
+{
+  "why": "An entry may take a better name when the old one stays as an alias.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "wheat-flour"
+        },
+        "name"
+      ],
+      "set": "white wheat flour"
+    },
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "wheat-flour"
+        },
+        "aliases"
+      ],
+      "set": ["wheat flour", "all-purpose flour", "all purpose flour", "wholemeal flour"]
+    },
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "wheat-flour"
+        },
+        "aliasesSince"
+      ],
+      "set": {
+        "wheat flour": 3,
+        "wholemeal flour": 3
+      }
+    }
+  ]
+}

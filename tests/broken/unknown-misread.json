@@ -1,0 +1,29 @@
+{
+  "rule": "unknown-misread",
+  "why": "Left out of the build, \"mystery paste\" would read as plain paste, which has no egg warning.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mystery-paste"
+        },
+        "mayContain"
+      ],
+      "set": ["egg"]
+    },
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": ["entries"],
+      "append": {
+        "id": "paste",
+        "kind": "ingredient",
+        "name": "paste",
+        "parentId": "sauce",
+        "basis": "whole",
+        "since": 3
+      }
+    }
+  ]
+}

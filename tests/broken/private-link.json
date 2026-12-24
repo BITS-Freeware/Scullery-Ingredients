@@ -1,0 +1,10 @@
+{
+  "rule": "private-link",
+  "why": "No link to a private place appears in the repository.",
+  "edits": [
+    {
+      "file": "docs/NOTE.md",
+      "text": "See http://build.internal/catalogue for the logs.\n"
+    }
+  ]
+}

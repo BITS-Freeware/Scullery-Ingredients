@@ -1,0 +1,11 @@
+{
+  "rule": "trade-name-cover",
+  "why": "A trade name ships only when its entry holds, or may hold, everything the label declares.",
+  "edits": [
+    {
+      "file": "evidence/fdc-42.json",
+      "at": ["declares"],
+      "append": "soy"
+    }
+  ]
+}

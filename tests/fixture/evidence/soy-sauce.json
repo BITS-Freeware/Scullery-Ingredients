@@ -1,0 +1,25 @@
+{
+  "id": "soy-sauce",
+  "dataDate": "2026-10-29",
+  "terms": ["soy sauce"],
+  "labels": 20,
+  "makers": 8,
+  "classes": {
+    "wheat": {
+      "labels": 19,
+      "makers": 8
+    },
+    "soy": {
+      "labels": 20,
+      "makers": 8
+    },
+    "milk": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119,
+    120
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "tradeNames": [
+    {
+      "name": "acme spread",
+      "entry": "almond-butter",
+      "record": "fdc:42",
+      "since": 3
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "why": "GitHub's own documentation and an image name with an @ in it are neither private nor an email address.",
+  "edits": [
+    {
+      "file": "docs/NOTE.md",
+      "text": "See https://docs.github.com/en/actions and the file icon@2x.png.\n"
+    }
+  ]
+}

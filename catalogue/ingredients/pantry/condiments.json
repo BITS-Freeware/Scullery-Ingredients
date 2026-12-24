@@ -1,0 +1,291 @@
+{
+  "entries": [
+    {
+      "id": "condiment",
+      "kind": "category",
+      "name": "Condiments and sauces",
+      "parentId": "pantry",
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "soy-sauce",
+      "kind": "ingredient",
+      "name": "soy sauce",
+      "parentId": "condiment",
+      "aliases": ["tamari", "shoyu", "light soy sauce", "dark soy sauce"],
+      "contains": ["soybean"]
+    },
+    {
+      "id": "coconut-aminos",
+      "kind": "ingredient",
+      "name": "coconut aminos",
+      "parentId": "condiment"
+    },
+    {
+      "id": "mustard",
+      "kind": "ingredient",
+      "name": "mustard",
+      "parentId": "condiment",
+      "aliases": ["yellow mustard", "whole-grain mustard", "grainy mustard"]
+    },
+    {
+      "id": "dijon-mustard",
+      "kind": "ingredient",
+      "name": "dijon mustard",
+      "parentId": "mustard",
+      "aliases": ["dijon"]
+    },
+    {
+      "id": "mayonnaise",
+      "kind": "ingredient",
+      "name": "mayonnaise",
+      "parentId": "condiment",
+      "aliases": ["mayo"],
+      "contains": ["egg"]
+    },
+    {
+      "id": "aioli",
+      "kind": "ingredient",
+      "name": "aioli",
+      "parentId": "condiment",
+      "contains": ["egg"]
+    },
+    {
+      "id": "vegan-mayo",
+      "kind": "ingredient",
+      "name": "vegan mayonnaise",
+      "parentId": "condiment",
+      "aliases": ["vegan mayo", "eggless mayo", "plant-based mayo"],
+      "mayContain": ["soybean"]
+    },
+    {
+      "id": "ketchup",
+      "kind": "ingredient",
+      "name": "ketchup",
+      "parentId": "condiment",
+      "aliases": ["catsup"]
+    },
+    {
+      "id": "peanut-butter",
+      "kind": "ingredient",
+      "name": "peanut butter",
+      "parentId": "condiment",
+      "aliases": ["creamy peanut butter", "natural peanut butter"],
+      "contains": ["peanut"]
+    },
+    {
+      "id": "almond-butter",
+      "kind": "ingredient",
+      "name": "almond butter",
+      "parentId": "condiment",
+      "contains": ["almond"]
+    },
+    {
+      "id": "sunflower-butter",
+      "kind": "ingredient",
+      "name": "sunflower seed butter",
+      "parentId": "condiment",
+      "aliases": ["sunbutter"],
+      "contains": ["sunflower-seed"]
+    },
+    {
+      "id": "hazelnut-spread",
+      "kind": "ingredient",
+      "name": "chocolate hazelnut spread",
+      "parentId": "condiment",
+      "aliases": ["hazelnut spread", "nutella"],
+      "contains": ["hazelnut", "milk-powder"]
+    },
+    {
+      "id": "apple-butter",
+      "kind": "ingredient",
+      "name": "apple butter",
+      "parentId": "condiment"
+    },
+    {
+      "id": "hot-sauce",
+      "kind": "ingredient",
+      "name": "hot sauce",
+      "parentId": "condiment",
+      "aliases": ["sriracha"]
+    },
+    {
+      "id": "buffalo-sauce",
+      "kind": "ingredient",
+      "name": "buffalo sauce",
+      "parentId": "condiment",
+      "mayContain": ["dairy"]
+    },
+    {
+      "id": "fish-sauce",
+      "kind": "ingredient",
+      "name": "fish sauce",
+      "parentId": "condiment",
+      "aliases": ["nam pla"],
+      "contains": ["fish"]
+    },
+    {
+      "id": "oyster-sauce",
+      "kind": "ingredient",
+      "name": "oyster sauce",
+      "parentId": "condiment",
+      "contains": ["oyster"]
+    },
+    {
+      "id": "hoisin-sauce",
+      "kind": "ingredient",
+      "name": "hoisin sauce",
+      "parentId": "condiment",
+      "aliases": ["hoisin"],
+      "contains": ["soybean"]
+    },
+    {
+      "id": "worcestershire-sauce",
+      "kind": "ingredient",
+      "name": "worcestershire sauce",
+      "parentId": "condiment",
+      "aliases": ["worcestershire"],
+      "contains": ["anchovy"]
+    },
+    {
+      "id": "tahini",
+      "kind": "ingredient",
+      "name": "tahini",
+      "parentId": "condiment",
+      "aliases": ["sesame paste"],
+      "contains": ["sesame-seed"]
+    },
+    {
+      "id": "miso",
+      "kind": "ingredient",
+      "name": "miso",
+      "parentId": "condiment",
+      "aliases": ["white miso", "red miso", "miso paste"],
+      "contains": ["soybean"]
+    },
+    {
+      "id": "gochujang",
+      "kind": "ingredient",
+      "name": "gochujang",
+      "parentId": "condiment",
+      "contains": ["soybean"]
+    },
+    {
+      "id": "sambal-oelek",
+      "kind": "ingredient",
+      "name": "sambal oelek",
+      "parentId": "condiment",
+      "aliases": ["sambal"]
+    },
+    {
+      "id": "harissa",
+      "kind": "ingredient",
+      "name": "harissa",
+      "parentId": "condiment"
+    },
+    {
+      "id": "salsa",
+      "kind": "ingredient",
+      "name": "salsa",
+      "parentId": "condiment",
+      "aliases": ["salsa verde", "pico de gallo"]
+    },
+    {
+      "id": "pesto",
+      "kind": "ingredient",
+      "name": "pesto",
+      "parentId": "condiment",
+      "aliases": ["basil pesto"],
+      "contains": ["basil", "parmesan", "pine-nut"]
+    },
+    {
+      "id": "curry-paste",
+      "kind": "ingredient",
+      "name": "curry paste",
+      "parentId": "condiment",
+      "aliases": ["red curry paste", "green curry paste", "thai curry paste"],
+      "mayContain": ["shrimp", "fish"]
+    },
+    {
+      "id": "shrimp-paste",
+      "kind": "ingredient",
+      "name": "shrimp paste",
+      "parentId": "condiment",
+      "aliases": ["belacan"],
+      "contains": ["shrimp"]
+    },
+    {
+      "id": "xo-sauce",
+      "kind": "ingredient",
+      "name": "xo sauce",
+      "parentId": "condiment",
+      "contains": ["scallop", "shrimp"],
+      "mayContain": ["pork"]
+    },
+    {
+      "id": "barbecue-sauce",
+      "kind": "ingredient",
+      "name": "barbecue sauce",
+      "parentId": "condiment",
+      "aliases": ["bbq sauce"],
+      "mayContain": ["anchovy"]
+    },
+    {
+      "id": "teriyaki-sauce",
+      "kind": "ingredient",
+      "name": "teriyaki sauce",
+      "parentId": "condiment",
+      "contains": ["soybean"]
+    },
+    {
+      "id": "ponzu",
+      "kind": "ingredient",
+      "name": "ponzu",
+      "parentId": "condiment",
+      "contains": ["soybean"],
+      "mayContain": ["fish"]
+    },
+    {
+      "id": "caesar-dressing",
+      "kind": "ingredient",
+      "name": "caesar dressing",
+      "parentId": "condiment",
+      "contains": ["anchovy", "egg", "parmesan"]
+    },
+    {
+      "id": "ranch-dressing",
+      "kind": "ingredient",
+      "name": "ranch dressing",
+      "parentId": "condiment",
+      "aliases": ["ranch"],
+      "contains": ["buttermilk"],
+      "mayContain": ["egg"]
+    },
+    {
+      "id": "caper",
+      "kind": "ingredient",
+      "name": "caper",
+      "parentId": "condiment"
+    },
+    {
+      "id": "pickle",
+      "kind": "ingredient",
+      "name": "pickle",
+      "parentId": "condiment",
+      "aliases": ["dill pickle", "cornichon"]
+    },
+    {
+      "id": "jam",
+      "kind": "ingredient",
+      "name": "jam",
+      "parentId": "condiment",
+      "aliases": ["preserves", "jelly", "marmalade"]
+    },
+    {
+      "id": "wasabi",
+      "kind": "ingredient",
+      "name": "wasabi",
+      "parentId": "condiment"
+    }
+  ]
+}

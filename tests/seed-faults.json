@@ -1,0 +1,2909 @@
+{
+  "faults": [
+    {
+      "entry": "acorn-squash",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "agar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "agave-nectar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "aioli",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "aioli",
+      "rule": "source-missing",
+      "about": "allergen:egg"
+    },
+    {
+      "entry": "aioli",
+      "rule": "source-missing",
+      "about": "contains:egg"
+    },
+    {
+      "entry": "all-purpose-flour",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "all-purpose-flour",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "allspice",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "almond",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "almond-butter",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "almond-butter",
+      "rule": "source-missing",
+      "about": "allergen:tree-nuts"
+    },
+    {
+      "entry": "almond-extract",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "almond-flour",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "almond-flour",
+      "rule": "source-missing",
+      "about": "allergen:tree-nuts"
+    },
+    {
+      "entry": "almond-milk",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "almond-milk",
+      "rule": "source-missing",
+      "about": "allergen:tree-nuts"
+    },
+    {
+      "entry": "american-cheese",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "anchovy",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "andouille",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "angel-hair",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "apple",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "apple-butter",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "apple-juice",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "apricot",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "arborio-rice",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "arugula",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "asiago",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "asparagus",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "avocado",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "avocado-oil",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "bacon",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "bacon-fat",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "bagel",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "baguette",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "baking-powder",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "baking-soda",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "balsamic-vinegar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "banana",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "barbecue-sauce",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "barley",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "basil",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "basmati-rice",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "bay-leaf",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "beef",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "beef-chuck",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "beef-hot-dog",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "beef-salami",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "beef-stock",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "beef-tallow",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "beer",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "beet",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "bell-pepper",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "berry",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "bison",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "black-bean",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "black-eyed-pea",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "black-pepper",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "blackberry",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "blue-cheese",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "blueberry",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "bok-choy",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "bologna",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "bone-broth",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "bonito-flakes",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "brandy",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "bratwurst",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "brazil-nut",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "bread",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "bread",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "bread-flour",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "bread-flour",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "bread-flour>all-purpose-flour",
+      "rule": "swap-note",
+      "about": "bread"
+    },
+    {
+      "entry": "breadcrumbs",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "breadcrumbs",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "brie",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "brioche",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "brioche",
+      "rule": "source-missing",
+      "about": "contains:butter"
+    },
+    {
+      "entry": "brioche",
+      "rule": "source-missing",
+      "about": "contains:egg"
+    },
+    {
+      "entry": "brisket",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "broccoli",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "brown-rice",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "brown-sugar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "brown-sugar>granulated-sugar",
+      "rule": "swap-note",
+      "about": "honey"
+    },
+    {
+      "entry": "brown-sugar>granulated-sugar",
+      "rule": "swap-note",
+      "about": "maple-syrup"
+    },
+    {
+      "entry": "brussels-sprout",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "bucatini",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "buckwheat-flour",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "buffalo-sauce",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "bulgur",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "bulgur",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "bun",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "burrata",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "butter",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "butter>oil",
+      "rule": "swap-note",
+      "about": "cream"
+    },
+    {
+      "entry": "buttermilk",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "buttermilk>milk",
+      "rule": "swap-note",
+      "about": "lemon-juice"
+    },
+    {
+      "entry": "buttermilk>milk",
+      "rule": "swap-note",
+      "about": "vinegar"
+    },
+    {
+      "entry": "buttermilk>yogurt",
+      "rule": "swap-note",
+      "about": "milk"
+    },
+    {
+      "entry": "buttermilk>yogurt",
+      "rule": "swap-note",
+      "about": "water"
+    },
+    {
+      "entry": "butternut-squash",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cabbage",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "caesar-dressing",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "caesar-dressing",
+      "rule": "source-missing",
+      "about": "contains:anchovy"
+    },
+    {
+      "entry": "caesar-dressing",
+      "rule": "source-missing",
+      "about": "contains:egg"
+    },
+    {
+      "entry": "caesar-dressing",
+      "rule": "source-missing",
+      "about": "contains:parmesan"
+    },
+    {
+      "entry": "cajun-seasoning",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cake-flour",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cake-flour",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "canadian-bacon",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "canned-tomatoes",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "caper",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "capicola",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "caraway-seed",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cardamom",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "carrot",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cashew",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cashew-milk",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cashew-milk",
+      "rule": "source-missing",
+      "about": "allergen:tree-nuts"
+    },
+    {
+      "entry": "catfish",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cauliflower",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cayenne",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "celery",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "celery-root",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "celery-seed",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "challah",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "challah",
+      "rule": "source-missing",
+      "about": "contains:egg"
+    },
+    {
+      "entry": "cheddar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cheese",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cherry",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cherry-tomato",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chestnut",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chia-seed",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chicken",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chicken-breast",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chicken-drumstick",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chicken-liver",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chicken-sausage",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chicken-stock",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chicken-stock>stock",
+      "rule": "swap-note",
+      "about": "vegetable-stock"
+    },
+    {
+      "entry": "chicken-thigh",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chicken-wing",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chickpea",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chickpea-flour",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chile",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chili-oil",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chili-powder",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chipotle",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chives",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chocolate",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chocolate-chips",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "chorizo",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ciabatta",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cider-vinegar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cilantro",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cinnamon",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "clam",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "clam-juice",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cloves",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cocoa-butter",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cocoa-powder",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "coconut",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "coconut-aminos",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "coconut-cream",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "coconut-flour",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "coconut-milk",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "coconut-oil",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "coconut-sugar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cod",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "coffee",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "colby",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "collard-greens",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "condensed-milk",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "coriander",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "corn",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "corn-syrup",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "corned-beef",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cornmeal",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cornstarch",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cotija",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cottage-cheese",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "couscous",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "couscous",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "crab",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cracker",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cranberry",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "crawfish",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cream",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cream-cheese",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cream-of-chicken-soup",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cream-of-chicken-soup",
+      "rule": "source-missing",
+      "about": "contains:dairy"
+    },
+    {
+      "entry": "cream-of-tartar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cream-soup",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cream-soup",
+      "rule": "source-missing",
+      "about": "contains:dairy"
+    },
+    {
+      "entry": "creamed-corn",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "creme-fraiche",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cremini-mushroom",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "croissant",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "croissant",
+      "rule": "source-missing",
+      "about": "contains:butter"
+    },
+    {
+      "entry": "crouton",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "crouton",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "crushed-tomatoes",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cucumber",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "cumin",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "curry-leaf",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "curry-paste",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "curry-powder",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "dashi",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "dashi",
+      "rule": "brand-name",
+      "about": "hondashi"
+    },
+    {
+      "entry": "dashi",
+      "rule": "source-missing",
+      "about": "contains:bonito-flakes"
+    },
+    {
+      "entry": "date",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "deli-meat",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "diced-tomatoes",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "dijon-mustard",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "dill",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "dried-apricot",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "dried-basil",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "dried-cherry",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "dried-chile",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "dried-cranberry",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "dried-dill",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "dried-oregano",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "dried-parsley",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "dried-rosemary",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "dried-sage",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "dried-shrimp",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "dried-tarragon",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "dried-thyme",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "drippings",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "duck",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "duck-fat",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "dulce-de-leche",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "edamame",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "egg",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "egg-noodle",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "egg-roll-wrapper",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "egg-roll-wrapper",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "egg-white",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "egg-yolk",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "eggplant",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "english-muffin",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "espresso-powder",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "evaporated-milk",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "farfalle",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "farro",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "farro",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "fava-bean",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "fennel",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "fennel-seed",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "feta",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "fettuccine",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "fig",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "fish",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "fish-sauce",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "fish-stock",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "five-spice",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "flatbread",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "flaxseed",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "flounder",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "flour",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "focaccia",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "fontina",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "fresh-oregano",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "fresh-pasta",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "fusilli",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "garam-masala",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "garlic",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "garlic-powder",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "garlic-salt",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "gelatin",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "gelatin",
+      "rule": "source-missing",
+      "about": "contains:meat"
+    },
+    {
+      "entry": "ghee",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "gin",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ginger",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "glass-noodle",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "gnocchi",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "goat",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "goat-cheese",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "gochujang",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "gochujang",
+      "rule": "source-missing",
+      "about": "allergen:soy"
+    },
+    {
+      "entry": "gochujang",
+      "rule": "source-missing",
+      "about": "contains:soybean"
+    },
+    {
+      "entry": "golden-syrup",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "gouda",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "graham-cracker",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "graham-cracker",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "granulated-sugar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "grape",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "grapefruit",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "greek-yogurt",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "green-bean",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ground-beef",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ground-chicken",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ground-ginger",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ground-lamb",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ground-meat",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ground-pork",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ground-turkey",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "gruyere",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "guanciale",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "habanero",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "haddock",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "half-and-half",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "halibut",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "halloumi",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ham",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "harissa",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "havarti",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "hazelnut",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "hazelnut-spread",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "hazelnut-spread",
+      "rule": "brand-name",
+      "about": "nutella"
+    },
+    {
+      "entry": "hazelnut-spread",
+      "rule": "source-missing",
+      "about": "allergen:tree-nuts"
+    },
+    {
+      "entry": "hazelnut-spread",
+      "rule": "source-missing",
+      "about": "contains:milk-powder"
+    },
+    {
+      "entry": "heavy-cream",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "heirloom-tomato",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "hemp-seed",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "herbes-de-provence",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "herring",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "hoisin-sauce",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "hoisin-sauce",
+      "rule": "source-missing",
+      "about": "allergen:soy"
+    },
+    {
+      "entry": "hoisin-sauce",
+      "rule": "source-missing",
+      "about": "contains:soybean"
+    },
+    {
+      "entry": "honey",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "horseradish",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "hot-dog",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "hot-sauce",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ice",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ice-cream",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "imitation-crab",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "italian-sausage",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "italian-seasoning",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "jackfruit",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "jalapeno",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "jam",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "jasmine-rice",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "jicama",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "kale",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "kefir",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ketchup",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "kidney-bean",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "kielbasa",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "kiwi",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "kosher-salt",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "labneh",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "lamb",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "lard",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "lard",
+      "rule": "source-missing",
+      "about": "contains:pork"
+    },
+    {
+      "entry": "lardon",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "lasagna-noodle",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "leek",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "lemon",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "lemon-juice",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "lemongrass",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "lentil",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "lettuce",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "light-cream",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "lima-bean",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "lime",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "lime-juice",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "lime-leaf",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "linguica",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "linguine",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "liqueur",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "lo-mein",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "lo-mein",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "lobster",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "macadamia-nut",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "macaroni",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "mackerel",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "mahi-mahi",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "malt-vinegar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "manchego",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "mandarin",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "mango",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "maple-syrup",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "margarine",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "marinara-sauce",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "marjoram",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "marsala",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "marshmallow",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "marshmallow",
+      "rule": "source-missing",
+      "about": "contains:gelatin"
+    },
+    {
+      "entry": "masa-harina",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "mascarpone",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "mayonnaise",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "mayonnaise",
+      "rule": "source-missing",
+      "about": "allergen:egg"
+    },
+    {
+      "entry": "mayonnaise",
+      "rule": "source-missing",
+      "about": "contains:egg"
+    },
+    {
+      "entry": "meatball",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "melon",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "merguez",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "milk",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "milk-chocolate",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "milk-powder",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "mint",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "mirin",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "miso",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "miso",
+      "rule": "source-missing",
+      "about": "allergen:soy"
+    },
+    {
+      "entry": "miso",
+      "rule": "source-missing",
+      "about": "contains:soybean"
+    },
+    {
+      "entry": "mixed-nuts",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "mixed-nuts",
+      "rule": "source-missing",
+      "about": "contains:tree-nut"
+    },
+    {
+      "entry": "molasses",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "monterey-jack",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "mortadella",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "mozzarella",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "muenster",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "mushroom",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "mushroom-stock",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "mussel",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "mustard",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "mustard-seed",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "naan",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "nduja",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "non-dairy-creamer",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "non-dairy-milk",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "noodle",
+      "rule": "exact-may-group",
+      "about": "egg"
+    },
+    {
+      "entry": "noodle",
+      "rule": "exact-may-group",
+      "about": "wheat"
+    },
+    {
+      "entry": "nutmeg",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "nutritional-yeast",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "oat-milk",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "oats",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "octopus",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "oil",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "olive",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "olive-oil",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "onion",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "onion-powder",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "orange",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "orange-juice",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "orecchiette",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "orzo",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "oxtail",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "oyster",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "oyster-mushroom",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "oyster-sauce",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pancetta",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "paneer",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "paprika",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "parmesan",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "parsley",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "parsnip",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pasta",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pasta",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "pea",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "peach",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "peanut",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "peanut-butter",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "peanut-oil",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pear",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pearl-onion",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pecan",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pecorino",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "penne",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pepperoni",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pesto",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pesto",
+      "rule": "source-missing",
+      "about": "contains:basil"
+    },
+    {
+      "entry": "pesto",
+      "rule": "source-missing",
+      "about": "contains:parmesan"
+    },
+    {
+      "entry": "pesto",
+      "rule": "source-missing",
+      "about": "contains:pine-nut"
+    },
+    {
+      "entry": "phyllo-dough",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "phyllo-dough",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "pickle",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pie-crust",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pie-crust",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "pine-nut",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pineapple",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pinto-bean",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pistachio",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pita",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pizza-dough",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pizza-dough",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "plant-butter",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "plant-milk",
+      "rule": "exact-may-group",
+      "about": "soy"
+    },
+    {
+      "entry": "plant-milk",
+      "rule": "exact-may-group",
+      "about": "tree-nuts"
+    },
+    {
+      "entry": "plum",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "plum-tomato",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "poblano",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pomegranate",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ponzu",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ponzu",
+      "rule": "source-missing",
+      "about": "contains:soybean"
+    },
+    {
+      "entry": "poppy-seed",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "porcini",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pork",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pork-belly",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pork-chop",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pork-loin",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pork-rib",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pork-rind",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pork-sausage",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pork-shoulder",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pork-tenderloin",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "portobello-mushroom",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "potato",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "powdered-sugar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "prosciutto",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "provolone",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "prune",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "puff-pastry",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "puff-pastry",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "pumpkin",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "pumpkin-seed",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "queso-fresco",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "quinoa",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "rabbit",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "radish",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "raisin",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ramen-noodle",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ramen-noodle",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "ranch-dressing",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ranch-dressing",
+      "rule": "source-missing",
+      "about": "contains:buttermilk"
+    },
+    {
+      "entry": "raspberry",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ravioli",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "red-onion",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "red-pepper-flakes",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "red-potato",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "red-wine",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "red-wine-vinegar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "refried-beans",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "rhubarb",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "rice",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "rice-flour",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "rice-milk",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "rice-noodle",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "rice-paper",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "rice-vinegar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "rice-wine",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "rice>rice",
+      "rule": "swap-note",
+      "about": "water"
+    },
+    {
+      "entry": "ricotta",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "rigatoni",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "roast-beef",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "roasted-red-pepper",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "roe",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "rosemary",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "rum",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "russet-potato",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "rye-bread",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "rye-flour",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "saffron",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sage",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sake",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "salami",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "salmon",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "salsa",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "salt",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "salt-pork",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "salted-butter",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sambal-oelek",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sardine",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sausage",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "scallion",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "scallop",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "schmaltz",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "schmaltz",
+      "rule": "source-missing",
+      "about": "contains:chicken"
+    },
+    {
+      "entry": "sea-bass",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sea-salt",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sea-salt",
+      "rule": "brand-name",
+      "about": "maldon salt"
+    },
+    {
+      "entry": "seafood-mix",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "seafood-stock",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "seitan",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "seitan",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "self-rising-flour",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "self-rising-flour",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "semolina",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "semolina",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "serrano",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "serrano-ham",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sesame-oil",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sesame-seed",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "shallot",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sherry",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sherry-vinegar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "shiitake-mushroom",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "short-rib",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "shortening",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "shortening",
+      "rule": "brand-name",
+      "about": "crisco"
+    },
+    {
+      "entry": "shrimp",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "shrimp-paste",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "shrimp-paste",
+      "rule": "source-missing",
+      "about": "allergen:crustacean-shellfish"
+    },
+    {
+      "entry": "shrimp-stock",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "shrimp-stock",
+      "rule": "source-missing",
+      "about": "allergen:crustacean-shellfish"
+    },
+    {
+      "entry": "skim-milk",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "smoked-paprika",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "smoked-salmon",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "snap-pea",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "snapper",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "soba",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sour-cream",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sourdough",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "soy-chorizo",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "soy-chorizo",
+      "rule": "brand-name",
+      "about": "soyrizo"
+    },
+    {
+      "entry": "soy-milk",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "soy-milk",
+      "rule": "source-missing",
+      "about": "contains:soybean"
+    },
+    {
+      "entry": "soy-sauce",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "soy-sauce",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "soy-sauce",
+      "rule": "source-missing",
+      "about": "contains:soybean"
+    },
+    {
+      "entry": "soybean",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "soybean",
+      "rule": "source-missing",
+      "about": "allergen:soy"
+    },
+    {
+      "entry": "spaghetti",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sparkling-wine",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "speck",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "spinach",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "split-pea",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "squash",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "squid",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "star-anise",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "steak",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "stock",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "strawberry",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sugar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sumac",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sun-dried-tomato",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sunflower-butter",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sunflower-seed",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sushi-rice",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "sweet-potato",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "swiss-chard",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "swiss-cheese",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "swordfish",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "taco-seasoning",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "tahini",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "tahini",
+      "rule": "source-missing",
+      "about": "allergen:sesame"
+    },
+    {
+      "entry": "tahini",
+      "rule": "source-missing",
+      "about": "contains:sesame-seed"
+    },
+    {
+      "entry": "tapioca-starch",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "tarragon",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "tea",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "tempeh",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "tequila",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "teriyaki-sauce",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "teriyaki-sauce",
+      "rule": "source-missing",
+      "about": "allergen:soy"
+    },
+    {
+      "entry": "teriyaki-sauce",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "teriyaki-sauce",
+      "rule": "source-missing",
+      "about": "contains:soybean"
+    },
+    {
+      "entry": "textured-vegetable-protein",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "thyme",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "tilapia",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "tofu",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "tomatillo",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "tomato",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "tomato-paste",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "tomato-sauce",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "tortellini",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "tortilla",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "tortilla-chip",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "trout",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "tuna",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "turbinado-sugar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "turkey",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "turkey-bacon",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "turkey-pepperoni",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "turkey-sausage",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "turkey-stock",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "turmeric",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "turnip",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "udon",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "udon",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "unsalted-butter",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "vanilla-bean",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "vanilla-extract",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "veal",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "vegan-cheese",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "vegan-mayo",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "vegetable-oil",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "vegetable-stock",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "venison",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "vinegar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "vodka",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "walnut",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "walnut-oil",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "walnut-oil",
+      "rule": "source-missing",
+      "about": "allergen:tree-nuts"
+    },
+    {
+      "entry": "wasabi",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "water",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "water-chestnut",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "watercress",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "whipped-cream",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "whipped-topping",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "whipped-topping",
+      "rule": "brand-name",
+      "about": "cool whip"
+    },
+    {
+      "entry": "whiskey",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "white-bean",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "white-chocolate",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "white-chocolate",
+      "rule": "source-missing",
+      "about": "allergen:milk"
+    },
+    {
+      "entry": "white-chocolate",
+      "rule": "source-missing",
+      "about": "contains:milk"
+    },
+    {
+      "entry": "white-pepper",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "white-rice",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "white-wine",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "white-wine-vinegar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "whole-chicken",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "whole-milk",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "whole-wheat-bread",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "whole-wheat-flour",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "wild-rice",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "wine",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "wonton-wrapper",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "wonton-wrapper",
+      "rule": "source-missing",
+      "about": "allergen:wheat"
+    },
+    {
+      "entry": "worcestershire-sauce",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "worcestershire-sauce",
+      "rule": "source-missing",
+      "about": "contains:anchovy"
+    },
+    {
+      "entry": "xanthan-gum",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "xo-sauce",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "xo-sauce",
+      "rule": "source-missing",
+      "about": "allergen:crustacean-shellfish"
+    },
+    {
+      "entry": "xo-sauce",
+      "rule": "source-missing",
+      "about": "contains:scallop"
+    },
+    {
+      "entry": "xo-sauce",
+      "rule": "source-missing",
+      "about": "contains:shrimp"
+    },
+    {
+      "entry": "yeast",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "yellow-onion",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "yellow-squash",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "yogurt",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "yukon-gold-potato",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "za-atar",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "ziti",
+      "rule": "basis-missing"
+    },
+    {
+      "entry": "zucchini",
+      "rule": "basis-missing"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "rule": "id-reused",
+  "why": "An ID never changes what it means: milk can't become an oat drink.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries",
+        {
+          "id": "milk"
+        },
+        "name"
+      ],
+      "set": "oat drink"
+    }
+  ]
+}

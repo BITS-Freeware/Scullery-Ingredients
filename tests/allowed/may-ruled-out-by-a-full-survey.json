@@ -1,0 +1,43 @@
+{
+  "why": "A full survey on file answers for a new entry under a parent that says `mayContain`.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": ["entries"],
+      "append": {
+        "id": "light-mayonnaise",
+        "kind": "ingredient",
+        "name": "light mayonnaise",
+        "parentId": "mayonnaise",
+        "basis": "surveyed",
+        "contains": ["egg"],
+        "sources": [
+          {
+            "claim": "contains:egg",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-169",
+            "title": "A standard of identity, for the test fixture",
+            "read": "2026-12-23"
+          }
+        ],
+        "since": 3
+      }
+    },
+    {
+      "file": "evidence/light-mayonnaise.json",
+      "write": {
+        "id": "light-mayonnaise",
+        "dataDate": "2026-10-29",
+        "terms": ["light mayonnaise"],
+        "labels": 12,
+        "makers": 6,
+        "classes": {
+          "egg": {
+            "labels": 12,
+            "makers": 6
+          }
+        },
+        "records": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    }
+  ]
+}

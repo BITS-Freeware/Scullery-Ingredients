@@ -1,0 +1,11 @@
+{
+  "rule": "evidence-record",
+  "why": "A survey lists one record for each label, so the reviewer can read them.",
+  "edits": [
+    {
+      "file": "evidence/soy-sauce.json",
+      "at": ["records"],
+      "set": [101, 102, 103]
+    }
+  ]
+}

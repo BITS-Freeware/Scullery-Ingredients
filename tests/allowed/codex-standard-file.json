@@ -1,0 +1,23 @@
+{
+  "why": "A Codex standard's own file counts as the standard.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries",
+        {
+          "id": "butter"
+        },
+        "sources"
+      ],
+      "set": [
+        {
+          "claim": "made-of",
+          "url": "https://www.fao.org/input/download/standards/363/CXS_117e.pdf",
+          "title": "A standard of identity, for the test fixture",
+          "read": "2026-12-23"
+        }
+      ]
+    }
+  ]
+}

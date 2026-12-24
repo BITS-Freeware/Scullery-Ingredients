@@ -1,0 +1,16 @@
+{
+  "why": "An entry that is retired keeps only its name, whatever the starting data called it.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "almond-meal"
+        },
+        "name"
+      ],
+      "set": "almond flour meal"
+    }
+  ]
+}

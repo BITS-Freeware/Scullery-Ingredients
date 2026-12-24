@@ -1,0 +1,22 @@
+{
+  "rule": "source-unlisted",
+  "why": "Only Codex Alimentarius standards count at the FAO.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mayonnaise"
+        },
+        "sources"
+      ],
+      "append": {
+        "claim": "made-of",
+        "url": "https://www.fao.org/faostat/en/",
+        "title": "A standard of identity, for the test fixture",
+        "read": "2026-12-23"
+      }
+    }
+  ]
+}

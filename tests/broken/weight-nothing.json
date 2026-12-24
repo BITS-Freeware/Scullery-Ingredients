@@ -1,0 +1,19 @@
+{
+  "rule": "weight",
+  "why": "Nothing weighs zero grams.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "flour"
+        },
+        "weights",
+        0,
+        "grams"
+      ],
+      "set": "0"
+    }
+  ]
+}

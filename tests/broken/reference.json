@@ -1,0 +1,17 @@
+{
+  "rule": "reference",
+  "why": "`contains` names an entry that doesn't exist, so the allergen would be lost.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mayonnaise"
+        },
+        "contains"
+      ],
+      "set": ["eg"]
+    }
+  ]
+}

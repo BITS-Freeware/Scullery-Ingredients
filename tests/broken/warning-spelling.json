@@ -1,0 +1,18 @@
+{
+  "rule": "spelling",
+  "warning": true,
+  "why": "A hyphen is part of a word, so both spellings of a hyphenated name are listed.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "almond-butter"
+        },
+        "aliases"
+      ],
+      "set": ["stir-fry spread"]
+    }
+  ]
+}

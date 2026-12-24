@@ -1,0 +1,52 @@
+{
+  "rule": "may-dropped",
+  "why": "Naming a narrower food than the parent's `mayContain` can lose what the broader one brings: oat flour isn't wheat.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mayonnaise"
+        },
+        "mayContain"
+      ],
+      "set": ["flour"]
+    },
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": ["entries"],
+      "append": {
+        "id": "oat-flour",
+        "kind": "ingredient",
+        "name": "oat flour",
+        "parentId": "flour",
+        "basis": "whole",
+        "mayContain": ["wheat-flour"],
+        "since": 3
+      }
+    },
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": ["entries"],
+      "append": {
+        "id": "light-mayonnaise",
+        "kind": "ingredient",
+        "name": "light mayonnaise",
+        "parentId": "mayonnaise",
+        "basis": "defined",
+        "contains": ["egg"],
+        "mayContain": ["oat"],
+        "sources": [
+          {
+            "claim": "contains:egg",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-169",
+            "title": "A standard of identity, for the test fixture",
+            "read": "2026-12-23"
+          }
+        ],
+        "since": 3
+      }
+    }
+  ]
+}

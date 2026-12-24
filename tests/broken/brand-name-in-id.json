@@ -1,0 +1,18 @@
+{
+  "rule": "brand-name",
+  "why": "A trade name can't hide in an ID.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": ["entries"],
+      "append": {
+        "id": "nutella-style-spread",
+        "kind": "ingredient",
+        "name": "cocoa nut spread",
+        "parentId": "pantry",
+        "basis": "unknown",
+        "since": 3
+      }
+    }
+  ]
+}

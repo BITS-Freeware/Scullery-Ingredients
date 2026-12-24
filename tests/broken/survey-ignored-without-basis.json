@@ -1,0 +1,39 @@
+{
+  "rule": "survey-disagrees",
+  "why": "A survey on file counts for an entry with no basis yet, which is every entry of the starting data.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "soy-sauce"
+        },
+        "basis"
+      ],
+      "delete": true
+    },
+    {
+      "file": "catalogue/allergens.json",
+      "at": [
+        "classes",
+        {
+          "id": "wheat"
+        },
+        "nodes"
+      ],
+      "set": ["wheat-flour"]
+    },
+    {
+      "file": "tests/seed-faults.json",
+      "write": {
+        "faults": [
+          {
+            "entry": "soy-sauce",
+            "rule": "basis-missing"
+          }
+        ]
+      }
+    }
+  ]
+}

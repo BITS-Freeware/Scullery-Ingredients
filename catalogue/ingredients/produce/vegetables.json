@@ -1,0 +1,554 @@
+{
+  "entries": [
+    {
+      "id": "produce",
+      "kind": "category",
+      "name": "Produce",
+      "aisle": "Produce"
+    },
+    {
+      "id": "allium",
+      "kind": "category",
+      "name": "Onions and garlic",
+      "parentId": "produce"
+    },
+    {
+      "id": "onion",
+      "kind": "ingredient",
+      "name": "onion",
+      "parentId": "allium",
+      "aliases": ["onions"]
+    },
+    {
+      "id": "yellow-onion",
+      "kind": "ingredient",
+      "name": "yellow onion",
+      "parentId": "onion",
+      "aliases": ["brown onion", "white onion", "sweet onion", "spanish onion", "vidalia onion"]
+    },
+    {
+      "id": "red-onion",
+      "kind": "ingredient",
+      "name": "red onion",
+      "parentId": "onion",
+      "aliases": ["purple onion"]
+    },
+    {
+      "id": "pearl-onion",
+      "kind": "ingredient",
+      "name": "pearl onion",
+      "parentId": "onion",
+      "aliases": ["cipollini onion", "cipolline onion"]
+    },
+    {
+      "id": "shallot",
+      "kind": "ingredient",
+      "name": "shallot",
+      "parentId": "allium"
+    },
+    {
+      "id": "scallion",
+      "kind": "ingredient",
+      "name": "scallion",
+      "parentId": "allium",
+      "aliases": ["green onion", "spring onion"]
+    },
+    {
+      "id": "leek",
+      "kind": "ingredient",
+      "name": "leek",
+      "parentId": "allium"
+    },
+    {
+      "id": "garlic",
+      "kind": "ingredient",
+      "name": "garlic",
+      "parentId": "allium",
+      "aliases": [
+        "garlic clove", "head garlic", "clove garlic", "cloves garlic", "clove of garlic",
+        "cloves of garlic", "garlic bulb"
+      ]
+    },
+    {
+      "id": "chives",
+      "kind": "ingredient",
+      "name": "chives",
+      "parentId": "allium",
+      "aliases": ["chive"]
+    },
+    {
+      "id": "tomato",
+      "kind": "ingredient",
+      "name": "tomato",
+      "parentId": "produce",
+      "aliases": ["tomatoes"]
+    },
+    {
+      "id": "cherry-tomato",
+      "kind": "ingredient",
+      "name": "cherry tomato",
+      "parentId": "tomato",
+      "aliases": ["grape tomato"]
+    },
+    {
+      "id": "plum-tomato",
+      "kind": "ingredient",
+      "name": "plum tomato",
+      "parentId": "tomato",
+      "aliases": ["roma tomato"]
+    },
+    {
+      "id": "heirloom-tomato",
+      "kind": "ingredient",
+      "name": "heirloom tomato",
+      "parentId": "tomato",
+      "aliases": ["beefsteak tomato", "beef tomato"]
+    },
+    {
+      "id": "sun-dried-tomato",
+      "kind": "ingredient",
+      "name": "sun-dried tomato",
+      "parentId": "tomato",
+      "aliases": ["sundried tomato", "sun dried tomato"],
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "tomatillo",
+      "kind": "ingredient",
+      "name": "tomatillo",
+      "parentId": "produce"
+    },
+    {
+      "id": "root-vegetable",
+      "kind": "category",
+      "name": "Root vegetables",
+      "parentId": "produce"
+    },
+    {
+      "id": "potato",
+      "kind": "ingredient",
+      "name": "potato",
+      "parentId": "root-vegetable"
+    },
+    {
+      "id": "russet-potato",
+      "kind": "ingredient",
+      "name": "russet potato",
+      "parentId": "potato",
+      "aliases": ["baking potato", "idaho potato"]
+    },
+    {
+      "id": "yukon-gold-potato",
+      "kind": "ingredient",
+      "name": "yukon gold potato",
+      "parentId": "potato",
+      "aliases": ["yukon gold"]
+    },
+    {
+      "id": "red-potato",
+      "kind": "ingredient",
+      "name": "red potato",
+      "parentId": "potato",
+      "aliases": ["new potato", "baby potato"]
+    },
+    {
+      "id": "sweet-potato",
+      "kind": "ingredient",
+      "name": "sweet potato",
+      "parentId": "root-vegetable",
+      "aliases": ["yam"]
+    },
+    {
+      "id": "carrot",
+      "kind": "ingredient",
+      "name": "carrot",
+      "parentId": "root-vegetable",
+      "aliases": ["baby carrot"]
+    },
+    {
+      "id": "beet",
+      "kind": "ingredient",
+      "name": "beet",
+      "parentId": "root-vegetable",
+      "aliases": ["beetroot"]
+    },
+    {
+      "id": "parsnip",
+      "kind": "ingredient",
+      "name": "parsnip",
+      "parentId": "root-vegetable"
+    },
+    {
+      "id": "ginger",
+      "kind": "ingredient",
+      "name": "ginger",
+      "parentId": "root-vegetable",
+      "aliases": ["ginger root"]
+    },
+    {
+      "id": "turnip",
+      "kind": "ingredient",
+      "name": "turnip",
+      "parentId": "root-vegetable",
+      "aliases": ["rutabaga"]
+    },
+    {
+      "id": "radish",
+      "kind": "ingredient",
+      "name": "radish",
+      "parentId": "root-vegetable",
+      "aliases": ["daikon", "daikon radish"]
+    },
+    {
+      "id": "celery-root",
+      "kind": "ingredient",
+      "name": "celery root",
+      "parentId": "root-vegetable",
+      "aliases": ["celeriac"]
+    },
+    {
+      "id": "horseradish",
+      "kind": "ingredient",
+      "name": "horseradish",
+      "parentId": "root-vegetable",
+      "aliases": ["prepared horseradish"]
+    },
+    {
+      "id": "jicama",
+      "kind": "ingredient",
+      "name": "jicama",
+      "parentId": "root-vegetable"
+    },
+    {
+      "id": "water-chestnut",
+      "kind": "ingredient",
+      "name": "water chestnut",
+      "parentId": "root-vegetable",
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "celery",
+      "kind": "ingredient",
+      "name": "celery",
+      "parentId": "produce",
+      "aliases": ["celery stalk", "celery rib"]
+    },
+    {
+      "id": "fennel",
+      "kind": "ingredient",
+      "name": "fennel",
+      "parentId": "produce",
+      "aliases": ["fennel bulb", "bulb fennel"]
+    },
+    {
+      "id": "peppers",
+      "kind": "category",
+      "name": "Peppers",
+      "parentId": "produce"
+    },
+    {
+      "id": "bell-pepper",
+      "kind": "ingredient",
+      "name": "bell pepper",
+      "parentId": "peppers",
+      "aliases": [
+        "red pepper", "green pepper", "sweet pepper", "yellow pepper", "orange pepper", "capsicum"
+      ]
+    },
+    {
+      "id": "roasted-red-pepper",
+      "kind": "ingredient",
+      "name": "roasted red pepper",
+      "parentId": "bell-pepper",
+      "aliases": ["roasted pepper", "pimiento", "pimento"],
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "chile",
+      "kind": "ingredient",
+      "name": "chile",
+      "parentId": "peppers",
+      "aliases": [
+        "chili", "chili pepper", "hot pepper", "chile pepper", "chilli", "thai chile",
+        "bird's eye chile", "red chile", "green chile", "fresno chile"
+      ]
+    },
+    {
+      "id": "jalapeno",
+      "kind": "ingredient",
+      "name": "jalapeño",
+      "parentId": "chile"
+    },
+    {
+      "id": "serrano",
+      "kind": "ingredient",
+      "name": "serrano",
+      "parentId": "chile",
+      "aliases": ["serrano pepper", "serrano chile"]
+    },
+    {
+      "id": "poblano",
+      "kind": "ingredient",
+      "name": "poblano",
+      "parentId": "chile",
+      "aliases": ["poblano pepper"]
+    },
+    {
+      "id": "habanero",
+      "kind": "ingredient",
+      "name": "habanero",
+      "parentId": "chile",
+      "aliases": ["scotch bonnet"]
+    },
+    {
+      "id": "chipotle",
+      "kind": "ingredient",
+      "name": "chipotle",
+      "parentId": "chile",
+      "aliases": ["chipotle pepper", "chipotle in adobo", "chipotle chile"],
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "dried-chile",
+      "kind": "ingredient",
+      "name": "dried chile",
+      "parentId": "chile",
+      "aliases": [
+        "ancho chile", "guajillo chile", "ancho", "guajillo", "chile de arbol", "arbol chile",
+        "pasilla chile"
+      ],
+      "aisle": "Spices & Baking"
+    },
+    {
+      "id": "leafy-green",
+      "kind": "category",
+      "name": "Leafy greens",
+      "parentId": "produce"
+    },
+    {
+      "id": "spinach",
+      "kind": "ingredient",
+      "name": "spinach",
+      "parentId": "leafy-green",
+      "aliases": ["baby spinach"]
+    },
+    {
+      "id": "kale",
+      "kind": "ingredient",
+      "name": "kale",
+      "parentId": "leafy-green",
+      "aliases": ["lacinato kale", "tuscan kale"]
+    },
+    {
+      "id": "lettuce",
+      "kind": "ingredient",
+      "name": "lettuce",
+      "parentId": "leafy-green",
+      "aliases": [
+        "romaine", "iceberg lettuce", "butter lettuce", "bibb lettuce", "boston lettuce",
+        "mixed greens", "salad greens"
+      ]
+    },
+    {
+      "id": "cabbage",
+      "kind": "ingredient",
+      "name": "cabbage",
+      "parentId": "leafy-green",
+      "aliases": ["head cabbage", "green cabbage", "red cabbage", "napa cabbage", "savoy cabbage"]
+    },
+    {
+      "id": "arugula",
+      "kind": "ingredient",
+      "name": "arugula",
+      "parentId": "leafy-green",
+      "aliases": ["rocket", "baby arugula"]
+    },
+    {
+      "id": "swiss-chard",
+      "kind": "ingredient",
+      "name": "swiss chard",
+      "parentId": "leafy-green",
+      "aliases": ["chard", "rainbow chard"]
+    },
+    {
+      "id": "collard-greens",
+      "kind": "ingredient",
+      "name": "collard greens",
+      "parentId": "leafy-green",
+      "aliases": ["collards"]
+    },
+    {
+      "id": "bok-choy",
+      "kind": "ingredient",
+      "name": "bok choy",
+      "parentId": "leafy-green",
+      "aliases": ["pak choi", "baby bok choy"]
+    },
+    {
+      "id": "watercress",
+      "kind": "ingredient",
+      "name": "watercress",
+      "parentId": "leafy-green"
+    },
+    {
+      "id": "brassica",
+      "kind": "category",
+      "name": "Broccoli and cauliflower",
+      "parentId": "produce"
+    },
+    {
+      "id": "broccoli",
+      "kind": "ingredient",
+      "name": "broccoli",
+      "parentId": "brassica",
+      "aliases": ["broccolini"]
+    },
+    {
+      "id": "cauliflower",
+      "kind": "ingredient",
+      "name": "cauliflower",
+      "parentId": "brassica"
+    },
+    {
+      "id": "brussels-sprout",
+      "kind": "ingredient",
+      "name": "brussels sprout",
+      "parentId": "brassica",
+      "aliases": ["brussel sprout"]
+    },
+    {
+      "id": "squash",
+      "kind": "ingredient",
+      "name": "squash",
+      "parentId": "produce",
+      "aliases": ["summer squash", "winter squash"]
+    },
+    {
+      "id": "zucchini",
+      "kind": "ingredient",
+      "name": "zucchini",
+      "parentId": "squash",
+      "aliases": ["courgette"]
+    },
+    {
+      "id": "yellow-squash",
+      "kind": "ingredient",
+      "name": "yellow squash",
+      "parentId": "squash"
+    },
+    {
+      "id": "butternut-squash",
+      "kind": "ingredient",
+      "name": "butternut squash",
+      "parentId": "squash"
+    },
+    {
+      "id": "acorn-squash",
+      "kind": "ingredient",
+      "name": "acorn squash",
+      "parentId": "squash"
+    },
+    {
+      "id": "pumpkin",
+      "kind": "ingredient",
+      "name": "pumpkin",
+      "parentId": "squash",
+      "aliases": ["pumpkin puree", "canned pumpkin"]
+    },
+    {
+      "id": "cucumber",
+      "kind": "ingredient",
+      "name": "cucumber",
+      "parentId": "produce",
+      "aliases": ["english cucumber", "persian cucumber"]
+    },
+    {
+      "id": "eggplant",
+      "kind": "ingredient",
+      "name": "eggplant",
+      "parentId": "produce",
+      "aliases": ["aubergine"]
+    },
+    {
+      "id": "asparagus",
+      "kind": "ingredient",
+      "name": "asparagus",
+      "parentId": "produce"
+    },
+    {
+      "id": "mushroom",
+      "kind": "ingredient",
+      "name": "mushroom",
+      "parentId": "produce",
+      "aliases": ["button mushroom", "white mushroom"]
+    },
+    {
+      "id": "cremini-mushroom",
+      "kind": "ingredient",
+      "name": "cremini mushroom",
+      "parentId": "mushroom",
+      "aliases": ["baby bella", "chestnut mushroom", "crimini mushroom", "cremini"]
+    },
+    {
+      "id": "shiitake-mushroom",
+      "kind": "ingredient",
+      "name": "shiitake mushroom",
+      "parentId": "mushroom",
+      "aliases": ["shiitake"]
+    },
+    {
+      "id": "portobello-mushroom",
+      "kind": "ingredient",
+      "name": "portobello mushroom",
+      "parentId": "mushroom",
+      "aliases": ["portobello", "portabella"]
+    },
+    {
+      "id": "oyster-mushroom",
+      "kind": "ingredient",
+      "name": "oyster mushroom",
+      "parentId": "mushroom"
+    },
+    {
+      "id": "porcini",
+      "kind": "ingredient",
+      "name": "porcini",
+      "parentId": "mushroom",
+      "aliases": ["dried porcini", "porcini mushroom"]
+    },
+    {
+      "id": "fresh-legume",
+      "kind": "category",
+      "name": "Fresh legumes",
+      "parentId": "produce"
+    },
+    {
+      "id": "pea",
+      "kind": "ingredient",
+      "name": "pea",
+      "parentId": "fresh-legume",
+      "aliases": ["green pea", "garden pea"]
+    },
+    {
+      "id": "snap-pea",
+      "kind": "ingredient",
+      "name": "snap pea",
+      "parentId": "fresh-legume",
+      "aliases": ["sugar snap pea", "snow pea"]
+    },
+    {
+      "id": "green-bean",
+      "kind": "ingredient",
+      "name": "green bean",
+      "parentId": "fresh-legume",
+      "aliases": ["string bean", "haricot vert"]
+    },
+    {
+      "id": "corn",
+      "kind": "ingredient",
+      "name": "corn",
+      "parentId": "fresh-legume",
+      "aliases": ["sweet corn", "corn kernel", "corn on the cob"]
+    }
+  ]
+}

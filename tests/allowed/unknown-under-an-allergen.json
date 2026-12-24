@@ -1,0 +1,16 @@
+{
+  "why": "An entry still `unknown` may be listed under an allergen before its source is found.",
+  "edits": [
+    {
+      "file": "catalogue/allergens.json",
+      "at": [
+        "classes",
+        {
+          "id": "soy"
+        },
+        "nodes"
+      ],
+      "append": "mystery-paste"
+    }
+  ]
+}

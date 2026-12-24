@@ -1,0 +1,17 @@
+{
+  "rule": "name-clash",
+  "why": "\"almonds\" folds to \"almond\", which is another entry's name.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "almond-butter"
+        },
+        "aliases"
+      ],
+      "set": ["almonds"]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "entries": [
+    {
+      "id": "eggs",
+      "kind": "category",
+      "name": "Eggs",
+      "aisle": "Dairy & Eggs"
+    },
+    {
+      "id": "egg",
+      "kind": "ingredient",
+      "name": "egg",
+      "parentId": "eggs",
+      "aliases": ["whole egg", "egg wash"]
+    },
+    {
+      "id": "egg-yolk",
+      "kind": "ingredient",
+      "name": "egg yolk",
+      "parentId": "egg",
+      "aliases": ["yolk"]
+    },
+    {
+      "id": "egg-white",
+      "kind": "ingredient",
+      "name": "egg white",
+      "parentId": "egg"
+    }
+  ]
+}

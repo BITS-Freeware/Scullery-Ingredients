@@ -1,0 +1,257 @@
+{
+  "entries": [
+    {
+      "id": "citrus",
+      "kind": "category",
+      "name": "Citrus",
+      "parentId": "produce"
+    },
+    {
+      "id": "lemon",
+      "kind": "ingredient",
+      "name": "lemon",
+      "parentId": "citrus",
+      "aliases": ["meyer lemon"]
+    },
+    {
+      "id": "lime",
+      "kind": "ingredient",
+      "name": "lime",
+      "parentId": "citrus",
+      "aliases": ["key lime"]
+    },
+    {
+      "id": "orange",
+      "kind": "ingredient",
+      "name": "orange",
+      "parentId": "citrus",
+      "aliases": ["navel orange", "blood orange"]
+    },
+    {
+      "id": "grapefruit",
+      "kind": "ingredient",
+      "name": "grapefruit",
+      "parentId": "citrus"
+    },
+    {
+      "id": "mandarin",
+      "kind": "ingredient",
+      "name": "mandarin",
+      "parentId": "citrus",
+      "aliases": ["clementine", "tangerine"]
+    },
+    {
+      "id": "fruit",
+      "kind": "category",
+      "name": "Fruit",
+      "parentId": "produce"
+    },
+    {
+      "id": "apple",
+      "kind": "ingredient",
+      "name": "apple",
+      "parentId": "fruit",
+      "aliases": ["granny smith apple"]
+    },
+    {
+      "id": "pear",
+      "kind": "ingredient",
+      "name": "pear",
+      "parentId": "fruit",
+      "aliases": ["bosc pear"]
+    },
+    {
+      "id": "banana",
+      "kind": "ingredient",
+      "name": "banana",
+      "parentId": "fruit"
+    },
+    {
+      "id": "berry",
+      "kind": "ingredient",
+      "name": "berry",
+      "parentId": "fruit",
+      "aliases": ["mixed berry"]
+    },
+    {
+      "id": "strawberry",
+      "kind": "ingredient",
+      "name": "strawberry",
+      "parentId": "berry"
+    },
+    {
+      "id": "blueberry",
+      "kind": "ingredient",
+      "name": "blueberry",
+      "parentId": "berry"
+    },
+    {
+      "id": "raspberry",
+      "kind": "ingredient",
+      "name": "raspberry",
+      "parentId": "berry"
+    },
+    {
+      "id": "blackberry",
+      "kind": "ingredient",
+      "name": "blackberry",
+      "parentId": "berry"
+    },
+    {
+      "id": "cranberry",
+      "kind": "ingredient",
+      "name": "cranberry",
+      "parentId": "berry"
+    },
+    {
+      "id": "avocado",
+      "kind": "ingredient",
+      "name": "avocado",
+      "parentId": "fruit"
+    },
+    {
+      "id": "peach",
+      "kind": "ingredient",
+      "name": "peach",
+      "parentId": "fruit",
+      "aliases": ["nectarine"]
+    },
+    {
+      "id": "plum",
+      "kind": "ingredient",
+      "name": "plum",
+      "parentId": "fruit"
+    },
+    {
+      "id": "cherry",
+      "kind": "ingredient",
+      "name": "cherry",
+      "parentId": "fruit"
+    },
+    {
+      "id": "mango",
+      "kind": "ingredient",
+      "name": "mango",
+      "parentId": "fruit"
+    },
+    {
+      "id": "pineapple",
+      "kind": "ingredient",
+      "name": "pineapple",
+      "parentId": "fruit"
+    },
+    {
+      "id": "grape",
+      "kind": "ingredient",
+      "name": "grape",
+      "parentId": "fruit"
+    },
+    {
+      "id": "melon",
+      "kind": "ingredient",
+      "name": "melon",
+      "parentId": "fruit",
+      "aliases": ["cantaloupe", "honeydew", "watermelon"]
+    },
+    {
+      "id": "kiwi",
+      "kind": "ingredient",
+      "name": "kiwi",
+      "parentId": "fruit"
+    },
+    {
+      "id": "pomegranate",
+      "kind": "ingredient",
+      "name": "pomegranate",
+      "parentId": "fruit"
+    },
+    {
+      "id": "apricot",
+      "kind": "ingredient",
+      "name": "apricot",
+      "parentId": "fruit"
+    },
+    {
+      "id": "fig",
+      "kind": "ingredient",
+      "name": "fig",
+      "parentId": "fruit"
+    },
+    {
+      "id": "date",
+      "kind": "ingredient",
+      "name": "date",
+      "parentId": "fruit",
+      "aliases": ["medjool date", "pitted date"]
+    },
+    {
+      "id": "rhubarb",
+      "kind": "ingredient",
+      "name": "rhubarb",
+      "parentId": "fruit"
+    },
+    {
+      "id": "coconut",
+      "kind": "ingredient",
+      "name": "coconut",
+      "parentId": "fruit",
+      "aliases": [
+        "unsweetened coconut", "desiccated coconut", "coconut flake", "sweetened coconut"
+      ]
+    },
+    {
+      "id": "raisin",
+      "kind": "ingredient",
+      "name": "raisin",
+      "parentId": "fruit",
+      "aliases": ["golden raisin", "sultana"],
+      "aisle": "Dry goods"
+    },
+    {
+      "id": "dried-cranberry",
+      "kind": "ingredient",
+      "name": "dried cranberry",
+      "parentId": "fruit",
+      "aliases": ["craisin"],
+      "aisle": "Dry goods"
+    },
+    {
+      "id": "dried-cherry",
+      "kind": "ingredient",
+      "name": "dried cherry",
+      "parentId": "fruit",
+      "aisle": "Dry goods"
+    },
+    {
+      "id": "dried-apricot",
+      "kind": "ingredient",
+      "name": "dried apricot",
+      "parentId": "fruit",
+      "aisle": "Dry goods"
+    },
+    {
+      "id": "prune",
+      "kind": "ingredient",
+      "name": "prune",
+      "parentId": "fruit",
+      "aisle": "Dry goods"
+    },
+    {
+      "id": "jackfruit",
+      "kind": "ingredient",
+      "name": "jackfruit",
+      "parentId": "fruit"
+    },
+    {
+      "id": "olive",
+      "kind": "ingredient",
+      "name": "olive",
+      "parentId": "produce",
+      "aliases": [
+        "olives", "kalamata olive", "kalamata olives", "black olive", "black olives", "green olive",
+        "green olives"
+      ],
+      "aisle": "Canned & Jarred"
+    }
+  ]
+}

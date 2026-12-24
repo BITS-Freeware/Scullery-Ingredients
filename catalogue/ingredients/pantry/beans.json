@@ -1,0 +1,139 @@
+{
+  "entries": [
+    {
+      "id": "beans-lentils",
+      "kind": "category",
+      "name": "Beans and lentils",
+      "parentId": "pantry"
+    },
+    {
+      "id": "black-bean",
+      "kind": "ingredient",
+      "name": "black bean",
+      "parentId": "beans-lentils"
+    },
+    {
+      "id": "chickpea",
+      "kind": "ingredient",
+      "name": "chickpea",
+      "parentId": "beans-lentils",
+      "aliases": ["garbanzo bean", "garbanzo"]
+    },
+    {
+      "id": "kidney-bean",
+      "kind": "ingredient",
+      "name": "kidney bean",
+      "parentId": "beans-lentils",
+      "aliases": ["red kidney bean"]
+    },
+    {
+      "id": "white-bean",
+      "kind": "ingredient",
+      "name": "white bean",
+      "parentId": "beans-lentils",
+      "aliases": ["cannellini bean", "navy bean", "great northern bean", "cannellini"]
+    },
+    {
+      "id": "pinto-bean",
+      "kind": "ingredient",
+      "name": "pinto bean",
+      "parentId": "beans-lentils"
+    },
+    {
+      "id": "refried-beans",
+      "kind": "ingredient",
+      "name": "refried beans",
+      "parentId": "pinto-bean",
+      "mayContain": ["pork"],
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "lentil",
+      "kind": "ingredient",
+      "name": "lentil",
+      "parentId": "beans-lentils",
+      "aliases": [
+        "red lentil", "green lentil", "brown lentil", "french lentil", "puy lentil", "black lentil"
+      ]
+    },
+    {
+      "id": "split-pea",
+      "kind": "ingredient",
+      "name": "split pea",
+      "parentId": "beans-lentils",
+      "aliases": ["yellow split pea"]
+    },
+    {
+      "id": "lima-bean",
+      "kind": "ingredient",
+      "name": "lima bean",
+      "parentId": "beans-lentils",
+      "aliases": ["butter bean"]
+    },
+    {
+      "id": "black-eyed-pea",
+      "kind": "ingredient",
+      "name": "black-eyed pea",
+      "parentId": "beans-lentils",
+      "aliases": ["black eyed pea", "cowpea"]
+    },
+    {
+      "id": "fava-bean",
+      "kind": "ingredient",
+      "name": "fava bean",
+      "parentId": "beans-lentils",
+      "aliases": ["broad bean"]
+    },
+    {
+      "id": "soybean",
+      "kind": "ingredient",
+      "name": "soybean",
+      "parentId": "beans-lentils",
+      "aliases": ["soy bean", "soya bean"]
+    },
+    {
+      "id": "edamame",
+      "kind": "ingredient",
+      "name": "edamame",
+      "parentId": "soybean",
+      "aisle": "Frozen"
+    },
+    {
+      "id": "tofu",
+      "kind": "ingredient",
+      "name": "tofu",
+      "parentId": "soybean",
+      "aliases": ["firm tofu", "extra-firm tofu", "silken tofu", "bean curd"],
+      "aisle": "Produce"
+    },
+    {
+      "id": "tempeh",
+      "kind": "ingredient",
+      "name": "tempeh",
+      "parentId": "soybean",
+      "aisle": "Produce"
+    },
+    {
+      "id": "textured-vegetable-protein",
+      "kind": "ingredient",
+      "name": "textured vegetable protein",
+      "parentId": "soybean",
+      "aliases": ["tvp"]
+    },
+    {
+      "id": "soy-chorizo",
+      "kind": "ingredient",
+      "name": "soy chorizo",
+      "parentId": "soybean",
+      "aliases": ["soyrizo", "vegan chorizo"]
+    },
+    {
+      "id": "seitan",
+      "kind": "ingredient",
+      "name": "seitan",
+      "parentId": "pantry",
+      "aliases": ["vital wheat gluten"],
+      "aisle": "Produce"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "rule": "source-missing",
+  "why": "A survey backs a `contains` only for what its labels show: mayonnaise would bring egg.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "soy-sauce"
+        },
+        "contains"
+      ],
+      "set": ["mayonnaise"]
+    },
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": ["entries"],
+      "move": [9, 10]
+    }
+  ]
+}

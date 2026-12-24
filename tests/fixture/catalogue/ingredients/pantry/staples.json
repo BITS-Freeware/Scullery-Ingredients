@@ -1,0 +1,134 @@
+{
+  "entries": [
+    {
+      "id": "pantry",
+      "kind": "category",
+      "name": "Pantry",
+      "aisle": "Dry goods"
+    },
+    {
+      "id": "flour",
+      "kind": "ingredient",
+      "name": "flour",
+      "parentId": "pantry",
+      "aliases": ["plain flour"],
+      "basis": "whole",
+      "weights": [
+        {
+          "unit": "cup",
+          "grams": "125",
+          "source": "fdc:1",
+          "portion": "1 cup"
+        },
+        {
+          "unit": "cup",
+          "form": "sifted",
+          "grams": "115",
+          "source": "fdc:1",
+          "portion": "1 cup, sifted"
+        }
+      ]
+    },
+    {
+      "id": "wheat-flour",
+      "kind": "ingredient",
+      "name": "wheat flour",
+      "parentId": "flour",
+      "aliases": ["all-purpose flour", "all purpose flour", "wholemeal flour"],
+      "basis": "whole",
+      "aliasesSince": {
+        "wholemeal flour": 3
+      }
+    },
+    {
+      "id": "oat",
+      "kind": "ingredient",
+      "name": "oat",
+      "parentId": "pantry",
+      "basis": "whole"
+    },
+    {
+      "id": "nut",
+      "kind": "category",
+      "name": "Nuts",
+      "parentId": "pantry"
+    },
+    {
+      "id": "almond",
+      "kind": "ingredient",
+      "name": "almond",
+      "parentId": "nut",
+      "basis": "whole"
+    },
+    {
+      "id": "almond-meal",
+      "kind": "ingredient",
+      "name": "almond meal",
+      "parentId": "nut",
+      "basis": "whole",
+      "status": "retired",
+      "replacedBy": "almond"
+    },
+    {
+      "id": "almond-butter",
+      "kind": "ingredient",
+      "name": "almond butter",
+      "parentId": "pantry",
+      "basis": "defined",
+      "contains": ["almond"],
+      "aisle": "Canned & Jarred",
+      "sources": [
+        {
+          "claim": "made-of",
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-164",
+          "title": "A standard of identity, for the test fixture",
+          "read": "2026-12-23"
+        }
+      ],
+      "since": 3
+    },
+    {
+      "id": "sauce",
+      "kind": "category",
+      "name": "Sauces",
+      "parentId": "pantry",
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "soy-sauce",
+      "kind": "ingredient",
+      "name": "soy sauce",
+      "parentId": "sauce",
+      "aliases": ["shoyu sauce"],
+      "basis": "surveyed",
+      "since": 3
+    },
+    {
+      "id": "mayonnaise",
+      "kind": "ingredient",
+      "name": "mayonnaise",
+      "parentId": "sauce",
+      "alsoUnder": ["pantry"],
+      "basis": "defined",
+      "contains": ["egg"],
+      "mayContain": ["soy-sauce"],
+      "sources": [
+        {
+          "claim": "contains:egg",
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-169",
+          "title": "A standard of identity, for the test fixture",
+          "read": "2026-12-23"
+        }
+      ],
+      "since": 3
+    },
+    {
+      "id": "mystery-paste",
+      "kind": "ingredient",
+      "name": "mystery paste",
+      "parentId": "sauce",
+      "basis": "unknown",
+      "since": 3
+    }
+  ]
+}

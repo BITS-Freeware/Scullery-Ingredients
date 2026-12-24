@@ -1,0 +1,11 @@
+{
+  "rule": "evidence-record",
+  "why": "A label record's number is the file's.",
+  "edits": [
+    {
+      "file": "evidence/fdc-42.json",
+      "at": ["record"],
+      "set": "fdc:99"
+    }
+  ]
+}

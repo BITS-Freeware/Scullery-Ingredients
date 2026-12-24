@@ -1,0 +1,16 @@
+{
+  "rule": "id-missing",
+  "why": "An ID from the starting data never disappears; a wrong entry is retired.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "oat"
+        }
+      ],
+      "delete": true
+    }
+  ]
+}

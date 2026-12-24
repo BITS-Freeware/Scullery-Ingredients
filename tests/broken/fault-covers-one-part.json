@@ -1,0 +1,29 @@
+{
+  "rule": "source-missing",
+  "why": "A known fault covers one part of an entry, never a new fault beside it.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "soy-sauce"
+        },
+        "contains"
+      ],
+      "set": ["milk", "egg"]
+    },
+    {
+      "file": "tests/seed-faults.json",
+      "write": {
+        "faults": [
+          {
+            "entry": "soy-sauce",
+            "rule": "source-missing",
+            "about": "contains:milk"
+          }
+        ]
+      }
+    }
+  ]
+}

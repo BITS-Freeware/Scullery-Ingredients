@@ -1,0 +1,10 @@
+{
+  "rule": "private-link",
+  "why": "The same repository rule holds with www in front.",
+  "edits": [
+    {
+      "file": "docs/NOTE.md",
+      "text": "See https://www.github.com/example-private/app.\n"
+    }
+  ]
+}

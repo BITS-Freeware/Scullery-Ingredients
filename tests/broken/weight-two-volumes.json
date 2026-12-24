@@ -1,0 +1,22 @@
+{
+  "rule": "weight",
+  "why": "One volume weight per form: the app works out the other units.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "flour"
+        },
+        "weights"
+      ],
+      "append": {
+        "unit": "tbsp",
+        "grams": "8",
+        "source": "fdc:1",
+        "portion": "1 tbsp"
+      }
+    }
+  ]
+}

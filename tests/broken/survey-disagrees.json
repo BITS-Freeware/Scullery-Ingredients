@@ -1,0 +1,14 @@
+{
+  "rule": "survey-disagrees",
+  "why": "The survey shows milk on every label, and the entry doesn't say so.",
+  "edits": [
+    {
+      "file": "evidence/soy-sauce.json",
+      "at": ["classes", "milk"],
+      "set": {
+        "labels": 20,
+        "makers": 8
+      }
+    }
+  ]
+}

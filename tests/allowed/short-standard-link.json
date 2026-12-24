@@ -1,0 +1,23 @@
+{
+  "why": "The short form of a link to a standard of identity counts as the standard.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries",
+        {
+          "id": "butter"
+        },
+        "sources"
+      ],
+      "set": [
+        {
+          "claim": "made-of",
+          "url": "https://www.ecfr.gov/current/title-21/section-131.110",
+          "title": "A standard of identity, for the test fixture",
+          "read": "2026-12-23"
+        }
+      ]
+    }
+  ]
+}

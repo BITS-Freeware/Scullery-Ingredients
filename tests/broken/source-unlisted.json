@@ -1,0 +1,22 @@
+{
+  "rule": "source-unlisted",
+  "why": "Wikipedia's text is never a source.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mayonnaise"
+        },
+        "sources"
+      ],
+      "append": {
+        "claim": "made-of",
+        "url": "https://en.wikipedia.org/wiki/Mayonnaise",
+        "title": "Mayonnaise",
+        "read": "2026-12-23"
+      }
+    }
+  ]
+}

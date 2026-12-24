@@ -1,0 +1,10 @@
+{
+  "rule": "layout",
+  "why": "A file that isn't in the standard layout makes every later change hard to read.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "reformat": true
+    }
+  ]
+}

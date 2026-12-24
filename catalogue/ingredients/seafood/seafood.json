@@ -1,0 +1,261 @@
+{
+  "entries": [
+    {
+      "id": "seafood",
+      "kind": "category",
+      "name": "Seafood",
+      "aisle": "Seafood"
+    },
+    {
+      "id": "fish",
+      "kind": "ingredient",
+      "name": "fish",
+      "parentId": "seafood",
+      "aliases": ["white fish", "whitefish", "fish fillet", "firm white fish"]
+    },
+    {
+      "id": "salmon",
+      "kind": "ingredient",
+      "name": "salmon",
+      "parentId": "fish",
+      "aliases": ["salmon fillet", "salmon steak", "wild salmon"]
+    },
+    {
+      "id": "smoked-salmon",
+      "kind": "ingredient",
+      "name": "smoked salmon",
+      "parentId": "salmon",
+      "aliases": ["lox", "gravlax"]
+    },
+    {
+      "id": "cod",
+      "kind": "ingredient",
+      "name": "cod",
+      "parentId": "fish",
+      "aliases": ["salt cod", "bacalao"]
+    },
+    {
+      "id": "tuna",
+      "kind": "ingredient",
+      "name": "tuna",
+      "parentId": "fish",
+      "aliases": ["tuna steak", "ahi", "canned tuna"]
+    },
+    {
+      "id": "halibut",
+      "kind": "ingredient",
+      "name": "halibut",
+      "parentId": "fish"
+    },
+    {
+      "id": "tilapia",
+      "kind": "ingredient",
+      "name": "tilapia",
+      "parentId": "fish"
+    },
+    {
+      "id": "trout",
+      "kind": "ingredient",
+      "name": "trout",
+      "parentId": "fish",
+      "aliases": ["smoked trout"]
+    },
+    {
+      "id": "mackerel",
+      "kind": "ingredient",
+      "name": "mackerel",
+      "parentId": "fish"
+    },
+    {
+      "id": "sardine",
+      "kind": "ingredient",
+      "name": "sardine",
+      "parentId": "fish"
+    },
+    {
+      "id": "anchovy",
+      "kind": "ingredient",
+      "name": "anchovy",
+      "parentId": "fish",
+      "aliases": ["anchovy fillet", "anchovy paste"]
+    },
+    {
+      "id": "haddock",
+      "kind": "ingredient",
+      "name": "haddock",
+      "parentId": "fish"
+    },
+    {
+      "id": "sea-bass",
+      "kind": "ingredient",
+      "name": "sea bass",
+      "parentId": "fish",
+      "aliases": ["branzino", "striped bass"]
+    },
+    {
+      "id": "snapper",
+      "kind": "ingredient",
+      "name": "snapper",
+      "parentId": "fish",
+      "aliases": ["red snapper"]
+    },
+    {
+      "id": "catfish",
+      "kind": "ingredient",
+      "name": "catfish",
+      "parentId": "fish"
+    },
+    {
+      "id": "swordfish",
+      "kind": "ingredient",
+      "name": "swordfish",
+      "parentId": "fish"
+    },
+    {
+      "id": "mahi-mahi",
+      "kind": "ingredient",
+      "name": "mahi-mahi",
+      "parentId": "fish",
+      "aliases": ["mahi mahi"]
+    },
+    {
+      "id": "flounder",
+      "kind": "ingredient",
+      "name": "flounder",
+      "parentId": "fish",
+      "aliases": ["sole"]
+    },
+    {
+      "id": "herring",
+      "kind": "ingredient",
+      "name": "herring",
+      "parentId": "fish",
+      "aliases": ["pickled herring"]
+    },
+    {
+      "id": "roe",
+      "kind": "ingredient",
+      "name": "roe",
+      "parentId": "fish",
+      "aliases": ["fish roe", "salmon roe", "caviar", "tobiko"]
+    },
+    {
+      "id": "bonito-flakes",
+      "kind": "ingredient",
+      "name": "bonito flakes",
+      "parentId": "fish",
+      "aliases": ["katsuobushi", "bonito flake"],
+      "aisle": "Dry goods"
+    },
+    {
+      "id": "imitation-crab",
+      "kind": "ingredient",
+      "name": "imitation crab",
+      "parentId": "fish",
+      "aliases": ["surimi", "crab stick", "krab"],
+      "mayContain": ["crab"]
+    },
+    {
+      "id": "seafood-mix",
+      "kind": "ingredient",
+      "name": "mixed seafood",
+      "parentId": "seafood",
+      "aliases": ["seafood mix"],
+      "mayContain": ["fish", "shellfish"]
+    },
+    {
+      "id": "shellfish",
+      "kind": "category",
+      "name": "Shellfish",
+      "parentId": "seafood"
+    },
+    {
+      "id": "crustacean",
+      "kind": "category",
+      "name": "Crustaceans",
+      "parentId": "shellfish"
+    },
+    {
+      "id": "shrimp",
+      "kind": "ingredient",
+      "name": "shrimp",
+      "parentId": "crustacean",
+      "aliases": ["prawn", "jumbo shrimp", "tiger prawn"]
+    },
+    {
+      "id": "dried-shrimp",
+      "kind": "ingredient",
+      "name": "dried shrimp",
+      "parentId": "shrimp"
+    },
+    {
+      "id": "crab",
+      "kind": "ingredient",
+      "name": "crab",
+      "parentId": "crustacean",
+      "aliases": [
+        "crabmeat", "crab meat", "lump crab", "lump crabmeat", "dungeness crab", "king crab",
+        "blue crab"
+      ]
+    },
+    {
+      "id": "lobster",
+      "kind": "ingredient",
+      "name": "lobster",
+      "parentId": "crustacean",
+      "aliases": ["lobster tail"]
+    },
+    {
+      "id": "crawfish",
+      "kind": "ingredient",
+      "name": "crawfish",
+      "parentId": "crustacean",
+      "aliases": ["crayfish", "crawdad"]
+    },
+    {
+      "id": "mollusk",
+      "kind": "category",
+      "name": "Mollusks",
+      "parentId": "shellfish"
+    },
+    {
+      "id": "clam",
+      "kind": "ingredient",
+      "name": "clam",
+      "parentId": "mollusk",
+      "aliases": ["littleneck clam", "canned clam"]
+    },
+    {
+      "id": "mussel",
+      "kind": "ingredient",
+      "name": "mussel",
+      "parentId": "mollusk"
+    },
+    {
+      "id": "oyster",
+      "kind": "ingredient",
+      "name": "oyster",
+      "parentId": "mollusk"
+    },
+    {
+      "id": "scallop",
+      "kind": "ingredient",
+      "name": "scallop",
+      "parentId": "mollusk",
+      "aliases": ["sea scallop", "bay scallop"]
+    },
+    {
+      "id": "squid",
+      "kind": "ingredient",
+      "name": "squid",
+      "parentId": "mollusk",
+      "aliases": ["calamari"]
+    },
+    {
+      "id": "octopus",
+      "kind": "ingredient",
+      "name": "octopus",
+      "parentId": "mollusk"
+    }
+  ]
+}

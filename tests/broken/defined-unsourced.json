@@ -1,0 +1,17 @@
+{
+  "rule": "defined-unsourced",
+  "why": "A `defined` entry with no standard is a claim from memory.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries",
+        {
+          "id": "butter"
+        },
+        "sources"
+      ],
+      "delete": true
+    }
+  ]
+}

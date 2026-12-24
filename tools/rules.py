@@ -1,0 +1,571 @@
+"""The catalogue's rules about what entries say: basis, sources, surveys,
+names, aisles, swaps, trade names, and what must never appear
+(docs/ROADMAP.md, "The checks"). tools/check.py runs them.
+
+Python 3 standard library only.
+"""
+
+import datetime
+import os
+import re
+from urllib.parse import urlsplit
+
+import catalogue
+
+# Where a source may come from (rule 6): the federal standards of identity,
+# Codex Alimentarius, and a federal agency's own pages, for the fact they
+# state. FoodData Central is not here: a weight cites a food's number, and
+# a label survey is a record in evidence/.
+AGENCY_HOSTS = ("ecfr.gov", "govinfo.gov", "federalregister.gov", "fda.gov", "fsis.usda.gov",
+                "ams.usda.gov")
+# A Codex standard: its page in the list of standards, or the standard's
+# own file, whose name starts CXS.
+CODEX = re.compile(r"/fao-who-codexalimentarius/(codex-texts|sh-proxy)/|/CXS_[0-9]")
+# The standards of identity: 21 CFR parts 130 to 169, and 9 CFR part 319.
+STANDARD = re.compile(
+    r"/title-21/(.*/)?(part-|section-)1[3-6][0-9]\b|/title-9/(.*/)?(part-|section-)319\b")
+# Trade names that must never be an entry's name or alias (rule 7). The
+# names in catalogue/trade-names.json count as well.
+BRANDS = ["cool whip", "crisco", "hondashi", "maldon", "nutella", "soyrizo"]
+CUP_ML = 236.5882365
+VOLUME = {"cup": 1, "tbsp": 16, "tsp": 48}
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+NOT_EMAIL = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp")  # icon@2x.png
+LINK = re.compile(r"https?://(\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9.-]+)[^\s\"'<>)\]]*", re.IGNORECASE)
+PRIVATE_ENDINGS = (".local", ".internal", ".lan", ".corp", ".home", ".intranet", ".localdomain")
+# Places that are private unless shown otherwise: shared documents, chat,
+# and trackers.
+PRIVATE_HOSTS = ("docs.google.com", "drive.google.com", "slack.com", "notion.so", "atlassian.net",
+                 "linear.app", "sharepoint.com", "zoom.us", "trello.com", "airtable.com",
+                 "discord.com", "asana.com")
+# The same places written with no https:// in front.
+BARE_PRIVATE = re.compile(
+    r"(?<![\w./-])([a-z0-9-]+\.)*(" + "|".join(re.escape(h) for h in PRIVATE_HOSTS) + r")/\S*",
+    re.IGNORECASE)
+PUBLIC_REPOSITORIES = ("github.com/bits-freeware/", "github.com/actions/")
+NOT_SCANNED = (".git", "dist", "tests/broken")
+
+
+def is_label_record(key):
+    return re.fullmatch(r"fdc-[1-9][0-9]*", key) is not None
+
+
+def swap_name(swap):
+    return f"{swap.get('need')}>{swap.get('use')}"
+
+
+def host_of(url):
+    try:
+        return (urlsplit(url).hostname or "").lower()
+    except ValueError:
+        return ""
+
+
+def host_in(url, hosts):
+    host = host_of(url)
+    return any(host == allowed or host.endswith("." + allowed) for allowed in hosts)
+
+
+def path_of(url):
+    try:
+        return urlsplit(url).path
+    except ValueError:
+        return ""
+
+
+def is_codex(url):
+    return host_in(url, ("fao.org",)) and CODEX.search(path_of(url)) is not None
+
+
+def is_standard(url):
+    """A federal standard of identity or a Codex standard."""
+    return is_codex(url) or (
+        host_in(url, ("ecfr.gov",)) and STANDARD.search(path_of(url)) is not None)
+
+
+def is_allowed_source(url):
+    return is_codex(url) or host_in(url, AGENCY_HOSTS)
+
+
+def is_date(text):
+    try:
+        datetime.date.fromisoformat(text)
+        return True
+    except ValueError:
+        return False
+
+
+def contains_run(haystack, needle):
+    size = len(needle)
+    return size > 0 and any(
+        haystack[index:index + size] == needle for index in range(len(haystack) - size + 1))
+
+
+def survey_levels(record):
+    """What a survey shows, by the roadmap's thresholds: (kind, levels),
+    where kind is "full", "thin", or None, and levels maps a class to
+    "contains" or "may". A record too small to be even a thin survey
+    supports no basis, and still adds every warning its labels show: only
+    a full survey can ever say less."""
+    labels, makers = record["labels"], record["makers"]
+    kind = None
+    if labels >= 10 and makers >= 5:
+        kind = "full"
+    elif 3 <= labels <= 9 and makers >= 3:
+        kind = "thin"
+    levels = {}
+    for allergen, count in record["classes"].items():
+        if kind == "full":
+            if count["labels"] * 100 >= 95 * labels:
+                levels[allergen] = "contains"
+            elif count["labels"] * 100 >= 5 * labels and count["makers"] >= 2:
+                levels[allergen] = "may"
+        elif labels >= 5 and makers >= 3 and count["labels"] == labels:
+            levels[allergen] = "contains"
+        else:
+            levels[allergen] = "may"
+    return kind, levels
+
+
+class Context:
+    def __init__(self, cat, report):
+        self.cat = cat
+        self.report = report
+        self.tree = catalogue.Tree(cat.entries)
+        self.names = catalogue.Names(cat.entries, self.tree)
+        self.live = [e for e in cat.entries if e.get("status") != "retired"]
+        self.ingredients = [e for e in self.live if e.get("kind") == "ingredient"]
+        # What ships: the build leaves out every entry whose basis is unknown,
+        # so nothing may be credited with what only such an entry holds.
+        self.left_out = {e["id"] for e in cat.entries if e.get("basis") == "unknown"}
+        self.built = catalogue.Tree([e for e in cat.entries if e["id"] not in self.left_out])
+        self.classes = [
+            {key: [i for i in value if i not in self.left_out] if isinstance(value, list) else value
+             for key, value in allergen.items()}
+            for allergen in cat.classes()
+        ]
+
+    def allergens(self, identifier):
+        """What the built entry holds, as the app works it out."""
+        return self.built.allergens(self.classes, [identifier])
+
+    def named_in(self, entry, phrases):
+        """True when one of the phrases appears as whole words in the
+        entry's own name."""
+        own = catalogue.words(entry.get("name", ""))
+        return any(contains_run(own, catalogue.words(phrase)) for phrase in phrases)
+
+    def survey(self, entry):
+        record = self.cat.evidence.get(entry["id"])
+        if record is None or is_label_record(entry["id"]):
+            return None, {}
+        return survey_levels(record)
+
+    def references(self, entry):
+        """Every other entry this one names, with the field that names it."""
+        found = [("parentId", entry["parentId"])] if "parentId" in entry else []
+        found += [("replacedBy", entry["replacedBy"])] if "replacedBy" in entry else []
+        for key in ("alsoUnder", "contains", "mayContain"):
+            found += [(key, item) for item in catalogue.strings(entry, key)]
+        return found
+
+
+def check_basis(ctx):
+    for entry in ctx.cat.entries:
+        identifier, basis = entry["id"], entry.get("basis")
+        if identifier not in ctx.left_out:
+            for key, item in ctx.references(entry):
+                if item in ctx.left_out:
+                    ctx.report.fail("unknown-used", identifier,
+                                    f"`{key}` names {item!r}, whose basis is unknown and which "
+                                    "the build leaves out", item)
+        if entry.get("kind") != "ingredient":
+            if basis is not None:
+                ctx.report.fail("basis-group", identifier, "a group has no `basis`")
+            continue
+        if basis is None:
+            ctx.report.fail("basis-missing", identifier, "an ingredient states its `basis`")
+        if basis == "defined":
+            contents = catalogue.strings(entry, "contains")
+            by_name = contents and all(
+                ctx.named_in(entry, catalogue.names(ctx.cat.by_id[item])) for item in contents)
+            cited = any(
+                is_standard(source["url"])
+                and source["claim"].split(":")[0] in ("made-of", "contains")
+                for source in entry.get("sources", []))
+            if not cited and not by_name:
+                ctx.report.fail("defined-unsourced", identifier,
+                                "a `defined` entry cites the standard that defines it, with a "
+                                "`made-of` or `contains` claim, unless its own name names "
+                                "everything it contains")
+            elif not cited and identifier not in ctx.cat.evidence:
+                ctx.report.warn("named-only", identifier,
+                                "its contents rest on its name alone; confirm that the name "
+                                "says everything a common version holds")
+        if basis == "surveyed" and identifier not in ctx.cat.evidence:
+            ctx.report.fail("survey-missing", identifier, f"no evidence/{identifier}.json")
+    for swap in ctx.cat.swaps():
+        for item in [swap["need"], swap["use"]] + catalogue.strings(swap, "with"):
+            if item in ctx.left_out:
+                ctx.report.fail("unknown-used", swap_name(swap),
+                                f"it names {item!r}, whose basis is unknown, so the build "
+                                "would drop the swap", item)
+
+
+def check_unknown_names(ctx):
+    """An entry the build leaves out must leave its lines unread. When
+    its name still reads as other entries, the line is taken for those
+    foods, so they must warn of everything the entry itself would."""
+    kept = [e for e in ctx.cat.entries if e["id"] not in ctx.left_out]
+    names = catalogue.Names(kept, ctx.built)
+    for identifier in sorted(ctx.left_out):
+        entry = ctx.cat.by_id[identifier]
+        own = ctx.tree.allergens(ctx.cat.classes(), [identifier])
+        for name in catalogue.names(entry):
+            read_as = names.find(name)
+            if not read_as:
+                continue
+            found = ctx.built.allergens(ctx.classes, read_as)
+            for allergen in sorted(set(own) - set(found)):
+                ctx.report.fail("unknown-misread", identifier,
+                                f"left out of the build, {name!r} reads as "
+                                f"{', '.join(read_as)}, with no {allergen} warning", allergen)
+
+
+def check_evidence(ctx):
+    """Every record in evidence/ makes sense, and every entry with a survey
+    says at least what the survey shows, whatever its basis."""
+    for key, record in sorted(ctx.cat.evidence.items()):
+        path = f"{catalogue.EVIDENCE}/{key}.json"
+        if not is_date(record["dataDate"]):
+            ctx.report.fail("date", path, f"{record['dataDate']!r} is not a date")
+        if is_label_record(key):
+            if record["record"] != "fdc:" + key[4:]:
+                ctx.report.fail("evidence-record", path, "the record's number isn't the file's")
+            continue
+        labels, makers = record["labels"], record["makers"]
+        counts = record["classes"].values()
+        if (record["id"] != key or makers > labels or len(record["records"]) != labels
+                or any(c["labels"] > labels or c["makers"] > makers for c in counts)
+                or any(c["makers"] > c["labels"] for c in counts)):
+            ctx.report.fail("evidence-record", path,
+                            "the record doesn't add up: its ID is the file's name, it lists one "
+                            "record per label, and no count is larger than its total")
+            continue
+        entry = ctx.cat.by_id.get(key)
+        if entry is None or entry.get("kind") != "ingredient":
+            ctx.report.fail("evidence-record", path, "the survey is for no ingredient here")
+            continue
+        basis = entry.get("basis")
+        if basis == "whole":
+            ctx.report.fail("survey-disagrees", key,
+                            "a food with a label survey is a made food, and never `whole`")
+        if basis == "unknown":
+            continue
+        kind, levels = survey_levels(record)
+        found = ctx.allergens(key)
+        if basis == "surveyed" and kind is None:
+            ctx.report.fail("survey-disagrees", key,
+                            "too few labels or makers for even a thin survey")
+        for allergen, level in sorted(levels.items()):
+            if found.get(allergen) is None or (level == "contains"
+                                               and found[allergen] != "contains"):
+                ctx.report.fail("survey-disagrees", key,
+                                f"the survey shows {allergen} at the `{level}` level, and the "
+                                "entry doesn't say so", allergen)
+        if basis == "surveyed" and kind == "thin" and not found:
+            ctx.report.fail("survey-disagrees", key,
+                            "a thin survey can't clear a food; with no warning it stays "
+                            "`unknown`")
+
+
+def check_sources(ctx):
+    for entry in ctx.cat.entries:
+        identifier = entry["id"]
+        sources = entry.get("sources", [])
+        claims = {source["claim"] for source in sources}
+        _, levels = ctx.survey(entry) if entry.get("basis") == "surveyed" else (None, {})
+        shown = {allergen for allergen, level in levels.items() if level == "contains"}
+        for source in sources:
+            if not is_allowed_source(source["url"]):
+                ctx.report.fail("source-unlisted", identifier,
+                                f"{source['url']} isn't a source the roadmap allows (rule 6)",
+                                source["url"])
+            if not is_date(source["read"]):
+                ctx.report.fail("date", identifier, f"{source['read']!r} is not a date")
+            claim, _, what = source["claim"].partition(":")
+            stated = True
+            if claim in ("contains", "mayContain"):
+                stated = what in catalogue.strings(entry, claim)
+            elif claim in ("allergen", "allergen-may"):
+                key = "nodes" if claim == "allergen" else "mayNodes"
+                stated = any(a["id"] == what and identifier in catalogue.strings(a, key)
+                             for a in ctx.cat.classes())
+            if not stated:
+                ctx.report.fail("source-claim", identifier,
+                                f"a source backs `{source['claim']}`, which the catalogue "
+                                "doesn't say of this entry", source["claim"])
+        for item in catalogue.strings(entry, "contains"):
+            # A survey backs a `contains` only when the item holds a class
+            # the labels all but always declare, and brings no other class.
+            brings = ctx.allergens(item)
+            by_survey = bool(brings) and all(
+                level == "contains" and allergen in shown for allergen, level in brings.items())
+            if (f"contains:{item}" not in claims and not by_survey
+                    and not ctx.named_in(entry, catalogue.names(ctx.cat.by_id[item]))):
+                ctx.report.fail("source-missing", identifier,
+                                f"`contains` {item!r} needs a source: it isn't named in the "
+                                "entry's own name", f"contains:{item}")
+        seen, volumes = set(), set()
+        for weight in entry.get("weights", []):
+            key = (weight["unit"], weight.get("size"), weight.get("form"))
+            volume = weight["unit"] in VOLUME
+            if key in seen or (volume and key[1:] in volumes):
+                ctx.report.fail("weight", identifier,
+                                "two weights have the same unit, size, and form, or two volume "
+                                "units give a weight for one form", weight["unit"])
+            seen.add(key)
+            if float(weight["grams"]) <= 0:
+                ctx.report.fail("weight", identifier, "a weight is more than nothing",
+                                weight["unit"])
+            elif volume:
+                volumes.add(key[1:])
+                density = float(weight["grams"]) * VOLUME[weight["unit"]] / CUP_ML
+                if not 0.05 <= density <= 2.0:
+                    ctx.report.warn("density", identifier,
+                                    f"{weight['grams']} g a {weight['unit']} is {density:.3f} g/ml")
+    table = ctx.cat.allergens["source"]
+    if not is_allowed_source(table["url"]):
+        ctx.report.fail("source-unlisted", catalogue.ALLERGENS,
+                        "the table's source isn't a source the roadmap allows", "source")
+    if not is_date(table["checked"]):
+        ctx.report.fail("date", catalogue.ALLERGENS, f"{table['checked']!r} is not a date")
+    for allergen in ctx.cat.classes():
+        for item in catalogue.strings(allergen, "nodes"):
+            entry = ctx.cat.by_id[item]
+            if (entry.get("kind") != "ingredient" or entry.get("basis") == "whole"
+                    or item in ctx.left_out):
+                continue
+            _, levels = ctx.survey(entry) if entry.get("basis") == "surveyed" else (None, {})
+            claims = {source["claim"] for source in entry.get("sources", [])}
+            if (f"allergen:{allergen['id']}" not in claims
+                    and levels.get(allergen["id"]) != "contains"
+                    and not ctx.named_in(entry, [allergen["id"], allergen["name"]])):
+                ctx.report.fail("source-missing", item,
+                                f"it is listed as holding {allergen['id']}, and that needs a "
+                                "source: a made food's allergen isn't taken on trust",
+                                f"allergen:{allergen['id']}")
+
+
+def check_may_restated(ctx, started):
+    """A new entry under a parent that says `mayContain` says of each item
+    whether it holds it: children don't inherit `mayContain`, so silence
+    would drop the warning. Naming a narrower food isn't enough, since it
+    may lack what the broader one brings. A full survey on file answers
+    for the entry instead. A new entry under an `exactMayNodes` parent
+    gets a warning when it holds none of that class."""
+    exact = {}
+    for allergen in ctx.cat.classes():
+        for item in catalogue.strings(allergen, "exactMayNodes"):
+            exact.setdefault(item, []).append(allergen["id"])
+    for entry in ctx.cat.entries:
+        identifier = entry["id"]
+        if identifier in started or identifier in ctx.left_out:
+            continue
+        certain, roots, _ = ctx.built.contents(identifier)
+        surveyed = ctx.survey(entry)[0] == "full"
+        found = ctx.allergens(identifier)
+        for ancestor in ctx.tree.ancestors(identifier):
+            for item in catalogue.strings(ctx.cat.by_id.get(ancestor, {}), "mayContain"):
+                if item not in certain and item not in roots and not surveyed:
+                    ctx.report.fail("may-dropped", identifier,
+                                    f"{ancestor!r} may contain {item!r}; say `contains` or "
+                                    "`mayContain` of it here too, or the warning is lost", item)
+            for allergen in exact.get(ancestor, []):
+                if allergen not in found and not surveyed:
+                    ctx.report.warn("exact-may-child", identifier,
+                                    f"plain {ancestor!r} may hold {allergen}, and this entry "
+                                    "under it says nothing of it; confirm that it holds none")
+
+
+def check_names(ctx):
+    owners = {}
+    for entry in ctx.ingredients:
+        own = {tuple(catalogue.words(name)) for name in catalogue.names(entry)}
+        for name in catalogue.names(entry):
+            key = tuple(catalogue.words(name))
+            if not key or "" in key:
+                ctx.report.fail("name-empty", entry["id"], f"{name!r} has no words to match",
+                                name)
+                continue
+            if entry["id"] not in owners.setdefault(key, []):
+                owners[key].append(entry["id"])
+            spaced = re.sub(r"(?<=\w)[-'\u2019](?=\w)", " ", name)
+            if spaced != name and tuple(catalogue.words(spaced)) not in own:
+                ctx.report.warn("spelling", entry["id"],
+                                f"{name!r} has a hyphen or an apostrophe; list {spaced!r} as "
+                                "an alias too")
+        if entry["id"] in catalogue.strings(entry, "aliases"):
+            ctx.report.fail("alias-is-id", entry["id"], "an alias is the entry's own ID")
+    brands = [(brand, catalogue.words(brand)) for brand in BRANDS]
+    for line in ctx.cat.trade_name_lines():
+        key = tuple(catalogue.words(line["name"]))
+        brands.append((line["name"], catalogue.words(line["name"].replace("-", " "))))
+        if not key or "" in key:
+            ctx.report.fail("name-empty", line["name"], "the trade name has no words to match",
+                            line["name"])
+            continue
+        if line["entry"] not in owners.setdefault(key, []):
+            owners[key].append(line["entry"])
+    for key, identifiers in sorted(owners.items()):
+        if len(identifiers) > 1:
+            for identifier in identifiers:
+                ctx.report.fail("name-clash", identifier,
+                                f"{' '.join(key)!r} is also a name of "
+                                f"{', '.join(i for i in identifiers if i != identifier)}",
+                                " ".join(key))
+    for entry in ctx.cat.entries:
+        for name in catalogue.names(entry) + [entry["id"]]:
+            folded = catalogue.words(name.replace("-", " "))
+            for brand, key in brands:
+                if contains_run(folded, key):
+                    ctx.report.fail("brand-name", entry["id"],
+                                    f"{name!r} holds the trade name {brand!r}; trade names go "
+                                    "in catalogue/trade-names.json", name)
+    for entry in ctx.ingredients:
+        own = {tuple(catalogue.words(name)) for name in catalogue.names(entry)}
+        for name in catalogue.names(entry):
+            raw = [w for w in re.split(r"[^\w'-]+", catalogue.fold(name)) if w]
+            if not raw or catalogue.singular(raw[-1]) != raw[-1]:
+                continue
+            head = [catalogue.singular(word) for word in raw[:-1]]
+            for plural in catalogue.plural_guesses(raw[-1]):
+                folded = catalogue.singular(plural)
+                if folded != raw[-1] and tuple(head + [folded]) not in own:
+                    ctx.report.warn("plural", entry["id"],
+                                    f"{' '.join(raw[:-1] + [plural])!r} folds to "
+                                    f"{folded!r}, not {raw[-1]!r}; list it as an alias")
+
+
+def check_rest(ctx):
+    for entry in ctx.cat.entries:
+        identifier = entry["id"]
+        retired = entry.get("status") == "retired"
+        if retired != ("replacedBy" in entry):
+            ctx.report.fail("retired", identifier, "a retired entry, and only one, names its "
+                            "replacement in `replacedBy`")
+        elif retired:
+            replacement = ctx.cat.by_id.get(entry["replacedBy"], {})
+            if ("aliases" in entry or replacement.get("status") == "retired" or not replacement
+                    or identifier in ctx.left_out):
+                ctx.report.fail("retired", identifier, "a retired entry keeps no aliases and its "
+                                "place in the built files, and is replaced by an entry that "
+                                "exists and isn't retired")
+            elif entry["replacedBy"] not in ctx.left_out:
+                covered = ctx.allergens(entry["replacedBy"])
+                for allergen in sorted(set(ctx.allergens(identifier)) - set(covered)):
+                    ctx.report.fail("retired", identifier,
+                                    f"its replacement {entry['replacedBy']!r} has no {allergen} "
+                                    "warning, and it had one", allergen)
+        for key, item in ctx.references(entry):
+            if key != "replacedBy" and ctx.cat.by_id[item].get("status") == "retired":
+                ctx.report.fail("retired-used", identifier,
+                                f"`{key}` names {item!r}, which is retired", item)
+        if entry.get("kind") == "ingredient" and not retired:
+            current, steps = entry, 0
+            while current is not None and "aisle" not in current and steps < 50:
+                current = ctx.cat.by_id.get(current.get("parentId"))
+                steps += 1
+            if current is None or "aisle" not in current:
+                ctx.report.fail("aisle-missing", identifier, "neither it nor a first parent "
+                                "above it has an aisle")
+    for swap in ctx.cat.swaps():
+        for item in [swap["need"], swap["use"]] + catalogue.strings(swap, "with"):
+            if ctx.cat.by_id[item].get("status") == "retired":
+                ctx.report.fail("retired-used", swap_name(swap), f"{item!r} is retired", item)
+        # The note may name what the swap lists, a broader word for it, and
+        # the ingredient it replaces. Anything else would add contents the
+        # build can't see.
+        allowed = {swap["need"]}
+        for item in [swap["use"]] + catalogue.strings(swap, "with"):
+            allowed.update(ctx.tree.lineage(item))
+        for item in ctx.names.find(swap["note"]):
+            if item not in allowed:
+                ctx.report.fail("swap-note", swap_name(swap),
+                                f"the note names {item!r}, which is in neither `use` nor `with`",
+                                item)
+    for line in ctx.cat.trade_name_lines():
+        key = "fdc-" + line["record"].split(":")[1]
+        record = ctx.cat.evidence.get(key)
+        if record is None:
+            ctx.report.fail("trade-name-record", line["name"],
+                            f"no evidence/{key}.json for the record that was checked")
+            continue
+        target = ctx.cat.by_id[line["entry"]]
+        if (target.get("kind") != "ingredient" or target.get("status") == "retired"
+                or line["entry"] in ctx.left_out):
+            ctx.report.fail("trade-name-entry", line["name"],
+                            f"{line['entry']!r} must be an ingredient that is built and not "
+                            "retired")
+            continue
+        found = ctx.allergens(line["entry"])
+        for allergen in record["declares"]:
+            if allergen not in found:
+                ctx.report.fail("trade-name-cover", line["name"],
+                                f"its record declares {allergen}, and {line['entry']!r} neither "
+                                "holds nor may hold it", allergen)
+        if line["since"] > ctx.cat.version:
+            ctx.report.fail("since", line["name"], "`since` is past the catalogue's version")
+    names = [catalogue.words(line["name"]) for line in ctx.cat.trade_name_lines()]
+    if names != sorted(names):
+        ctx.report.fail("order", catalogue.TRADE_NAMES, "trade names are kept in order of name")
+    if [a["id"] for a in ctx.classes] != catalogue.CLASSES:
+        ctx.report.fail("order", catalogue.ALLERGENS, "the classes are out of their order")
+
+
+def check_all(cat, report, started=()):
+    """`started` holds the IDs of the starting data."""
+    ctx = Context(cat, report)
+    check_basis(ctx)
+    check_unknown_names(ctx)
+    check_evidence(ctx)
+    check_sources(ctx)
+    check_may_restated(ctx, set(started))
+    check_names(ctx)
+    check_rest(ctx)
+
+
+def check_private(root, report):
+    """No email address and no link to a private place, in any file of the
+    repository. The broken examples are left out: they hold some on
+    purpose."""
+    for directory, folders, files in os.walk(root):
+        inside = os.path.relpath(directory, root).replace(os.sep, "/")
+        inside = "" if inside == "." else inside + "/"
+        folders[:] = sorted(name for name in folders
+                            if inside + name not in NOT_SCANNED and name != "__pycache__")
+        for name in sorted(files):
+            path = os.path.join(directory, name)
+            relative = inside + name
+            try:
+                with open(path, encoding="utf-8") as handle:
+                    text = handle.read()
+            except (UnicodeDecodeError, OSError):
+                continue
+            for match in EMAIL.finditer(text):
+                if not match.group(0).lower().endswith(NOT_EMAIL):
+                    report.fail("email", relative, "an email address appears", match.group(0))
+            links = [match.group(0) for match in LINK.finditer(text)]
+            links += ["https://" + match.group(0) for match in BARE_PRIVATE.finditer(text)]
+            for link in links:
+                host = host_of(link)
+                place = (host[4:] if host.startswith("www.") else host) + path_of(link).lower()
+                private = (
+                    "." not in host or host.endswith(PRIVATE_ENDINGS)
+                    or re.fullmatch(r"[0-9.]+|\[.*\]", host) is not None
+                    or host_in(link, PRIVATE_HOSTS)
+                    or (host in ("github.com", "www.github.com")
+                        and not (place + "/").startswith(PUBLIC_REPOSITORIES)))
+                if private:
+                    report.fail("private-link", relative,
+                                f"{link} is not a public place this catalogue may link to", link)

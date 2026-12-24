@@ -1,0 +1,160 @@
+{
+  "entries": [
+    {
+      "id": "nuts-seeds",
+      "kind": "category",
+      "name": "Nuts and seeds",
+      "aisle": "Dry goods"
+    },
+    {
+      "id": "nut",
+      "kind": "category",
+      "name": "Nuts",
+      "parentId": "nuts-seeds"
+    },
+    {
+      "id": "tree-nut",
+      "kind": "category",
+      "name": "Tree nuts",
+      "parentId": "nut"
+    },
+    {
+      "id": "almond",
+      "kind": "ingredient",
+      "name": "almond",
+      "parentId": "tree-nut",
+      "aliases": ["slivered almond", "blanched almond", "marcona almond"]
+    },
+    {
+      "id": "walnut",
+      "kind": "ingredient",
+      "name": "walnut",
+      "parentId": "tree-nut",
+      "aliases": ["walnut half"]
+    },
+    {
+      "id": "pecan",
+      "kind": "ingredient",
+      "name": "pecan",
+      "parentId": "tree-nut",
+      "aliases": ["pecan half"]
+    },
+    {
+      "id": "cashew",
+      "kind": "ingredient",
+      "name": "cashew",
+      "parentId": "tree-nut"
+    },
+    {
+      "id": "pistachio",
+      "kind": "ingredient",
+      "name": "pistachio",
+      "parentId": "tree-nut"
+    },
+    {
+      "id": "hazelnut",
+      "kind": "ingredient",
+      "name": "hazelnut",
+      "parentId": "tree-nut",
+      "aliases": ["filbert"]
+    },
+    {
+      "id": "macadamia-nut",
+      "kind": "ingredient",
+      "name": "macadamia nut",
+      "parentId": "tree-nut",
+      "aliases": ["macadamia"]
+    },
+    {
+      "id": "pine-nut",
+      "kind": "ingredient",
+      "name": "pine nut",
+      "parentId": "tree-nut",
+      "aliases": ["pignoli"]
+    },
+    {
+      "id": "brazil-nut",
+      "kind": "ingredient",
+      "name": "brazil nut",
+      "parentId": "tree-nut"
+    },
+    {
+      "id": "chestnut",
+      "kind": "ingredient",
+      "name": "chestnut",
+      "parentId": "tree-nut",
+      "aliases": ["roasted chestnut"]
+    },
+    {
+      "id": "peanut",
+      "kind": "ingredient",
+      "name": "peanut",
+      "parentId": "nut",
+      "aliases": ["roasted peanut", "dry-roasted peanut"]
+    },
+    {
+      "id": "mixed-nuts",
+      "kind": "ingredient",
+      "name": "nuts",
+      "parentId": "nut",
+      "aliases": ["mixed nuts", "nut"],
+      "contains": ["tree-nut"],
+      "mayContain": ["peanut"]
+    },
+    {
+      "id": "seed",
+      "kind": "category",
+      "name": "Seeds",
+      "parentId": "nuts-seeds"
+    },
+    {
+      "id": "sesame-seed",
+      "kind": "ingredient",
+      "name": "sesame seed",
+      "parentId": "seed",
+      "aliases": ["sesame", "toasted sesame seed", "black sesame seed"],
+      "aisle": "Spices & Baking"
+    },
+    {
+      "id": "sunflower-seed",
+      "kind": "ingredient",
+      "name": "sunflower seed",
+      "parentId": "seed"
+    },
+    {
+      "id": "pumpkin-seed",
+      "kind": "ingredient",
+      "name": "pumpkin seed",
+      "parentId": "seed",
+      "aliases": ["pepita"]
+    },
+    {
+      "id": "chia-seed",
+      "kind": "ingredient",
+      "name": "chia seed",
+      "parentId": "seed",
+      "aliases": ["chia"]
+    },
+    {
+      "id": "flaxseed",
+      "kind": "ingredient",
+      "name": "flaxseed",
+      "parentId": "seed",
+      "aliases": ["flax seed", "flaxseed meal", "ground flaxseed", "flax egg", "linseed"]
+    },
+    {
+      "id": "poppy-seed",
+      "kind": "ingredient",
+      "name": "poppy seed",
+      "parentId": "seed",
+      "aisle": "Spices & Baking"
+    },
+    {
+      "id": "hemp-seed",
+      "kind": "ingredient",
+      "name": "hemp seed",
+      "parentId": "seed",
+      "aliases": ["hemp heart"]
+    }
+  ]
+}

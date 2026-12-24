@@ -1,0 +1,14 @@
+{
+  "rule": "survey-disagrees",
+  "why": "Milk on three labels of twenty, from two makers, is a `mayContain` the entry lacks.",
+  "edits": [
+    {
+      "file": "evidence/soy-sauce.json",
+      "at": ["classes", "milk"],
+      "set": {
+        "labels": 3,
+        "makers": 2
+      }
+    }
+  ]
+}

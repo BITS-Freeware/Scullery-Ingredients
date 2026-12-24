@@ -1,0 +1,226 @@
+{
+  "entries": [
+    {
+      "id": "stock",
+      "kind": "ingredient",
+      "name": "stock",
+      "parentId": "pantry",
+      "aliases": ["broth", "bouillon", "bouillon cube", "stock cube"],
+      "mayContain": ["beef", "pork", "chicken", "turkey", "fish"],
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "chicken-stock",
+      "kind": "ingredient",
+      "name": "chicken stock",
+      "parentId": "stock",
+      "aliases": ["chicken broth", "chicken bouillon", "chicken bouillon cube", "chicken base"],
+      "contains": ["chicken"]
+    },
+    {
+      "id": "vegetable-stock",
+      "kind": "ingredient",
+      "name": "vegetable stock",
+      "parentId": "stock",
+      "aliases": ["vegetable broth", "veggie broth", "veggie stock", "vegetable bouillon"]
+    },
+    {
+      "id": "beef-stock",
+      "kind": "ingredient",
+      "name": "beef stock",
+      "parentId": "stock",
+      "aliases": ["beef broth", "beef bouillon", "beef consommé", "consommé"],
+      "contains": ["beef"]
+    },
+    {
+      "id": "mushroom-stock",
+      "kind": "ingredient",
+      "name": "mushroom stock",
+      "parentId": "stock",
+      "aliases": ["mushroom broth"]
+    },
+    {
+      "id": "fish-stock",
+      "kind": "ingredient",
+      "name": "fish stock",
+      "parentId": "stock",
+      "aliases": ["fish broth", "fumet"],
+      "contains": ["fish"]
+    },
+    {
+      "id": "seafood-stock",
+      "kind": "ingredient",
+      "name": "seafood stock",
+      "parentId": "stock",
+      "aliases": ["lobster stock"],
+      "mayContain": ["fish", "shellfish"]
+    },
+    {
+      "id": "shrimp-stock",
+      "kind": "ingredient",
+      "name": "shrimp stock",
+      "parentId": "stock",
+      "contains": ["shrimp"]
+    },
+    {
+      "id": "turkey-stock",
+      "kind": "ingredient",
+      "name": "turkey stock",
+      "parentId": "stock",
+      "aliases": ["turkey broth"],
+      "contains": ["turkey"]
+    },
+    {
+      "id": "bone-broth",
+      "kind": "ingredient",
+      "name": "bone broth",
+      "parentId": "stock",
+      "mayContain": ["beef", "chicken", "pork"]
+    },
+    {
+      "id": "dashi",
+      "kind": "ingredient",
+      "name": "dashi",
+      "parentId": "stock",
+      "aliases": ["dashi stock", "hondashi"],
+      "contains": ["bonito-flakes"]
+    },
+    {
+      "id": "clam-juice",
+      "kind": "ingredient",
+      "name": "clam juice",
+      "parentId": "stock",
+      "contains": ["clam"]
+    },
+    {
+      "id": "canned-tomatoes",
+      "kind": "ingredient",
+      "name": "canned tomatoes",
+      "parentId": "pantry",
+      "aliases": ["tinned tomatoes", "whole peeled tomatoes", "san marzano tomato"],
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "crushed-tomatoes",
+      "kind": "ingredient",
+      "name": "crushed tomatoes",
+      "parentId": "canned-tomatoes"
+    },
+    {
+      "id": "diced-tomatoes",
+      "kind": "ingredient",
+      "name": "diced tomatoes",
+      "parentId": "canned-tomatoes",
+      "aliases": ["fire-roasted tomatoes"]
+    },
+    {
+      "id": "tomato-paste",
+      "kind": "ingredient",
+      "name": "tomato paste",
+      "parentId": "canned-tomatoes",
+      "aliases": ["tomato purée"]
+    },
+    {
+      "id": "tomato-sauce",
+      "kind": "ingredient",
+      "name": "tomato sauce",
+      "parentId": "canned-tomatoes",
+      "aliases": ["passata"]
+    },
+    {
+      "id": "marinara-sauce",
+      "kind": "ingredient",
+      "name": "marinara sauce",
+      "parentId": "canned-tomatoes",
+      "aliases": ["marinara", "pasta sauce", "spaghetti sauce"]
+    },
+    {
+      "id": "coconut-milk",
+      "kind": "ingredient",
+      "name": "coconut milk",
+      "parentId": "pantry",
+      "aliases": ["canned coconut milk", "full-fat coconut milk"],
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "coconut-cream",
+      "kind": "ingredient",
+      "name": "coconut cream",
+      "parentId": "pantry",
+      "aliases": ["cream of coconut"],
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "plant-milk",
+      "kind": "category",
+      "name": "Plant milks",
+      "parentId": "pantry",
+      "aisle": "Dairy & Eggs"
+    },
+    {
+      "id": "almond-milk",
+      "kind": "ingredient",
+      "name": "almond milk",
+      "parentId": "plant-milk",
+      "contains": ["almond"]
+    },
+    {
+      "id": "oat-milk",
+      "kind": "ingredient",
+      "name": "oat milk",
+      "parentId": "plant-milk"
+    },
+    {
+      "id": "soy-milk",
+      "kind": "ingredient",
+      "name": "soy milk",
+      "parentId": "plant-milk",
+      "aliases": ["soymilk"],
+      "contains": ["soybean"]
+    },
+    {
+      "id": "rice-milk",
+      "kind": "ingredient",
+      "name": "rice milk",
+      "parentId": "plant-milk"
+    },
+    {
+      "id": "cashew-milk",
+      "kind": "ingredient",
+      "name": "cashew milk",
+      "parentId": "plant-milk",
+      "contains": ["cashew"]
+    },
+    {
+      "id": "non-dairy-milk",
+      "kind": "ingredient",
+      "name": "non-dairy milk",
+      "parentId": "plant-milk",
+      "aliases": [
+        "plant milk", "plant-based milk", "dairy-free milk", "nondairy milk", "vegan milk"
+      ],
+      "mayContain": ["tree-nut", "soybean"]
+    },
+    {
+      "id": "lemon-juice",
+      "kind": "ingredient",
+      "name": "lemon juice",
+      "parentId": "pantry",
+      "aisle": "Produce"
+    },
+    {
+      "id": "lime-juice",
+      "kind": "ingredient",
+      "name": "lime juice",
+      "parentId": "pantry",
+      "aisle": "Produce"
+    },
+    {
+      "id": "orange-juice",
+      "kind": "ingredient",
+      "name": "orange juice",
+      "parentId": "pantry",
+      "aisle": "Beverages"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "substitutions": [
+    {
+      "need": "butter",
+      "use": "almond-butter",
+      "with": ["milk"],
+      "note": "Stir a spoonful of milk into the almond butter; it will not brown."
+    }
+  ]
+}
