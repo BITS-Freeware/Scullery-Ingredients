@@ -66,4 +66,4 @@ One thing to know: a plain parent may hold a class only when an entry in the cla
 - a child listed in the class’s `mayNodes`;
 - a child whose only tie to the class is a second parent.
 
-Plain “oil” may hold peanuts because peanut oil is listed under peanuts. Plain “bread” gives no egg warning, though brioche contains egg, until bread says `mayContain`.
+Plain “oil” may hold peanuts because peanut oil is listed under peanuts. Plain “bread” gives no egg warning, though brioche contains egg, until bread says `mayContain`. The `parent-lacks` warning lists every such parent with the children that hold more than it warns of.
