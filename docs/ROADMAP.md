@@ -119,7 +119,9 @@ Record what a food contains as a plain fact even where no US class uses it: barl
 - It may hold a class when the same is true of a `mayNodes` entry, when something it may contain holds the class, or when the line names an `exactMayNodes` entry itself.
 - A plain parent may hold a class when one of the class’s `nodes` sits under it. Plain “oil” may hold peanuts, because peanut oil is listed under peanuts. When a child holds a class any other way, the parent says so in its own `mayContain`. So moving an entry changes its old parent as well.
 
-**A substitution** has `need`, `use`, and a one-sentence `note` in fresh words that says how much to use and what changes. A swap that needs more than one ingredient lists the others in `with`. The note may name the ingredient it replaces, what the swap uses, and a broader word for what it uses, such as “oil” for olive oil. It names no other entry, since the build can’t see what a note adds. The build works out which allergens a swap adds; the writer doesn’t.
+**A substitution** has `need`, `use`, and a one-sentence `note` in fresh words that says how much to use and what changes. A swap that needs more than one ingredient lists the others in `with`. The build works out which allergens a swap adds; the writer doesn’t.
+
+**A substitution’s note** may name the ingredient it replaces, what the swap uses, and a broader word for what it uses, such as “oil” for olive oil. It names no other entry, since the build can’t see what a note adds.
 
 ### The basis of an entry’s contents
 
@@ -130,9 +132,9 @@ Record what a food contains as a plain fact even where no US class uses it: barl
 | `surveyed` | Makers differ, and the contents come from labels | A record in `evidence/` |
 | `unknown` | Not established yet | Nothing. The build leaves it out. Its line stays unread only when no other entry’s name sits inside its own. |
 
-**An `unknown` entry in the build.** Leaving an entry out has a cost: with “chili oil” left out, the line reads as chile and oil. The maintainer decided on 2026-12-24 that the build will keep such an entry’s names and mark the entry as unknown, and that the app will report its line as one it couldn’t check. That needs a new field in the built file, which is approved, and the app has to know the mark before a build ships it. The app’s half is its work for version 1.1. Until both halves exist, the build goes on leaving the entry out, and the checker goes on refusing an `unknown` entry whose names would read as other entries.
-
 A made food is anything with a recipe of its own: a sauce, paste, mix, dough, baked good, cured meat, or stand-in. It is never `whole`.
+
+**An `unknown` entry in the build.** Leaving an entry out has a cost: with “chili oil” left out, the line reads as chile and oil. The maintainer decided on 2026-12-24 that the build will keep such an entry’s names and mark the entry as unknown, and that the app will report its line as one it couldn’t check. That needs a new field in the built file, which is approved, and the app has to know the mark before a build ships it. The app’s half is its work for version 1.1. Until both halves exist, the build goes on leaving the entry out, and the checker goes on refusing an `unknown` entry whose names would read as other entries.
 
 **A definition** sets `contains` for what the standard requires, and `mayContain` for optional ingredients it names.
 
