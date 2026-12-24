@@ -1,0 +1,10 @@
+{
+  "rule": "private-link",
+  "why": "A private place named with no https:// in front is still named.",
+  "edits": [
+    {
+      "file": "docs/NOTE.md",
+      "text": "Tracked at linear.app/example/issue/EX-1 for now.\n"
+    }
+  ]
+}

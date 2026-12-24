@@ -18,6 +18,7 @@ Python 3 standard library only.
 
 import argparse
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -85,9 +86,18 @@ def check_files(cat, report):
         report.fail("unreadable", path, problem)
     files = [(path, "ingredients") for path, _ in cat.files]
     files += [(path, name) for path, name in SCHEMAS.items()]
-    for key in cat.evidence:
+    folder = os.path.join(cat.root, catalogue.EVIDENCE)
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        path = f"{catalogue.EVIDENCE}/{name}"
+        key = name[:-5]
+        if not name.endswith(".json") or os.path.isdir(os.path.join(folder, name)) or not (
+                rules.is_label_record(key) or re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", key)):
+            report.fail("evidence-record", path,
+                        "evidence/ holds only <entry id>.json and fdc-<number>.json; anything "
+                        "else would never be read")
+            continue
         kind = "evidence-label" if rules.is_label_record(key) else "evidence-survey"
-        files.append((f"{catalogue.EVIDENCE}/{key}.json", kind))
+        files.append((path, kind))
     sound = not cat.problems
     for path, name in files:
         full = os.path.join(cat.root, path)
@@ -138,7 +148,11 @@ def check_ids(cat, report):
         baseline = catalogue.read_json(os.path.join(cat.root, catalogue.BASELINE))
         before = {node["id"]: node for node in baseline["nodes"]}
         started = baseline["version"]
-    except (ValueError, OSError, RecursionError, KeyError, TypeError):
+        if not isinstance(started, int) or not all(
+                isinstance(node.get(key), str) for node in before.values()
+                for key in ("id", "kind", "name")):
+            raise TypeError
+    except (ValueError, OSError, RecursionError, KeyError, TypeError, AttributeError):
         report.fail("unreadable", catalogue.BASELINE,
                     "the starting data can't be read, so no ID can be checked against it")
         return set()
@@ -154,7 +168,7 @@ def check_ids(cat, report):
             report.fail("id-reused", identifier,
                         "the ID was in the starting data with another `since`")
         kept = {tuple(catalogue.words(name)) for name in catalogue.names(entry)}
-        if tuple(catalogue.words(old["name"])) not in kept:
+        if tuple(catalogue.words(old["name"])) not in kept and entry.get("status") != "retired":
             report.fail("id-reused", identifier,
                         f"its name was {old['name']!r} in the starting data; an ID never "
                         "changes what it means, so the old name stays as the name or an alias")

@@ -1,0 +1,10 @@
+{
+  "rule": "private-link",
+  "why": "A link in capitals is still a link.",
+  "edits": [
+    {
+      "file": "docs/NOTE.md",
+      "text": "See HTTPS://DOCS.GOOGLE.COM/document/d/abc for the plan.\n"
+    }
+  ]
+}

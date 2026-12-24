@@ -18,9 +18,9 @@
       "file": "catalogue/ingredients/pantry/staples.json",
       "at": ["entries"],
       "append": {
-        "id": "nutty-spread",
+        "id": "nutty-zed",
         "kind": "ingredient",
-        "name": "nutty spread",
+        "name": "nutty zed",
         "parentId": "spread",
         "basis": "unknown",
         "sources": [
@@ -43,7 +43,7 @@
         },
         "nodes"
       ],
-      "append": "nutty-spread"
+      "append": "nutty-zed"
     },
     {
       "file": "catalogue/allergens.json",

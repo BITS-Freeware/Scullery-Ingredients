@@ -1,0 +1,17 @@
+{
+  "rule": "retired",
+  "why": "A retired entry's lines read as its replacement, which must warn of everything it did.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "almond-meal"
+        },
+        "replacedBy"
+      ],
+      "set": "oat"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "rule": "evidence-record",
+  "why": "A file that doesn't end in .json is never read.",
+  "edits": [
+    {
+      "file": "evidence/oat.JSON",
+      "text": "{}\n"
+    }
+  ]
+}

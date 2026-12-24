@@ -36,6 +36,17 @@ class CheckTests(unittest.TestCase):
                     self.assertIn(example["rule"], failed)
                     self.assertEqual(failed - set(example.get("also", [])), {example["rule"]})
 
+    def test_every_allowed_example_passes(self):
+        """Ordinary edits a rule might wrongly refuse. A check that cries
+        wolf gets switched off."""
+        for name, example in helpers.examples(helpers.ALLOWED):
+            with self.subTest(name), tempfile.TemporaryDirectory() as folder:
+                root = helpers.copy_fixture(folder)
+                for edit in example["edits"]:
+                    helpers.apply(root, edit)
+                report, _ = check.check(root)
+                self.assertEqual(report.failures, [])
+
     def test_every_rule_has_a_broken_example(self):
         rules = set()
         for name in ("check.py", "rules.py"):

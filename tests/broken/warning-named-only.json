@@ -1,0 +1,18 @@
+{
+  "rule": "named-only",
+  "warning": true,
+  "why": "A name can leave things out: an almond cookie holds more than almond. A reviewer reads every entry whose contents rest on its name.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "almond-butter"
+        },
+        "sources"
+      ],
+      "delete": true
+    }
+  ]
+}

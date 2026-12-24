@@ -1,0 +1,10 @@
+{
+  "rule": "unreadable",
+  "why": "Starting data in the wrong shape is reported, not crashed on.",
+  "edits": [
+    {
+      "file": "seed/ingredient-taxonomy.json",
+      "text": "{\n  \"version\" : \"2\",\n  \"nodes\" : [{\"id\" : \"oat\"}]\n}\n"
+    }
+  ]
+}

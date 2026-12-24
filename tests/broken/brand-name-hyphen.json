@@ -1,0 +1,17 @@
+{
+  "rule": "brand-name",
+  "why": "A trade name written with a hyphen is still a trade name.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "almond-butter"
+        },
+        "aliases"
+      ],
+      "set": ["cool-whip"]
+    }
+  ]
+}

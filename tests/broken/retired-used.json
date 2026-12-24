@@ -1,0 +1,17 @@
+{
+  "rule": "retired-used",
+  "why": "A new entry can't lean on a retired one.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mayonnaise"
+        },
+        "mayContain"
+      ],
+      "set": ["soy-sauce", "almond-meal"]
+    }
+  ]
+}

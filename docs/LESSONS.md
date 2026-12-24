@@ -14,6 +14,9 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 - 2026-12-23: The plural warning fires on words nobody writes in the plural, such as “couscouses” and “tofus”, 22 times in the seed. A warning that is mostly noise stops being read. Decide at the first checkpoint whether mass nouns need a way to say so.
 - 2026-12-23: The first review found that a rule about `unknown` entries was skipped for every entry with no basis, which was all 605. A rule placed after an early exit ran for none of the data it was written for. Run each new rule against the real catalogue with a planted fault, not only against the fixture.
 - 2026-12-23: Checks that compare an entry with its evidence worked on the source files, where an `unknown` child still lent its parent a warning. The app sees only what is built. Work out anything the app will act on from the built entries.
+- 2026-12-23: The second review found that an entry left out of the build doesn’t always leave its line unread. With soy milk left out, “soy milk” reads as milk, and the soy warning is gone. The roadmap says an `unknown` entry’s line stays unread, which holds only when no other name matches inside it. The checker now reads each left-out name against the built names.
+- 2026-12-23: The app refuses an alias that is the entry’s own ID, so an entry whose name is its ID, such as milk, can’t take a new name and keep the old one as an alias. If Phase 1 needs such a rename, it needs the maintainer.
+- 2026-12-23: Two reviews in a row found ways past the checker that the writer’s own examples missed, eleven in all. A broken example proves a rule fires on the case its writer thought of. Have the reviewer attack every new rule before it is relied on, and keep each attack as a broken example.
 
 ## Settled
 

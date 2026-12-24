@@ -77,6 +77,14 @@
       "basis": "defined",
       "contains": ["almond"],
       "aisle": "Canned & Jarred",
+      "sources": [
+        {
+          "claim": "made-of",
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-164",
+          "title": "A standard of identity, for the test fixture",
+          "read": "2026-12-23"
+        }
+      ],
       "since": 3
     },
     {

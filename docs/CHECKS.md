@@ -21,13 +21,14 @@ python3 -m unittest discover -s tests  run the tools' own tests
 | `schemas/` | One schema per kind of file. The order of a schema’s properties is the order of the file’s keys. |
 | `tests/fixture/` | A small, made-up catalogue that passes every check |
 | `tests/broken/` | One file per way of breaking the fixture, with the rule that must refuse it and why |
+| `tests/allowed/` | Ordinary edits to the fixture that must pass, so no rule cries wolf |
 | `tests/seed-faults.json` | The rules the untouched starting data breaks |
 
 ## Rules and their broken examples
 
 Every rule has a short code, such as `source-missing`, which the checker prints with the entry it found. Each file in `tests/broken/` names a rule, says why it matters, and lists the edits that break the fixture. The tests refuse a rule that has no broken example, and a broken example that fails for any rule but its own.
 
-To add a rule: write the broken example first, watch the test fail, then write the rule.
+To add a rule: write the broken example first, watch the test fail, then write the rule. Then try the rule on a copy of the real catalogue with a fault planted in it, since the fixture is small. When a rule refuses something it should allow, add that edit to `tests/allowed/` with the fix.
 
 ## The order of the files
 
@@ -54,6 +55,8 @@ The list is empty at the end of Phase 1.
 ## Allergens
 
 `catalogue.Tree.allergens` works out what a line holds from the entries it names, as the app does. It doesn’t read lines: how a line splits into ingredients is the app’s business, and the app’s own reader program is the authority on it (see “The app’s own reader” in the roadmap).
+
+An entry left out of the build should leave its lines unread. It doesn’t when another name matches inside its own: with soy milk left out, “soy milk” reads as milk. The `unknown-misread` rule reads each left-out name against the built names, and fails when what it reads as lacks a warning the entry would give.
 
 The rules that compare an entry with a survey or a trade name’s label work on the entries the build keeps. An entry whose basis is `unknown` is left out of the built files, so nothing is credited with a warning that only such an entry would bring.
 

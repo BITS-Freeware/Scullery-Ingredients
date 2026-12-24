@@ -1,0 +1,11 @@
+{
+  "rule": "name-empty",
+  "why": "A trade name with no letters matches nothing.",
+  "edits": [
+    {
+      "file": "catalogue/trade-names.json",
+      "at": ["tradeNames", 0, "name"],
+      "set": "™"
+    }
+  ]
+}

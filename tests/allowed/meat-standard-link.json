@@ -1,0 +1,23 @@
+{
+  "why": "9 CFR part 319 is a standard of identity too.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries",
+        {
+          "id": "butter"
+        },
+        "sources"
+      ],
+      "set": [
+        {
+          "claim": "made-of",
+          "url": "https://www.ecfr.gov/current/title-9/chapter-III/subchapter-A/part-319/subpart-C/section-319.15",
+          "title": "A standard of identity, for the test fixture",
+          "read": "2026-12-23"
+        }
+      ]
+    }
+  ]
+}

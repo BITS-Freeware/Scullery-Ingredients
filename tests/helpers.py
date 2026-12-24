@@ -10,6 +10,7 @@ TESTS = os.path.dirname(os.path.abspath(__file__))
 REPOSITORY = os.path.dirname(TESTS)
 FIXTURE = os.path.join(TESTS, "fixture")
 BROKEN = os.path.join(TESTS, "broken")
+ALLOWED = os.path.join(TESTS, "allowed")
 sys.path.insert(0, os.path.join(REPOSITORY, "tools"))
 
 import build  # noqa: E402
@@ -79,7 +80,7 @@ def apply(root, edit):
     catalogue.write_json(path, data)
 
 
-def examples():
-    for name in sorted(os.listdir(BROKEN)):
+def examples(folder=BROKEN):
+    for name in sorted(os.listdir(folder)):
         if name.endswith(".json"):
-            yield name[:-5], catalogue.read_json(os.path.join(BROKEN, name))
+            yield name[:-5], catalogue.read_json(os.path.join(folder, name))
