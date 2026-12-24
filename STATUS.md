@@ -28,7 +28,8 @@ Step 2, run on 2026-12-24:
 Step 3, written on 2026-12-24:
 
 - `docs/STYLE.md` has ten worked examples: a whole food and its plural, a name with an apostrophe, a name that is the ID, a made food with a standard, a made food named for what it holds, a failed parent test, two parents, one word for several foods, a surveyed food, and a trade name.
-- The five examples that give a whole entry with a basis, with almond flour moved as its example says, were put into a copy of the catalogue. `python3 tools/check.py` on that copy gave only the errors that say a fixed seed fault must come off the list, and one that the moved entry must follow its new parent, which the example now says.
+- The five examples that give a whole entry with a basis, with almond flour moved as its example says, were put into a copy of the catalogue. `python3 tools/check.py` on that copy gave only the errors that say a fixed seed fault must come off the list, and one that the moved entry must follow its new parent, which the example says. The za’atar example is where the entry ends up: as printed it also asks for its survey record, which step 6 writes.
+- A separate reviewer ran the examples again and read each fact against its source. Fixed from that review: the olive example had dropped four of the seed’s aliases; the almond flour example understated what plain flour loses; and one sentence said the checker refuses more than it does.
 - The two standards the examples cite, 21 CFR 169.140 and 164.150, were opened for it. The survey figures are the pilot’s and are marked as such.
 
 ## Needs the maintainer

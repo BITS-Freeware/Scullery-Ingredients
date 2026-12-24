@@ -37,7 +37,7 @@ An alias can’t be the entry’s own ID: the app refuses it. So an entry whose 
 - **When it fails,** the parent is a group, and the entry says what it contains.
 - **A second parent** goes in `alsoUnder` when the item is truly both.
 - **A parent’s `contains` reaches its children.** Its `mayContain` doesn’t. A new entry under a parent that says `mayContain` restates each item as `contains` or `mayContain`.
-- **A plain parent warns only of what its class entries hold.** The app gives plain “bread” no egg warning though brioche, under it, contains egg. When a child holds an allergen that its parent doesn’t warn of, say `mayContain` on the parent.
+- **A plain parent warns only of what its class entries hold.** The app gives plain “bread” no egg warning though brioche, under it, contains egg. When a child holds an allergen that its parent doesn’t warn of, say `mayContain` on the parent. The roadmap says a plain parent may hold whatever sits under it, and the app doesn’t work that way: [LESSONS.md](LESSONS.md) has the finding, and the advice here only tightens. Each new child of that parent then restates the item.
 - **`aisle`** is given only where it differs from the parent’s.
 - **Moving an entry** changes what it holds and what its old parent may be. The change report lists both.
 
@@ -46,7 +46,7 @@ An alias can’t be the entry’s own ID: the app refuses it. So an entry whose 
 | Basis | Use it for | What it needs |
 | --- | --- | --- |
 | `whole` | One plant, animal, or mineral food, or a plain cut or form of it | Nothing |
-| `defined` | A made food whose contents follow from a standard, or from its own name | The standard in `sources`, opened for this entry |
+| `defined` | A made food whose contents follow from a standard, or from its own name | The standard in `sources`, opened for this entry. Nothing, when its own name says everything it is known to contain. |
 | `surveyed` | A made food that makers make differently | A record in `evidence/`, written by `tools/survey.py` |
 | `unknown` | Not established yet | Nothing. The build leaves it out. |
 
@@ -54,14 +54,24 @@ An alias can’t be the entry’s own ID: the app refuses it. So an entry whose 
 - **`contains`** is what the food always holds. **`mayContain`** is what common versions hold. When unsure, say `mayContain`.
 - **A `mayContain` may be added on belief.** It is listed in `STATUS.md`, and only a source removes it.
 - **A `contains` needs a source,** unless a name of what it holds appears as whole words in the entry’s own name.
-- **Nothing here says a food is safe or free from anything.** An entry with no warning is one whose definition or full survey shows nothing to declare.
-- **`unknown` is not a place to park a seed entry.** Left out of the build, its lines read as whatever other names they hold. The checker refuses an entry of the starting data that would lose a warning that way, and the change report lists every entry that leaves.
+- **A listing in a class’s `nodes` needs a source too,** with the claim `allergen:` and the class, unless the class is named in the entry’s name. A listing in `mayNodes` may rest on belief.
+- **Nothing here says a food is safe or free from anything.** An entry with no warning is a whole food, or a made food whose definition or full survey shows nothing to declare.
+- **`unknown` is not a place to park a seed entry.** Left out of the build, its lines read as whatever other names they hold. The checker refuses this only when the entry’s names would then read as other foods that lack its warning. When they would read as nothing, only the change report shows it: it lists every entry that leaves the build.
 
 Sources, in the roadmap’s order: a federal standard of identity; a Codex standard where there is none; a label survey. A source is a link, its title, the date it was read, and the claim it backs: `contains:egg`, `mayContain:pork`, `allergen:wheat`, `allergen-may:milk`, or `made-of`. Take the fact and never the wording.
 
 ## What needs the maintainer
 
-Stop and ask before anything that loosens an allergen or drops a `contains`, retires an entry, moves an entry in a way the change report lists as a loosening, adds a kind of field, or adds a trade name. The `shrank` check holds a pull request until the maintainer has added the label its report names.
+The roadmap’s list under “How to work” is the full one. Stop and ask before:
+
+- anything that loosens an allergen or drops a `contains`, a move or a new name that the change report lists among them;
+- retiring an entry;
+- a new field, group, aisle, or allergen class;
+- a trade name, or a word that may have become an ordinary name;
+- a source that isn’t on the allowed list, or a change to the survey thresholds;
+- a release.
+
+A new group is the one to watch here: “the parent becomes a group” means a group that exists. The `shrank` check holds a pull request until the maintainer has added the label its report names.
 
 ## Ten worked examples
 
@@ -73,7 +83,7 @@ Stop and ask before anything that loosens an allergen or drops a `contains`, ret
   "kind": "ingredient",
   "name": "olive",
   "parentId": "produce",
-  "aliases": ["olives", "kalamata olive", "kalamata olives"],
+  "aliases": ["olives", "kalamata olive", "kalamata olives", "black olive", "black olives", "green olive", "green olives"],
   "basis": "whole",
   "aisle": "Canned & Jarred",
   "since": 1
@@ -82,6 +92,7 @@ Stop and ask before anything that loosens an allergen or drops a `contains`, ret
 
 - **Basis:** one plant food, so `whole`, with no source. Giving an entry its basis fixes one of the seed’s listed faults, and the line for it comes off `tests/seed-faults.json` in the same pull request.
 - **Names:** “olives” is listed because it folds to “olif”, which isn’t “olive”. Without the alias, the line “olives” goes unread. Most plurals need no alias: “onions” folds to “onion”.
+- **Every alias of the seed stays.** A removed name changes how lines read: without “black olive”, the line “black olive oil” reads as olive oil alone, and the change report lists what the old reading held.
 - **Aisle:** it differs from the parent’s, so it is given.
 - **Where the facts come from:** the folding rule in the roadmap, and the seed’s own entry.
 
@@ -103,7 +114,7 @@ Where the entry is headed, once its survey is on file:
 }
 ```
 
-- **Names:** a phone types a curly apostrophe, which ends the word. “Za atar” catches that line, and “zaatar” catches the spelling without one.
+- **Names:** a phone types a curly apostrophe, which ends the word. “Za atar” catches that line in the app, and “zaatar” catches the spelling without one.
 - **Basis:** a spice mix has a recipe, so it is a made food and never `whole`, though it sits among spices that are.
 - **First, the belief.** The seed records nothing. The belief that it holds sesame goes in as `mayContain` at once, since that only tightens and needs no source. The entry has no basis yet, and its line on the list of the seed’s faults stays.
 - **Then the survey.** The pilot found 6 labels from 5 makers, a thin survey, and every one listed sesame. Every label of a thin survey of 5 or more supports `contains`. So once `tools/survey.py` has written `evidence/za-atar.json`, the entry becomes `surveyed`, the `mayContain` becomes `contains`, and the fault comes off the list. A thin survey can’t clear the other eight classes, and it doesn’t have to: the entry carries a warning.
@@ -127,8 +138,9 @@ Where the entry is headed, once its survey is on file:
 
 - **The wish:** a more exact name, “cow’s milk”, since oat milk and soy milk are entries too.
 - **Why the name stays:** renamed, the entry would need “milk” as an alias so that the plain line still reads. The app refuses an alias that is the entry’s own ID, and the ID can’t change. So the name stays “milk”, and the exact name is an alias.
-- **The apostrophe:** “cow s milk” is there for the curly one.
-- **Where the facts come from:** the checker’s rule `alias-is-id`, which mirrors the app.
+- **The apostrophe:** “cow s milk” is there for the curly one, as the roadmap asks.
+- **What the new alias costs:** a longer name is taken first, so a line such as “cow s milk powder”, which read as milk powder, now reads as milk with “powder” left over. The milk warning stays, and the reading is narrower. The change report lists four such lines, so this alias waits for the maintainer’s label. Read the report for every new alias that ends in a word other names begin with.
+- **Where the facts come from:** the checker’s rule `alias-is-id`, which mirrors the app, and the change report run on this edit.
 
 ### 4. A made food with a standard: mayonnaise
 
@@ -147,6 +159,12 @@ Where the entry is headed, once its survey is on file:
       "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-169",
       "title": "21 CFR 169.140, Mayonnaise",
       "read": "2026-12-24"
+    },
+    {
+      "claim": "allergen:egg",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-169",
+      "title": "21 CFR 169.140, Mayonnaise",
+      "read": "2026-12-24"
     }
   ],
   "since": 1
@@ -154,7 +172,8 @@ Where the entry is headed, once its survey is on file:
 ```
 
 - **Basis:** the federal standard of identity for mayonnaise requires an ingredient that contains egg yolk. That makes the entry `defined`, and the egg a `contains`.
-- **Optional ingredients:** a definition sets `mayContain` for the optional ingredients it names. This one names salt, sweeteners, spices, and a few additives. It ties none of them to one of the nine classes, so nothing is added.
+- **Two claims, one source.** The seed lists mayonnaise in the egg class’s `nodes` as well, and that listing needs its own claim, `allergen:egg`.
+- **Optional ingredients:** a definition sets `mayContain` for the optional ingredients it names. This one names salt, sweeteners, spices, and a few additives, and ties none of those to one of the nine classes. It also requires a vegetable oil without naming the plant, and allows natural flavorings and lecithin. A broad term like these clears nothing: peanut oil and sesame oil are vegetable oils. The reviewer decides whether it calls for a `mayContain`, and the entry says so in its pull request.
 - **The stand-in:** vegan mayo is its own entry. It is never an alias here, because it differs in the one thing this entry is sure of.
 - **Where the facts come from:** the standard, opened on the date in the entry.
 
@@ -196,9 +215,10 @@ The seed has it under `flour`:
 
 - **The test:** a recipe that asks for flour is not satisfied by almond flour. It fails.
 - **The fix:** the parent becomes a group, here `baking`, and the entry keeps `contains: ["almond"]`, which is what gives it the tree-nut warning. “Almond” is a whole word of its name, so the basis is `defined` and the `contains` needs no source.
-- **In the files:** an entry comes after its parent, so the entry moves to follow `baking`. The checker refuses it otherwise.
-- **What the move costs:** the entry stops being flour, and plain flour stops being something that may be almond flour. The change report lists both as loosenings.
-- **Who decides:** the maintainer. Rule 3 asks for the approval and the reason for a move that fails the parent test, and not for a source. The pull request gives the reason, and `shrank` waits for the label.
+- **In the files:** an entry comes after its parent, and `baking` is in another file, so the entry moves to that file. The checker refuses it otherwise. Its aisle changes with its parent, from the pantry’s to the baking group’s, which suits it. Give `aisle` when the new parent’s is wrong.
+- **What stays to do:** the seed also lists almond flour in the tree-nut class’s `nodes`, and that listing needs a source of its own, `allergen:tree-nuts`. Its fault stays on the list until one is cited.
+- **What the move costs:** the entry stops being flour. Plain flour also loses its “may contain tree nuts” warning, which it had only because almond flour sat under it. The change report lists that under “Allergen warnings lost”. Say so in the pull request.
+- **Who decides:** the maintainer. Rule 3 lets a move that fails the parent test go ahead on the approval and the reason, without a source, when it loses only the old parent itself. Here plain flour loses a warning too. Whether that needs a source as well is the maintainer’s to say, and the pull request asks. `shrank` waits for the label either way.
 - **Where the facts come from:** the roadmap’s own example of the parent test.
 
 ### 7. Two parents, and a parent that says “may”: chicken sausage
@@ -226,7 +246,7 @@ The seed has it under `flour`:
 The seed has one entry, under `wine`, with “shaoxing wine” and “chinese cooking wine” as aliases. Mirin and sake are entries of their own.
 
 - **The parent test:** a recipe that asks for wine is not satisfied by rice wine. It fails, so the parent should be a group. Moving it is a loosening for the maintainer, as in example 6.
-- **One food per entry:** “rice wine” is a general word. Shaoxing wine is one food it can mean. If the two differ in what they hold, the alias is wrong, and Shaoxing wine needs its own entry with a new ID.
+- **One food per entry:** “rice wine” is a general word. Shaoxing wine is one food it can mean, and “chinese cooking wine” raises the same question. If an alias differs from the entry in what it holds, the alias is wrong, and that food needs its own entry with a new ID.
 - **Do they differ?** The belief is that Shaoxing wine often holds wheat. A belief is enough for a “may” and for nothing stronger. So the careful order is: list `rice-wine` under the wheat class’s `mayNodes` now, which only tightens; survey the labels; then split the entry if the survey shows a difference.
 - **The general entry** that remains lists what it may be in `mayContain`, as “stock” does.
 - **What the split does to lines:** “shaoxing wine” stops reading as `rice-wine` and reads as the new entry. The change report reads the name both ways and lists anything the old reading held that the new one doesn’t.
@@ -246,6 +266,7 @@ The seed has one entry, under `wine`, with “shaoxing wine” and “chinese co
 The seed lists “nutella” as an alias of its hazelnut spread. It is a brand.
 
 - **Out of the entry.** No brand name appears in an entry. The alias comes out, and the fault comes off `tests/seed-faults.json`.
+- **In one pull request.** Taken out alone, the name goes unread, and its line loses the milk and tree-nut warnings it had. So the alias leaves in the same pull request that adds the trade-name line, or it stays until then.
 - **Into `catalogue/trade-names.json`, perhaps.** A trade name earns a line there when cooks write it as the ingredient, it is in the test lines, and the line would otherwise be unread. The line gives the name, the entry for that kind of food, the Branded Foods record that was checked, and the version.
 - **The entry must cover the product.** The name ships only when its entry holds, or may hold, everything that record declares. Where the product holds more, the entry gains a `mayContain`, or the product gets its own generically named entry.
 - **Who decides:** the maintainer reviews every trade name before it is added. A word that has become the ordinary name of a food is an alias like any other, and the maintainer decides which words those are.
