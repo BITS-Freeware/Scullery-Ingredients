@@ -1,0 +1,10 @@
+{
+  "rule": "unreadable",
+  "why": "A file that isn't JSON can't be checked at all.",
+  "edits": [
+    {
+      "file": "catalogue/version.json",
+      "text": "{\n"
+    }
+  ]
+}

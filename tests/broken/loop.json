@@ -1,0 +1,18 @@
+{
+  "rule": "loop",
+  "why": "A tree that loops has no top.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "pantry"
+        },
+        "parentId"
+      ],
+      "set": "sauce"
+    }
+  ],
+  "also": ["entry-order"]
+}

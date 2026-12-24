@@ -1,0 +1,28 @@
+{
+  "rule": "id-kind",
+  "why": "An ingredient can't turn into a group: saved filters name it.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "oat"
+        },
+        "kind"
+      ],
+      "set": "category"
+    },
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "oat"
+        },
+        "basis"
+      ],
+      "delete": true
+    }
+  ]
+}

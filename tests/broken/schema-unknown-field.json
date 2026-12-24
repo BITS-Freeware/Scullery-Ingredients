@@ -1,0 +1,17 @@
+{
+  "rule": "schema",
+  "why": "A field the roadmap doesn't define, such as nutrition, is refused.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "oat"
+        },
+        "calories"
+      ],
+      "set": "389"
+    }
+  ]
+}

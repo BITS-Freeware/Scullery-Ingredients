@@ -1,0 +1,21 @@
+{
+  "rule": "index",
+  "why": "A file that the index doesn't list would never be built.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/stray.json",
+      "write": {
+        "entries": [
+          {
+            "id": "stray",
+            "kind": "ingredient",
+            "name": "stray",
+            "parentId": "pantry",
+            "basis": "whole",
+            "since": 3
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "rule": "order",
+  "why": "Keys come in the standard order: the name can't come before the ID.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "oat"
+        }
+      ],
+      "set": {
+        "kind": "ingredient",
+        "id": "oat",
+        "name": "oat",
+        "parentId": "pantry",
+        "basis": "whole"
+      }
+    }
+  ]
+}

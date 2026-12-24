@@ -7,6 +7,11 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 - 2026-12-23: A figure written from memory was wrong. The roadmap said the weight data had few can weights, and the file has about 230. Check every figure against the source file before it goes into a rule.
 - 2026-12-23: Two survey thresholds set before any data was read were wrong: “every label” for `contains` and “two makers” for `mayContain`. Try a threshold on real data before writing it down.
 - 2026-12-23: The pilot’s first survey script had a fault that only a reading of single labels showed. A total that looks plausible proves nothing, so read some of the records behind every count.
+- 2026-12-23: The roadmap says a plain parent may hold whatever sits under it. The app looks only for a class’s own entries under the parent, so plain “bread” gives no egg or milk warning though brioche, under it, contains both. Bread, pasta, and fish are affected in the seed. A test written from the roadmap’s sentence found it. A check that compares each parent with its children would catch every case.
+- 2026-12-23: The roadmap named three kinds of fault in the untouched seed, and the checker found five: 77 claims with no source and 9 substitution notes besides. The list was written before the checker existed. Count with the tool before writing a number into a rule.
+- 2026-12-23: A list of known faults keyed by entry and rule would have let a new unsourced `contains` hide behind an old one on the same entry. Each fault now names the part of the entry it covers. Ask of every allowance what else it lets through.
+- 2026-12-23: A substitution note is read for names as a line is, so “baking that creams butter” reads as cream. The rule can’t tell a verb from an ingredient. Notes that trip it are reworded, which the roadmap asks for in any case.
+- 2026-12-23: The plural warning fires on words nobody writes in the plural, such as “couscouses” and “tofus”, 22 times in the seed. A warning that is mostly noise stops being read. Decide at the first checkpoint whether mass nouns need a way to say so.
 
 ## Settled
 

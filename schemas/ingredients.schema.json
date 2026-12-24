@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A family of ingredients",
+  "description": "One file under catalogue/ingredients/<group>/. Field rules are in docs/ROADMAP.md, \"The data\".",
+  "type": "object",
+  "required": ["entries"],
+  "additionalProperties": false,
+  "properties": {
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 150,
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(.*\\S)?$"
+    },
+    "entry": {
+      "type": "object",
+      "required": ["id", "kind", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": ["ingredient", "category"]
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "parentId": {
+          "$ref": "#/$defs/id"
+        },
+        "aliases": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "alsoUnder": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "basis": {
+          "enum": ["whole", "defined", "surveyed", "unknown"]
+        },
+        "contains": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "mayContain": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "aisle": {
+          "enum": [
+            "Produce", "Meat", "Seafood", "Dairy & Eggs", "Bakery", "Dry goods", "Canned & Jarred",
+            "Spices & Baking", "Beverages", "Frozen"
+          ]
+        },
+        "weights": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/weight"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "since": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "aliasesSince": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "status": {
+          "const": "retired"
+        },
+        "replacedBy": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "weight": {
+      "type": "object",
+      "required": ["unit", "grams", "source", "portion"],
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "enum": ["cup", "tbsp", "tsp", "piece", "clove", "stick", "sprig", "bunch", "can"]
+        },
+        "size": {
+          "enum": ["small", "medium", "large"]
+        },
+        "form": {
+          "enum": ["chopped", "packed", "sifted"]
+        },
+        "grams": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^fdc:[1-9][0-9]*$"
+        },
+        "portion": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["claim", "url", "title", "read"],
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "type": "string",
+          "pattern": "^(made-of|(contains|mayContain):[a-z0-9]+(-[a-z0-9]+)*|allergen(-may)?:[a-z]+(-[a-z]+)*)$"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "read": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      }
+    }
+  }
+}

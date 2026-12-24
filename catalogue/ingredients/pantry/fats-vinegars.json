@@ -1,0 +1,216 @@
+{
+  "entries": [
+    {
+      "id": "fat",
+      "kind": "category",
+      "name": "Oils and fats",
+      "parentId": "pantry",
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "oil",
+      "kind": "ingredient",
+      "name": "oil",
+      "parentId": "fat",
+      "aliases": ["cooking oil"]
+    },
+    {
+      "id": "olive-oil",
+      "kind": "ingredient",
+      "name": "olive oil",
+      "parentId": "oil",
+      "aliases": ["extra-virgin olive oil", "extra virgin olive oil", "evoo", "light olive oil"]
+    },
+    {
+      "id": "vegetable-oil",
+      "kind": "ingredient",
+      "name": "vegetable oil",
+      "parentId": "oil",
+      "aliases": [
+        "canola oil", "neutral oil", "sunflower oil", "grapeseed oil", "corn oil", "safflower oil"
+      ]
+    },
+    {
+      "id": "sesame-oil",
+      "kind": "ingredient",
+      "name": "sesame oil",
+      "parentId": "oil",
+      "aliases": ["toasted sesame oil", "dark sesame oil"],
+      "contains": ["sesame-seed"]
+    },
+    {
+      "id": "peanut-oil",
+      "kind": "ingredient",
+      "name": "peanut oil",
+      "parentId": "oil",
+      "aliases": ["groundnut oil"],
+      "contains": ["peanut"]
+    },
+    {
+      "id": "coconut-oil",
+      "kind": "ingredient",
+      "name": "coconut oil",
+      "parentId": "oil",
+      "aliases": ["refined coconut oil"]
+    },
+    {
+      "id": "avocado-oil",
+      "kind": "ingredient",
+      "name": "avocado oil",
+      "parentId": "oil"
+    },
+    {
+      "id": "walnut-oil",
+      "kind": "ingredient",
+      "name": "walnut oil",
+      "parentId": "oil",
+      "contains": ["walnut"]
+    },
+    {
+      "id": "chili-oil",
+      "kind": "ingredient",
+      "name": "chili oil",
+      "parentId": "oil",
+      "aliases": ["chili crisp", "chile oil"]
+    },
+    {
+      "id": "lard",
+      "kind": "ingredient",
+      "name": "lard",
+      "parentId": "fat",
+      "aliases": ["manteca"],
+      "contains": ["pork"],
+      "aisle": "Spices & Baking"
+    },
+    {
+      "id": "shortening",
+      "kind": "ingredient",
+      "name": "shortening",
+      "parentId": "fat",
+      "aliases": ["vegetable shortening", "crisco"],
+      "aisle": "Spices & Baking"
+    },
+    {
+      "id": "margarine",
+      "kind": "ingredient",
+      "name": "margarine",
+      "parentId": "fat",
+      "aliases": ["buttery spread", "oleo"],
+      "mayContain": ["dairy"],
+      "aisle": "Dairy & Eggs"
+    },
+    {
+      "id": "plant-butter",
+      "kind": "ingredient",
+      "name": "vegan butter",
+      "parentId": "fat",
+      "aliases": [
+        "plant butter", "plant-based butter", "dairy-free butter", "non-dairy butter",
+        "vegan margarine"
+      ],
+      "mayContain": ["tree-nut", "soybean"],
+      "aisle": "Dairy & Eggs"
+    },
+    {
+      "id": "bacon-fat",
+      "kind": "ingredient",
+      "name": "bacon fat",
+      "parentId": "fat",
+      "aliases": ["bacon grease", "bacon drippings", "rendered bacon fat"],
+      "contains": ["bacon"]
+    },
+    {
+      "id": "schmaltz",
+      "kind": "ingredient",
+      "name": "schmaltz",
+      "parentId": "fat",
+      "aliases": ["chicken fat", "rendered chicken fat"],
+      "contains": ["chicken"]
+    },
+    {
+      "id": "duck-fat",
+      "kind": "ingredient",
+      "name": "duck fat",
+      "parentId": "fat",
+      "contains": ["duck"]
+    },
+    {
+      "id": "beef-tallow",
+      "kind": "ingredient",
+      "name": "beef tallow",
+      "parentId": "fat",
+      "aliases": ["tallow", "beef fat", "suet", "beef drippings"],
+      "contains": ["beef"]
+    },
+    {
+      "id": "drippings",
+      "kind": "ingredient",
+      "name": "drippings",
+      "parentId": "fat",
+      "aliases": ["pan drippings", "meat drippings"],
+      "mayContain": ["beef", "pork", "lamb", "chicken", "turkey"]
+    },
+    {
+      "id": "cocoa-butter",
+      "kind": "ingredient",
+      "name": "cocoa butter",
+      "parentId": "fat",
+      "aliases": ["cacao butter"],
+      "aisle": "Spices & Baking"
+    },
+    {
+      "id": "vinegar",
+      "kind": "ingredient",
+      "name": "vinegar",
+      "parentId": "pantry",
+      "aliases": ["white vinegar", "distilled white vinegar"],
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "red-wine-vinegar",
+      "kind": "ingredient",
+      "name": "red wine vinegar",
+      "parentId": "vinegar"
+    },
+    {
+      "id": "white-wine-vinegar",
+      "kind": "ingredient",
+      "name": "white wine vinegar",
+      "parentId": "vinegar",
+      "aliases": ["champagne vinegar"]
+    },
+    {
+      "id": "cider-vinegar",
+      "kind": "ingredient",
+      "name": "apple cider vinegar",
+      "parentId": "vinegar",
+      "aliases": ["cider vinegar"]
+    },
+    {
+      "id": "balsamic-vinegar",
+      "kind": "ingredient",
+      "name": "balsamic vinegar",
+      "parentId": "vinegar",
+      "aliases": ["balsamic", "balsamic glaze"]
+    },
+    {
+      "id": "rice-vinegar",
+      "kind": "ingredient",
+      "name": "rice vinegar",
+      "parentId": "vinegar",
+      "aliases": ["rice wine vinegar", "seasoned rice vinegar"]
+    },
+    {
+      "id": "sherry-vinegar",
+      "kind": "ingredient",
+      "name": "sherry vinegar",
+      "parentId": "vinegar"
+    },
+    {
+      "id": "malt-vinegar",
+      "kind": "ingredient",
+      "name": "malt vinegar",
+      "parentId": "vinegar"
+    }
+  ]
+}

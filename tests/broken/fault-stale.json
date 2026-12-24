@@ -1,0 +1,17 @@
+{
+  "rule": "fault-stale",
+  "why": "A listed fault that no longer fails must be taken off the list.",
+  "edits": [
+    {
+      "file": "tests/seed-faults.json",
+      "write": {
+        "faults": [
+          {
+            "entry": "oat",
+            "rule": "basis-missing"
+          }
+        ]
+      }
+    }
+  ]
+}

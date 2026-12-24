@@ -1,0 +1,29 @@
+{
+  "rule": "survey-disagrees",
+  "why": "A thin survey can add a warning and can never clear a food.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mystery-paste"
+        },
+        "basis"
+      ],
+      "set": "surveyed"
+    },
+    {
+      "file": "evidence/mystery-paste.json",
+      "write": {
+        "id": "mystery-paste",
+        "dataDate": "2026-10-29",
+        "terms": ["mystery paste"],
+        "labels": 4,
+        "makers": 3,
+        "classes": {},
+        "records": [201, 202, 203, 204]
+      }
+    }
+  ]
+}

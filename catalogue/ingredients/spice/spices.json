@@ -1,0 +1,338 @@
+{
+  "entries": [
+    {
+      "id": "spice",
+      "kind": "category",
+      "name": "Spices and seasonings",
+      "aisle": "Spices & Baking"
+    },
+    {
+      "id": "salt",
+      "kind": "ingredient",
+      "name": "salt",
+      "parentId": "spice",
+      "aliases": ["table salt", "fine salt"]
+    },
+    {
+      "id": "kosher-salt",
+      "kind": "ingredient",
+      "name": "kosher salt",
+      "parentId": "salt",
+      "aliases": ["coarse salt", "coarse kosher salt"]
+    },
+    {
+      "id": "sea-salt",
+      "kind": "ingredient",
+      "name": "sea salt",
+      "parentId": "salt",
+      "aliases": ["flaky salt", "fine sea salt", "flaky sea salt", "maldon salt"]
+    },
+    {
+      "id": "garlic-salt",
+      "kind": "ingredient",
+      "name": "garlic salt",
+      "parentId": "salt",
+      "contains": ["garlic"]
+    },
+    {
+      "id": "black-pepper",
+      "kind": "ingredient",
+      "name": "black pepper",
+      "parentId": "spice",
+      "aliases": [
+        "ground black pepper", "pepper", "peppercorn", "black peppercorn", "cracked black pepper",
+        "ground pepper"
+      ]
+    },
+    {
+      "id": "white-pepper",
+      "kind": "ingredient",
+      "name": "white pepper",
+      "parentId": "spice",
+      "aliases": ["ground white pepper"]
+    },
+    {
+      "id": "cayenne",
+      "kind": "ingredient",
+      "name": "cayenne",
+      "parentId": "spice",
+      "aliases": ["cayenne pepper", "ground cayenne"]
+    },
+    {
+      "id": "cumin",
+      "kind": "ingredient",
+      "name": "cumin",
+      "parentId": "spice",
+      "aliases": ["ground cumin", "cumin seed"]
+    },
+    {
+      "id": "paprika",
+      "kind": "ingredient",
+      "name": "paprika",
+      "parentId": "spice",
+      "aliases": ["sweet paprika", "hungarian paprika"]
+    },
+    {
+      "id": "smoked-paprika",
+      "kind": "ingredient",
+      "name": "smoked paprika",
+      "parentId": "paprika",
+      "aliases": ["pimentón"]
+    },
+    {
+      "id": "chili-powder",
+      "kind": "ingredient",
+      "name": "chili powder",
+      "parentId": "spice",
+      "aliases": ["chile powder"]
+    },
+    {
+      "id": "red-pepper-flakes",
+      "kind": "ingredient",
+      "name": "red pepper flakes",
+      "parentId": "spice",
+      "aliases": [
+        "crushed red pepper", "chili flakes", "red chili flakes", "crushed red pepper flakes",
+        "aleppo pepper"
+      ]
+    },
+    {
+      "id": "cinnamon",
+      "kind": "ingredient",
+      "name": "cinnamon",
+      "parentId": "spice",
+      "aliases": ["ground cinnamon", "cinnamon stick"]
+    },
+    {
+      "id": "nutmeg",
+      "kind": "ingredient",
+      "name": "nutmeg",
+      "parentId": "spice",
+      "aliases": ["ground nutmeg", "whole nutmeg"]
+    },
+    {
+      "id": "dried-oregano",
+      "kind": "ingredient",
+      "name": "dried oregano",
+      "parentId": "spice",
+      "aliases": ["oregano", "ground oregano"]
+    },
+    {
+      "id": "dried-thyme",
+      "kind": "ingredient",
+      "name": "dried thyme",
+      "parentId": "spice",
+      "aliases": ["ground thyme"]
+    },
+    {
+      "id": "dried-rosemary",
+      "kind": "ingredient",
+      "name": "dried rosemary",
+      "parentId": "spice",
+      "aliases": ["ground rosemary"]
+    },
+    {
+      "id": "dried-basil",
+      "kind": "ingredient",
+      "name": "dried basil",
+      "parentId": "spice",
+      "aliases": ["ground basil"]
+    },
+    {
+      "id": "dried-sage",
+      "kind": "ingredient",
+      "name": "dried sage",
+      "parentId": "spice",
+      "aliases": ["ground sage", "rubbed sage"]
+    },
+    {
+      "id": "dried-dill",
+      "kind": "ingredient",
+      "name": "dill weed",
+      "parentId": "spice",
+      "aliases": ["dried dill"]
+    },
+    {
+      "id": "dried-tarragon",
+      "kind": "ingredient",
+      "name": "dried tarragon",
+      "parentId": "spice",
+      "aliases": ["ground tarragon"]
+    },
+    {
+      "id": "marjoram",
+      "kind": "ingredient",
+      "name": "marjoram",
+      "parentId": "spice",
+      "aliases": ["ground marjoram", "dried marjoram"]
+    },
+    {
+      "id": "dried-parsley",
+      "kind": "ingredient",
+      "name": "dried parsley",
+      "parentId": "spice",
+      "aliases": ["parsley flakes"]
+    },
+    {
+      "id": "bay-leaf",
+      "kind": "ingredient",
+      "name": "bay leaf",
+      "parentId": "spice",
+      "aliases": ["bay leaves"]
+    },
+    {
+      "id": "garlic-powder",
+      "kind": "ingredient",
+      "name": "garlic powder",
+      "parentId": "spice",
+      "aliases": ["granulated garlic"]
+    },
+    {
+      "id": "onion-powder",
+      "kind": "ingredient",
+      "name": "onion powder",
+      "parentId": "spice",
+      "aliases": ["granulated onion", "dried minced onion"]
+    },
+    {
+      "id": "ground-ginger",
+      "kind": "ingredient",
+      "name": "ground ginger",
+      "parentId": "spice",
+      "aliases": ["dried ginger"]
+    },
+    {
+      "id": "turmeric",
+      "kind": "ingredient",
+      "name": "turmeric",
+      "parentId": "spice",
+      "aliases": ["ground turmeric"]
+    },
+    {
+      "id": "coriander",
+      "kind": "ingredient",
+      "name": "coriander",
+      "parentId": "spice",
+      "aliases": ["ground coriander", "coriander seed"]
+    },
+    {
+      "id": "cardamom",
+      "kind": "ingredient",
+      "name": "cardamom",
+      "parentId": "spice",
+      "aliases": ["ground cardamom", "cardamom pod", "green cardamom"]
+    },
+    {
+      "id": "cloves",
+      "kind": "ingredient",
+      "name": "cloves",
+      "parentId": "spice",
+      "aliases": ["clove", "whole clove", "whole cloves", "ground clove", "ground cloves"]
+    },
+    {
+      "id": "allspice",
+      "kind": "ingredient",
+      "name": "allspice",
+      "parentId": "spice",
+      "aliases": ["ground allspice"]
+    },
+    {
+      "id": "star-anise",
+      "kind": "ingredient",
+      "name": "star anise",
+      "parentId": "spice"
+    },
+    {
+      "id": "fennel-seed",
+      "kind": "ingredient",
+      "name": "fennel seed",
+      "parentId": "spice",
+      "aliases": ["ground fennel seed"]
+    },
+    {
+      "id": "mustard-seed",
+      "kind": "ingredient",
+      "name": "mustard seed",
+      "parentId": "spice",
+      "aliases": ["dry mustard", "mustard powder", "ground mustard", "ground mustard seed"]
+    },
+    {
+      "id": "caraway-seed",
+      "kind": "ingredient",
+      "name": "caraway seed",
+      "parentId": "spice",
+      "aliases": ["caraway"]
+    },
+    {
+      "id": "celery-seed",
+      "kind": "ingredient",
+      "name": "celery seed",
+      "parentId": "spice",
+      "aliases": ["ground celery seed"]
+    },
+    {
+      "id": "curry-powder",
+      "kind": "ingredient",
+      "name": "curry powder",
+      "parentId": "spice"
+    },
+    {
+      "id": "garam-masala",
+      "kind": "ingredient",
+      "name": "garam masala",
+      "parentId": "spice",
+      "aliases": ["ground garam masala"]
+    },
+    {
+      "id": "five-spice",
+      "kind": "ingredient",
+      "name": "five-spice powder",
+      "parentId": "spice",
+      "aliases": ["chinese five-spice", "five spice powder"]
+    },
+    {
+      "id": "italian-seasoning",
+      "kind": "ingredient",
+      "name": "italian seasoning",
+      "parentId": "spice"
+    },
+    {
+      "id": "herbes-de-provence",
+      "kind": "ingredient",
+      "name": "herbes de provence",
+      "parentId": "spice"
+    },
+    {
+      "id": "za-atar",
+      "kind": "ingredient",
+      "name": "za'atar",
+      "parentId": "spice",
+      "aliases": ["zaatar"]
+    },
+    {
+      "id": "sumac",
+      "kind": "ingredient",
+      "name": "sumac",
+      "parentId": "spice"
+    },
+    {
+      "id": "saffron",
+      "kind": "ingredient",
+      "name": "saffron",
+      "parentId": "spice"
+    },
+    {
+      "id": "cajun-seasoning",
+      "kind": "ingredient",
+      "name": "cajun seasoning",
+      "parentId": "spice",
+      "aliases": ["creole seasoning"]
+    },
+    {
+      "id": "taco-seasoning",
+      "kind": "ingredient",
+      "name": "taco seasoning",
+      "parentId": "spice"
+    }
+  ]
+}

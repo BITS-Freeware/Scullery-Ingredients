@@ -1,0 +1,17 @@
+{
+  "rule": "id-repeated",
+  "why": "Two entries can't share an ID.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": ["entries"],
+      "append": {
+        "id": "oat",
+        "kind": "ingredient",
+        "name": "rolled oat",
+        "parentId": "dairy",
+        "basis": "whole"
+      }
+    }
+  ]
+}

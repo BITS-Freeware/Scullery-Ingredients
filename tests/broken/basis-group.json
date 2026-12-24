@@ -1,0 +1,17 @@
+{
+  "rule": "basis-group",
+  "why": "A group has no contents of its own, so it has no basis.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "nut"
+        },
+        "basis"
+      ],
+      "set": "whole"
+    }
+  ]
+}

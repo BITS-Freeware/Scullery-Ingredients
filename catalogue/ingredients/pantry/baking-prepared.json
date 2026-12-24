@@ -1,0 +1,217 @@
+{
+  "entries": [
+    {
+      "id": "baking",
+      "kind": "category",
+      "name": "Baking",
+      "parentId": "pantry",
+      "aisle": "Spices & Baking"
+    },
+    {
+      "id": "baking-powder",
+      "kind": "ingredient",
+      "name": "baking powder",
+      "parentId": "baking"
+    },
+    {
+      "id": "baking-soda",
+      "kind": "ingredient",
+      "name": "baking soda",
+      "parentId": "baking",
+      "aliases": ["bicarbonate of soda", "bicarb"]
+    },
+    {
+      "id": "yeast",
+      "kind": "ingredient",
+      "name": "yeast",
+      "parentId": "baking",
+      "aliases": ["active dry yeast", "instant yeast", "rapid-rise yeast"]
+    },
+    {
+      "id": "nutritional-yeast",
+      "kind": "ingredient",
+      "name": "nutritional yeast",
+      "parentId": "baking",
+      "aliases": ["nooch"]
+    },
+    {
+      "id": "vanilla-extract",
+      "kind": "ingredient",
+      "name": "vanilla extract",
+      "parentId": "baking",
+      "aliases": ["vanilla", "pure vanilla extract", "vanilla paste"]
+    },
+    {
+      "id": "vanilla-bean",
+      "kind": "ingredient",
+      "name": "vanilla bean",
+      "parentId": "baking",
+      "aliases": ["vanilla pod"]
+    },
+    {
+      "id": "almond-extract",
+      "kind": "ingredient",
+      "name": "almond extract",
+      "parentId": "baking",
+      "mayContain": ["almond"]
+    },
+    {
+      "id": "cocoa-powder",
+      "kind": "ingredient",
+      "name": "cocoa powder",
+      "parentId": "baking",
+      "aliases": ["cocoa", "unsweetened cocoa powder", "cacao powder", "dutch-process cocoa"]
+    },
+    {
+      "id": "chocolate",
+      "kind": "ingredient",
+      "name": "chocolate",
+      "parentId": "baking",
+      "aliases": [
+        "dark chocolate", "bittersweet chocolate", "semisweet chocolate", "baking chocolate",
+        "unsweetened chocolate"
+      ],
+      "mayContain": ["dairy"]
+    },
+    {
+      "id": "chocolate-chips",
+      "kind": "ingredient",
+      "name": "chocolate chips",
+      "parentId": "chocolate",
+      "aliases": ["chocolate chip", "semisweet chocolate chips", "mini chocolate chips"],
+      "mayContain": ["dairy"]
+    },
+    {
+      "id": "milk-chocolate",
+      "kind": "ingredient",
+      "name": "milk chocolate",
+      "parentId": "chocolate",
+      "aliases": ["milk chocolate chips"],
+      "contains": ["milk"]
+    },
+    {
+      "id": "white-chocolate",
+      "kind": "ingredient",
+      "name": "white chocolate",
+      "parentId": "chocolate",
+      "aliases": ["white chocolate chips"],
+      "contains": ["milk"]
+    },
+    {
+      "id": "cornstarch",
+      "kind": "ingredient",
+      "name": "cornstarch",
+      "parentId": "baking",
+      "aliases": ["corn starch", "cornflour"]
+    },
+    {
+      "id": "tapioca-starch",
+      "kind": "ingredient",
+      "name": "tapioca starch",
+      "parentId": "baking",
+      "aliases": ["tapioca flour", "arrowroot", "arrowroot powder", "potato starch"]
+    },
+    {
+      "id": "gelatin",
+      "kind": "ingredient",
+      "name": "gelatin",
+      "parentId": "baking",
+      "aliases": [
+        "gelatine", "unflavored gelatin", "powdered gelatin", "gelatin sheet", "leaf gelatin"
+      ],
+      "contains": ["meat"],
+      "mayContain": ["fish"]
+    },
+    {
+      "id": "agar",
+      "kind": "ingredient",
+      "name": "agar",
+      "parentId": "baking",
+      "aliases": ["agar agar", "agar-agar"]
+    },
+    {
+      "id": "marshmallow",
+      "kind": "ingredient",
+      "name": "marshmallow",
+      "parentId": "baking",
+      "aliases": ["mini marshmallow"],
+      "contains": ["gelatin"]
+    },
+    {
+      "id": "cream-of-tartar",
+      "kind": "ingredient",
+      "name": "cream of tartar",
+      "parentId": "baking"
+    },
+    {
+      "id": "xanthan-gum",
+      "kind": "ingredient",
+      "name": "xanthan gum",
+      "parentId": "baking"
+    },
+    {
+      "id": "espresso-powder",
+      "kind": "ingredient",
+      "name": "espresso powder",
+      "parentId": "baking",
+      "aliases": ["instant espresso"]
+    },
+    {
+      "id": "prepared",
+      "kind": "category",
+      "name": "Prepared foods",
+      "parentId": "pantry",
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "cream-soup",
+      "kind": "ingredient",
+      "name": "cream of mushroom soup",
+      "parentId": "prepared",
+      "aliases": ["cream of celery soup", "condensed cream soup"],
+      "contains": ["dairy"]
+    },
+    {
+      "id": "cream-of-chicken-soup",
+      "kind": "ingredient",
+      "name": "cream of chicken soup",
+      "parentId": "prepared",
+      "contains": ["chicken", "dairy"]
+    },
+    {
+      "id": "creamed-corn",
+      "kind": "ingredient",
+      "name": "creamed corn",
+      "parentId": "prepared",
+      "aliases": ["cream-style corn"],
+      "mayContain": ["dairy"]
+    },
+    {
+      "id": "non-dairy-creamer",
+      "kind": "ingredient",
+      "name": "non-dairy creamer",
+      "parentId": "prepared",
+      "aliases": ["coffee creamer", "creamer"],
+      "mayContain": ["dairy"],
+      "aisle": "Dairy & Eggs"
+    },
+    {
+      "id": "whipped-topping",
+      "kind": "ingredient",
+      "name": "whipped topping",
+      "parentId": "prepared",
+      "aliases": ["cool whip"],
+      "mayContain": ["dairy"],
+      "aisle": "Frozen"
+    },
+    {
+      "id": "vegan-cheese",
+      "kind": "ingredient",
+      "name": "vegan cheese",
+      "parentId": "prepared",
+      "aliases": ["dairy-free cheese", "plant-based cheese", "nondairy cheese", "cashew cheese"],
+      "mayContain": ["tree-nut", "soybean"],
+      "aisle": "Dairy & Eggs"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "rule": "fault-added",
+  "why": "Nothing may be added to the list of the starting data's faults.",
+  "baseFaults": {
+    "faults": []
+  },
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "oat"
+        },
+        "basis"
+      ],
+      "delete": true
+    },
+    {
+      "file": "tests/seed-faults.json",
+      "write": {
+        "faults": [
+          {
+            "entry": "oat",
+            "rule": "basis-missing"
+          }
+        ]
+      }
+    }
+  ]
+}

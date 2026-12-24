@@ -1,0 +1,18 @@
+{
+  "rule": "plural",
+  "warning": true,
+  "why": "\"cookies\" folds to \"cooky\", so the plural must be listed.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "almond-butter"
+        },
+        "aliases"
+      ],
+      "set": ["almond cookie"]
+    }
+  ]
+}

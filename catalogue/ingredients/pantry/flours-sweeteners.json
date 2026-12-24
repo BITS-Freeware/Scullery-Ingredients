@@ -1,0 +1,198 @@
+{
+  "entries": [
+    {
+      "id": "pantry",
+      "kind": "category",
+      "name": "Pantry",
+      "aisle": "Dry goods"
+    },
+    {
+      "id": "flour",
+      "kind": "ingredient",
+      "name": "flour",
+      "parentId": "pantry"
+    },
+    {
+      "id": "all-purpose-flour",
+      "kind": "ingredient",
+      "name": "all-purpose flour",
+      "parentId": "flour",
+      "aliases": ["plain flour", "ap flour", "all purpose flour"]
+    },
+    {
+      "id": "bread-flour",
+      "kind": "ingredient",
+      "name": "bread flour",
+      "parentId": "flour",
+      "aliases": ["strong flour"]
+    },
+    {
+      "id": "whole-wheat-flour",
+      "kind": "ingredient",
+      "name": "whole wheat flour",
+      "parentId": "flour",
+      "aliases": ["wholemeal flour", "whole-wheat flour"]
+    },
+    {
+      "id": "cake-flour",
+      "kind": "ingredient",
+      "name": "cake flour",
+      "parentId": "flour",
+      "aliases": ["pastry flour"]
+    },
+    {
+      "id": "self-rising-flour",
+      "kind": "ingredient",
+      "name": "self-rising flour",
+      "parentId": "flour",
+      "aliases": ["self-raising flour"]
+    },
+    {
+      "id": "semolina",
+      "kind": "ingredient",
+      "name": "semolina",
+      "parentId": "flour",
+      "aliases": ["semolina flour"]
+    },
+    {
+      "id": "rye-flour",
+      "kind": "ingredient",
+      "name": "rye flour",
+      "parentId": "flour"
+    },
+    {
+      "id": "almond-flour",
+      "kind": "ingredient",
+      "name": "almond flour",
+      "parentId": "flour",
+      "aliases": ["almond meal", "ground almond"],
+      "contains": ["almond"]
+    },
+    {
+      "id": "coconut-flour",
+      "kind": "ingredient",
+      "name": "coconut flour",
+      "parentId": "flour"
+    },
+    {
+      "id": "rice-flour",
+      "kind": "ingredient",
+      "name": "rice flour",
+      "parentId": "flour"
+    },
+    {
+      "id": "chickpea-flour",
+      "kind": "ingredient",
+      "name": "chickpea flour",
+      "parentId": "flour",
+      "aliases": ["gram flour", "besan"],
+      "contains": ["chickpea"]
+    },
+    {
+      "id": "buckwheat-flour",
+      "kind": "ingredient",
+      "name": "buckwheat flour",
+      "parentId": "flour"
+    },
+    {
+      "id": "masa-harina",
+      "kind": "ingredient",
+      "name": "masa harina",
+      "parentId": "flour",
+      "aliases": ["masa"]
+    },
+    {
+      "id": "sweetener",
+      "kind": "category",
+      "name": "Sugars and syrups",
+      "parentId": "pantry"
+    },
+    {
+      "id": "sugar",
+      "kind": "ingredient",
+      "name": "sugar",
+      "parentId": "sweetener"
+    },
+    {
+      "id": "granulated-sugar",
+      "kind": "ingredient",
+      "name": "granulated sugar",
+      "parentId": "sugar",
+      "aliases": ["white sugar", "caster sugar", "superfine sugar"]
+    },
+    {
+      "id": "brown-sugar",
+      "kind": "ingredient",
+      "name": "brown sugar",
+      "parentId": "sugar",
+      "aliases": ["light brown sugar", "dark brown sugar"]
+    },
+    {
+      "id": "powdered-sugar",
+      "kind": "ingredient",
+      "name": "powdered sugar",
+      "parentId": "sugar",
+      "aliases": ["confectioners' sugar", "confectioners sugar", "icing sugar"]
+    },
+    {
+      "id": "turbinado-sugar",
+      "kind": "ingredient",
+      "name": "turbinado sugar",
+      "parentId": "sugar",
+      "aliases": ["demerara sugar", "raw sugar"]
+    },
+    {
+      "id": "coconut-sugar",
+      "kind": "ingredient",
+      "name": "coconut sugar",
+      "parentId": "sugar"
+    },
+    {
+      "id": "honey",
+      "kind": "ingredient",
+      "name": "honey",
+      "parentId": "sweetener",
+      "aliases": ["raw honey"],
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "maple-syrup",
+      "kind": "ingredient",
+      "name": "maple syrup",
+      "parentId": "sweetener",
+      "aliases": ["pure maple syrup"],
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "corn-syrup",
+      "kind": "ingredient",
+      "name": "corn syrup",
+      "parentId": "sweetener",
+      "aliases": ["light corn syrup", "dark corn syrup"],
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "molasses",
+      "kind": "ingredient",
+      "name": "molasses",
+      "parentId": "sweetener",
+      "aliases": ["blackstrap molasses"],
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "agave-nectar",
+      "kind": "ingredient",
+      "name": "agave nectar",
+      "parentId": "sweetener",
+      "aliases": ["agave syrup", "agave"],
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "golden-syrup",
+      "kind": "ingredient",
+      "name": "golden syrup",
+      "parentId": "sweetener",
+      "aisle": "Canned & Jarred"
+    }
+  ]
+}

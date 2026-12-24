@@ -1,0 +1,10 @@
+{
+  "rule": "trade-name-record",
+  "why": "A trade name points at the label record that was checked.",
+  "edits": [
+    {
+      "file": "evidence/fdc-42.json",
+      "remove": true
+    }
+  ]
+}

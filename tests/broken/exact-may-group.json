@@ -1,0 +1,17 @@
+{
+  "rule": "exact-may-group",
+  "why": "Only an ingredient matches a line, so a group in `exactMayNodes` does nothing.",
+  "edits": [
+    {
+      "file": "catalogue/allergens.json",
+      "at": [
+        "classes",
+        {
+          "id": "wheat"
+        },
+        "exactMayNodes"
+      ],
+      "set": ["pantry"]
+    }
+  ]
+}

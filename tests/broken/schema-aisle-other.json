@@ -1,0 +1,17 @@
+{
+  "rule": "schema",
+  "why": "The app's \"Other\" aisle is refused.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "oat"
+        },
+        "aisle"
+      ],
+      "set": "Other"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "rule": "alias-is-id",
+  "why": "The app refuses an alias that is the entry's own ID.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mystery-paste"
+        },
+        "aliases"
+      ],
+      "set": ["mystery-paste"]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "rule": "entry-order",
+  "why": "An entry comes after its parents, because the app reads the tree in order.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": ["entries"],
+      "move": [2, 1]
+    }
+  ]
+}

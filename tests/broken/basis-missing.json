@@ -1,0 +1,17 @@
+{
+  "rule": "basis-missing",
+  "why": "Every ingredient states the basis of its contents.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "oat"
+        },
+        "basis"
+      ],
+      "delete": true
+    }
+  ]
+}

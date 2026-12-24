@@ -1,0 +1,371 @@
+{
+  "entries": [
+    {
+      "id": "dairy",
+      "kind": "category",
+      "name": "Dairy",
+      "aisle": "Dairy & Eggs"
+    },
+    {
+      "id": "milk",
+      "kind": "ingredient",
+      "name": "milk",
+      "parentId": "dairy",
+      "aliases": ["dairy milk", "cow's milk"]
+    },
+    {
+      "id": "whole-milk",
+      "kind": "ingredient",
+      "name": "whole milk",
+      "parentId": "milk",
+      "aliases": ["full-fat milk"]
+    },
+    {
+      "id": "skim-milk",
+      "kind": "ingredient",
+      "name": "skim milk",
+      "parentId": "milk",
+      "aliases": ["low-fat milk", "nonfat milk", "2% milk"]
+    },
+    {
+      "id": "buttermilk",
+      "kind": "ingredient",
+      "name": "buttermilk",
+      "parentId": "dairy"
+    },
+    {
+      "id": "cream",
+      "kind": "ingredient",
+      "name": "cream",
+      "parentId": "dairy"
+    },
+    {
+      "id": "heavy-cream",
+      "kind": "ingredient",
+      "name": "heavy cream",
+      "parentId": "cream",
+      "aliases": ["double cream", "whipping cream", "heavy whipping cream"]
+    },
+    {
+      "id": "half-and-half",
+      "kind": "ingredient",
+      "name": "half-and-half",
+      "parentId": "cream",
+      "aliases": ["half and half"]
+    },
+    {
+      "id": "light-cream",
+      "kind": "ingredient",
+      "name": "light cream",
+      "parentId": "cream",
+      "aliases": ["single cream"]
+    },
+    {
+      "id": "whipped-cream",
+      "kind": "ingredient",
+      "name": "whipped cream",
+      "parentId": "cream"
+    },
+    {
+      "id": "creme-fraiche",
+      "kind": "ingredient",
+      "name": "crème fraîche",
+      "parentId": "cream"
+    },
+    {
+      "id": "sour-cream",
+      "kind": "ingredient",
+      "name": "sour cream",
+      "parentId": "dairy"
+    },
+    {
+      "id": "cream-cheese",
+      "kind": "ingredient",
+      "name": "cream cheese",
+      "parentId": "dairy",
+      "aliases": ["neufchâtel"]
+    },
+    {
+      "id": "butter",
+      "kind": "ingredient",
+      "name": "butter",
+      "parentId": "dairy",
+      "aliases": ["browned butter", "cultured butter"]
+    },
+    {
+      "id": "unsalted-butter",
+      "kind": "ingredient",
+      "name": "unsalted butter",
+      "parentId": "butter",
+      "aliases": ["sweet butter"]
+    },
+    {
+      "id": "salted-butter",
+      "kind": "ingredient",
+      "name": "salted butter",
+      "parentId": "butter"
+    },
+    {
+      "id": "ghee",
+      "kind": "ingredient",
+      "name": "ghee",
+      "parentId": "butter",
+      "aliases": ["clarified butter"]
+    },
+    {
+      "id": "cheese",
+      "kind": "ingredient",
+      "name": "cheese",
+      "parentId": "dairy",
+      "aliases": ["cheese blend", "mexican cheese blend"]
+    },
+    {
+      "id": "cheddar",
+      "kind": "ingredient",
+      "name": "cheddar",
+      "parentId": "cheese",
+      "aliases": ["cheddar cheese", "sharp cheddar", "white cheddar"]
+    },
+    {
+      "id": "parmesan",
+      "kind": "ingredient",
+      "name": "parmesan",
+      "parentId": "cheese",
+      "aliases": ["parmesan cheese", "parmigiano", "parmigiano-reggiano", "grana padano"]
+    },
+    {
+      "id": "pecorino",
+      "kind": "ingredient",
+      "name": "pecorino",
+      "parentId": "cheese",
+      "aliases": ["pecorino romano", "romano"]
+    },
+    {
+      "id": "mozzarella",
+      "kind": "ingredient",
+      "name": "mozzarella",
+      "parentId": "cheese",
+      "aliases": ["mozzarella cheese", "low-moisture mozzarella"]
+    },
+    {
+      "id": "burrata",
+      "kind": "ingredient",
+      "name": "burrata",
+      "parentId": "cheese"
+    },
+    {
+      "id": "feta",
+      "kind": "ingredient",
+      "name": "feta",
+      "parentId": "cheese",
+      "aliases": ["feta cheese"]
+    },
+    {
+      "id": "ricotta",
+      "kind": "ingredient",
+      "name": "ricotta",
+      "parentId": "cheese",
+      "aliases": ["ricotta cheese"]
+    },
+    {
+      "id": "goat-cheese",
+      "kind": "ingredient",
+      "name": "goat cheese",
+      "parentId": "cheese",
+      "aliases": ["chèvre"]
+    },
+    {
+      "id": "gruyere",
+      "kind": "ingredient",
+      "name": "gruyère",
+      "parentId": "cheese",
+      "aliases": ["gruyère cheese"]
+    },
+    {
+      "id": "swiss-cheese",
+      "kind": "ingredient",
+      "name": "swiss cheese",
+      "parentId": "cheese",
+      "aliases": ["emmental", "emmentaler"]
+    },
+    {
+      "id": "monterey-jack",
+      "kind": "ingredient",
+      "name": "monterey jack",
+      "parentId": "cheese",
+      "aliases": ["monterey jack cheese", "jack cheese", "pepper jack"]
+    },
+    {
+      "id": "provolone",
+      "kind": "ingredient",
+      "name": "provolone",
+      "parentId": "cheese"
+    },
+    {
+      "id": "gouda",
+      "kind": "ingredient",
+      "name": "gouda",
+      "parentId": "cheese",
+      "aliases": ["smoked gouda"]
+    },
+    {
+      "id": "brie",
+      "kind": "ingredient",
+      "name": "brie",
+      "parentId": "cheese",
+      "aliases": ["camembert"]
+    },
+    {
+      "id": "blue-cheese",
+      "kind": "ingredient",
+      "name": "blue cheese",
+      "parentId": "cheese",
+      "aliases": ["gorgonzola", "roquefort", "stilton"]
+    },
+    {
+      "id": "fontina",
+      "kind": "ingredient",
+      "name": "fontina",
+      "parentId": "cheese"
+    },
+    {
+      "id": "asiago",
+      "kind": "ingredient",
+      "name": "asiago",
+      "parentId": "cheese"
+    },
+    {
+      "id": "manchego",
+      "kind": "ingredient",
+      "name": "manchego",
+      "parentId": "cheese"
+    },
+    {
+      "id": "havarti",
+      "kind": "ingredient",
+      "name": "havarti",
+      "parentId": "cheese"
+    },
+    {
+      "id": "muenster",
+      "kind": "ingredient",
+      "name": "muenster",
+      "parentId": "cheese"
+    },
+    {
+      "id": "colby",
+      "kind": "ingredient",
+      "name": "colby",
+      "parentId": "cheese",
+      "aliases": ["colby jack"]
+    },
+    {
+      "id": "american-cheese",
+      "kind": "ingredient",
+      "name": "american cheese",
+      "parentId": "cheese",
+      "aliases": ["processed cheese"]
+    },
+    {
+      "id": "cotija",
+      "kind": "ingredient",
+      "name": "cotija",
+      "parentId": "cheese"
+    },
+    {
+      "id": "queso-fresco",
+      "kind": "ingredient",
+      "name": "queso fresco",
+      "parentId": "cheese"
+    },
+    {
+      "id": "paneer",
+      "kind": "ingredient",
+      "name": "paneer",
+      "parentId": "cheese"
+    },
+    {
+      "id": "halloumi",
+      "kind": "ingredient",
+      "name": "halloumi",
+      "parentId": "cheese"
+    },
+    {
+      "id": "mascarpone",
+      "kind": "ingredient",
+      "name": "mascarpone",
+      "parentId": "cheese"
+    },
+    {
+      "id": "cottage-cheese",
+      "kind": "ingredient",
+      "name": "cottage cheese",
+      "parentId": "cheese"
+    },
+    {
+      "id": "yogurt",
+      "kind": "ingredient",
+      "name": "yogurt",
+      "parentId": "dairy",
+      "aliases": ["yoghurt", "plain yogurt", "whole-milk yogurt"]
+    },
+    {
+      "id": "greek-yogurt",
+      "kind": "ingredient",
+      "name": "greek yogurt",
+      "parentId": "yogurt",
+      "aliases": ["greek yoghurt"]
+    },
+    {
+      "id": "labneh",
+      "kind": "ingredient",
+      "name": "labneh",
+      "parentId": "yogurt"
+    },
+    {
+      "id": "kefir",
+      "kind": "ingredient",
+      "name": "kefir",
+      "parentId": "dairy"
+    },
+    {
+      "id": "evaporated-milk",
+      "kind": "ingredient",
+      "name": "evaporated milk",
+      "parentId": "dairy",
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "condensed-milk",
+      "kind": "ingredient",
+      "name": "sweetened condensed milk",
+      "parentId": "dairy",
+      "aliases": ["condensed milk"],
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "milk-powder",
+      "kind": "ingredient",
+      "name": "milk powder",
+      "parentId": "dairy",
+      "aliases": ["powdered milk", "dry milk", "nonfat dry milk"],
+      "aisle": "Spices & Baking"
+    },
+    {
+      "id": "dulce-de-leche",
+      "kind": "ingredient",
+      "name": "dulce de leche",
+      "parentId": "dairy",
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "ice-cream",
+      "kind": "ingredient",
+      "name": "ice cream",
+      "parentId": "dairy",
+      "aliases": ["vanilla ice cream", "gelato"],
+      "mayContain": ["egg"],
+      "aisle": "Frozen"
+    }
+  ]
+}

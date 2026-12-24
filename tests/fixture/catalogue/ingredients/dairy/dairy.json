@@ -1,0 +1,45 @@
+{
+  "entries": [
+    {
+      "id": "dairy",
+      "kind": "category",
+      "name": "Dairy",
+      "aisle": "Dairy & Eggs"
+    },
+    {
+      "id": "milk",
+      "kind": "ingredient",
+      "name": "milk",
+      "parentId": "dairy",
+      "basis": "whole"
+    },
+    {
+      "id": "butter",
+      "kind": "ingredient",
+      "name": "butter",
+      "parentId": "dairy",
+      "basis": "defined",
+      "sources": [
+        {
+          "claim": "made-of",
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-131",
+          "title": "A standard of identity, for the test fixture",
+          "read": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "eggs",
+      "kind": "category",
+      "name": "Eggs",
+      "aisle": "Dairy & Eggs"
+    },
+    {
+      "id": "egg",
+      "kind": "ingredient",
+      "name": "egg",
+      "parentId": "eggs",
+      "basis": "whole"
+    }
+  ]
+}

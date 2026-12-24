@@ -1,0 +1,10 @@
+{
+  "files": [
+    "produce/vegetables.json", "produce/herbs.json", "produce/fruit.json", "meat/meat.json",
+    "seafood/seafood.json", "dairy/dairy.json", "eggs/eggs.json", "nuts-seeds/nuts-seeds.json",
+    "pantry/flours-sweeteners.json", "pantry/grains-pasta.json", "pantry/beans.json",
+    "pantry/bread-pastry.json", "pantry/fats-vinegars.json", "pantry/stocks-cans.json",
+    "pantry/condiments.json", "pantry/baking-prepared.json", "spice/spices.json",
+    "drink/drinks.json"
+  ]
+}

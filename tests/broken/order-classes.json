@@ -1,0 +1,11 @@
+{
+  "rule": "order",
+  "why": "The allergen classes keep their order.",
+  "edits": [
+    {
+      "file": "catalogue/allergens.json",
+      "at": ["classes"],
+      "move": [0, 1]
+    }
+  ]
+}

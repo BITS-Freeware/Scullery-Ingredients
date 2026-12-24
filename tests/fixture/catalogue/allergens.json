@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "source": {
+    "title": "Food Allergies, U.S. Food and Drug Administration",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+    "checked": "2026-12-23",
+    "note": "The nine major food allergens, for the test fixture."
+  },
+  "classes": [
+    {
+      "id": "milk",
+      "name": "Milk",
+      "nodes": ["dairy"],
+      "mayNodes": ["almond-butter"],
+      "exactMayNodes": []
+    },
+    {
+      "id": "egg",
+      "name": "Egg",
+      "nodes": ["egg"],
+      "mayNodes": [],
+      "exactMayNodes": []
+    },
+    {
+      "id": "fish",
+      "name": "Fish",
+      "nodes": [],
+      "mayNodes": [],
+      "exactMayNodes": []
+    },
+    {
+      "id": "crustacean-shellfish",
+      "name": "Crustacean shellfish",
+      "nodes": [],
+      "mayNodes": [],
+      "exactMayNodes": []
+    },
+    {
+      "id": "tree-nuts",
+      "name": "Tree nuts",
+      "nodes": ["nut"],
+      "mayNodes": [],
+      "exactMayNodes": []
+    },
+    {
+      "id": "peanuts",
+      "name": "Peanuts",
+      "nodes": [],
+      "mayNodes": [],
+      "exactMayNodes": []
+    },
+    {
+      "id": "wheat",
+      "name": "Wheat",
+      "nodes": ["wheat-flour", "soy-sauce"],
+      "mayNodes": [],
+      "exactMayNodes": ["flour"]
+    },
+    {
+      "id": "soy",
+      "name": "Soy",
+      "nodes": ["soy-sauce"],
+      "mayNodes": [],
+      "exactMayNodes": []
+    },
+    {
+      "id": "sesame",
+      "name": "Sesame",
+      "nodes": [],
+      "mayNodes": [],
+      "exactMayNodes": []
+    }
+  ]
+}

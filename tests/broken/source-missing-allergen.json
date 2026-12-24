@@ -1,0 +1,17 @@
+{
+  "rule": "source-missing",
+  "why": "A made food listed under an allergen needs a source for it.",
+  "edits": [
+    {
+      "file": "catalogue/allergens.json",
+      "at": [
+        "classes",
+        {
+          "id": "wheat"
+        },
+        "nodes"
+      ],
+      "append": "mayonnaise"
+    }
+  ]
+}

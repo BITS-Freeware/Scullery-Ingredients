@@ -1,0 +1,92 @@
+{
+  "entries": [
+    {
+      "id": "fresh-herb",
+      "kind": "category",
+      "name": "Fresh herbs",
+      "parentId": "produce"
+    },
+    {
+      "id": "parsley",
+      "kind": "ingredient",
+      "name": "parsley",
+      "parentId": "fresh-herb",
+      "aliases": ["flat-leaf parsley", "italian parsley", "curly parsley"]
+    },
+    {
+      "id": "cilantro",
+      "kind": "ingredient",
+      "name": "cilantro",
+      "parentId": "fresh-herb",
+      "aliases": ["coriander leaf", "fresh coriander"]
+    },
+    {
+      "id": "basil",
+      "kind": "ingredient",
+      "name": "basil",
+      "parentId": "fresh-herb",
+      "aliases": ["thai basil"]
+    },
+    {
+      "id": "thyme",
+      "kind": "ingredient",
+      "name": "thyme",
+      "parentId": "fresh-herb"
+    },
+    {
+      "id": "rosemary",
+      "kind": "ingredient",
+      "name": "rosemary",
+      "parentId": "fresh-herb"
+    },
+    {
+      "id": "mint",
+      "kind": "ingredient",
+      "name": "mint",
+      "parentId": "fresh-herb"
+    },
+    {
+      "id": "dill",
+      "kind": "ingredient",
+      "name": "dill",
+      "parentId": "fresh-herb"
+    },
+    {
+      "id": "sage",
+      "kind": "ingredient",
+      "name": "sage",
+      "parentId": "fresh-herb"
+    },
+    {
+      "id": "tarragon",
+      "kind": "ingredient",
+      "name": "tarragon",
+      "parentId": "fresh-herb"
+    },
+    {
+      "id": "fresh-oregano",
+      "kind": "ingredient",
+      "name": "fresh oregano",
+      "parentId": "fresh-herb"
+    },
+    {
+      "id": "lemongrass",
+      "kind": "ingredient",
+      "name": "lemongrass",
+      "parentId": "fresh-herb"
+    },
+    {
+      "id": "curry-leaf",
+      "kind": "ingredient",
+      "name": "curry leaf",
+      "parentId": "fresh-herb"
+    },
+    {
+      "id": "lime-leaf",
+      "kind": "ingredient",
+      "name": "makrut lime leaf",
+      "parentId": "fresh-herb",
+      "aliases": ["kaffir lime leaf", "lime leaf"]
+    }
+  ]
+}

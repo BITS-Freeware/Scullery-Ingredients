@@ -1,0 +1,17 @@
+{
+  "rule": "retired",
+  "why": "A retired entry names its replacement.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "almond-meal"
+        },
+        "replacedBy"
+      ],
+      "delete": true
+    }
+  ]
+}

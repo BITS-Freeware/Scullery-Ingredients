@@ -1,0 +1,17 @@
+{
+  "rule": "since",
+  "why": "A new alias on an older entry is listed in `aliasesSince`.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "wheat-flour"
+        },
+        "aliasesSince"
+      ],
+      "delete": true
+    }
+  ]
+}

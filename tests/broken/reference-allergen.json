@@ -1,0 +1,17 @@
+{
+  "rule": "reference",
+  "why": "An allergen class names an entry that doesn't exist.",
+  "edits": [
+    {
+      "file": "catalogue/allergens.json",
+      "at": [
+        "classes",
+        {
+          "id": "egg"
+        },
+        "nodes"
+      ],
+      "set": ["eg"]
+    }
+  ]
+}

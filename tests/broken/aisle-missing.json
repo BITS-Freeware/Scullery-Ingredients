@@ -1,0 +1,17 @@
+{
+  "rule": "aisle-missing",
+  "why": "Every ingredient ends up in an aisle, its own or a parent's.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries",
+        {
+          "id": "eggs"
+        },
+        "aisle"
+      ],
+      "delete": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "rule": "survey-disagrees",
+  "why": "Two labels are not a survey.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mystery-paste"
+        },
+        "basis"
+      ],
+      "set": "surveyed"
+    },
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mystery-paste"
+        },
+        "mayContain"
+      ],
+      "set": ["egg"]
+    },
+    {
+      "file": "evidence/mystery-paste.json",
+      "write": {
+        "id": "mystery-paste",
+        "dataDate": "2026-10-29",
+        "terms": ["mystery paste"],
+        "labels": 2,
+        "makers": 2,
+        "classes": {},
+        "records": [201, 202]
+      }
+    }
+  ]
+}

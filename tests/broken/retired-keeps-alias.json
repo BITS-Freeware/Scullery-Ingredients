@@ -1,0 +1,17 @@
+{
+  "rule": "retired",
+  "why": "A retired entry loses its aliases, so no line reads as it.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "almond-meal"
+        },
+        "aliases"
+      ],
+      "set": ["ground almond"]
+    }
+  ]
+}

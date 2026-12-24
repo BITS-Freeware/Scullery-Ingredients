@@ -1,0 +1,17 @@
+{
+  "rule": "brand-name",
+  "why": "A name in the trade-name list can't also be an entry's alias.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "almond-butter"
+        },
+        "aliases"
+      ],
+      "set": ["acme spread"]
+    }
+  ]
+}

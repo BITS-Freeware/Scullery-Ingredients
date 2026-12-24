@@ -1,0 +1,17 @@
+{
+  "rule": "survey-missing",
+  "why": "A `surveyed` entry needs its record in evidence/.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mystery-paste"
+        },
+        "basis"
+      ],
+      "set": "surveyed"
+    }
+  ]
+}

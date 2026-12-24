@@ -1,0 +1,166 @@
+{
+  "entries": [
+    {
+      "id": "drink",
+      "kind": "category",
+      "name": "Drinks",
+      "aisle": "Beverages"
+    },
+    {
+      "id": "water",
+      "kind": "ingredient",
+      "name": "water",
+      "parentId": "drink",
+      "aliases": ["cold water", "boiling water", "warm water", "ice water"]
+    },
+    {
+      "id": "ice",
+      "kind": "ingredient",
+      "name": "ice",
+      "parentId": "drink",
+      "aliases": ["ice cube"],
+      "aisle": "Frozen"
+    },
+    {
+      "id": "wine",
+      "kind": "ingredient",
+      "name": "wine",
+      "parentId": "drink"
+    },
+    {
+      "id": "white-wine",
+      "kind": "ingredient",
+      "name": "white wine",
+      "parentId": "wine",
+      "aliases": ["dry white wine"]
+    },
+    {
+      "id": "red-wine",
+      "kind": "ingredient",
+      "name": "red wine",
+      "parentId": "wine",
+      "aliases": ["dry red wine"]
+    },
+    {
+      "id": "rice-wine",
+      "kind": "ingredient",
+      "name": "rice wine",
+      "parentId": "wine",
+      "aliases": ["shaoxing wine", "chinese cooking wine"]
+    },
+    {
+      "id": "mirin",
+      "kind": "ingredient",
+      "name": "mirin",
+      "parentId": "wine",
+      "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "sake",
+      "kind": "ingredient",
+      "name": "sake",
+      "parentId": "wine"
+    },
+    {
+      "id": "sherry",
+      "kind": "ingredient",
+      "name": "sherry",
+      "parentId": "wine",
+      "aliases": ["dry sherry", "cooking sherry"]
+    },
+    {
+      "id": "marsala",
+      "kind": "ingredient",
+      "name": "marsala",
+      "parentId": "wine",
+      "aliases": ["marsala wine"]
+    },
+    {
+      "id": "sparkling-wine",
+      "kind": "ingredient",
+      "name": "sparkling wine",
+      "parentId": "wine",
+      "aliases": ["champagne", "prosecco"]
+    },
+    {
+      "id": "beer",
+      "kind": "ingredient",
+      "name": "beer",
+      "parentId": "drink",
+      "aliases": ["lager", "ale", "stout", "dark beer"]
+    },
+    {
+      "id": "spirit",
+      "kind": "category",
+      "name": "Spirits",
+      "parentId": "drink"
+    },
+    {
+      "id": "whiskey",
+      "kind": "ingredient",
+      "name": "whiskey",
+      "parentId": "spirit",
+      "aliases": ["whisky", "bourbon", "rye whiskey"]
+    },
+    {
+      "id": "rum",
+      "kind": "ingredient",
+      "name": "rum",
+      "parentId": "spirit",
+      "aliases": ["dark rum", "white rum"]
+    },
+    {
+      "id": "vodka",
+      "kind": "ingredient",
+      "name": "vodka",
+      "parentId": "spirit"
+    },
+    {
+      "id": "brandy",
+      "kind": "ingredient",
+      "name": "brandy",
+      "parentId": "spirit",
+      "aliases": ["cognac"]
+    },
+    {
+      "id": "tequila",
+      "kind": "ingredient",
+      "name": "tequila",
+      "parentId": "spirit"
+    },
+    {
+      "id": "gin",
+      "kind": "ingredient",
+      "name": "gin",
+      "parentId": "spirit"
+    },
+    {
+      "id": "liqueur",
+      "kind": "ingredient",
+      "name": "liqueur",
+      "parentId": "spirit",
+      "aliases": ["coffee liqueur", "orange liqueur", "triple sec", "amaretto"]
+    },
+    {
+      "id": "coffee",
+      "kind": "ingredient",
+      "name": "coffee",
+      "parentId": "drink",
+      "aliases": ["brewed coffee", "espresso", "ground coffee", "coarse coffee"]
+    },
+    {
+      "id": "tea",
+      "kind": "ingredient",
+      "name": "tea",
+      "parentId": "drink",
+      "aliases": ["black tea", "green tea", "matcha"]
+    },
+    {
+      "id": "apple-juice",
+      "kind": "ingredient",
+      "name": "apple juice",
+      "parentId": "drink",
+      "aliases": ["apple cider"]
+    }
+  ]
+}

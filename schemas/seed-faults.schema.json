@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rules the starting data breaks",
+  "description": "tests/seed-faults.json: each entry of the untouched seed that breaks a rule, the rule, and the part of the entry that breaks it. Nothing may be added.",
+  "type": "object",
+  "required": ["faults"],
+  "additionalProperties": false,
+  "properties": {
+    "faults": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["entry", "rule"],
+        "additionalProperties": false,
+        "properties": {
+          "entry": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "rule": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "about": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

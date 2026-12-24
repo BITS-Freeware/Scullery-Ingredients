@@ -1,0 +1,11 @@
+{
+  "rule": "swap-note",
+  "why": "A note that names an ingredient the swap doesn't list hides what the swap adds.",
+  "edits": [
+    {
+      "file": "catalogue/substitutions.json",
+      "at": ["substitutions", 0, "note"],
+      "set": "Beat in an egg and a spoonful of milk."
+    }
+  ]
+}

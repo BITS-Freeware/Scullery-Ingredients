@@ -1,0 +1,17 @@
+{
+  "rule": "id-reused",
+  "why": "An old ID with a new `since` is an ID taken away and used again.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "oat"
+        },
+        "since"
+      ],
+      "set": 3
+    }
+  ]
+}

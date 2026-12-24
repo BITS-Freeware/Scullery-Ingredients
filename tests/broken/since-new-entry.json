@@ -1,0 +1,17 @@
+{
+  "rule": "since",
+  "why": "A new entry carries the catalogue's version, or the app's older readers would take it for an old one.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "mayonnaise"
+        },
+        "since"
+      ],
+      "delete": true
+    }
+  ]
+}

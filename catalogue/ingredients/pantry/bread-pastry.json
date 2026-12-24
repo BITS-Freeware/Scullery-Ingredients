@@ -1,0 +1,200 @@
+{
+  "entries": [
+    {
+      "id": "bread",
+      "kind": "ingredient",
+      "name": "bread",
+      "parentId": "pantry",
+      "aliases": ["sandwich bread", "white bread", "crusty bread", "french bread", "italian bread"],
+      "aisle": "Bakery"
+    },
+    {
+      "id": "sourdough",
+      "kind": "ingredient",
+      "name": "sourdough",
+      "parentId": "bread",
+      "aliases": ["sourdough bread"]
+    },
+    {
+      "id": "baguette",
+      "kind": "ingredient",
+      "name": "baguette",
+      "parentId": "bread"
+    },
+    {
+      "id": "brioche",
+      "kind": "ingredient",
+      "name": "brioche",
+      "parentId": "bread",
+      "contains": ["egg", "butter"]
+    },
+    {
+      "id": "challah",
+      "kind": "ingredient",
+      "name": "challah",
+      "parentId": "bread",
+      "contains": ["egg"]
+    },
+    {
+      "id": "pita",
+      "kind": "ingredient",
+      "name": "pita",
+      "parentId": "bread",
+      "aliases": ["pita bread"]
+    },
+    {
+      "id": "naan",
+      "kind": "ingredient",
+      "name": "naan",
+      "parentId": "bread",
+      "mayContain": ["dairy"]
+    },
+    {
+      "id": "english-muffin",
+      "kind": "ingredient",
+      "name": "english muffin",
+      "parentId": "bread"
+    },
+    {
+      "id": "bun",
+      "kind": "ingredient",
+      "name": "bun",
+      "parentId": "bread",
+      "aliases": ["hamburger bun", "burger bun", "hot dog bun", "slider bun"],
+      "mayContain": ["dairy", "egg"]
+    },
+    {
+      "id": "ciabatta",
+      "kind": "ingredient",
+      "name": "ciabatta",
+      "parentId": "bread"
+    },
+    {
+      "id": "focaccia",
+      "kind": "ingredient",
+      "name": "focaccia",
+      "parentId": "bread"
+    },
+    {
+      "id": "rye-bread",
+      "kind": "ingredient",
+      "name": "rye bread",
+      "parentId": "bread"
+    },
+    {
+      "id": "whole-wheat-bread",
+      "kind": "ingredient",
+      "name": "whole wheat bread",
+      "parentId": "bread",
+      "aliases": ["whole-wheat bread", "wholemeal bread"]
+    },
+    {
+      "id": "flatbread",
+      "kind": "ingredient",
+      "name": "flatbread",
+      "parentId": "bread"
+    },
+    {
+      "id": "bagel",
+      "kind": "ingredient",
+      "name": "bagel",
+      "parentId": "bread"
+    },
+    {
+      "id": "croissant",
+      "kind": "ingredient",
+      "name": "croissant",
+      "parentId": "bread",
+      "contains": ["butter"]
+    },
+    {
+      "id": "breadcrumbs",
+      "kind": "ingredient",
+      "name": "breadcrumbs",
+      "parentId": "pantry",
+      "aliases": [
+        "bread crumb", "panko", "panko breadcrumbs", "panko bread crumb", "dried breadcrumb"
+      ]
+    },
+    {
+      "id": "crouton",
+      "kind": "ingredient",
+      "name": "crouton",
+      "parentId": "pantry",
+      "mayContain": ["dairy"],
+      "aisle": "Bakery"
+    },
+    {
+      "id": "tortilla",
+      "kind": "ingredient",
+      "name": "tortilla",
+      "parentId": "pantry",
+      "aliases": ["flour tortilla", "corn tortilla"],
+      "aisle": "Bakery"
+    },
+    {
+      "id": "tortilla-chip",
+      "kind": "ingredient",
+      "name": "tortilla chip",
+      "parentId": "pantry",
+      "aisle": "Dry goods"
+    },
+    {
+      "id": "graham-cracker",
+      "kind": "ingredient",
+      "name": "graham cracker",
+      "parentId": "pantry",
+      "aliases": ["graham cracker crumb"],
+      "mayContain": ["honey", "dairy"],
+      "aisle": "Bakery"
+    },
+    {
+      "id": "cracker",
+      "kind": "ingredient",
+      "name": "cracker",
+      "parentId": "pantry",
+      "aliases": ["saltine"],
+      "aisle": "Bakery"
+    },
+    {
+      "id": "pastry-dough",
+      "kind": "category",
+      "name": "Doughs and pastry",
+      "parentId": "pantry",
+      "aisle": "Frozen"
+    },
+    {
+      "id": "pie-crust",
+      "kind": "ingredient",
+      "name": "pie crust",
+      "parentId": "pastry-dough",
+      "aliases": [
+        "pie dough", "pie shell", "pastry crust", "refrigerated pie crust", "shortcrust pastry"
+      ],
+      "mayContain": ["dairy", "pork"]
+    },
+    {
+      "id": "puff-pastry",
+      "kind": "ingredient",
+      "name": "puff pastry",
+      "parentId": "pastry-dough",
+      "aliases": ["puff pastry sheet"],
+      "mayContain": ["dairy"]
+    },
+    {
+      "id": "phyllo-dough",
+      "kind": "ingredient",
+      "name": "phyllo dough",
+      "parentId": "pastry-dough",
+      "aliases": ["phyllo", "filo", "filo pastry", "fillo"]
+    },
+    {
+      "id": "pizza-dough",
+      "kind": "ingredient",
+      "name": "pizza dough",
+      "parentId": "pastry-dough",
+      "aliases": ["pizza crust"],
+      "aisle": "Bakery"
+    }
+  ]
+}

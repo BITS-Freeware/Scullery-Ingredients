@@ -1,0 +1,22 @@
+{
+  "rule": "weight",
+  "why": "At most one weight per unit has neither a size nor a form.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries",
+        {
+          "id": "flour"
+        },
+        "weights"
+      ],
+      "append": {
+        "unit": "cup",
+        "grams": "130",
+        "source": "fdc:2",
+        "portion": "1 cup"
+      }
+    }
+  ]
+}

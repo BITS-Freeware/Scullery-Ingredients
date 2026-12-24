@@ -1,0 +1,518 @@
+{
+  "entries": [
+    {
+      "id": "meat",
+      "kind": "category",
+      "name": "Meat",
+      "aisle": "Meat"
+    },
+    {
+      "id": "sausage",
+      "kind": "ingredient",
+      "name": "sausage",
+      "parentId": "meat",
+      "aliases": ["sausage link", "link sausage", "smoked sausage", "sausage meat", "bulk sausage"],
+      "mayContain": ["pork", "beef", "chicken", "turkey", "lamb"]
+    },
+    {
+      "id": "hot-dog",
+      "kind": "ingredient",
+      "name": "hot dog",
+      "parentId": "sausage",
+      "aliases": ["frankfurter", "frank", "wiener"],
+      "mayContain": ["pork", "beef", "chicken", "turkey"]
+    },
+    {
+      "id": "bologna",
+      "kind": "ingredient",
+      "name": "bologna",
+      "parentId": "meat",
+      "aliases": ["baloney"],
+      "mayContain": ["pork", "beef", "chicken", "turkey"]
+    },
+    {
+      "id": "deli-meat",
+      "kind": "ingredient",
+      "name": "deli meat",
+      "parentId": "meat",
+      "aliases": ["cold cuts", "lunch meat", "luncheon meat"],
+      "mayContain": ["pork", "beef", "chicken", "turkey"]
+    },
+    {
+      "id": "ground-meat",
+      "kind": "ingredient",
+      "name": "ground meat",
+      "parentId": "meat",
+      "aliases": ["minced meat", "mince"],
+      "mayContain": ["beef", "pork", "lamb", "turkey", "chicken"]
+    },
+    {
+      "id": "meatball",
+      "kind": "ingredient",
+      "name": "meatball",
+      "parentId": "meat",
+      "mayContain": ["beef", "pork", "lamb", "turkey", "chicken", "egg", "dairy"]
+    },
+    {
+      "id": "chicken",
+      "kind": "ingredient",
+      "name": "chicken",
+      "parentId": "meat",
+      "aliases": ["rotisserie chicken", "cooked chicken", "chicken meat"]
+    },
+    {
+      "id": "chicken-thigh",
+      "kind": "ingredient",
+      "name": "chicken thigh",
+      "parentId": "chicken",
+      "aliases": ["boneless chicken thigh", "boneless skinless chicken thigh"]
+    },
+    {
+      "id": "chicken-breast",
+      "kind": "ingredient",
+      "name": "chicken breast",
+      "parentId": "chicken",
+      "aliases": [
+        "boneless chicken breast", "boneless skinless chicken breast", "chicken cutlet",
+        "chicken tender", "chicken tenderloin"
+      ]
+    },
+    {
+      "id": "chicken-wing",
+      "kind": "ingredient",
+      "name": "chicken wing",
+      "parentId": "chicken"
+    },
+    {
+      "id": "chicken-drumstick",
+      "kind": "ingredient",
+      "name": "chicken drumstick",
+      "parentId": "chicken",
+      "aliases": ["chicken leg"]
+    },
+    {
+      "id": "whole-chicken",
+      "kind": "ingredient",
+      "name": "whole chicken",
+      "parentId": "chicken",
+      "aliases": ["roasting chicken"]
+    },
+    {
+      "id": "ground-chicken",
+      "kind": "ingredient",
+      "name": "ground chicken",
+      "parentId": "chicken",
+      "aliases": ["minced chicken"]
+    },
+    {
+      "id": "chicken-liver",
+      "kind": "ingredient",
+      "name": "chicken liver",
+      "parentId": "chicken"
+    },
+    {
+      "id": "chicken-sausage",
+      "kind": "ingredient",
+      "name": "chicken sausage",
+      "parentId": "chicken",
+      "aliases": ["chicken italian sausage", "chicken apple sausage"],
+      "alsoUnder": ["sausage"]
+    },
+    {
+      "id": "duck",
+      "kind": "ingredient",
+      "name": "duck",
+      "parentId": "meat",
+      "aliases": ["duck breast", "duck leg"]
+    },
+    {
+      "id": "beef",
+      "kind": "ingredient",
+      "name": "beef",
+      "parentId": "meat",
+      "aliases": ["beef cut"]
+    },
+    {
+      "id": "ground-beef",
+      "kind": "ingredient",
+      "name": "ground beef",
+      "parentId": "beef",
+      "aliases": [
+        "minced beef", "beef mince", "lean ground beef", "ground chuck", "ground sirloin",
+        "hamburger meat"
+      ]
+    },
+    {
+      "id": "steak",
+      "kind": "ingredient",
+      "name": "steak",
+      "parentId": "beef",
+      "aliases": [
+        "beef steak", "sirloin", "ribeye", "rib-eye", "flank steak", "skirt steak", "strip steak",
+        "new york strip", "filet mignon", "hanger steak", "flat iron steak", "tri-tip",
+        "sirloin steak"
+      ]
+    },
+    {
+      "id": "beef-chuck",
+      "kind": "ingredient",
+      "name": "beef chuck",
+      "parentId": "beef",
+      "aliases": ["chuck roast", "stew beef", "stewing beef", "beef stew meat", "chuck"]
+    },
+    {
+      "id": "short-rib",
+      "kind": "ingredient",
+      "name": "short rib",
+      "parentId": "beef",
+      "aliases": ["beef short rib"]
+    },
+    {
+      "id": "brisket",
+      "kind": "ingredient",
+      "name": "brisket",
+      "parentId": "beef",
+      "aliases": ["beef brisket"]
+    },
+    {
+      "id": "roast-beef",
+      "kind": "ingredient",
+      "name": "roast beef",
+      "parentId": "beef"
+    },
+    {
+      "id": "corned-beef",
+      "kind": "ingredient",
+      "name": "corned beef",
+      "parentId": "beef"
+    },
+    {
+      "id": "oxtail",
+      "kind": "ingredient",
+      "name": "oxtail",
+      "parentId": "beef"
+    },
+    {
+      "id": "veal",
+      "kind": "ingredient",
+      "name": "veal",
+      "parentId": "beef",
+      "aliases": ["veal cutlet", "veal shank"]
+    },
+    {
+      "id": "beef-hot-dog",
+      "kind": "ingredient",
+      "name": "beef hot dog",
+      "parentId": "beef",
+      "aliases": ["beef frank", "all-beef hot dog"],
+      "alsoUnder": ["hot-dog"]
+    },
+    {
+      "id": "beef-salami",
+      "kind": "ingredient",
+      "name": "beef salami",
+      "parentId": "beef"
+    },
+    {
+      "id": "pork",
+      "kind": "ingredient",
+      "name": "pork",
+      "parentId": "meat",
+      "aliases": ["pork meat"]
+    },
+    {
+      "id": "pork-shoulder",
+      "kind": "ingredient",
+      "name": "pork shoulder",
+      "parentId": "pork",
+      "aliases": ["pork butt", "boston butt"]
+    },
+    {
+      "id": "pork-chop",
+      "kind": "ingredient",
+      "name": "pork chop",
+      "parentId": "pork",
+      "aliases": ["pork loin chop"]
+    },
+    {
+      "id": "pork-loin",
+      "kind": "ingredient",
+      "name": "pork loin",
+      "parentId": "pork"
+    },
+    {
+      "id": "pork-tenderloin",
+      "kind": "ingredient",
+      "name": "pork tenderloin",
+      "parentId": "pork"
+    },
+    {
+      "id": "pork-belly",
+      "kind": "ingredient",
+      "name": "pork belly",
+      "parentId": "pork",
+      "aliases": ["side pork"]
+    },
+    {
+      "id": "ground-pork",
+      "kind": "ingredient",
+      "name": "ground pork",
+      "parentId": "pork",
+      "aliases": ["minced pork"]
+    },
+    {
+      "id": "pork-rib",
+      "kind": "ingredient",
+      "name": "pork rib",
+      "parentId": "pork",
+      "aliases": ["baby back rib", "spare rib", "sparerib"]
+    },
+    {
+      "id": "ham",
+      "kind": "ingredient",
+      "name": "ham",
+      "parentId": "pork",
+      "aliases": [
+        "cooked ham", "deli ham", "smoked ham", "ham steak", "ham hock", "black forest ham"
+      ]
+    },
+    {
+      "id": "prosciutto",
+      "kind": "ingredient",
+      "name": "prosciutto",
+      "parentId": "ham",
+      "aliases": ["prosciutto di parma", "parma ham", "prosciutto crudo"]
+    },
+    {
+      "id": "serrano-ham",
+      "kind": "ingredient",
+      "name": "serrano ham",
+      "parentId": "ham",
+      "aliases": ["jamón serrano", "jamón ibérico", "iberico ham"]
+    },
+    {
+      "id": "speck",
+      "kind": "ingredient",
+      "name": "speck",
+      "parentId": "ham"
+    },
+    {
+      "id": "bacon",
+      "kind": "ingredient",
+      "name": "bacon",
+      "parentId": "pork",
+      "aliases": [
+        "bacon strip", "streaky bacon", "slab bacon", "thick-cut bacon", "smoked bacon",
+        "bacon bit"
+      ]
+    },
+    {
+      "id": "lardon",
+      "kind": "ingredient",
+      "name": "lardon",
+      "parentId": "bacon",
+      "aliases": ["bacon lardon"]
+    },
+    {
+      "id": "canadian-bacon",
+      "kind": "ingredient",
+      "name": "canadian bacon",
+      "parentId": "pork",
+      "aliases": ["back bacon", "peameal bacon"]
+    },
+    {
+      "id": "pancetta",
+      "kind": "ingredient",
+      "name": "pancetta",
+      "parentId": "pork"
+    },
+    {
+      "id": "guanciale",
+      "kind": "ingredient",
+      "name": "guanciale",
+      "parentId": "pork"
+    },
+    {
+      "id": "salt-pork",
+      "kind": "ingredient",
+      "name": "salt pork",
+      "parentId": "pork",
+      "aliases": ["fatback"]
+    },
+    {
+      "id": "pork-rind",
+      "kind": "ingredient",
+      "name": "pork rind",
+      "parentId": "pork",
+      "aliases": ["chicharrón", "crackling"]
+    },
+    {
+      "id": "pork-sausage",
+      "kind": "ingredient",
+      "name": "pork sausage",
+      "parentId": "pork",
+      "aliases": ["breakfast sausage"],
+      "alsoUnder": ["sausage"]
+    },
+    {
+      "id": "italian-sausage",
+      "kind": "ingredient",
+      "name": "italian sausage",
+      "parentId": "pork-sausage",
+      "aliases": ["sweet italian sausage", "hot italian sausage", "mild italian sausage"]
+    },
+    {
+      "id": "chorizo",
+      "kind": "ingredient",
+      "name": "chorizo",
+      "parentId": "pork-sausage",
+      "aliases": ["mexican chorizo", "spanish chorizo", "chouriço"]
+    },
+    {
+      "id": "andouille",
+      "kind": "ingredient",
+      "name": "andouille",
+      "parentId": "pork-sausage",
+      "aliases": ["andouille sausage"]
+    },
+    {
+      "id": "kielbasa",
+      "kind": "ingredient",
+      "name": "kielbasa",
+      "parentId": "pork-sausage",
+      "aliases": ["polish sausage"],
+      "mayContain": ["beef"]
+    },
+    {
+      "id": "bratwurst",
+      "kind": "ingredient",
+      "name": "bratwurst",
+      "parentId": "pork-sausage",
+      "mayContain": ["veal"]
+    },
+    {
+      "id": "nduja",
+      "kind": "ingredient",
+      "name": "nduja",
+      "parentId": "pork-sausage"
+    },
+    {
+      "id": "linguica",
+      "kind": "ingredient",
+      "name": "linguiça",
+      "parentId": "pork-sausage"
+    },
+    {
+      "id": "salami",
+      "kind": "ingredient",
+      "name": "salami",
+      "parentId": "pork",
+      "aliases": ["genoa salami", "soppressata", "sopressata", "hard salami"]
+    },
+    {
+      "id": "capicola",
+      "kind": "ingredient",
+      "name": "capicola",
+      "parentId": "pork",
+      "aliases": ["coppa"]
+    },
+    {
+      "id": "mortadella",
+      "kind": "ingredient",
+      "name": "mortadella",
+      "parentId": "pork"
+    },
+    {
+      "id": "pepperoni",
+      "kind": "ingredient",
+      "name": "pepperoni",
+      "parentId": "pork",
+      "mayContain": ["beef"]
+    },
+    {
+      "id": "turkey",
+      "kind": "ingredient",
+      "name": "turkey",
+      "parentId": "meat",
+      "aliases": ["turkey breast", "roast turkey", "deli turkey"]
+    },
+    {
+      "id": "ground-turkey",
+      "kind": "ingredient",
+      "name": "ground turkey",
+      "parentId": "turkey",
+      "aliases": ["minced turkey"]
+    },
+    {
+      "id": "turkey-sausage",
+      "kind": "ingredient",
+      "name": "turkey sausage",
+      "parentId": "turkey",
+      "aliases": ["turkey italian sausage", "turkey kielbasa"],
+      "alsoUnder": ["sausage"]
+    },
+    {
+      "id": "turkey-bacon",
+      "kind": "ingredient",
+      "name": "turkey bacon",
+      "parentId": "turkey"
+    },
+    {
+      "id": "turkey-pepperoni",
+      "kind": "ingredient",
+      "name": "turkey pepperoni",
+      "parentId": "turkey"
+    },
+    {
+      "id": "lamb",
+      "kind": "ingredient",
+      "name": "lamb",
+      "parentId": "meat",
+      "aliases": [
+        "lamb shoulder", "leg of lamb", "lamb chop", "rack of lamb", "lamb shank", "mutton"
+      ]
+    },
+    {
+      "id": "ground-lamb",
+      "kind": "ingredient",
+      "name": "ground lamb",
+      "parentId": "lamb",
+      "aliases": ["minced lamb"]
+    },
+    {
+      "id": "merguez",
+      "kind": "ingredient",
+      "name": "merguez",
+      "parentId": "lamb",
+      "aliases": ["lamb sausage"],
+      "alsoUnder": ["sausage"],
+      "mayContain": ["beef"]
+    },
+    {
+      "id": "goat",
+      "kind": "ingredient",
+      "name": "goat",
+      "parentId": "meat",
+      "aliases": ["goat meat"]
+    },
+    {
+      "id": "rabbit",
+      "kind": "ingredient",
+      "name": "rabbit",
+      "parentId": "meat"
+    },
+    {
+      "id": "venison",
+      "kind": "ingredient",
+      "name": "venison",
+      "parentId": "meat"
+    },
+    {
+      "id": "bison",
+      "kind": "ingredient",
+      "name": "bison",
+      "parentId": "meat",
+      "aliases": ["ground bison"]
+    }
+  ]
+}
