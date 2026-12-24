@@ -52,9 +52,14 @@ CHANGES_THE_FOOD = {
     "eggless", "meatless", "dairy", "nondairy", "non-dairy", "breaded", "battered", "stuffed",
     "filled", "creamed", "buttered", "fried", "crusted", "coated", "marinated", "seasoned",
     "flavored", "sauce", "paste", "powder", "seasoning", "mix", "blend", "ring",
+    "gluten", "casein", "whey", "albumen", "lecithin", "spelt", "marzipan", "praline", "malt",
+    "malted", "milky", "tempura", "satay", "alfredo", "teriyaki", "floured", "crumbed",
+    "buttery", "cheesy", "creamy", "mashed", "free", "no", "non", "without", "less", "like",
+    "style", "dairyfree",
 }
 CHANGING_ENDINGS = ("-free", "-style", "-flavored", "-based", "-crusted", "-fried", "-battered",
-                    "-stuffed", "-filled", "-packed")
+                    "-stuffed", "-filled", "-packed", "-topped", "-washed", "-coated", "-dipped",
+                    "-glazed", "-wrapped", "-like")
 
 
 class Line:
@@ -266,14 +271,20 @@ def sentence(name, measures):
 def weakened(old_root, new_root):
     """Test lines of the old side that the new side lacks or expects less
     of: [{"name": text, "gone": True} or {"name": text, "expects": {column:
-    [what it no longer expects]}}]. A line is the same line when its
-    folded words are, whichever file of its set holds it."""
+    [what it no longer expects]}}]. A line is the same line only when its
+    text is the same, letter for letter and mark for mark, whichever file
+    of its set holds it: the app reads "coconut, cream" otherwise than
+    "coconut cream". The old side's lines must be readable, or a loss
+    could hide behind a file nothing can read."""
     found = []
-    before, after = read(old_root)[0], read(new_root)[0]
+    (before, unreadable), after = read(old_root), read(new_root)[0]
+    if unreadable:
+        raise ValueError(f"the test lines to compare with can't be read: {unreadable[0][1]} "
+                         f"{unreadable[0][2]}")
     for name in SETS:
-        now = {tuple(catalogue.words(line.text)): line for line in after[name]}
+        now = {line.text: line for line in after[name]}
         for line in before[name]:
-            other = now.get(tuple(catalogue.words(line.text)))
+            other = now.get(line.text)
             if other is None:
                 found.append({"name": line.text, "gone": True})
                 continue

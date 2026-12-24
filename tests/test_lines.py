@@ -160,7 +160,8 @@ class ScoreTests(unittest.TestCase):
             with open(os.path.join(root, lines.READINGS), encoding="utf-8") as handle:
                 rows = handle.read().split("\n")
             self.assertEqual(rows[3], "cooks\talmond butter toast\talmond-butter\ttoast\t"
-                                      "milk (may), tree-nuts (contains)\ttoast\t\t\tmilk")
+                                      "milk (may), tree-nuts (contains)\ttoast\t\t\tmilk\t\t")
+            self.assertEqual(rows[4].split("\t")[-1], "differs")
 
     def test_a_reading_other_than_the_recorded_one_is_a_problem_at_the_same_score(self):
         """A second entry read in a line leaves every count as it was."""
@@ -240,20 +241,35 @@ class WeakenedTests(unittest.TestCase):
                 write(os.path.join(folder, name), "tests/lines/cooks/a.tsv", HEADER + text)
             return lines.weakened(os.path.join(folder, "old"), os.path.join(folder, "new"))
 
-    def test_the_same_line_in_other_letters_is_not_weakened(self):
-        self.assertEqual(self.weakened("mayonnaises\tegg soy\t\tegg\tmayonnaise\tmilk butter\n"), [])
+    def test_a_line_that_expects_more_is_not_weakened(self):
+        self.assertEqual(self.weakened("Mayonnaise\tegg soy\t\tegg\tmayonnaise\tmilk butter\n"), [])
+
+    def test_a_line_whose_text_changed_at_all_is_gone(self):
+        """The app reads through some marks and stops at others, so the
+        same words with a comma added are another line."""
+        for text in ("mayonnaise", "Mayonnaises", "Mayonnaise,", "(Mayonnaise)"):
+            with self.subTest(text):
+                self.assertEqual(self.weakened(text + self.ROW[len("Mayonnaise"):]),
+                                 [{"name": "Mayonnaise", "gone": True}])
+
+    def test_lines_to_compare_with_that_cannot_be_read_stop_the_comparison(self):
+        with tempfile.TemporaryDirectory() as folder:
+            write(os.path.join(folder, "old"), "tests/lines/cooks/a.tsv", "mayonnaise\tegg\n")
+            write(os.path.join(folder, "new"), "tests/lines/cooks/a.tsv", HEADER)
+            with self.assertRaisesRegex(ValueError, "can't be read"):
+                lines.weakened(os.path.join(folder, "old"), os.path.join(folder, "new"))
 
     def test_a_line_that_is_gone_is_listed(self):
         self.assertEqual(self.weakened(""), [{"name": "Mayonnaise", "gone": True}])
 
     def test_each_column_that_expects_less_is_listed(self):
-        found = self.weakened("mayonnaise\t\tegg\t\t\t\n")
+        found = self.weakened("Mayonnaise\t\tegg\t\t\t\n")
         self.assertEqual(found, [{"name": "Mayonnaise", "expects": {
             "holds": ["egg"], "may hold": ["soy"], "also": ["egg"], "reads": ["mayonnaise"],
             "not": ["milk"]}}])
 
     def test_an_entry_moved_between_also_and_reads_is_still_expected(self):
-        self.assertEqual(self.weakened("mayonnaise\tegg\tsoy\tmayonnaise\tegg\tmilk\n"), [])
+        self.assertEqual(self.weakened("Mayonnaise\tegg\tsoy\tmayonnaise\tegg\tmilk\n"), [])
 
 
 class ReportTests(unittest.TestCase):

@@ -3,7 +3,7 @@ soy sauce	soy	wheat		soy-sauce
 low-sodium soy sauce	soy	wheat		soy-sauce	
 light soy sauce	soy	wheat		soy-sauce	
 dark soy sauce	soy	wheat		soy-sauce	
-tamari	soy			soy-sauce	
+tamari	soy	wheat		soy-sauce	
 sweet soy sauce (kecap manis)	soy	wheat			
 coconut aminos				coconut-aminos	soy tree-nuts
 liquid aminos	soy				
@@ -59,7 +59,7 @@ glass noodles				glass-noodle	wheat
 sweet potato noodles (dangmyeon)				glass-noodle	
 somen	wheat				
 wonton wrappers	wheat	egg		wonton-wrapper	
-dumpling wrappers	wheat				
+dumpling wrappers	wheat	egg			
 egg roll wrappers	wheat	egg		egg-roll-wrapper	
 spring roll wrappers		wheat			
 rice paper wrappers				rice-paper	wheat
@@ -78,13 +78,13 @@ rice cakes (tteok)
 mochi					wheat
 glutinous rice				rice	
 panko	wheat			breadcrumbs	
-Kewpie mayonnaise	egg			mayonnaise	
+Kewpie mayonnaise	egg	soy		mayonnaise	
 tonkatsu sauce		wheat soy			
 okonomiyaki sauce		wheat soy fish			
 oyster-flavored sauce		wheat soy	mollusk	oyster-sauce	
 vegetarian oyster sauce		soy wheat			mollusk
-fish cake	fish	wheat egg			
-narutomaki	fish	wheat egg			
+fish cake	fish	wheat egg soy			
+narutomaki	fish	wheat egg soy			
 char siu		soy wheat	pork		
 lap cheong (Chinese sausage)		soy wheat	pork		
 Chinese five spice				five-spice	

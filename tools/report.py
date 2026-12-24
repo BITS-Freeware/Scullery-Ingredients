@@ -502,9 +502,9 @@ def main():
     options = parser.parse_args()
     try:
         old, new = Built(options.base), Built(options.root)
+        report = compare(old, new)
     except ValueError as error:
         sys.exit(f"not compared: {error}")
-    report = compare(old, new)
     print(markdown(report), end="")
     if options.json:
         catalogue.write_json(options.json, report)

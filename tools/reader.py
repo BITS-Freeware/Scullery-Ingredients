@@ -193,7 +193,7 @@ def score_tests(cat, tests, first, read, found):
     skipped = test_lines.preparation_words(cat.root)[0]
     scores, details = {}, {}
     for name in test_lines.SETS:
-        readings = []
+        readings, differ = [], []
         for line in tests[name]:
             identifier = f"line-{first:05d}"
             first += 1
@@ -208,20 +208,23 @@ def score_tests(cat, tests, first, read, found):
             same = (set(got) == set(expected)
                     and found[identifier] == tree.allergens(classes, expected))
             readings.append((got, left, found[identifier], same))
-        scores[name], details[name] = test_lines.score(tests[name], readings, tree, skipped)
+            differ.append("" if same else "differs")
+        scores[name], rows = test_lines.score(tests[name], readings, tree, skipped)
+        details[name] = [(*row, other) for row, other in zip(rows, differ)]
     return scores, details
 
 
 def readings_text(details):
     """One row for each test line: how the app read it and what is wrong."""
     rows = [["set", "line", "reads as", "left over", "allergens", "unread", "lacking",
-             "misread", "more"]]
+             "misread", "more", "nothing read", "the tools"]]
     for name, lines in details.items():
-        for line, identifiers, left, allergens, faults in lines:
+        for line, identifiers, left, allergens, faults, differs in lines:
             rows.append([name, line.text, " ".join(identifiers), " ".join(left.split()),
                          show(allergens)]
                         + [" ".join(faults.get(key, []))
-                           for key in ("unread", "lacking", "misread", "more")])
+                           for key in ("unread", "lacking", "misread", "more")]
+                        + ["nothing read" if "nothing" in faults else "", differs])
     return "".join("\t".join(row) + "\n" for row in rows)
 
 

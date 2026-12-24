@@ -7,7 +7,7 @@ cod fillets	fish			cod
 black cod	fish				
 tuna steaks	fish			tuna	
 sushi-grade tuna	fish			tuna	
-albacore tuna packed in water	fish			tuna	
+albacore tuna packed in water	fish	soy		tuna	
 halibut fillets	fish			halibut	
 tilapia fillets	fish			tilapia	
 rainbow trout, butterflied	fish			trout	
@@ -86,5 +86,5 @@ gefilte fish	fish	egg wheat
 smoked mackerel, flaked	fish			mackerel	
 taramasalata	fish	wheat			
 kippers	fish			herring	
-fish balls	fish	wheat egg			
+fish balls	fish	wheat egg soy			
 shrimp chips	crustacean-shellfish	wheat			
