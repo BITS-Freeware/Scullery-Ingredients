@@ -1,6 +1,6 @@
 # The checks, and how to run them
 
-[ROADMAP.md](ROADMAP.md) says what the checks are for. This page says how they are built and run. Everything is Python 3, standard library only.
+[ROADMAP.md](ROADMAP.md) says what the checks are for, and [STYLE.md](STYLE.md) how to write an entry that passes them. This page says how they are built and run. Everything is Python 3, standard library only.
 
 ```
 python3 tools/check.py                 check the catalogue
