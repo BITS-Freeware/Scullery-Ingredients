@@ -1,9 +1,12 @@
 name: Shrank
 
-# This runs main's copy of this file and of the tools, never the pull
-# request's. The pull request is fetched as data and nothing in it is run.
+# The report that runs is main's copy of tools/report.py, so a pull request
+# can't change the tool that judges its data. The workflow itself is the
+# pull request's copy: GitHub restricts `pull_request_target`, which would
+# take this file from main too, on public repositories unless an Actions
+# policy allows it. docs/CHECKS.md says what that leaves open.
 on:
-  pull_request_target:
+  pull_request:
     branches: [main]
     types: [opened, edited, synchronize, reopened, labeled, unlabeled]
 
@@ -20,51 +23,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Check out main, for its tools
+      - name: Check out the pull request, merged into main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: main
+          path: head
+          fetch-depth: 2
           persist-credentials: false
-      - name: Fetch the pull request, merged into main, as data
-        env:
-          NUMBER: ${{ github.event.pull_request.number }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          # The files are taken as git stores them. No filter is run on
-          # them, so nothing in the pull request can send for other bytes.
-          # The attributes file written below switches off the rest.
-          GIT_LFS_SKIP_SMUDGE: "1"
-          GIT_CONFIG_COUNT: "3"
-          GIT_CONFIG_KEY_0: filter.lfs.smudge
-          GIT_CONFIG_VALUE_0: ""
-          GIT_CONFIG_KEY_1: filter.lfs.process
-          GIT_CONFIG_VALUE_1: ""
-          GIT_CONFIG_KEY_2: filter.lfs.required
-          GIT_CONFIG_VALUE_2: "false"
+      - name: Check out main as that merge found it
         run: |
-          # GitHub makes the merge a moment after a push. Wait for the one
-          # that holds this push, so an older one is never judged instead.
-          for attempt in 1 2 3 4 5 6; do
-            git -C main fetch --quiet --depth=2 origin \
-              "+refs/pull/$NUMBER/merge:refs/remotes/origin/pull-merge" || true
-            merged="$(git -C main rev-parse --verify --quiet 'origin/pull-merge^2' || true)"
-            if [ "$merged" = "$HEAD_SHA" ]; then break; fi
-            sleep 10
-          done
-          if [ "$merged" != "$HEAD_SHA" ]; then
-            echo "No merge of this pull request's latest commit into main. Merge main in first."
-            exit 1
-          fi
-          # No attribute a pull request sets may rewrite a file on the way out.
-          mkdir -p main/.git/info
-          echo '* -text -eol -ident -filter -working-tree-encoding' > main/.git/info/attributes
-          git -C main worktree add --detach "$GITHUB_WORKSPACE/base" 'origin/pull-merge^1'
-          git -C main worktree add --detach "$GITHUB_WORKSPACE/head" origin/pull-merge
+          git -C head rev-parse --verify --quiet 'HEAD^2' > /dev/null
+          git -C head worktree add --detach "$GITHUB_WORKSPACE/base" 'HEAD^1'
       - name: Report what the change loosens
         env:
           PULL_REQUEST_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
         run: |
           status=0
-          python3 -I main/tools/report.py --base base --root head --approval \
+          python3 -I base/tools/report.py --base base --root head --approval \
             > "$RUNNER_TEMP/report.md" 2>&1 || status=$?
           # What a pull request names is printed as text, never as a command.
           token="$(python3 -I -c 'import secrets; print(secrets.token_hex(16))')"
