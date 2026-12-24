@@ -96,7 +96,8 @@ def main():
             else:
                 entry, near = rng.choice(entries), rng.choice(keys)
                 if rng.random() < 0.5:
-                    # One time in seven the new word is a possessive, as folded.
+                    # About one new alias in fourteen starts with a possessive,
+                    # as folded: this branch is taken half the time.
                     first = rng.choice(["farmer'", "cook'"] if rng.random() < 0.15 else words)
                     seed = (first,) + near[:rng.randint(1, len(near))]
                 else:
