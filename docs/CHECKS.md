@@ -126,7 +126,7 @@ What the lines can’t do:
 
 - The expectations are one writer’s knowledge. Reviewers who didn’t write them read every line of the first set, and 95 lines were corrected. 74 of those gained an allergen class, 48 of them soy in packaged food. The 300 hidden lines of step 5 are kept outside this repository so that a second writer’s knowledge checks the first.
 - A line with no entry to name can be read as the wrong food and still count as correct. “Potato starch” reads as tapioca starch today. The readings file shows it, and the count doesn’t.
-- `shrank` reads the lines as `tools/catalogue.py` does, which is not always as the app does. `reader` covers the difference only by the recorded readings.
+- `shrank` reads the lines as `tools/catalogue.py` does, which is not always as the app does. The tools end a name at the same marks as the app, and they don’t follow the app when it tries a line’s parts the other way round, drops a food after a word such as “vegan”, or lowers a warning after “or”. `reader` covers the difference only by the recorded readings.
 
 ## The label surveys
 

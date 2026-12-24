@@ -24,7 +24,8 @@ Ask one question of every entry: would this hide something from someone with an 
 Three things follow from how the app splits words:
 
 - **Hyphens and straight apostrophes are part of a word.** Give both spellings of a hyphenated name: “half-and-half” and “half and half”.
-- **Any other mark ends the word in this catalogue’s reading, a curly apostrophe included.** A name with an apostrophe also gets an alias with a space in its place and one with nothing: “za’atar”, “za atar”, and “zaatar”. The app’s own reader is more forgiving of a curly apostrophe and a period than this catalogue’s tools are, so the `reader` check, not this page, has the last word on such a name.
+- **Seven marks end a name:** a comma, a semicolon, a slash, parentheses, square brackets, a plus sign, and an ampersand. No name is read across one, so a name never holds one, and the checker refuses it. “Half & half” can’t be made to read by listing it.
+- **Any other mark is read as a space, a curly apostrophe included.** A name with an apostrophe also gets an alias with a space in its place and one with nothing: “za’atar”, “za atar”, and “zaatar”. A phone’s curly “za’atar” then reads as “za atar”.
 - **Some plurals fold to a word the singular doesn’t.** “Olives” becomes “olif”, and “cookies” becomes “cooky”. List the plural as an alias. The checker warns when one is missing.
 
 A new alias on an older entry is listed in `aliasesSince` with the catalogue version that added it, so that an older app, which doesn’t have the alias, isn’t told it does.
