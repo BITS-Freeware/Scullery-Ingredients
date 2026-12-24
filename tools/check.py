@@ -300,7 +300,9 @@ def check(root, base_faults=None, base=None):
     elif base is not None:
         # A copy of main with no list had no known faults.
         path = os.path.join(base, FAULTS)
-        base_list = fault_keys(catalogue.read_json(path)) if os.path.isfile(path) else set()
+        base_list = set()
+        if os.path.isfile(path) and not catalogue.outside(base, FAULTS):
+            base_list = fault_keys(catalogue.read_json(path))
     report = Report()
     cat = catalogue.Catalogue(root)
     complete = False  # whether every rule could run
@@ -314,8 +316,8 @@ def check(root, base_faults=None, base=None):
     rules.check_private(root, report)
     listed = set()
     path = os.path.join(root, FAULTS)
-    if os.path.islink(path):
-        report.fail("unreadable", FAULTS, "is a link")
+    if catalogue.outside(root, FAULTS):
+        report.fail("unreadable", FAULTS, "is a link, or is in a folder that is one")
     elif os.path.exists(path) and not any(f[1] == FAULTS for f in report.failures):
         listed = fault_keys(catalogue.read_json(path))
     found = {(entry, rule, about) for rule, entry, about, _ in report.failures}

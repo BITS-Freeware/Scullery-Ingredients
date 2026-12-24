@@ -382,6 +382,11 @@ class Names:
     def find(self, text):
         """The entries named in the text, left to right, the longest name
         first at each word, never across a mark."""
+        return [identifier for _, _, identifier in self.spans(text)]
+
+    def spans(self, text):
+        """The same, with where each name starts and how many words it
+        takes: (start, length, entry)."""
         parts = split_words(text)
         found = []
         index = 0
@@ -395,7 +400,7 @@ class Names:
                         k == "word" and w == expected
                         for (k, w), expected in zip(span, key)
                     ):
-                        found.append(identifier)
+                        found.append((index, len(key), identifier))
                         index += len(key)
                         matched = True
                         break

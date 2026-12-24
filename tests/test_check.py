@@ -3,6 +3,7 @@ example in tests/broken/, each for the rule it names and no other."""
 
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -69,6 +70,35 @@ class CheckTests(unittest.TestCase):
             edited = run()
             self.assertEqual(edited.returncode, 1)
             self.assertIn("error seed-changed seed/ingredient-taxonomy.json", edited.stdout)
+
+    def test_a_link_under_seed_is_a_change(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = helpers.copy_fixture(folder)
+            before = check.seed_files(root)
+            self.assertEqual(set(before), {"ingredient-taxonomy.json"})
+            seed = os.path.join(root, "seed")
+            os.symlink("ingredient-taxonomy.json", os.path.join(seed, "copy.json"))
+            os.symlink(os.path.join(helpers.FIXTURE, "catalogue"), os.path.join(seed, "more"))
+            found = check.seed_files(root)
+            self.assertEqual(found["copy.json"], b"a link")
+            self.assertEqual(found["more"], b"a link")
+            self.assertEqual(set(found), {"ingredient-taxonomy.json", "copy.json", "more"})
+
+    def test_the_fault_list_is_not_read_through_a_link(self):
+        faults = {"faults": [{"entry": "oat", "rule": "basis-missing"}]}
+        edit = {"file": "catalogue/ingredients/pantry/staples.json",
+                "at": ["entries", {"id": "oat"}, "basis"], "delete": True}
+        with tempfile.TemporaryDirectory() as folder:
+            root = helpers.copy_fixture(folder)
+            helpers.apply(root, edit)
+            elsewhere = os.path.join(folder, "elsewhere")
+            os.makedirs(elsewhere)
+            helpers.catalogue.write_json(os.path.join(elsewhere, "seed-faults.json"), faults)
+            shutil.rmtree(os.path.join(root, "tests"), ignore_errors=True)
+            os.symlink(elsewhere, os.path.join(root, "tests"))
+            report, allowed = check.check(root)
+            self.assertEqual(allowed, [])
+            self.assertEqual({f[0] for f in report.failures}, {"basis-missing", "unreadable"})
 
     def test_every_allowed_example_passes(self):
         """Ordinary edits a rule might wrongly refuse. A check that cries
