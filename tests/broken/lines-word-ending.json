@@ -1,0 +1,10 @@
+{
+  "rule": "lines-word",
+  "why": "A word such as “gluten-free” changes what the food holds, whatever food it is.",
+  "edits": [
+    {
+      "file": "tests/lines/preparation-words.txt",
+      "text": "gluten-free\n"
+    }
+  ]
+}
