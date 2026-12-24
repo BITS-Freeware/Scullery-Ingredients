@@ -1,6 +1,8 @@
 # Phase 1: Entries That Fail the Parent Test
 
-**Proposed, and not yet approved.** [The roadmap](../ROADMAP.md#phase-1-review-the-seed) asks for this table before any seed entry changes: the maintainer approves it once, and later pull requests that follow it need no further approval for these moves. Nothing here has been carried out.
+[The roadmap](../ROADMAP.md#phase-1-review-the-seed) asks for this table before any seed entry changes: the maintainer approves it once, and later pull requests that follow it need no further approval for these moves.
+
+**How it is approved.** The `shrank` check treats the table as a loosening: a pull request that adds it, changes it, or removes it fails until the maintainer adds the label that the check’s report names. So the table is on `main` only as the maintainer approved it, and a change to any row needs the approval again. Nothing here is carried out by the table itself.
 
 [moves.tsv](moves.tsv) lists 56 entries. Each sits under another ingredient today and fails the parent test: a recipe that asks for the parent isn’t satisfied by the entry. Of the 605 ingredients, 264 sit under another ingredient. The other 208 are left where they are, some of them narrowly (see “Looked At and Left”). A reviewer who didn’t write the table read the whole tree against it, and seven of the 56 are entries the reviewer added.
 
@@ -11,7 +13,7 @@ Every move was applied to a copy of the catalogue, alone and then all together, 
 - **One allergen warning is lost.** Plain `flour` stops warning that it may hold tree nuts, because almond flour was the only cause. That is the roadmap’s own example under rule 3. Almond flour keeps the warning itself.
 - **No moved entry loses a warning,** as long as it gets the `contains` and the class listing the table gives it.
 - **One entry gains warnings.** Chili oil contains oil, so it may hold what plain oil may: peanuts, sesame, and tree nuts.
-- **Each old parent stops being, possibly, the entry that left.** A line that names only “pork” no longer counts as possibly bacon. The report lists these as contents lost, and they are what the approval covers.
+- **Each old parent stops being, possibly, the entry that left.** A line that names only “pork” no longer counts as possibly bacon. The same holds for every entry that may be or may contain that parent: sausage, stock, and gelatin are among about a hundred that lose such a “may be” and nothing else. The report lists these as contents lost, and they are what the approval covers.
 - **No new group is needed** beyond `alcohol`, which is approved already and arrives with the Drinks batch. It was approved as a second parent of wine, beer, and spirits. As the first parent of rice wine, mirin, and sake it is new here.
 - **Some aisles would change,** because an entry takes its aisle from its first parent: tomato paste and tomato sauce would leave the canned goods, and the eight flours would join the baking aisle. Each batch sets `aisle` on a moved entry wherever the move would otherwise change it for the worse.
 
