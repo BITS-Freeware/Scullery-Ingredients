@@ -375,6 +375,10 @@ Write down anything learned that isn’t a rule yet as one dated line in `docs/L
 - **Ask of every check what the change it judges controls.** A pull request that can edit its judge, or a list its judge reads, isn’t judged. A workflow that can’t be tried before it is merged goes in alone, and its first run is watched.
 - **A change to how lines are read is reviewed with a reader that shares no code with the tools.** The app’s reader is one. A test built on the tools’ own reading shares their blind spots.
 - **A set of expectations is reviewed whole, never by sample.** One writer’s knowledge misses whole kinds of food, and a sample misses them too.
+- **A change to how labels are read is run over every label.** Run the changed `tools/labels.py` and the version before it over every current label in the download, and have the reviewer read the classes that were lost. A pattern that drops words is the dangerous kind.
+- **The reviewer reads a survey’s terms.** Which labels count moves the counts more than how a label is read. Try other terms when a survey isn’t full, or when it clears a food.
+- **Try every open pull request together before calling any of them ready.** Two that each change a sentence or two can collide, and merging them all on a trial copy finds it.
+- **Break a new rule on purpose and watch its test fail.** A test that can’t reach a rule says nothing about it.
 - **Stop at every checkpoint.** The schedule and the steps are in “Checkpoints.” The first three set the size and order of the long run, so don’t plan past them in detail.
 - **Write lessons down as they happen,** one line each in `docs/LESSONS.md`. The next session can’t see what this one learned.
 
