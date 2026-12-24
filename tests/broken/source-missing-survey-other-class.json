@@ -16,7 +16,7 @@
     {
       "file": "catalogue/ingredients/pantry/staples.json",
       "at": ["entries"],
-      "move": [9, 10]
+      "move": [10, 11]
     }
   ]
 }

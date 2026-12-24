@@ -143,7 +143,8 @@ def check_files(cat, report):
 
 def check_ids(cat, report):
     """IDs are permanent: none repeated, missing, reused, or changed from
-    an ingredient to a group, and every new one carries its version."""
+    an ingredient to a group, and every new one carries its version.
+    Returns the starting data's nodes by ID."""
     seen = set()
     for entry in cat.entries:
         if entry["id"] in seen:
@@ -160,7 +161,7 @@ def check_ids(cat, report):
     except (ValueError, OSError, RecursionError, KeyError, TypeError, AttributeError):
         report.fail("unreadable", catalogue.BASELINE,
                     "the starting data can't be read, so no ID can be checked against it")
-        return set()
+        return {}
     for identifier, old in before.items():
         entry = cat.by_id.get(identifier)
         if entry is None:
@@ -201,7 +202,7 @@ def check_ids(cat, report):
                 if alias not in old.get("aliases", []) and alias not in added:
                     report.fail("since", identifier,
                                 f"new alias {alias!r} must be listed in `aliasesSince`")
-    return set(before)
+    return before
 
 
 def check_tree(cat, report):

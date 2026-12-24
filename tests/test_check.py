@@ -34,7 +34,10 @@ class CheckTests(unittest.TestCase):
                 failed = {failure[0] for failure in report.failures}
                 if example.get("warning"):
                     self.assertEqual(failed, set())
-                    self.assertIn(example["rule"], {warning[0] for warning in report.warnings})
+                    warned = {w[1] for w in report.warnings if w[0] == example["rule"]}
+                    self.assertTrue(warned)
+                    if "entries" in example:
+                        self.assertEqual(warned, set(example["entries"]))
                 else:
                     self.assertIn(example["rule"], failed)
                     self.assertEqual(failed - set(example.get("also", [])), {example["rule"]})
@@ -110,6 +113,18 @@ class CheckTests(unittest.TestCase):
                     helpers.apply(root, edit)
                 report, _ = check.check(root)
                 self.assertEqual(report.failures, [])
+
+    def test_the_plural_warning_is_given_once_and_not_for_mass_nouns(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = helpers.copy_fixture(folder)
+            helpers.apply(root, {
+                "file": "catalogue/ingredients/pantry/staples.json",
+                "at": ["entries", {"id": "almond-butter"}, "aliases"],
+                "set": ["almond cookie", "nut cookie", "almond tofu"]})
+            report, _ = check.check(root)
+        plural = [warning for warning in report.warnings if warning[0] == "plural"]
+        self.assertEqual(len(plural), 1)
+        self.assertIn("cookies", plural[0][2])
 
     def test_every_rule_has_a_broken_example(self):
         rules = set()

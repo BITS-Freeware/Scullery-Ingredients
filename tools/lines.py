@@ -305,8 +305,10 @@ def score(lines, readings, tree, skipped):
     details = []
     for line, (identifiers, left, allergens, same) in zip(lines, readings):
         faults = judge(line, identifiers, left, allergens, tree, skipped)
-        measures["readInFull"] += not left.strip()
-        measures["readButForPreparation"] += "unread" not in faults
+        # A line read as nothing isn't read, though it leaves no word over.
+        measures["readInFull"] += not left.strip() and "nothing" not in faults
+        measures["readButForPreparation"] += not any(key in faults
+                                                     for key in ("unread", "nothing"))
         measures["nothingRead"] += "nothing" in faults
         measures["lacking"] += "lacking" in faults
         measures["misread"] += "misread" in faults

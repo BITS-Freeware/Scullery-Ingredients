@@ -1,0 +1,22 @@
+{
+  "rule": "name-mark",
+  "why": "The app reads no name across a comma, a slash, brackets, a plus sign, or an ampersand. “Half & half” as an alias would never be read, and the line would go on reading as nothing.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries",
+        {
+          "id": "milk"
+        },
+        "aliases"
+      ],
+      "set": [
+        "milk & more"
+      ]
+    }
+  ],
+  "also": [
+    "since"
+  ]
+}

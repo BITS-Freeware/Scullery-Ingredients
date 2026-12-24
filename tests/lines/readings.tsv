@@ -37,7 +37,7 @@ cooks	granulated sugar	granulated-sugar		none
 cooks	caster sugar	granulated-sugar		none						
 cooks	superfine sugar	granulated-sugar		none						
 cooks	light brown sugar, packed	brown-sugar		none						
-cooks	confectioners’ sugar	powdered-sugar		none						reads sugar; none
+cooks	confectioners’ sugar	powdered-sugar		none						
 cooks	powdered sugar, sifted	powdered-sugar	sifted	none						
 cooks	turbinado sugar	turbinado-sugar		none						
 cooks	honey	honey		none						
@@ -104,7 +104,7 @@ cooks	dulce de leche	dulce-de-leche		milk (contains)
 cooks	xanthan gum	xanthan-gum		none						
 cooks	gel food coloring		gel food coloring	none	gel food coloring					
 cooks	milk	milk		milk (contains)						
-cooks	2% milk	skim-milk		milk (contains)						reads milk; milk (contains)
+cooks	2% milk	skim-milk		milk (contains)						
 cooks	skim milk	skim-milk		milk (contains)						
 cooks	lactose-free milk	milk	lactose-free	milk (contains)	lactose-free					
 cooks	goat’s milk	goat milk	s	milk (contains)						

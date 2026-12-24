@@ -3,9 +3,9 @@
 - **Phase:** 0, Foundation ([docs/ROADMAP.md](docs/ROADMAP.md)). Steps 1 to 6 are done. The gate isn’t passed: see “The gate” below.
 - **Last done:** Phase 0, step 5, the hidden lines, after step 6, the survey tool. Before them, step 4. `tests/lines/cooks/` holds 1,200 test lines, `tools/reader.py` scores them with the app’s reader, and the first score is recorded. [docs/CHECKS.md](docs/CHECKS.md) says how the lines are written and scored.
 - **Scores on the test lines:** 673 of 1,200 correct on the untouched seed (2026-12-24), and 19 of the 300 hidden lines. The second set, the public recipe library’s lines, is empty, since the library holds no recipe yet.
-- **Next step:** the Phase 0 gate. The maintainer answered on 2026-12-24 how the two readers must agree: a test line may be read differently where the app reads in one of its own three ways and the line is listed with that reason. Two lines are still listed as faults of the tools, and the hidden lines that differ have no reasons yet.
+- **Next step:** the Phase 0 gate. The maintainer answered on 2026-12-24 how the two readers must agree: a test line may be read differently where the app reads in one of its own three ways and the line is listed with that reason. Nine lines of the first set are listed, each with one of the three. The gate’s items are to be run again on `main` and recorded, and the gate’s checkpoint follows.
 - **Waiting on the maintainer:** making `validate`, `reader`, `shrank`, and `dco` required checks, and whether the hidden test lines stay where they are, in the maintainer’s private files. The license, the contribution terms, and the wording about allergens have come: see “Answers from counsel” below.
-- **Checkpoints:** the first was due after step 1 of Phase 0. Its report waits for the maintainer in its own pull request. The second is due now, after step 4.
+- **Checkpoints:** the last was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The next is due now, after Phase 0, step 4.
 
 ## Phase 0 so far
 
@@ -80,13 +80,13 @@ Phase 0’s gate, item by item, on 2026-12-24:
 | Building the untouched seed gives the same tree, entry for entry | Yes | A test builds it and compares it byte for byte |
 | The app’s reader accepts it | Yes | The `reader` check, on every pull request |
 | `check.py` gives the same contents and allergens as the app’s reader for every seed entry | Yes | 1,455 names, no difference |
-| The same for every test line, or the line is listed with one of the app’s three ways of reading as its reason, and none as a fault of the tools | No | The two readers differ on 11 of the 1,200 lines. `tests/lines/differ.tsv` lists them: 6 for a stand-in word, 2 for parts turned round, 1 for “or”, and 2 as faults of the tools, which end a name at a mark where the app doesn’t. A fix for those two waits in its own pull request. |
-| The reviewer who scores the hidden lines has given each that differs one of the three reasons | No | The two readers differ on 6 of the hidden 300. The reasons are still to be given. |
+| The same for every test line, or the line is listed with one of the app’s three ways of reading as its reason, and none as a fault of the tools | Yes | The two readers differ on 9 of the 1,200 lines. `tests/lines/differ.tsv` lists them: 6 for a stand-in word, 2 for parts turned round, and 1 for “or”. None is a fault of the tools: the two that were are fixed, since the tools now end a name only where the app does. |
+| The reviewer who scores the hidden lines has given each that differs one of the three reasons | Yes, on a trial | The two readers differ on 4 of the hidden 300, each for a stand-in word. That was scored on 2026-12-24 on a trial that held this list and the fix for the two faults together. It is to be run again on `main` for the gate’s record. |
 | Every broken example is refused | Yes | A test runs each one |
 | The first score on both sets of lines is recorded | Yes | `tests/lines/score.json`, and the hidden set’s score above. The recipe library’s set is empty. |
 | `survey.py` passes its tests | Yes | `tests/test_survey.py` |
 
-The maintainer chose on 2026-12-24 to let the gate pass where the two readers differ for a listed reason, and the gate’s wording in the roadmap follows that answer. The gate now waits on the two faults of the tools and on the hidden lines’ reasons. The catalogue’s version stays at 2 until the gate is passed.
+The maintainer chose on 2026-12-24 to let the gate pass where the two readers differ for a listed reason, and the gate’s wording in the roadmap follows that answer. Every item is now met here. The gate is recorded once its items have been run again on `main`, and the next phase waits until the maintainer has merged the checkpoint held at the gate. The catalogue’s version stays at 2 until then.
 
 ## Needs the maintainer
 
@@ -128,8 +128,9 @@ The license, the contribution terms, and the wording about allergens came on 202
 
 | No. | Held | Report | Merged |
 | --- | --- | --- | --- |
+| 01 | 2026-12-23 | [Phase 0, after step 1](docs/checkpoints/01-phase-0-step-1.md) | No |
 
-None held yet.
+The next is due after Phase 0, step 4.
 
 ## Entries left `unknown`
 
