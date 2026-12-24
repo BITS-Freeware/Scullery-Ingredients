@@ -1,0 +1,10 @@
+{
+  "rule": "lines-class",
+  "why": "An allergen class that doesn't exist can never be found, so the line would lack it forever, or the misspelling would hide a real one.",
+  "edits": [
+    {
+      "file": "tests/lines/cooks/a.tsv",
+      "text": "line\tholds\tmay hold\talso\treads\tnot\nmayonnaise\teggs\t\t\t\t\n"
+    }
+  ]
+}

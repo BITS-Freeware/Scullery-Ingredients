@@ -1,0 +1,10 @@
+{
+  "rule": "lines-layout",
+  "why": "Without the row that names the columns, nothing says which list is which.",
+  "edits": [
+    {
+      "file": "tests/lines/cooks/a.tsv",
+      "text": "mayonnaise\tegg\t\t\tmayonnaise\t\n"
+    }
+  ]
+}

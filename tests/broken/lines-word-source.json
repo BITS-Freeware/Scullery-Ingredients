@@ -1,0 +1,10 @@
+{
+  "rule": "lines-word",
+  "why": "A word that names where an allergen comes from, left over, is a warning the app didn't give.",
+  "edits": [
+    {
+      "file": "tests/lines/preparation-words.txt",
+      "text": "lecithin\n"
+    }
+  ]
+}

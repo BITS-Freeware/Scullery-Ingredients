@@ -1,0 +1,1201 @@
+set	line	reads as	left over	allergens	unread	lacking	misread	more	nothing read	the tools
+cooks	all-purpose flour	all-purpose-flour		wheat (contains)						
+cooks	all-purpose flour, plus more for dusting	all-purpose-flour		wheat (contains)						
+cooks	bread flour	bread-flour		wheat (contains)						
+cooks	cake flour, sifted	cake-flour	sifted	wheat (contains)						
+cooks	whole wheat flour	whole-wheat-flour		wheat (contains)						
+cooks	white whole wheat flour	whole-wheat-flour	white	wheat (contains)	white					
+cooks	self-rising flour	self-rising-flour		wheat (contains)						
+cooks	pastry flour	cake-flour		wheat (contains)						
+cooks	00 flour	flour		tree-nuts (may), wheat (may)		wheat		tree-nuts		
+cooks	flour	flour		tree-nuts (may), wheat (may)				tree-nuts		
+cooks	plain flour	all-purpose-flour		wheat (contains)						
+cooks	strong white bread flour	bread flour	strong	tree-nuts (may), wheat (contains)	strong	bread-flour		tree-nuts		
+cooks	spelt flour	flour	spelt	tree-nuts (may), wheat (may)	spelt	wheat		tree-nuts		
+cooks	rye flour	rye-flour		none						
+cooks	almond flour	almond-flour		tree-nuts (contains)						
+cooks	blanched almond flour	almond flour		tree-nuts (contains), wheat (may)		almond-flour	wheat	wheat		
+cooks	coconut flour	coconut-flour		none						
+cooks	rice flour	rice-flour		none						
+cooks	glutinous rice flour	rice-flour	glutinous	none	glutinous					
+cooks	buckwheat flour	buckwheat-flour		none						
+cooks	chickpea flour	chickpea-flour		none						
+cooks	oat flour	oats flour		tree-nuts (may), wheat (may)			wheat	tree-nuts wheat		
+cooks	cornstarch	cornstarch		none						
+cooks	corn flour	corn flour		tree-nuts (may), wheat (may)			wheat	tree-nuts wheat		
+cooks	fine cornmeal	cornmeal	fine	none	fine					
+cooks	semolina flour	semolina		wheat (contains)						
+cooks	tapioca starch	tapioca-starch		none						
+cooks	potato starch	tapioca-starch		none						
+cooks	arrowroot powder	tapioca-starch		none						
+cooks	baking powder	baking-powder		none						
+cooks	baking soda	baking-soda		none						
+cooks	active dry yeast	yeast		none						
+cooks	instant yeast	yeast		none						
+cooks	cream of tartar	cream-of-tartar		none						
+cooks	granulated sugar	granulated-sugar		none						
+cooks	caster sugar	granulated-sugar		none						
+cooks	superfine sugar	granulated-sugar		none						
+cooks	light brown sugar, packed	brown-sugar		none						
+cooks	confectioners’ sugar	powdered-sugar		none						differs
+cooks	powdered sugar, sifted	powdered-sugar	sifted	none						
+cooks	turbinado sugar	turbinado-sugar		none						
+cooks	honey	honey		none						
+cooks	pure maple syrup	maple-syrup		none						
+cooks	light corn syrup	corn-syrup		none						
+cooks	molasses	molasses		none						
+cooks	golden syrup	golden-syrup		none						
+cooks	unsalted butter, softened	unsalted-butter		milk (contains)						
+cooks	salted butter, melted	salted-butter		milk (contains)						
+cooks	butter, at room temperature	butter		milk (contains)						
+cooks	browned butter	butter		milk (contains)						
+cooks	vegetable shortening	shortening		none						
+cooks	lard	lard		none						
+cooks	large eggs	egg		egg (contains)						
+cooks	large eggs, at room temperature	egg		egg (contains)						
+cooks	egg yolks	egg-yolk		egg (contains)						
+cooks	egg whites, at room temperature	egg-white		egg (contains)						
+cooks	large egg, lightly beaten	egg	beaten	egg (contains)						
+cooks	egg wash	egg		egg (contains)						
+cooks	whole milk	whole-milk		milk (contains)						
+cooks	buttermilk	buttermilk		milk (contains)						
+cooks	heavy cream	heavy-cream		milk (contains)						
+cooks	sour cream	sour-cream		milk (contains)						
+cooks	cream cheese, softened	cream-cheese		milk (contains)						
+cooks	sweetened condensed milk	condensed-milk		milk (contains)						
+cooks	evaporated milk	evaporated-milk		milk (contains)						
+cooks	pure vanilla extract	vanilla-extract		none						
+cooks	vanilla bean, split and scraped	vanilla-bean	split scraped	none						
+cooks	vanilla bean paste	vanilla-bean	paste	none	paste					
+cooks	almond extract	almond-extract		tree-nuts (may)						
+cooks	unsweetened cocoa powder	cocoa-powder		none						
+cooks	Dutch-process cocoa powder	cocoa-powder	powder	none	powder					
+cooks	bittersweet chocolate, chopped	chocolate		milk (may)		soy				
+cooks	semisweet chocolate chips	chocolate-chips		milk (may)		soy				
+cooks	dark chocolate (70% cacao)	chocolate	cacao	milk (may)	cacao	soy				
+cooks	milk chocolate, chopped	milk-chocolate		milk (contains)		soy				
+cooks	white chocolate chips	white-chocolate		milk (contains)		soy				
+cooks	cocoa butter	cocoa-butter		none						
+cooks	cacao nibs		cacao nib	none	cacao nib					
+cooks	unflavored gelatin	gelatin		fish (may)				fish		
+cooks	agar-agar powder	agar	powder	none	powder					
+cooks	old-fashioned rolled oats	oats	old-fashioned	none						
+cooks	quick-cooking oats	oats	quick-cooking	none						
+cooks	sweetened shredded coconut	coconut		none						
+cooks	unsweetened desiccated coconut	coconut		none						
+cooks	sliced almonds, toasted	almond		tree-nuts (contains)						
+cooks	chopped pecans	pecan		tree-nuts (contains)						
+cooks	walnut halves	walnut		tree-nuts (contains)						
+cooks	hazelnuts, toasted and skinned	hazelnut	skinned	tree-nuts (contains)						
+cooks	raisins	raisin		none						
+cooks	graham cracker crumbs	graham-cracker		milk (may), wheat (contains)		soy				
+cooks	store-bought puff pastry, thawed	puff-pastry		milk (may), wheat (contains)						
+cooks	phyllo dough, thawed	phyllo-dough		wheat (contains)						
+cooks	refrigerated pie crust	pie-crust		milk (may), wheat (contains)						
+cooks	rainbow sprinkles		rainbow sprinkle	none	rainbow sprinkle	soy				
+cooks	instant espresso powder	espresso-powder	powder	none	powder					
+cooks	poppy seeds	poppy-seed		none						
+cooks	marzipan		marzipan	none	marzipan	tree-nuts				
+cooks	almond paste	almond	paste	tree-nuts (contains)	paste					
+cooks	ladyfingers		ladyfinger	none	ladyfinger	wheat egg				
+cooks	mini marshmallows	marshmallow		fish (may)				fish		
+cooks	marshmallow creme	marshmallow	creme	fish (may)	creme	egg		fish		
+cooks	dulce de leche	dulce-de-leche		milk (contains)						
+cooks	xanthan gum	xanthan-gum		none						
+cooks	gel food coloring		gel food coloring	none	gel food coloring					
+cooks	milk	milk		milk (contains)						
+cooks	2% milk	skim-milk		milk (contains)						differs
+cooks	skim milk	skim-milk		milk (contains)						
+cooks	lactose-free milk	milk	lactose-free	milk (contains)	lactose-free					
+cooks	goat’s milk	goat milk	s	milk (contains)						
+cooks	half-and-half	half-and-half		milk (contains)						
+cooks	half and half	half-and-half		milk (contains)						
+cooks	light cream	light-cream		milk (contains)						
+cooks	double cream	heavy-cream		milk (contains)						
+cooks	single cream	light-cream		milk (contains)						
+cooks	clotted cream	cream	clotted	milk (contains)	clotted					
+cooks	crème fraîche	creme-fraiche		milk (contains)						
+cooks	whipped cream, for serving	whipped-cream		milk (contains)						
+cooks	plain yogurt	yogurt		milk (contains)						
+cooks	Greek yogurt	greek-yogurt		milk (contains)						
+cooks	labneh	labneh		milk (contains)						
+cooks	kefir	kefir		milk (contains)						
+cooks	skyr		skyr	none	skyr	milk				
+cooks	quark		quark	none	quark	milk				
+cooks	milk powder	milk-powder		milk (contains)						
+cooks	malted milk powder	milk-powder	malted	milk (contains)	malted	wheat				
+cooks	ghee	ghee		milk (contains)						
+cooks	clarified butter	ghee		milk (contains)						
+cooks	European-style butter	butter	european-style	milk (contains)	european-style					
+cooks	whey protein powder		whey protein powder	none	whey protein powder	milk soy				
+cooks	vanilla ice cream	ice-cream		egg (may), milk (contains)						
+cooks	sharp cheddar, shredded	cheddar		milk (contains)						
+cooks	extra-sharp cheddar cheese, grated	cheddar	extra-sharp	milk (contains)						
+cooks	Parmesan, finely grated	parmesan		milk (contains)						
+cooks	Parmesan rind	parmesan	rind	milk (contains)	rind					
+cooks	Pecorino Romano, grated	pecorino		milk (contains)						
+cooks	low-moisture mozzarella, shredded	mozzarella		milk (contains)						
+cooks	buffalo mozzarella	mozzarella	buffalo	milk (contains)	buffalo					
+cooks	burrata	burrata		milk (contains)						
+cooks	feta, crumbled	feta		milk (contains)						
+cooks	whole-milk ricotta	ricotta	whole-milk	milk (contains)	whole-milk					
+cooks	goat cheese, crumbled	goat-cheese		milk (contains)						
+cooks	chèvre	goat-cheese		milk (contains)						
+cooks	Gruyère, grated	gruyere		milk (contains)						
+cooks	Swiss cheese slices	swiss-cheese		milk (contains)						
+cooks	Emmental	swiss-cheese		milk (contains)						
+cooks	Monterey Jack, shredded	monterey-jack		milk (contains)						
+cooks	pepper Jack cheese	monterey-jack cheese		milk (contains)						
+cooks	provolone slices	provolone		milk (contains)						
+cooks	smoked Gouda	gouda		milk (contains)						
+cooks	Brie, rind removed	brie	rind removed	milk (contains)	rind					
+cooks	Camembert	brie		milk (contains)						
+cooks	blue cheese crumbles	blue-cheese	crumble	milk (contains)	crumble					
+cooks	Gorgonzola dolce	blue-cheese	dolce	milk (contains)	dolce					
+cooks	Roquefort	blue-cheese		milk (contains)						
+cooks	fontina, cubed	fontina		milk (contains)						
+cooks	Asiago, shaved	asiago	shaved	milk (contains)	shaved					
+cooks	Manchego	manchego		milk (contains)						
+cooks	Havarti	havarti		milk (contains)						
+cooks	Muenster	muenster		milk (contains)						
+cooks	Colby Jack	colby		milk (contains)						
+cooks	American cheese slices	american-cheese		milk (contains)						
+cooks	cotija, crumbled	cotija		milk (contains)						
+cooks	queso fresco	queso-fresco		milk (contains)						
+cooks	queso Oaxaca		queso oaxaca	none	queso oaxaca	milk cheese				
+cooks	paneer, cubed	paneer		milk (contains)						
+cooks	halloumi, sliced	halloumi		milk (contains)						
+cooks	mascarpone	mascarpone		milk (contains)						
+cooks	cottage cheese	cottage-cheese		milk (contains)						
+cooks	farmer’s cheese	cheese	farmer s	milk (contains)	farmer					
+cooks	string cheese	cheese	string	milk (contains)	string					
+cooks	cheese curds	cheese	curd	milk (contains)	curd					
+cooks	Comté		comte	none	comte	milk cheese				
+cooks	raclette cheese	cheese	raclette	milk (contains)	raclette					
+cooks	Taleggio		taleggio	none	taleggio	milk cheese				
+cooks	ricotta salata	ricotta	salata	milk (contains)	salata					
+cooks	shredded Mexican cheese blend	cheese		milk (contains)						
+cooks	eggs	egg		egg (contains)						
+cooks	large egg whites	egg-white		egg (contains)						
+cooks	duck eggs	duck egg		egg (contains)						
+cooks	quail eggs	egg	quail	egg (contains)	quail					
+cooks	liquid egg substitute	egg	liquid substitute	egg (contains)	liquid substitute					
+cooks	powdered egg whites	egg-white	powdered	egg (contains)	powdered					
+cooks	meringue powder		meringue powder	none	meringue powder	egg				
+cooks	custard powder		custard powder	none	custard powder					
+cooks	eggnog		eggnog	none	eggnog	milk egg				
+cooks	boneless, skinless chicken breasts	chicken-breast		none						
+cooks	boneless, skinless chicken thighs, trimmed	chicken-thigh		none						
+cooks	chicken wings, tips removed	chicken-wing	tip removed	none						
+cooks	chicken drumsticks	chicken-drumstick		none						
+cooks	whole chicken (about 4 pounds)	whole-chicken		none						
+cooks	rotisserie chicken, shredded	chicken		none						
+cooks	cooked chicken, diced	chicken		none						
+cooks	ground chicken	ground-chicken		none						
+cooks	chicken livers, trimmed	chicken-liver		none						
+cooks	chicken tenders	chicken-breast		none						
+cooks	Cornish game hens		cornish game hen	none	cornish game hen	chicken meat				
+cooks	chicken sausage, sliced	chicken-sausage		none						
+cooks	ground turkey	ground-turkey		none						
+cooks	turkey breast	turkey		none						
+cooks	whole turkey, thawed	turkey		none						
+cooks	turkey bacon	turkey-bacon		none						
+cooks	turkey sausage	turkey-sausage		none						
+cooks	duck breasts, skin scored	duck	scored	none						
+cooks	duck fat	duck-fat		none						
+cooks	ground beef (80% lean)	ground-beef		none						
+cooks	beef chuck roast, cut into 2-inch pieces	beef-chuck	roast 2-inch	none	roast					
+cooks	stew beef	beef-chuck		none						
+cooks	bone-in short ribs	short-rib		none						
+cooks	beef brisket, trimmed	brisket		none						
+cooks	flank steak	steak		none						
+cooks	skirt steak	steak		none						
+cooks	rib-eye steaks	steak		none						
+cooks	sirloin steak, thinly sliced	steak		none						
+cooks	New York strip steaks	steak		none						
+cooks	beef tenderloin	beef	tenderloin	none	tenderloin					
+cooks	oxtails	oxtail		none						
+cooks	corned beef	corned-beef		none						
+cooks	thinly sliced roast beef	roast-beef		none						
+cooks	veal cutlets	veal		none						
+cooks	beef marrow bones	beef	marrow bone	none	marrow bone					
+cooks	beef tallow	beef-tallow		none						
+cooks	beef jerky	beef	jerky	none	jerky	soy wheat				
+cooks	pastrami		pastrami	none	pastrami	beef meat				
+cooks	beef hot dogs	beef-hot-dog		none						
+cooks	hot dogs	hot-dog		none						
+cooks	pork shoulder, cut into chunks	pork-shoulder	chunk	none						
+cooks	bone-in pork chops	pork-chop		none						
+cooks	pork loin roast	pork-loin	roast	none	roast					
+cooks	pork tenderloin, silver skin removed	pork-tenderloin	silver removed	none	silver					
+cooks	pork belly, skin on	pork-belly		none						
+cooks	ground pork	ground-pork		none						
+cooks	baby back ribs	pork-rib		none						
+cooks	St. Louis-style spare ribs	pork-rib	st louis-style	none	st louis-style					
+cooks	thick-cut bacon, chopped	bacon		none						
+cooks	bacon slices	bacon		none						
+cooks	Canadian bacon	canadian-bacon		none						
+cooks	pancetta, diced	pancetta		none						
+cooks	guanciale	guanciale		none						
+cooks	lardons	lardon		none						
+cooks	salt pork	salt-pork		none						
+cooks	ham hock	ham		none						
+cooks	smoked ham, diced	ham		none						
+cooks	deli ham	ham		none						
+cooks	prosciutto, thinly sliced	prosciutto		none						
+cooks	jamón serrano	serrano-ham		none						
+cooks	speck	speck		none						
+cooks	pork rinds, crushed	pork-rind		none						
+cooks	chicharrones		chicharrone	none	chicharrone	pork pork-rind				
+cooks	bacon fat	bacon-fat		none						
+cooks	sweet Italian sausage, casings removed	italian-sausage	casing removed	none	casing					
+cooks	hot Italian sausage	italian-sausage		none						
+cooks	fresh Mexican chorizo	chorizo		none						
+cooks	andouille sausage	andouille		none						
+cooks	kielbasa	kielbasa		none						
+cooks	bratwurst	bratwurst		none						
+cooks	’nduja	nduja		none						
+cooks	linguiça	linguica		none						
+cooks	breakfast sausage	pork-sausage		none						
+cooks	salami, sliced	salami		none						
+cooks	soppressata	salami		none						
+cooks	capicola	capicola		none						
+cooks	mortadella	mortadella		none		tree-nuts				
+cooks	pepperoni slices	pepperoni		none						
+cooks	turkey pepperoni	turkey-pepperoni		none						
+cooks	bologna	bologna		none						
+cooks	ground lamb	ground-lamb		none						
+cooks	boneless leg of lamb	lamb		none						
+cooks	lamb shoulder chops	lamb	chop	none	chop					
+cooks	rack of lamb, frenched	lamb	frenched	none						
+cooks	merguez	merguez		none						
+cooks	goat meat, bone-in	goat		none						
+cooks	rabbit, cut into pieces	rabbit		none						
+cooks	venison loin	venison	loin	none	loin					
+cooks	ground bison	bison		none						
+cooks	meatballs	meatball		egg (may), milk (may)		wheat				
+cooks	ground meat	ground-meat		none						
+cooks	schmaltz	schmaltz		none						
+cooks	pan drippings	drippings		none						
+cooks	liver pâté		liver pate	none	liver pate	milk egg meat				
+cooks	foie gras		foie gra	none	foie gra	meat				
+cooks	beef liver	beef	liver	none	liver					
+cooks	tripe		tripe	none	tripe	meat				
+cooks	pig’s feet		pig s feet	none	pig feet	pork				
+cooks	blood sausage	sausage	blood	none	blood	wheat pork				
+cooks	Spam		spam	none	spam	pork meat				
+cooks	liverwurst		liverwurst	none	liverwurst	milk pork meat				
+cooks	salmon fillets, skin on	salmon		fish (contains)						
+cooks	skinless salmon fillet	salmon		fish (contains)						
+cooks	wild-caught sockeye salmon	salmon	wild-caught sockeye	fish (contains)	sockeye					
+cooks	smoked salmon	smoked-salmon		fish (contains)						
+cooks	cod fillets	cod		fish (contains)						
+cooks	black cod	cod	black	fish (contains)	black					
+cooks	tuna steaks	tuna		fish (contains)						
+cooks	sushi-grade tuna	tuna	sushi-grade	fish (contains)						
+cooks	albacore tuna packed in water	tuna water	albacore	fish (contains)	albacore	soy				
+cooks	halibut fillets	halibut		fish (contains)						
+cooks	tilapia fillets	tilapia		fish (contains)						
+cooks	rainbow trout, butterflied	trout	rainbow butterflied	fish (contains)	rainbow					
+cooks	smoked trout	trout		fish (contains)						
+cooks	mackerel fillets	mackerel		fish (contains)						
+cooks	sardines packed in oil	sardine oil		fish (contains), peanuts (may), sesame (may), tree-nuts (may)				peanuts sesame tree-nuts		
+cooks	anchovy fillets, minced	anchovy		fish (contains)						
+cooks	oil-packed anchovies	anchovy	oil-packed	fish (contains)	oil-packed					
+cooks	anchovy paste	anchovy		fish (contains)						
+cooks	white anchovies (boquerones)	anchovy	white boquerone	fish (contains)	white boquerone					
+cooks	haddock	haddock		fish (contains)						
+cooks	sea bass fillets	sea-bass		fish (contains)						
+cooks	red snapper	snapper		fish (contains)						
+cooks	catfish fillets	catfish		fish (contains)						
+cooks	swordfish steaks	swordfish steak		fish (contains)						
+cooks	mahi-mahi	mahi-mahi		fish (contains)						
+cooks	flounder	flounder		fish (contains)						
+cooks	sole fillets	flounder		fish (contains)						
+cooks	pickled herring	herring		fish (contains)						
+cooks	monkfish		monkfish	none	monkfish	fish				
+cooks	grouper		grouper	none	grouper	fish				
+cooks	pollock		pollock	none	pollock	fish				
+cooks	arctic char		arctic char	none	arctic char	fish				
+cooks	eel		eel	none	eel	fish				
+cooks	skate wing		skate wing	none	skate wing	fish				
+cooks	firm white fish fillets	fish		fish (contains)						
+cooks	white fish, such as cod or haddock	fish cod haddock		fish (contains)						
+cooks	whole fish, gutted	fish	gutted	fish (contains)						
+cooks	fish bones and heads	fish	bone	fish (contains)	bone					
+cooks	salmon roe	roe		fish (contains)						
+cooks	caviar	roe		fish (contains)						
+cooks	tobiko	roe		fish (contains)		soy wheat				
+cooks	bottarga, grated		bottarga	none	bottarga	fish				
+cooks	bonito flakes	bonito-flakes		fish (contains)						
+cooks	imitation crab	imitation-crab		crustacean-shellfish (may), fish (contains)		wheat egg soy				
+cooks	surimi	imitation-crab		crustacean-shellfish (may), fish (contains)		wheat egg soy				
+cooks	fish sticks	fish		fish (contains)		wheat milk egg soy				
+cooks	smoked whitefish	fish	smoked	fish (contains)	smoked					
+cooks	large shrimp, peeled and deveined	shrimp	deveined	crustacean-shellfish (contains)						
+cooks	jumbo shrimp, shell-on	shrimp	shell-on	crustacean-shellfish (contains)						
+cooks	raw shrimp (16 to 20 count)	shrimp	count	crustacean-shellfish (contains)						
+cooks	cooked shrimp, tails removed	shrimp	tail removed	crustacean-shellfish (contains)	tail					
+cooks	rock shrimp	shrimp	rock	crustacean-shellfish (contains)	rock					
+cooks	dried shrimp	dried-shrimp		crustacean-shellfish (contains)						
+cooks	lump crabmeat, picked over	crab	picked over	crustacean-shellfish (contains)						
+cooks	crab legs	crab	leg	crustacean-shellfish (contains)	leg					
+cooks	soft-shell crabs	crab	soft-shell	crustacean-shellfish (contains)	soft-shell					
+cooks	lobster tails	lobster		crustacean-shellfish (contains)						
+cooks	cooked lobster meat	lobster	meat	crustacean-shellfish (contains)	meat					
+cooks	crawfish tails	crawfish	tail	crustacean-shellfish (contains)	tail					
+cooks	langoustines		langoustine	none	langoustine	crustacean-shellfish				
+cooks	littleneck clams, scrubbed	clam	scrubbed	none						
+cooks	clam juice	clam-juice		none						
+cooks	mussels, scrubbed and debearded	mussel	scrubbed debearded	none						
+cooks	oysters, shucked	oyster	shucked	none						
+cooks	smoked oysters	oyster	smoked	none	smoked					
+cooks	sea scallops, patted dry	scallop	patted	none						
+cooks	bay scallops	scallop		none						
+cooks	squid, cleaned and cut into rings	squid	cleaned ring	none	ring					
+cooks	baby octopus	octopus	baby	none						
+cooks	cuttlefish		cuttlefish	none	cuttlefish	mollusk				
+cooks	squid ink	squid	ink	none	ink					
+cooks	conch		conch	none	conch	mollusk				
+cooks	abalone		abalone	none	abalone	mollusk				
+cooks	sea urchin (uni)		sea urchin uni	none	sea urchin uni					
+cooks	frozen seafood mix, thawed	seafood-mix		crustacean-shellfish (may), fish (may)						
+cooks	fish stock	fish-stock		fish (contains)						
+cooks	seafood stock	seafood-stock		crustacean-shellfish (may), fish (may)						
+cooks	shrimp stock	shrimp-stock		crustacean-shellfish (contains)						
+cooks	fish sauce	fish-sauce		fish (contains)						
+cooks	oyster sauce	oyster-sauce		none		wheat soy				
+cooks	shrimp paste	shrimp-paste		crustacean-shellfish (contains)						
+cooks	dried anchovies	anchovy		fish (contains)						
+cooks	crab sticks	imitation-crab		crustacean-shellfish (may), fish (contains)		wheat egg soy				
+cooks	gefilte fish	fish	gefilte	fish (contains)	gefilte	egg wheat				
+cooks	smoked mackerel, flaked	mackerel	smoked flaked	fish (contains)	smoked					
+cooks	taramasalata		taramasalata	none	taramasalata	fish wheat				
+cooks	kippers		kipper	none	kipper	fish herring				
+cooks	fish balls	fish	ball	fish (contains)	ball	wheat egg soy				
+cooks	shrimp chips	shrimp	chip	crustacean-shellfish (contains)	chip	wheat				
+cooks	yellow onion, diced	yellow-onion		none						
+cooks	large onion, thinly sliced	onion		none						
+cooks	red onion, finely chopped	red-onion		none						
+cooks	sweet onion, such as Vidalia	yellow-onion	vidalia	none	vidalia					
+cooks	pearl onions, peeled	pearl-onion		none						
+cooks	shallots, minced	shallot		none						
+cooks	scallions, thinly sliced	scallion		none						
+cooks	green onions, white and green parts separated	scallion yellow-onion	green part separated	none	green					differs
+cooks	leeks, white and light green parts only	leek	white light green part only	none	white light green					
+cooks	garlic cloves, minced	garlic cloves		none						
+cooks	head of garlic, halved crosswise	garlic	crosswise	none						
+cooks	chives, snipped	chives	snipped	none						
+cooks	ripe tomatoes, cored and chopped	tomato	cored	none						
+cooks	cherry tomatoes, halved	cherry-tomato		none						
+cooks	plum tomatoes	plum-tomato		none						
+cooks	heirloom tomatoes, sliced	heirloom-tomato		none						
+cooks	sun-dried tomatoes in oil, drained	sun-dried-tomato oil		peanuts (may), sesame (may), tree-nuts (may)				peanuts sesame tree-nuts		
+cooks	tomatillos, husked and rinsed	tomatillo	husked	none						
+cooks	celery stalks, diced	celery		none						
+cooks	fennel bulb, thinly sliced	fennel		none						
+cooks	English cucumber	cucumber		none						
+cooks	eggplant, cut into 1-inch cubes	eggplant	1-inch	none						
+cooks	Japanese eggplants	eggplant	japanese	none	japanese					
+cooks	asparagus, woody ends trimmed	asparagus	woody end	none						
+cooks	cremini mushrooms, sliced	cremini-mushroom		none						
+cooks	button mushrooms	mushroom		none						
+cooks	shiitake mushrooms, stemmed	shiitake-mushroom	stemmed	none						
+cooks	portobello mushroom caps	portobello-mushroom	cap	none	cap					
+cooks	oyster mushrooms, torn	oyster-mushroom	torn	none						
+cooks	dried porcini mushrooms	porcini mushroom		none						
+cooks	mixed wild mushrooms	mushroom		none						
+cooks	enoki mushrooms	mushroom	enoki	none	enoki					
+cooks	king oyster mushrooms	oyster-mushroom	king	none	king					
+cooks	chanterelles		chanterelle	none	chanterelle	mushroom				
+cooks	russet potatoes, peeled and cubed	russet-potato		none						
+cooks	Yukon Gold potatoes	yukon-gold-potato		none						
+cooks	baby red potatoes, halved	red-potato	baby	none						
+cooks	fingerling potatoes	potato	fingerling	none	fingerling					
+cooks	sweet potatoes, peeled	sweet-potato		none						
+cooks	carrots, peeled and diced	carrot		none						
+cooks	beets, roasted and peeled	beet		none						
+cooks	parsnips	parsnip		none						
+cooks	fresh ginger, peeled and grated	ginger		none						
+cooks	turnips	turnip		none						
+cooks	radishes, thinly sliced	radish		none						
+cooks	daikon radish	radish		none						
+cooks	celery root, peeled	celery-root		none						
+cooks	prepared horseradish	horseradish		none						
+cooks	jicama, cut into matchsticks	jicama	matchstick	none						
+cooks	water chestnuts, drained	water-chestnut		none						
+cooks	red bell pepper, seeded and diced	bell-pepper	red	none	red					
+cooks	green bell peppers	bell-pepper	green	none	green					
+cooks	jarred roasted red peppers	roasted-red-pepper		none						
+cooks	jalapeño, seeded and minced	jalapeno		none						
+cooks	jalapeños, sliced	jalapeno		none						
+cooks	serrano chiles	serrano		none						
+cooks	poblano peppers, roasted and peeled	poblano roasted-red-pepper		none						differs
+cooks	habanero	habanero		none						
+cooks	Scotch bonnet pepper	habanero black-pepper		none						
+cooks	Thai bird chiles	chile	thai bird	none	thai bird					
+cooks	bird’s eye chili	chile	bird s eye	none	bird eye					
+cooks	Fresno chile	chile		none						
+cooks	chipotle peppers in adobo sauce	chipotle	adobo sauce	none	adobo sauce					
+cooks	dried ancho chiles, stemmed and seeded	dried-chile	stemmed	none						
+cooks	dried guajillo chiles	dried-chile		none						
+cooks	baby spinach	spinach		none						
+cooks	lacinato kale, stems removed	kale	removed	none						
+cooks	romaine lettuce, chopped	lettuce		none						
+cooks	iceberg lettuce, shredded	lettuce		none						
+cooks	green cabbage, shredded	cabbage		none						
+cooks	red cabbage	cabbage		none						
+cooks	napa cabbage	cabbage		none						
+cooks	arugula	arugula		none						
+cooks	Swiss chard, stems and leaves separated	swiss-chard	separated	none						
+cooks	collard greens	collard-greens		none						
+cooks	baby bok choy, halved	bok-choy		none						
+cooks	watercress	watercress		none						
+cooks	broccoli florets	broccoli	floret	none	floret					
+cooks	broccolini	broccoli		none						
+cooks	broccoli rabe	broccoli	rabe	none	rabe					
+cooks	cauliflower, cut into florets	cauliflower	floret	none	floret					
+cooks	riced cauliflower	cauliflower	riced	none	riced					
+cooks	Brussels sprouts, trimmed and halved	brussels-sprout		none						
+cooks	zucchini, cut into half-moons	zucchini	half-moon	none						
+cooks	yellow squash	yellow-squash		none						
+cooks	butternut squash, peeled and cubed	butternut-squash		none						
+cooks	acorn squash	acorn-squash		none						
+cooks	spaghetti squash	spaghetti squash		egg (may), wheat (contains)			pasta wheat	egg wheat		
+cooks	canned pumpkin purée	pumpkin	puree	none	puree					
+cooks	kabocha squash	squash	kabocha	none	kabocha					
+cooks	frozen peas	pea		none						
+cooks	sugar snap peas	snap-pea		none						
+cooks	green beans, trimmed	green-bean		none						
+cooks	corn kernels, fresh or frozen	corn		none						
+cooks	okra, sliced		okra	none	okra					
+cooks	artichoke hearts, quartered		artichoke heart	none	artichoke heart					
+cooks	radicchio		radicchio	none	radicchio					
+cooks	endive		endive	none	endive					
+cooks	kohlrabi		kohlrabi	none	kohlrabi					
+cooks	bean sprouts		bean sprout	none	bean sprout					
+cooks	bamboo shoots		bamboo shoot	none	bamboo shoot					
+cooks	hearts of palm		heart palm	none	heart palm					
+cooks	avocado, pitted and diced	avocado		none						
+cooks	lemon, juiced	lemon		none						
+cooks	lemon zest	lemon		none						
+cooks	juice of 1 lemon	lemon		none						
+cooks	fresh lemon juice	lemon-juice		none						
+cooks	limes, cut into wedges	lime		none						
+cooks	freshly squeezed lime juice	lime-juice	squeezed	none						
+cooks	key lime juice	lime		none		lime-juice				
+cooks	orange, zested and juiced	orange	zested	none						
+cooks	blood oranges	orange		none						
+cooks	grapefruit segments	grapefruit	segment	none						
+cooks	mandarin oranges	mandarin orange		none						
+cooks	Granny Smith apples, peeled and sliced	apple		none						
+cooks	Honeycrisp apple	apple	honeycrisp	none	honeycrisp					
+cooks	Bosc pears	pear		none						
+cooks	ripe bananas, mashed	banana	mashed	none	mashed					
+cooks	plantains, sliced		plantain	none	plantain					
+cooks	strawberries, hulled	strawberry	hulled	none						
+cooks	fresh blueberries	blueberry		none						
+cooks	raspberries	raspberry		none						
+cooks	blackberries	blackberry		none						
+cooks	fresh or frozen cranberries	cranberry		none						
+cooks	mixed berries	berry		none						
+cooks	peaches, pitted and sliced	peach		none						
+cooks	nectarines	peach		none						
+cooks	plums	plum		none						
+cooks	sweet cherries, pitted	cherry	sweet	none	sweet					
+cooks	mango, peeled and cubed	mango		none						
+cooks	pineapple chunks	pineapple	chunk	none						
+cooks	seedless grapes	grape	seedless	none						
+cooks	cantaloupe	melon		none						
+cooks	kiwi	kiwi		none						
+cooks	pomegranate seeds	pomegranate	seed	none	seed					
+cooks	pomegranate molasses	pomegranate molasses		none						
+cooks	dried apricots, chopped	dried-apricot		none						
+cooks	fresh figs	fig		none						
+cooks	Medjool dates, pitted	date		none						
+cooks	rhubarb	rhubarb		none						
+cooks	dried cranberries	dried-cranberry		none						
+cooks	dried cherries	dried-cherry		none						
+cooks	prunes	prune		none						
+cooks	young green jackfruit in brine	jackfruit	young green brine	none	green brine					
+cooks	passion fruit		passion fruit	none	passion fruit					
+cooks	papaya		papaya	none	papaya					
+cooks	lychees		lychee	none	lychee					
+cooks	persimmon		persimmon	none	persimmon					
+cooks	guava paste		guava paste	none	guava paste					
+cooks	flat-leaf parsley, chopped	parsley		none						
+cooks	fresh parsley leaves and tender stems	parsley	tender	none	tender					
+cooks	cilantro, roughly chopped	cilantro		none						
+cooks	fresh coriander leaves	cilantro		none						
+cooks	fresh basil leaves, torn	basil	torn	none						
+cooks	fresh thyme sprigs	thyme		none						
+cooks	rosemary sprig	rosemary		none						
+cooks	fresh mint leaves	mint		none						
+cooks	fresh dill, chopped	dill		none						
+cooks	sage leaves	sage		none						
+cooks	fresh tarragon	tarragon		none						
+cooks	fresh oregano	fresh-oregano		none						
+cooks	lemongrass stalks, bruised	lemongrass	bruised	none						
+cooks	curry leaves	curry-leaf		none						
+cooks	makrut lime leaves	lime-leaf		none						
+cooks	bay leaves	bay-leaf		none						
+cooks	fresh chervil		chervil	none	chervil					
+cooks	lovage		lovage	none	lovage					
+cooks	shiso leaves		shiso	none	shiso					
+cooks	epazote		epazote	none	epazote					
+cooks	long-grain white rice	white-rice	long-grain	none						
+cooks	brown rice	brown-rice		none						
+cooks	basmati rice, soaked	basmati-rice	soaked	none						
+cooks	jasmine rice	jasmine-rice		none						
+cooks	Arborio rice	arborio-rice		none						
+cooks	carnaroli rice	arborio-rice rice		none						
+cooks	sushi rice	sushi-rice		none						
+cooks	short-grain rice	sushi-rice		none						
+cooks	wild rice	wild-rice		none						
+cooks	sticky rice	rice	sticky	none	sticky					
+cooks	rolled oats	oats		none						
+cooks	quinoa, rinsed	quinoa		none						
+cooks	couscous	couscous		wheat (contains)						
+cooks	pearl barley	barley		none						
+cooks	bulgur wheat	bulgur		wheat (contains)						
+cooks	farro	farro		wheat (contains)						
+cooks	freekeh		freekeh	none	freekeh	wheat				
+cooks	wheat berries	berry	wheat	none	wheat	wheat				
+cooks	millet		millet	none	millet					
+cooks	polenta	cornmeal		none						
+cooks	yellow cornmeal	cornmeal	yellow	none	yellow					
+cooks	masa harina	masa-harina		none						
+cooks	popcorn kernels		popcorn kernel	none	popcorn kernel	corn				
+cooks	spaghetti	spaghetti		egg (may), wheat (contains)				egg		
+cooks	penne rigate	penne	rigate	egg (may), wheat (contains)	rigate			egg		
+cooks	elbow macaroni	macaroni		egg (may), wheat (contains)				egg		
+cooks	fettuccine	fettuccine		egg (may), wheat (contains)						
+cooks	linguine	linguine		egg (may), wheat (contains)				egg		
+cooks	rigatoni	rigatoni		egg (may), wheat (contains)				egg		
+cooks	fusilli	fusilli		egg (may), wheat (contains)				egg		
+cooks	farfalle	farfalle		egg (may), wheat (contains)				egg		
+cooks	orzo	orzo		egg (may), wheat (contains)				egg		
+cooks	lasagna noodles	lasagna-noodle		egg (may), wheat (contains)				egg		
+cooks	orecchiette	orecchiette		egg (may), wheat (contains)				egg		
+cooks	ziti	ziti		egg (may), wheat (contains)				egg		
+cooks	angel hair pasta	angel-hair		egg (may), wheat (contains)				egg		
+cooks	bucatini	bucatini		egg (may), wheat (contains)				egg		
+cooks	fresh pasta	fresh-pasta		egg (may), wheat (contains)						
+cooks	fresh egg pasta	egg pasta		egg (contains), wheat (contains)						
+cooks	wide egg noodles	egg-noodle	wide	egg (contains), wheat (contains)	wide					
+cooks	potato gnocchi	gnocchi		egg (may), milk (may), wheat (contains)				milk		
+cooks	cheese tortellini	tortellini		egg (may), milk (may), wheat (contains)		milk				
+cooks	cheese ravioli	ravioli		egg (may), milk (may), wheat (contains)		milk				
+cooks	pasta	pasta		egg (may), wheat (contains)						
+cooks	short pasta, such as shells or rotini	pasta fusilli	shell	egg (may), wheat (contains)	shell			egg		
+cooks	gluten-free pasta	pasta	gluten-free	egg (may), wheat (contains)	gluten-free		wheat	egg wheat		
+cooks	whole wheat spaghetti	spaghetti	wheat	egg (may), wheat (contains)	wheat			egg		
+cooks	pappardelle		pappardelle	none	pappardelle	wheat egg pasta				
+cooks	tagliatelle		tagliatelle	none	tagliatelle	wheat egg pasta				
+cooks	ditalini		ditalini	none	ditalini	wheat pasta				
+cooks	cavatappi		cavatappi	none	cavatappi	wheat pasta				
+cooks	conchiglie		conchiglie	none	conchiglie	wheat pasta				
+cooks	canned black beans, drained and rinsed	black-bean		none						
+cooks	chickpeas	chickpea		none						
+cooks	(15-ounce) can chickpeas, drained	chickpea	15-ounce	none						
+cooks	red kidney beans	kidney-bean		none						
+cooks	cannellini beans	white-bean		none						
+cooks	great northern beans	white-bean		none						
+cooks	pinto beans	pinto-bean		none						
+cooks	refried beans	refried-beans		none						
+cooks	brown lentils	lentil		none						
+cooks	French green lentils	lentil	french	none	french					
+cooks	yellow split peas	split-pea		none						
+cooks	lima beans	lima-bean		none						
+cooks	black-eyed peas	black-eyed-pea		none						
+cooks	fava beans, shelled	fava-bean	shelled	none						
+cooks	shelled edamame	edamame	shelled	soy (contains)						
+cooks	dried soybeans	soybean		soy (contains)						
+cooks	mung beans		mung bean	none	mung bean					
+cooks	adzuki beans		adzuki bean	none	adzuki bean					
+cooks	baked beans		baked bean	none	baked bean					
+cooks	sandwich bread	bread		wheat (contains)		milk egg soy sesame				
+cooks	crusty bread, for serving	bread		wheat (contains)						
+cooks	white bread, crusts removed	bread	crust removed	wheat (contains)	crust	milk soy				
+cooks	sourdough bread	sourdough		wheat (contains)						
+cooks	baguette, sliced on the bias	baguette	bia	wheat (contains)						
+cooks	brioche buns	brioche bun		egg (contains), milk (contains), sesame (may), wheat (contains)				sesame		
+cooks	challah	challah		egg (contains), wheat (contains)						
+cooks	pita bread	pita		wheat (contains)						
+cooks	naan	naan		milk (may), wheat (contains)						
+cooks	English muffins, split	english-muffin	split	wheat (contains)		milk soy				
+cooks	hamburger buns	bun		egg (may), milk (may), sesame (may), wheat (contains)		soy				
+cooks	ciabatta rolls	ciabatta	roll	wheat (contains)	roll					
+cooks	focaccia	focaccia		wheat (contains)						
+cooks	rye bread	rye-bread		wheat (contains)						
+cooks	whole wheat bread	whole-wheat-bread		wheat (contains)		milk soy				
+cooks	flatbread	flatbread		wheat (contains)						
+cooks	plain bagels	bagel		sesame (may), wheat (contains)				sesame		
+cooks	everything bagel	bagel	everything	sesame (may), wheat (contains)	everything	sesame				
+cooks	croissants	croissant		milk (contains), wheat (contains)		egg				
+cooks	panko breadcrumbs	breadcrumbs		wheat (contains)						
+cooks	plain dry breadcrumbs	breadcrumbs		wheat (contains)		milk soy sesame				
+cooks	Italian-style breadcrumbs	breadcrumbs	italian-style	wheat (contains)	italian-style	milk soy sesame				
+cooks	croutons	crouton		milk (may), wheat (contains)						
+cooks	flour tortillas	tortilla		wheat (may)		wheat				
+cooks	corn tortillas	tortilla		wheat (may)			wheat	wheat		
+cooks	tortilla chips	tortilla-chip		none						
+cooks	saltine crackers	cracker		wheat (may)		wheat				
+cooks	Ritz crackers, crushed	cracker	ritz	wheat (may)	ritz	wheat soy				
+cooks	matzo meal		matzo meal	none	matzo meal	wheat				
+cooks	pizza dough	pizza-dough		wheat (contains)						
+cooks	extra-virgin olive oil	olive-oil		none						
+cooks	vegetable oil, for frying	vegetable-oil		none						
+cooks	neutral oil, such as canola or grapeseed	vegetable-oil	canola	none	canola					
+cooks	toasted sesame oil	sesame-oil		sesame (contains)						
+cooks	peanut oil	peanut-oil		peanuts (contains)						
+cooks	refined coconut oil	coconut-oil		none						
+cooks	avocado oil	avocado-oil		none						
+cooks	walnut oil	walnut-oil		tree-nuts (contains)						
+cooks	chili oil	chili-oil		none		sesame soy				
+cooks	chili crisp	chili-oil		none		soy peanuts sesame				
+cooks	nonstick cooking spray		nonstick cooking spray	none	nonstick cooking spray	soy				
+cooks	margarine	margarine		milk (may), soy (may)						
+cooks	red wine vinegar	red-wine-vinegar		none						
+cooks	white wine vinegar	white-wine-vinegar		none						
+cooks	apple cider vinegar	cider-vinegar		none						
+cooks	balsamic vinegar	balsamic-vinegar		none						
+cooks	unseasoned rice vinegar	rice-vinegar	unseasoned	none	unseasoned					
+cooks	sherry vinegar	sherry-vinegar		none						
+cooks	malt vinegar	malt-vinegar		none						
+cooks	distilled white vinegar	vinegar		none						
+cooks	kosher salt	kosher-salt		none						
+cooks	flaky sea salt, for finishing	sea-salt	finishing	none						
+cooks	salt and pepper, to taste	salt black-pepper		none						
+cooks	freshly ground black pepper	black-pepper		none						
+cooks	ground white pepper	white-pepper		none						
+cooks	cayenne pepper	cayenne		none						
+cooks	ground cumin	cumin		none						
+cooks	sweet paprika	paprika		none						
+cooks	smoked paprika	smoked-paprika		none						
+cooks	chili powder	chili-powder		none						
+cooks	crushed red pepper flakes	red-pepper-flakes		none						
+cooks	ground cinnamon	cinnamon		none						
+cooks	freshly grated nutmeg	nutmeg		none						
+cooks	dried oregano	dried-oregano		none						
+cooks	dried thyme	dried-thyme		none						
+cooks	ground ginger	ground-ginger		none						
+cooks	ground turmeric	turmeric		none						
+cooks	ground coriander	coriander		none						
+cooks	green cardamom pods	cardamom	pod	none	pod					
+cooks	whole cloves	cloves		none						
+cooks	ground allspice	allspice		none						
+cooks	star anise	star-anise		none						
+cooks	fennel seeds	fennel-seed		none						
+cooks	yellow mustard seeds	mustard	seed	none	seed	mustard-seed				
+cooks	caraway seeds	caraway-seed		none						
+cooks	celery seed	celery-seed		none						
+cooks	garlic powder	garlic-powder		none						
+cooks	onion powder	onion-powder		none						
+cooks	curry powder	curry-powder		none						
+cooks	garam masala	garam-masala		none						
+cooks	Chinese five-spice powder	five-spice	powder	none	powder					
+cooks	Italian seasoning	italian-seasoning		none						
+cooks	herbes de Provence	herbes-de-provence		none						
+cooks	ground sumac	sumac		none						
+cooks	saffron threads	saffron	thread	none	thread					
+cooks	Cajun seasoning	cajun-seasoning		none						
+cooks	taco seasoning	taco-seasoning		none		milk wheat				
+cooks	garlic salt	garlic-salt		none						
+cooks	celery salt	celery salt		none						
+cooks	lemon pepper seasoning	lemon black-pepper	seasoning	none	seasoning					
+cooks	poultry seasoning		poultry seasoning	none	poultry seasoning					
+cooks	pumpkin pie spice	pumpkin	pie spice	none	pie spice					
+cooks	everything bagel seasoning	bagel	everything seasoning	sesame (may), wheat (contains)	everything seasoning	sesame		wheat		
+cooks	MSG		msg	none	msg					
+cooks	Dijon mustard	dijon-mustard		none						
+cooks	whole-grain mustard	mustard		none						
+cooks	dry mustard powder	mustard-seed	powder	none	powder	mustard				
+cooks	mayonnaise	mayonnaise		egg (contains)						
+cooks	vegan mayonnaise	vegan-mayo		soy (may)						
+cooks	garlic aioli	garlic aioli		egg (contains)						
+cooks	ketchup	ketchup		none						
+cooks	creamy peanut butter	peanut-butter		peanuts (contains)						
+cooks	almond butter	almond-butter		tree-nuts (contains)						
+cooks	cashew butter	cashew butter		milk (contains), tree-nuts (contains)			milk	milk		
+cooks	sunflower seed butter	sunflower-butter		none						
+cooks	chocolate-hazelnut spread		chocolate-hazelnut spread	none	chocolate-hazelnut spread	tree-nuts milk soy hazelnut-spread				
+cooks	apple butter	apple-butter		none						
+cooks	hot sauce	hot-sauce		none						
+cooks	Louisiana-style hot sauce	hot-sauce	louisiana-style	none	louisiana-style					
+cooks	Buffalo sauce	buffalo-sauce		milk (may)						
+cooks	Worcestershire sauce	worcestershire-sauce		fish (contains)						
+cooks	barbecue sauce	barbecue-sauce		fish (may), wheat (may)		soy				
+cooks	store-bought pesto	pesto		milk (contains), tree-nuts (contains)						
+cooks	jarred salsa	salsa		none						
+cooks	salsa verde	salsa		none						
+cooks	Caesar dressing	caesar-dressing		egg (contains), fish (contains), milk (contains)						
+cooks	ranch dressing	ranch-dressing		egg (may), milk (contains)						
+cooks	blue cheese dressing	blue-cheese	dressing	milk (contains)	dressing	egg				
+cooks	Italian dressing		italian dressing	none	italian dressing	milk				
+cooks	capers, rinsed and drained	caper		none						
+cooks	dill pickles, chopped	pickle		none						
+cooks	cornichons	pickle		none						
+cooks	sweet pickle relish	pickle	sweet relish	none	sweet relish					
+cooks	strawberry jam	strawberry jam		none						
+cooks	apricot preserves	apricot jam		none						
+cooks	low-sodium chicken broth	chicken-stock		none						
+cooks	homemade chicken stock or water	chicken-stock water		none						
+cooks	vegetable broth	vegetable-stock		none						
+cooks	beef broth	beef-stock		none						
+cooks	bone broth	bone-broth		none		meat				
+cooks	chicken bouillon cube	chicken-stock		none		wheat soy milk				
+cooks	vegetable bouillon	vegetable-stock		none		wheat soy milk				
+cooks	stock	stock		crustacean-shellfish (may), fish (may)				crustacean-shellfish fish		
+cooks	canned crushed tomatoes	crushed-tomatoes		none						
+cooks	(28-ounce) can whole peeled tomatoes	canned-tomatoes	28-ounce	none						
+cooks	fire-roasted diced tomatoes	diced-tomatoes	fire-roasted	none						
+cooks	tomato paste	tomato-paste		none						
+cooks	tomato sauce	tomato-sauce		none						
+cooks	tomato passata	tomato tomato-sauce		none						
+cooks	marinara sauce	marinara-sauce		none						
+cooks	full-fat coconut milk	coconut-milk		none						
+cooks	(13.5-ounce) can unsweetened coconut milk	coconut milk	5-ounce	milk (contains)		coconut-milk	milk	milk		
+cooks	light coconut milk	coconut-milk	light	none	light					
+cooks	coconut cream	coconut-cream		none						
+cooks	cream of coconut	coconut-cream		none						
+cooks	canned cream of mushroom soup	cream-soup		milk (contains), wheat (may)		soy				
+cooks	condensed cream of chicken soup	cream-of-chicken-soup	condensed	milk (contains)	condensed	wheat soy				
+cooks	creamed corn	creamed-corn		milk (may)						
+cooks	nutritional yeast	nutritional-yeast		none						
+cooks	liquid smoke		liquid smoke	none	liquid smoke					
+cooks	soy sauce	soy-sauce		soy (contains), wheat (contains)						
+cooks	low-sodium soy sauce	soy-sauce		soy (contains), wheat (contains)						
+cooks	light soy sauce	soy-sauce		soy (contains), wheat (contains)						
+cooks	dark soy sauce	soy-sauce		soy (contains), wheat (contains)						
+cooks	tamari	soy-sauce		soy (contains), wheat (contains)						
+cooks	sweet soy sauce (kecap manis)	soy-sauce	sweet kecap mani	soy (contains), wheat (contains)	sweet kecap mani					
+cooks	coconut aminos	coconut-aminos		none						
+cooks	liquid aminos		liquid amino	none	liquid amino	soy				
+cooks	hoisin sauce	hoisin-sauce		soy (contains), wheat (may)		sesame				
+cooks	teriyaki sauce	teriyaki-sauce		soy (contains), wheat (contains)		sesame				
+cooks	ponzu	ponzu		fish (may), soy (contains)		wheat				
+cooks	mirin	mirin		none						
+cooks	sake	sake		none						
+cooks	Shaoxing wine	rice-wine		none		wheat				
+cooks	Chinese cooking wine	rice-wine		none		wheat				
+cooks	rice wine	rice-wine		none						
+cooks	Chinese black vinegar	vinegar	chinese black	none	chinese black	wheat				
+cooks	seasoned rice vinegar	rice-vinegar		none						
+cooks	white miso paste	miso	paste	soy (contains), wheat (may)	paste			wheat		
+cooks	red miso	miso		soy (contains), wheat (may)				wheat		
+cooks	doenjang		doenjang	none	doenjang	soy wheat				
+cooks	gochujang	gochujang		soy (contains)		wheat				
+cooks	gochugaru		gochugaru	none	gochugaru					
+cooks	ssamjang		ssamjang	none	ssamjang	soy wheat sesame				
+cooks	doubanjiang		doubanjiang	none	doubanjiang	soy wheat				
+cooks	fermented black beans	black-bean	fermented	none	fermented	soy				
+cooks	black bean sauce	black-bean	sauce	none	sauce	soy wheat				
+cooks	XO sauce	xo-sauce		crustacean-shellfish (contains), fish (may)		soy wheat				
+cooks	dashi	dashi		fish (contains)						
+cooks	instant dashi granules	dashi	instant granule	fish (contains)	instant granule	milk				
+cooks	kombu		kombu	none	kombu					
+cooks	dried wakame		wakame	none	wakame					
+cooks	nori sheets, toasted		nori	none	nori					
+cooks	furikake		furikake	none	furikake	sesame fish soy wheat egg				
+cooks	toasted sesame seeds	sesame-seed		sesame (contains)						
+cooks	black sesame seeds	sesame-seed		sesame (contains)						
+cooks	Chinese sesame paste	tahini	chinese	sesame (contains)	chinese					
+cooks	wasabi paste	wasabi	paste	none	paste					
+cooks	pickled ginger	ginger	pickled	none	pickled					
+cooks	Sichuan peppercorns	black-pepper	sichuan	none	sichuan					
+cooks	dried red chiles	chile		none		dried-chile				
+cooks	firm tofu, pressed and cubed	tofu	pressed	soy (contains)						
+cooks	extra-firm tofu	tofu		soy (contains)						
+cooks	fried tofu puffs	tofu	fried puff	soy (contains)	fried puff					
+cooks	tofu skin	tofu		soy (contains)						
+cooks	tempeh	tempeh		soy (contains)						
+cooks	soy milk	soy-milk		soy (contains)						
+cooks	natto		natto	none	natto	soy				
+cooks	udon noodles	udon	noodle	wheat (contains)	noodle					
+cooks	soba noodles	soba	noodle	wheat (may)	noodle					
+cooks	ramen noodles	ramen-noodle		egg (may), wheat (contains)						
+cooks	instant ramen, seasoning packet discarded	ramen-noodle	seasoning discarded	egg (may), wheat (contains)	seasoning			egg		
+cooks	fresh lo mein noodles	lo-mein		egg (may), wheat (contains)						
+cooks	chow mein noodles	lo-mein		egg (may), wheat (contains)						
+cooks	rice vermicelli	rice-noodle		none						
+cooks	wide rice noodles	rice-noodle	wide	none	wide					
+cooks	glass noodles	glass-noodle		none						
+cooks	sweet potato noodles (dangmyeon)	sweet-potato	noodle dangmyeon	none	noodle dangmyeon	glass-noodle				
+cooks	somen		somen	none	somen	wheat				
+cooks	wonton wrappers	wonton-wrapper		egg (may), wheat (contains)						
+cooks	dumpling wrappers	wonton-wrapper		egg (may), wheat (contains)						
+cooks	egg roll wrappers	egg-roll-wrapper		egg (contains), wheat (contains)						
+cooks	spring roll wrappers	rice-paper		none		wheat				
+cooks	rice paper wrappers	rice-paper	wrapper	none	wrapper					
+cooks	gyoza wrappers	wonton-wrapper		egg (may), wheat (contains)				egg		
+cooks	kimchi, chopped		kimchi	none	kimchi	fish crustacean-shellfish				
+cooks	napa cabbage kimchi	cabbage	kimchi	none	kimchi	fish crustacean-shellfish				
+cooks	Chinese broccoli (gai lan)	broccoli	chinese gai lan	none	chinese gai lan					
+cooks	mung bean sprouts		mung bean sprout	none	mung bean sprout					
+cooks	lotus root		lotus root	none	lotus root					
+cooks	shishito peppers	black-pepper	shishito	none	shishito					
+cooks	Korean radish	radish	korean	none	korean					
+cooks	Asian pear	pear	asian	none	asian					
+cooks	yuzu juice		yuzu	none	yuzu					
+cooks	yuzu kosho		yuzu kosho	none	yuzu kosho					
+cooks	rice cakes (tteok)	rice	cake tteok	none	cake tteok					
+cooks	mochi		mochi	none	mochi					
+cooks	glutinous rice	rice	glutinous	none	glutinous					
+cooks	panko	breadcrumbs		wheat (contains)						
+cooks	Kewpie mayonnaise	mayonnaise	kewpie	egg (contains)	kewpie	soy				
+cooks	tonkatsu sauce		tonkatsu sauce	none	tonkatsu sauce	wheat soy				
+cooks	okonomiyaki sauce		okonomiyaki sauce	none	okonomiyaki sauce	wheat soy fish				
+cooks	oyster-flavored sauce		oyster-flavored sauce	none	oyster-flavored sauce	wheat soy mollusk oyster-sauce				
+cooks	vegetarian oyster sauce		vegetarian	none	vegetarian	soy wheat				differs
+cooks	fish cake	fish	cake	fish (contains)	cake	wheat egg soy				
+cooks	narutomaki		narutomaki	none	narutomaki	fish wheat egg soy				
+cooks	char siu		char siu	none	char siu	soy wheat pork				
+cooks	lap cheong (Chinese sausage)	sausage	lap cheong chinese	none	lap cheong chinese	soy wheat pork				
+cooks	Chinese five spice		chinese five spice	none	chinese five spice	five-spice				
+cooks	shichimi togarashi		shichimi togarashi	none	shichimi togarashi	sesame				
+cooks	matcha powder	tea	powder	none	powder					
+cooks	red bean paste		red bean paste	none	red bean paste					
+cooks	tapioca pearls		tapioca pearl	none	tapioca pearl					
+cooks	roasted peanuts, crushed	peanut		peanuts (contains)						
+cooks	tsuyu		tsuyu	none	tsuyu	soy fish wheat				
+cooks	Thai red curry paste	curry-paste	thai	crustacean-shellfish (may), fish (may), peanuts (may)	thai			peanuts		
+cooks	green curry paste	curry-paste		crustacean-shellfish (may), fish (may), peanuts (may)				peanuts		
+cooks	massaman curry paste	curry-paste	massaman	crustacean-shellfish (may), fish (may), peanuts (may)	massaman					
+cooks	Thai fish sauce (nam pla)	fish-sauce	thai	fish (contains)	thai					
+cooks	Vietnamese fish sauce	fish-sauce	vietnamese	fish (contains)	vietnamese					
+cooks	sambal oelek	sambal-oelek		none						
+cooks	tamarind paste		tamarind paste	none	tamarind paste					
+cooks	tamarind concentrate		tamarind concentrate	none	tamarind concentrate					
+cooks	palm sugar, grated	sugar	palm	none	palm					
+cooks	jaggery		jaggery	none	jaggery					
+cooks	galangal, sliced		galangal	none	galangal					
+cooks	fresh turmeric root	turmeric	root	none	root					
+cooks	pandan leaves		pandan	none	pandan					
+cooks	Thai chiles, smashed	chile	smashed	none						
+cooks	fried shallots	shallot	fried	none	fried	wheat				
+cooks	roasted unsalted peanuts	peanut		peanuts (contains)						
+cooks	unsweetened coconut cream	coconut cream		milk (contains)		coconut-cream	milk	milk		
+cooks	coconut water	coconut water		none						
+cooks	banana leaves	banana		none						
+cooks	bánh mì rolls		banh mi roll	none	banh mi roll	wheat				
+cooks	rice paper	rice-paper		none						
+cooks	plain yogurt (dahi)	yogurt	dahi	milk (contains)	dahi					
+cooks	atta flour	flour	atta	tree-nuts (may), wheat (may)	atta	wheat		tree-nuts		
+cooks	chana dal		chana dal	none	chana dal					
+cooks	toor dal		toor dal	none	toor dal					
+cooks	urad dal		urad dal	none	urad dal					
+cooks	masoor dal		masoor dal	none	masoor dal	lentil				
+cooks	moong dal		moong dal	none	moong dal					
+cooks	black mustard seeds	mustard-seed	black	none	black					
+cooks	fenugreek seeds		fenugreek seed	none	fenugreek seed					
+cooks	dried fenugreek leaves (kasuri methi)		fenugreek kasuri methi	none	fenugreek kasuri methi					
+cooks	asafoetida (hing)		asafoetida hing	none	asafoetida hing	wheat				
+cooks	ajwain		ajwain	none	ajwain					
+cooks	nigella seeds		nigella seed	none	nigella seed					
+cooks	amchur		amchur	none	amchur					
+cooks	Kashmiri chili powder	chili-powder	kashmiri	none	kashmiri					
+cooks	tandoori masala		tandoori masala	none	tandoori masala					
+cooks	chaat masala		chaat masala	none	chaat masala					
+cooks	ginger-garlic paste		ginger-garlic paste	none	ginger-garlic paste	ginger garlic				
+cooks	cashews, soaked	cashew	soaked	tree-nuts (contains)						
+cooks	roti		roti	none	roti	wheat				
+cooks	chapati		chapati	none	chapati	wheat				
+cooks	papadums		papadum	none	papadum					
+cooks	mango chutney	mango	chutney	none	chutney					
+cooks	mustard oil	mustard oil		peanuts (may), sesame (may), tree-nuts (may)				peanuts sesame tree-nuts		
+cooks	kecap manis		kecap mani	none	kecap mani	soy wheat				
+cooks	candlenuts		candlenut	none	candlenut	tree-nuts				
+cooks	tempeh, sliced	tempeh		soy (contains)						
+cooks	calamansi juice		calamansi	none	calamansi					
+cooks	banana ketchup	banana ketchup		none						
+cooks	bagoong		bagoong	none	bagoong	crustacean-shellfish fish				
+cooks	annatto seeds		annatto seed	none	annatto seed					
+cooks	ube halaya		ube halaya	none	ube halaya	milk				
+cooks	lumpia wrappers		lumpia wrapper	none	lumpia wrapper	wheat				
+cooks	pancit canton noodles		pancit canton noodle	none	pancit canton noodle	wheat egg				
+cooks	corn tortillas, warmed	tortilla	warmed	wheat (may)			wheat	wheat		
+cooks	flour tortillas, burrito-size	tortilla	burrito-size	wheat (may)	burrito-size	wheat				
+cooks	tostadas		tostada	none	tostada	tortilla				
+cooks	masa harina, such as Maseca	masa-harina	maseca	none	maseca					
+cooks	dried corn husks	corn	husk	none	husk					
+cooks	hominy, drained		hominy	none	hominy	corn				
+cooks	queso fresco, crumbled	queso-fresco		milk (contains)						
+cooks	crema Mexicana		crema mexicana	none	crema mexicana	milk				
+cooks	Oaxaca cheese, shredded	cheese	oaxaca	milk (contains)	oaxaca					
+cooks	canned chipotles in adobo	chipotle		none						
+cooks	ancho chile powder	dried-chile	powder	none	powder	chili-powder				
+cooks	pasilla chiles	dried-chile		none						
+cooks	Mexican oregano	dried-oregano	mexican	none	mexican					
+cooks	achiote paste		achiote paste	none	achiote paste					
+cooks	epazote sprigs		epazote	none	epazote					
+cooks	pepitas	pumpkin-seed		none						
+cooks	pickled jalapeños	jalapeno	pickled	none	pickled					
+cooks	salsa roja	salsa	roja	none	roja					
+cooks	guacamole		guacamole	none	guacamole	avocado				
+cooks	refried black beans	black-bean	refried	none	refried					
+cooks	Mexican chocolate	chocolate	mexican	milk (may)	mexican	tree-nuts soy				
+cooks	piloncillo		piloncillo	none	piloncillo					
+cooks	tajín		tajin	none	tajin					
+cooks	nopales		nopale	none	nopale					
+cooks	huitlacoche		huitlacoche	none	huitlacoche					
+cooks	chorizo, casings removed	chorizo	casing removed	none	casing					
+cooks	soyrizo	soy-chorizo		soy (contains)						
+cooks	carnitas		carnita	none	carnita	pork				
+cooks	lard, for frying	lard		none						
+cooks	tequila blanco	tequila	blanco	none	blanco					
+cooks	mezcal		mezcal	none	mezcal	spirit				
+cooks	ají amarillo paste		aji amarillo paste	none	aji amarillo paste					
+cooks	yuca, peeled		yuca	none	yuca					
+cooks	plantains, very ripe		plantain very	none	plantain very					
+cooks	sofrito		sofrito	none	sofrito					
+cooks	sazón seasoning		sazon seasoning	none	sazon seasoning					
+cooks	adobo seasoning		adobo seasoning	none	adobo seasoning					
+cooks	culantro		culantro	none	culantro					
+cooks	pigeon peas	pea	pigeon	none	pigeon					
+cooks	jerk seasoning		jerk seasoning	none	jerk seasoning					
+cooks	allspice berries	allspice berry		none						
+cooks	dark rum	rum		none						
+cooks	coconut milk	coconut-milk		none						
+cooks	cassava flour	flour	cassava	tree-nuts (may), wheat (may)	cassava		wheat	tree-nuts wheat		
+cooks	farofa		farofa	none	farofa					
+cooks	dendê oil	oil	dende	peanuts (may), sesame (may), tree-nuts (may)	dende			peanuts sesame tree-nuts		
+cooks	hearts of palm, sliced		heart palm	none	heart palm					
+cooks	dulce de leche, for filling	dulce-de-leche	filling	milk (contains)	filling					
+cooks	cajeta		cajeta	none	cajeta	milk				
+cooks	queso blanco		queso blanco	none	queso blanco	milk cheese				
+cooks	chimichurri		chimichurri	none	chimichurri					
+cooks	arepa flour (masarepa)	flour	arepa masarepa	tree-nuts (may), wheat (may)	arepa masarepa		wheat	tree-nuts wheat		
+cooks	tahini	tahini		sesame (contains)						
+cooks	tahini, well stirred	tahini	well stirred	sesame (contains)	well stirred					
+cooks	hummus		hummus	none	hummus	sesame chickpea				
+cooks	za’atar		za atar	none	za atar	sesame wheat za-atar				
+cooks	za'atar	za-atar		none		sesame wheat				
+cooks	zaatar	za-atar		none		sesame wheat				
+cooks	sumac	sumac		none						
+cooks	Aleppo pepper	red-pepper-flakes		none						
+cooks	harissa paste	harissa	paste	none	paste					
+cooks	preserved lemons	lemon	preserved	none	preserved					
+cooks	ras el hanout		ras el hanout	none	ras el hanout					
+cooks	baharat		baharat	none	baharat					
+cooks	dukkah		dukkah	none	dukkah	tree-nuts sesame peanuts				
+cooks	pomegranate molasses, for drizzling	pomegranate molasses	drizzling	none						
+cooks	rose water	water	rose	none	rose					
+cooks	orange blossom water	orange water	blossom	none	blossom					
+cooks	dried limes	lime		none						
+cooks	barberries		barberry	none	barberry					
+cooks	pita, warmed	pita	warmed	wheat (contains)						
+cooks	lavash		lavash	none	lavash	wheat				
+cooks	fine bulgur	bulgur	fine	wheat (contains)	fine					
+cooks	freekeh, rinsed		freekeh	none	freekeh	wheat				
+cooks	moghrabieh		moghrabieh	none	moghrabieh	wheat				
+cooks	vermicelli noodles, broken		vermicelli noodle broken	none	vermicelli noodle broken	wheat				
+cooks	labneh, for serving	labneh		milk (contains)						
+cooks	feta in brine	feta	brine	milk (contains)	brine					
+cooks	halloumi	halloumi		milk (contains)						
+cooks	kashk		kashk	none	kashk	milk				
+cooks	phyllo pastry	phyllo-dough	pastry	wheat (contains)	pastry					
+cooks	kataifi		kataifi	none	kataifi	wheat				
+cooks	shelled pistachios	pistachio	shelled	tree-nuts (contains)						
+cooks	pine nuts, toasted	pine-nut		tree-nuts (contains)						
+cooks	blanched almonds	almond		tree-nuts (contains)						
+cooks	Medjool dates	date		none						
+cooks	halva		halva	none	halva	sesame tree-nuts				
+cooks	tahini sauce	tahini	sauce	sesame (contains)	sauce					
+cooks	merguez sausages	merguez sausage		none						
+cooks	lamb mince	lamb ground-meat		none		ground-lamb				
+cooks	berbere		berbere	none	berbere					
+cooks	injera		injera	none	injera	wheat				
+cooks	teff flour	flour	teff	tree-nuts (may), wheat (may)	teff		wheat	tree-nuts wheat		
+cooks	niter kibbeh		niter kibbeh	none	niter kibbeh	milk				
+cooks	egusi seeds		egusi seed	none	egusi seed					
+cooks	palm oil	oil	palm	peanuts (may), sesame (may), tree-nuts (may)	palm			peanuts sesame tree-nuts		
+cooks	fufu flour	flour	fufu	tree-nuts (may), wheat (may)	fufu			tree-nuts wheat		
+cooks	suya spice		suya spice	none	suya spice	peanuts				
+cooks	groundnut paste		groundnut paste	none	groundnut paste	peanuts peanut-butter				
+cooks	harissa	harissa		none						
+cooks	couscous, steamed	couscous	steamed	wheat (contains)	steamed					
+cooks	speculoos cookies		speculoo cooky	none	speculoo cooky	wheat soy				
+cooks	amaretti cookies		amaretti cooky	none	amaretti cooky	tree-nuts egg				
+cooks	savoiardi		savoiardi	none	savoiardi	wheat egg				
+cooks	Arborio or carnaroli rice	arborio-rice rice		none						
+cooks	guanciale, cut into batons	guanciale	baton	none	baton					
+cooks	Pecorino Romano	pecorino		milk (contains)						
+cooks	mascarpone, at room temperature	mascarpone		milk (contains)						
+cooks	’00’ pasta flour	pasta flour		egg (may), tree-nuts (may), wheat (contains)				egg tree-nuts		
+cooks	semolina	semolina		wheat (contains)						
+cooks	polenta, coarse	cornmeal	coarse	none	coarse					
+cooks	bresaola		bresaola	none	bresaola	beef				
+cooks	colatura di alici		colatura di alici	none	colatura di alici	fish				
+cooks	Marsala wine	marsala		none						
+cooks	dry vermouth		vermouth	none	vermouth	wine				
+cooks	crème de cassis		creme de cassi	none	creme de cassi	spirit liqueur				
+cooks	Gruyère or Comté	gruyere	comte	milk (may)	comte	milk				differs
+cooks	lardons or thick-cut bacon	lardon bacon		none						
+cooks	herbes de Provence, crumbled	herbes-de-provence		none						
+cooks	Dijon	dijon-mustard		none						
+cooks	quark or fromage blanc		quark fromage blanc	none	quark fromage blanc	milk				
+cooks	spätzle		spatzle	none	spatzle	wheat egg				
+cooks	sauerkraut, drained		sauerkraut	none	sauerkraut	cabbage				
+cooks	smoked paprika (pimentón)	smoked-paprika		none						
+cooks	piquillo peppers	black-pepper	piquillo	none	piquillo					
+cooks	Marcona almonds	almond		tree-nuts (contains)						
+cooks	membrillo		membrillo	none	membrillo					
+cooks	black pudding		black pudding	none	black pudding	wheat pork				
+cooks	suet	beef-tallow		none						
+cooks	Marmite		marmite	none	marmite	wheat				
+cooks	golden caster sugar	granulated-sugar	golden	none	golden					
+cooks	self-raising flour	self-rising-flour		wheat (contains)						
+cooks	digestive biscuits		digestive biscuit	none	digestive biscuit	wheat				
+cooks	raw almonds	almond		tree-nuts (contains)						
+cooks	walnuts, roughly chopped	walnut		tree-nuts (contains)						
+cooks	pecan halves	pecan		tree-nuts (contains)						
+cooks	raw cashews	cashew		tree-nuts (contains)						
+cooks	pistachios, shelled and chopped	pistachio	shelled	tree-nuts (contains)						
+cooks	macadamia nuts	macadamia-nut		tree-nuts (contains)						
+cooks	Brazil nuts	brazil-nut		tree-nuts (contains)						
+cooks	roasted chestnuts	chestnut		tree-nuts (contains)						
+cooks	pine nuts	pine-nut		tree-nuts (contains)						
+cooks	mixed nuts	mixed-nuts		peanuts (may), tree-nuts (contains)						
+cooks	tiger nuts	mixed-nuts	tiger	peanuts (may), tree-nuts (contains)	tiger		tree-nuts	peanuts tree-nuts		
+cooks	sunflower seeds	sunflower-seed		none						
+cooks	pumpkin seeds	pumpkin-seed		none						
+cooks	chia seeds	chia-seed		none						
+cooks	ground flaxseed	flaxseed		none						
+cooks	hemp hearts	hemp-seed		none						
+cooks	trail mix		trail mix	none	trail mix	tree-nuts peanuts milk soy				
+cooks	granola		granola	none	granola	tree-nuts wheat soy milk peanuts				
+cooks	unsweetened almond milk	almond-milk		tree-nuts (contains)						
+cooks	oat milk	oat-milk		none						
+cooks	rice milk	rice-milk		none						
+cooks	cashew milk	cashew-milk		tree-nuts (contains)						
+cooks	non-dairy milk of choice	non-dairy-milk	choice	soy (may), tree-nuts (may)	choice					
+cooks	vegan butter	plant-butter		soy (may), tree-nuts (may)						
+cooks	plant-based butter sticks	plant-butter		soy (may), tree-nuts (may)						
+cooks	vegan cheese shreds	vegan-cheese	shred	soy (may), tree-nuts (may)	shred					
+cooks	dairy-free yogurt		dairy-free	none	dairy-free	soy tree-nuts				differs
+cooks	non-dairy creamer	non-dairy-creamer		milk (may)						
+cooks	whipped topping, thawed	whipped-topping		milk (may)						
+cooks	coconut yogurt	coconut yogurt		milk (contains)		soy tree-nuts	milk	milk		
+cooks	flax egg	flaxseed		none						
+cooks	egg replacer	egg	replacer	egg (contains)	replacer		egg	egg		
+cooks	aquafaba		aquafaba	none	aquafaba					
+cooks	vegan sausage		vegan	none	vegan	soy wheat				differs
+cooks	plant-based ground beef		plant-based	none	plant-based	soy wheat				differs
+cooks	seitan	seitan		wheat (contains)		soy				
+cooks	textured vegetable protein	textured-vegetable-protein		soy (contains)						
+cooks	vegan Worcestershire sauce		vegan	none	vegan	soy wheat				differs
+cooks	mock duck		mock	none	mock	wheat soy				differs
+cooks	jackfruit, shredded	jackfruit		none						
+cooks	peanut butter	peanut-butter		peanuts (contains)						
+cooks	nut butter	mixed-nuts butter		milk (contains), peanuts (may), tree-nuts (contains)			butter milk	milk		
+cooks	cocoa butter, melted	cocoa-butter		none						
+cooks	shea butter	butter	shea	milk (contains)	shea		milk butter	milk		
+cooks	coconut butter	coconut butter		milk (contains)			milk butter	milk		
+cooks	cream soda	cream	soda	milk (contains)	soda		milk cream	milk		
+cooks	cream of wheat	cream	wheat	milk (contains)	wheat	wheat	milk cream	milk		
+cooks	creamed coconut	coconut	creamed	none	creamed					
+cooks	ice	ice		none						
+cooks	ice water	water		none						
+cooks	ice cubes	ice		none						
+cooks	goat cheese	goat-cheese		milk (contains)						
+cooks	head cheese	cheese		milk (contains)		pork	milk cheese	milk		
+cooks	lemon curd	lemon	curd	none	curd	egg milk				
+cooks	ginger beer	ginger beer		none			beer			
+cooks	root beer	beer	root	none	root		beer			
+cooks	nonalcoholic beer	beer	nonalcoholic	none	nonalcoholic					
+cooks	apple cider	apple-juice		none						
+cooks	hard cider		hard cider	none	hard cider					
+cooks	butterscotch chips		butterscotch chip	none	butterscotch chip	milk soy				
+cooks	buttercup squash	squash	buttercup	none	buttercup					
+cooks	coconut	coconut		none						
+cooks	nutmeg	nutmeg		none						
+cooks	water chestnuts	water-chestnut		none						
+cooks	pine nut oil	pine-nut oil		peanuts (may), sesame (may), tree-nuts (contains)				peanuts sesame		
+cooks	eggplant	eggplant		none						
+cooks	egg noodles	egg-noodle		egg (contains), wheat (contains)						
+cooks	eggless noodles		eggless noodle	none	eggless noodle	wheat				
+cooks	crab apples	crab apple		crustacean-shellfish (contains)			crab crustacean-shellfish	crustacean-shellfish		
+cooks	lobster mushrooms	lobster mushroom		crustacean-shellfish (contains)			lobster crustacean-shellfish	crustacean-shellfish		
+cooks	oyster crackers	oyster cracker		wheat (may)		wheat	oyster mollusk			
+cooks	fish-free fish sauce	fish-sauce	fish-free	fish (contains)	fish-free		fish	fish		
+cooks	Swedish fish candy	fish	swedish candy	fish (contains)	swedish candy		fish	fish		
+cooks	goldfish crackers	cracker	goldfish	wheat (may)	goldfish	wheat milk				
+cooks	soy-free soy sauce substitute	soy-sauce	soy-free substitute	soy (contains), wheat (contains)	soy-free substitute		soy	soy wheat		
+cooks	milk thistle	milk	thistle	milk (contains)	thistle		milk	milk		
+cooks	milkfish		milkfish	none	milkfish	fish				
+cooks	dry white wine	white-wine		none						
+cooks	dry red wine	red-wine		none						
+cooks	sparkling wine	sparkling-wine		none						
+cooks	dry sherry	sherry		none						
+cooks	port		port	none	port	wine				
+cooks	lager	beer		none						
+cooks	stout	beer		none						
+cooks	bourbon	whiskey		none						
+cooks	whiskey	whiskey		none						
+cooks	vodka	vodka		none						
+cooks	brandy	brandy		none						
+cooks	cognac	brandy		none						
+cooks	gin	gin		none						
+cooks	orange liqueur	liqueur		none						
+cooks	coffee liqueur	liqueur		none						
+cooks	amaretto	liqueur		none		tree-nuts				
+cooks	Irish cream liqueur	cream liqueur	irish	milk (contains)	irish					
+cooks	strong brewed coffee	coffee	strong	none	strong					
+cooks	espresso	coffee		none						
+cooks	black tea bags	tea		none						
+cooks	apple juice	apple-juice		none						
+cooks	orange juice	orange-juice		none						
+cooks	cold water	water		none						
+cooks	sparkling water	water	sparkling	none	sparkling					
+cooks	Nutella	hazelnut-spread		milk (contains), tree-nuts (contains)		soy				
+cooks	Crisco	shortening		none						
+cooks	Cool Whip	whipped-topping		milk (may)		milk				
+cooks	Hondashi	dashi		fish (contains)		milk				
+cooks	Maldon salt	sea-salt		none						
+cooks	Tabasco		tabasco	none	tabasco	hot-sauce				
+cooks	Frank’s RedHot	hot-dog	s redhot	none	redhot	hot-sauce				
+cooks	Old Bay seasoning		old bay seasoning	none	old bay seasoning					
+cooks	Velveeta		velveeta	none	velveeta	milk				
+cooks	Bisquick		bisquick	none	bisquick	wheat				
+cooks	Jell-O		jell-o	none	jell-o	gelatin				
+cooks	Oreo cookies, crushed		oreo cooky	none	oreo cooky	wheat soy				
+cooks	Philadelphia cream cheese	cream-cheese	philadelphia	milk (contains)	philadelphia					
+cooks	Hellmann’s mayonnaise	mayonnaise	hellmann s	egg (contains)	hellmann					
+cooks	Miracle Whip		miracle whip	none	miracle whip	egg				
+cooks	Lea & Perrins		lea perrin	none	lea perrin	fish worcestershire-sauce				
+cooks	Kikkoman soy sauce	soy-sauce	kikkoman	soy (contains), wheat (contains)	kikkoman					
+cooks	Maggi seasoning		maggi seasoning	none	maggi seasoning	wheat soy				
+cooks	Bragg liquid aminos		bragg liquid amino	none	bragg liquid amino	soy				
+cooks	Biscoff spread		biscoff spread	none	biscoff spread	wheat soy				
+cooks	Ro-Tel tomatoes	tomato	ro-tel	none	ro-tel	diced-tomatoes				
+cooks	Lyle’s golden syrup	golden-syrup	lyle s	none	lyle					
+cooks	Bird’s custard powder		bird s custard powder	none	bird custard powder					
+cooks	Baker’s unsweetened chocolate	chocolate	baker s	milk (may)	baker			milk		
+cooks	Reese’s peanut butter cups	peanut-butter	reese s	peanuts (contains)	reese	milk soy				
+cooks	M&M’s		m m s	none	m m	milk soy peanuts				
+cooks	Hershey’s cocoa	cocoa-powder	hershey s	none	hershey					
+cooks	Grape-Nuts cereal		grape-nut cereal	none	grape-nut cereal	wheat				
+cooks	Rice Krispies	rice	krispy	none	krispy					
+cooks	Vegemite		vegemite	none	vegemite	wheat				
+cooks	Dr. Pepper	black-pepper	dr	none	dr					
+cooks	A.1. steak sauce	steak	sauce	none	sauce					
+cooks	St. Germain		st germain	none	st germain	spirit				
+cooks	sm. yellow onion, diced	yellow-onion		none						
+cooks	lg. eggs	egg		egg (contains)						
+cooks	evap. milk	milk	evap	milk (contains)	evap	evaporated-milk				
+cooks	unsalted butter, room temp.	unsalted-butter	temp	milk (contains)	temp					
+cooks	approx. 2 lbs. chicken thighs	chicken-thigh	lbs	none	lbs					
+cooks	med. shrimp, peeled	shrimp		crustacean-shellfish (contains)						
+cooks	baker’s yeast	yeast	baker s	none	baker					
+cooks	brewer’s yeast	yeast	brewer s	none	brewer					
+cooks	shepherd’s purse		shepherd s purse	none	shepherd purse					
+cooks	lamb’s lettuce	lamb lettuce	s	none			lamb			
+cooks	lady’s fingers (okra)		lady s finger okra	none	lady finger okra					
+cooks	devil’s food cake mix		devil s food cake mix	none	devil food cake mix	wheat milk egg soy				
+cooks	sheep’s milk cheese	milk cheese	sheep s	milk (contains)	sheep					
+cooks	cow’s milk	milk	cow s	milk (contains)	cow					
+cooks	confectioner’s sugar	sugar	confectioner s	none	confectioner	powdered-sugar				
+cooks	hen-of-the-woods mushrooms	mushroom	hen-of-the-wood	none	hen-of-the-wood					
+cooks	half & half			none		milk half-and-half			nothing read	
+cooks	mac ’n’ cheese powder	cheese	mac n powder	milk (contains)	mac n powder					

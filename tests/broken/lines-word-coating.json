@@ -1,0 +1,10 @@
+{
+  "rule": "lines-word",
+  "why": "A coating or a topping adds its own allergens to the food under it.",
+  "edits": [
+    {
+      "file": "tests/lines/preparation-words.txt",
+      "text": "egg-washed\n"
+    }
+  ]
+}
