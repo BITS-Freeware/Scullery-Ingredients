@@ -94,6 +94,24 @@ The gate waits on one item, and that item waits for the maintainer. The catalogu
 - **Whether to allow `pull_request_target`.** With it, `shrank` takes its workflow from `main`, and a pull request can’t edit the check that judges it. It is an Actions policy in the repository’s or the organization’s settings. The workflow that uses it ran nothing from the pull request and had read-only permissions. Until it is allowed, and the workflow that uses it is put back from commit 71b2c41, a pull request that edits `.github/workflows/shrank.yml` is caught only by review.
 - **Who may change `.github/` and `tools/`.** A pull request that changes them changes its own `validate` and `reader`. Today a reviewer reads such a change line by line. A stricter setting is the maintainer’s to choose.
 
+## Answers from counsel
+
+The license, the contribution terms, and the wording about allergens came on 2026-12-24. They are in `LICENSE`, `LICENSE-CODE`, `TRADEMARKS.md`, `CONTRIBUTING.md`, `README.md`, `catalogue/README.md`, and the issue and pull request templates. Still to do, all of it before the first release:
+
+- **The `dco` check.** It runs on every pull request. It has to become a required check before the first pull request from an outside contributor.
+- **Three more trade names in the seed:** “broccolini”, “craisin”, and “sunbutter”. Their ordinary names are baby broccoli, sweetened dried cranberry, and sunflower seed butter. They join `BRANDS` in `tools/rules.py` and leave the entries as the other six do.
+- **Trade names are recognized and never shown.** `tools/build.py` adds them as ordinary aliases. It has to mark them in the built file, so that an app or a page can leave them out of any list of names.
+- **When a word becomes an ordinary alias:** only after the maintainer confirms that a dictionary or a federal standard uses it as the food’s plain name and that nobody holds a live registration for it on that food.
+- **The trade-name list stays neutral:** the name, the kind of food, and why cooks write it.
+- **Protected place names,** such as Champagne, Roquefort, Parma ham, Parmigiano-Reggiano, Cognac, and Vidalia, may stay as recognized names but are never shown as other words for the general food. Better, each gets its own entry in Phase 1 where the parent test allows it.
+- **US government pages** means the words and data of federal agencies themselves, not pages of states, universities, or contractors.
+- **A barred source** may be read one ingredient at a time to understand it, and never worked through entry by entry.
+- **Codex standards:** take the fact and cite the standard’s number. Copy no wording and no table.
+- **A label survey can’t clear an alcoholic drink,** because federal rules don’t require allergens on those labels.
+- **Records in `evidence/`** hold no label text and no brand name, as the schemas already require.
+- **Every release** carries `LICENSE`, or a line that names CC0 1.0.
+- **If the data changes** on mollusks, barley or rye, coconut, chestnut, or soybean oil, the README’s allergen section changes with it.
+
 ## Gates
 
 | Phase | Gate passed | Evidence |
