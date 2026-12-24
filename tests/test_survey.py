@@ -94,6 +94,69 @@ class ReadingTests(unittest.TestCase):
          "a qualifier doesn't reach past a period"),
         ("No sugar added. Milk, cocoa.", {"milk"},
          "'no ...' must not swallow the list after it"),
+        # Most lists hold no period, so a precaution is dropped forward and never backward.
+        ("Tomatoes, whey, salt, may contain peanuts", {"milk"},
+         "a precaution with no period before it takes nothing that came first"),
+        ("Soybean oil, salted eggs [cured with salt, may also contain smoke flavoring], "
+         "buttermilk powder, soy lecithin", {"egg", "milk", "soy"},
+         "'may also contain' followed by an ingredient is no precaution"),
+        ("Enriched wheat flour, vegetable oil (may contain soybean, palm), whey", {"wheat", "milk"},
+         "the oils of a blend aren't a precaution, and what follows the brackets is read"),
+        ("Cooked eggs (packed in water), mayonnaise", {"egg"}, "'packed in water' is no facility"),
+        ("Sesame seeds, salt, contains wheat, sesame, processed in a facility that also "
+         "processes milk", {"sesame", "wheat"}, "a facility line takes only what follows it"),
+        ("Sugar, pectin. Produced by equipment handling pecans.", set(), "equipment is a facility"),
+        ("Oats. Packaged on machines that also pack peanuts, tree nuts, and milk.", set(),
+         "so are machines"),
+        ("Corn masa flour, trace of lime, whey", {"milk"}, "'trace of lime' is an ingredient"),
+        ("Brown rice flour, eggs. Product free of milk, fish, shellfish, tree nuts, peanuts, "
+         "gluten, and soy.", {"egg"}, "a line that says what the food is free of"),
+        ("Spices. Contains no wheat.", set(), "'contains no' is not 'contains'"),
+        ("Anchovy sauce (no shrimp), sugar", {"fish"}, "'no shrimp' is not shrimp"),
+        ("Wheat flour (contains malted barley flour), soybean oil", {"wheat"},
+         "a 'contains' note ends with its brackets and is read like the rest"),
+        # Words inside words, and words missing.
+        ("Pasteurized cultured goat milk, salt, enzymes", {"milk"},
+         "goat milk is not oat milk"),
+        ("Sesame seed, wheat, dried yolk powder", {"sesame", "wheat", "egg"}, "yolk is egg"),
+        ("Enriched flour (flour, niacin, reduced iron), sugar", {"wheat"},
+         "flour with no grain named is wheat flour"),
+        ("Unbleached all-purpose flour, water, yeast", {"wheat"}, "however it was milled"),
+        ("Rice flour, tapioca flour, potato starch, mustard flour", set(),
+         "a flour that names its plant is not wheat"),
+        ("Gluten free flour blend (rice flour, potato starch), flour blend (millet flour)", set(),
+         "a blend of flours names them in its brackets"),
+        ("Mahi-mahi.", {"fish"}, "a fish with a hyphen"),
+        ("Smoked sprats, olive oil", {"fish"}, "more fish by name"),
+        ("Corn, goldfish shapes", set(), "a goldfish is not a fish to eat"),
+        ("Pinenuts, hazel nuts", {"tree-nuts"}, "nuts written as one word and as two"),
+        ("Fior di latte mozzarella", {"milk"}, "a cheese by its name alone"),
+        ("Cr\u00e8me fra\u00eeche", {"milk"}, "a name with accents"),
+        ("Yeast, may contain one or more of the following: milk, eggs, soy flour",
+         {"milk", "egg", "soy"}, "'may contain one or more of' lists ingredients"),
+        ("Wheat-free tamari (water, soybeans, salt)", {"soy"},
+         "'wheat-free' names what the food lacks"),
+        ("Natural flavor (peanut free, tree nut free), sugar", set(), "and so do these"),
+        ("Gluten free all-purpose flour (garbanzo bean flour, potato starch)", set(),
+         "a gluten-free flour is not wheat flour"),
+        ("Sandwich cookie (sugar, palm oil, creme filling)", set(), "creme is not cream"),
+        ("Water kefir culture, coconut creme, cacao butter", set(), "more names that aren't milk"),
+        ("Bean curd, water", {"soy"}, "bean curd is tofu"),
+        ("Coconut milk powder, coconut sugar. Contains: tree nuts (coconut).", set(),
+         "coconut is not a tree nut here, whatever the label's statement calls it"),
+        ("Coconut, almonds. Contains: tree nuts (coconut, almonds).", {"tree-nuts"},
+         "and an almond beside it still is"),
+        ("Egg plant, egg replacer (potato starch)", set(), "more names that aren't egg"),
+        ("Pollock, natural and artificial crab flavor", {"fish", "crustacean-shellfish"},
+         "a flavor that is partly natural may be crab"),
+        # Soybean oil in its other shapes.
+        ("Vegetable oil (canola, soybean and/or sunflower), salt", set(),
+         "soybean in the brackets of an oil is soybean oil"),
+        ("Canola and/or soybean and/or palm oil, soybean, cottonseed oil", set(),
+         "soybean first in a list of oils"),
+        ("Shortening (palm oil, soy lecithin)", {"soy"},
+         "soy lecithin in an oil's brackets is still soy"),
+        ("Soybeans, salt and canola oil", {"soy"}, "soybeans before an oil are soybeans"),
     ]
 
     def test_each_label_is_read_as_it_says(self):
@@ -126,6 +189,11 @@ class TheFoodItselfTests(unittest.TestCase):
         self.assertTrue(self.itself("Fat-Free Mayonnaise", terms=("mayonnaise",)))
         self.assertFalse(self.itself("Egg Free Mayonnaise", terms=("mayonnaise",)))
 
+    def test_a_mix_and_another_food_made_with_this_one_are_ruled_out(self):
+        self.assertFalse(self.itself("Ranch Dressing Mix", terms=("ranch dressing",)))
+        self.assertFalse(self.itself("Spicy Harissa Tahini", terms=("harissa",)))
+        self.assertTrue(self.itself("Taco Seasoning Mix", terms=("taco seasoning mix",)))
+
     def test_a_name_said_twice_counts_once(self):
         # Many descriptions are a long name, a comma, and a short one.
         self.assertTrue(self.itself("Kimchi With Fish Sauce, Kimchi", terms=("kimchi",)))
@@ -145,6 +213,49 @@ class TheFoodItselfTests(unittest.TestCase):
     def test_a_curly_apostrophe_and_an_accent_read_the_same(self):
         self.assertTrue(self.itself("ZA\u2019ATAR", terms=("za'atar",)))
         self.assertTrue(self.itself("Jalape\u00f1o Hot Sauce", terms=("jalapeno hot sauce",)))
+
+
+class CountingTests(unittest.TestCase):
+    """The ways of counting one label twice, or two makers as one."""
+
+    def surveyed(self, labels):
+        with tempfile.TemporaryDirectory() as folder:
+            data = write_data(folder, labels)
+            return survey.survey(data, {"soy-sauce": ["soy sauce"]})["soy-sauce"][0]
+
+    def test_a_barcode_with_and_without_leading_zeros_is_one_label(self):
+        record = self.surveyed([label(1, "Soy Sauce", "Soybeans.", barcode="00123"),
+                                label(2, "Soy Sauce", "Soybeans.", barcode="123")])
+        self.assertEqual(record["records"], [2])
+
+    def test_of_two_records_with_one_date_the_higher_number_counts(self):
+        record = self.surveyed([label(8, "Soy Sauce", "Soybeans, wheat.", barcode="5"),
+                                label(7, "Soy Sauce", "Soybeans.", barcode="5")])
+        self.assertEqual(record["records"], [8])
+        self.assertEqual(sorted(record["classes"]), ["soy", "wheat"])
+
+    def test_a_maker_is_one_maker_however_its_company_is_written(self):
+        self.assertEqual(survey.maker("Acme Foods, Inc."), survey.maker("ACME FOODS LLC"))
+        record = self.surveyed([label(1, "Soy Sauce", "Soybeans.", maker="Acme"),
+                                label(2, "Soy Sauce", "Soybeans.", maker="Acme")])
+        self.assertEqual((record["labels"], record["makers"]), (2, 1))
+
+    def test_labels_that_name_no_maker_share_one(self):
+        nameless = []
+        for number in (1, 2):
+            food, branded = label(number, "Soy Sauce", "Soybeans.")
+            branded.update(brand_owner="", brand_name="")
+            nameless.append((food, branded))
+        record = self.surveyed(nameless)
+        self.assertEqual((record["labels"], record["makers"]), (2, 1))
+
+    def test_a_brand_stands_in_for_a_missing_owner(self):
+        labels = []
+        for number, brand in ((1, "Acme"), (2, "Zenith")):
+            food, branded = label(number, "Soy Sauce", "Soybeans.")
+            branded.update(brand_owner="", brand_name=brand)
+            labels.append((food, branded))
+        self.assertEqual(self.surveyed(labels)["makers"], 2)
 
 
 class SurveyTests(unittest.TestCase):

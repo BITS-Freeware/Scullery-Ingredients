@@ -29,80 +29,17 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import catalogue  # noqa: E402
 import rules  # noqa: E402
+from labels import CLASSES, declared  # noqa: E402
 
 REPOSITORY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CURRENT_SINCE = "2022-01-01"  # a label is current when changed or made available since then
 USUAL_SHARE = 0.15            # a store category is usual when it holds this share of the labels
 COUNTRY = "United States"
 
-# The words that show a class in an ingredient list. Few records carry a
-# "Contains" statement, so the list is read word by word.
-CLASSES = {
-    "milk": "MILK|MILKFAT|CREAM|BUTTER|BUTTERFAT|BUTTERMILK|WHEY|CASEIN|CASEINATE|CASEINATES|"
-            "CHEESE|YOGURT|YOGHURT|LACTOSE|GHEE|CURDS?",
-    "egg": "EGG|EGGS|ALBUMEN",
-    "fish": "FISH|ANCHOVY|ANCHOVIES|BONITO|TUNA|COD|POLLOCK|SALMON|SARDINE|SARDINES|MACKEREL|"
-            "WHITING|TILAPIA|HAKE|HERRING|TROUT|HADDOCK|"
-            "(?:COD|WHITE|CAT|SWORD|ROCK|MONK|BUTTER|SABLE|MILK)FISH",
-    "crustacean-shellfish": "SHRIMP|SHRIMPS|CRAB|CRABS|CRABMEAT|LOBSTER|LOBSTERS|PRAWN|PRAWNS|KRILL|"
-                            "CRAWFISH|CRAYFISH|LANGOUSTINE|LANGOUSTINES|SHELLFISH",
-    "tree-nuts": "ALMOND|ALMONDS|CASHEW|CASHEWS|WALNUT|WALNUTS|PECAN|PECANS|HAZELNUT|HAZELNUTS|"
-                 "FILBERT|FILBERTS|PISTACHIO|PISTACHIOS|MACADAMIA|MACADAMIAS|BRAZIL NUT|BRAZIL NUTS|"
-                 "PINE NUT|PINE NUTS|PIGNOLI|PIGNOLIAS?|CHESTNUT|CHESTNUTS|TREE NUT|TREE NUTS",
-    "peanuts": "PEANUT|PEANUTS|GROUNDNUT|GROUNDNUTS",
-    "wheat": "WHEAT|SEMOLINA|DURUM|SPELT|FARINA|KAMUT|FARRO|BULGUR|COUSCOUS|SEITAN|EINKORN|EMMER",
-    "soy": "SOY|SOYA|SOYBEAN|SOYBEANS|TOFU|EDAMAME|MISO|TEMPEH|TAMARI|SHOYU",
-    "sesame": "SESAME|TAHINI|BENNE",
-}
-PATTERNS = {key: re.compile(rf"(?<![A-Z])(?:{words})(?![A-Z])") for key, words in CLASSES.items()}
-
-# Words that look like a class and aren't one. Each is blanked before the
-# list is read.
-NOT_A_CLASS = re.compile(
-    # not milk
-    r"(?:COCONUT|ALMOND|SOY|SOYA|OAT|RICE|CASHEW|HEMP|PEA|HAZELNUT|MACADAMIA) ?MILK|"
-    r"COCONUT CREAM|CREAMED COCONUT|CREAM OF (?:TARTAR|COCONUT)|"
-    r"(?:PEANUT|COCOA|SHEA|ALMOND|CASHEW|NUT|SUNFLOWER(?: SEED)?|SESAME|APPLE|SEED|MANGO|"
-    r"PUMPKIN(?: SEED)?) BUTTER|BUTTER ?(?:BEAN|BEANS|NUT|NUTS|NUT SQUASH|HEAD LETTUCE|LETTUCE)|"
-    r"MILK ?THISTLE|"
-    # not soy: highly refined oil is outside the labeling law
-    r"SOY(?:BEAN|A)? OIL|"
-    # not a tree nut
-    r"WATER ?CHESTNUTS?|"
-    # not a crustacean: a flavor named for one
-    r"ARTIFICIAL (?:CRAB|LOBSTER|SHRIMP)(?:MEAT)?(?: FLAVOU?R(?:ING)?)?|CRAB ?APPLES?")
-# A stand-in is named for the food it replaces: "vegan cheese (cashews)"
-# holds no milk, and "egg-free mayonnaise" no egg. The one or two words
-# after the qualifier are blanked when they name a class it rules out,
-# and nothing else is: what the stand-in is made of is still read.
-STAND_INS = [
-    (r"VEGAN|PLANT[- ]BASED|IMITATION|MOCK", ("milk", "egg", "fish", "crustacean-shellfish")),
-    (r"VEGETARIAN|MEATLESS", ("fish", "crustacean-shellfish")),
-    (r"DAIRY[- ]FREE|NON-?DAIRY|MILK[- ]FREE", ("milk",)),
-    (r"EGG[- ]FREE|EGGLESS", ("egg",)),
-]
-STAND_INS = [(re.compile(rf"(?<![A-Z])(?:{qualifier})((?: [A-Z]+){{1,2}})"), keys)
-             for qualifier, keys in STAND_INS]
-# The same names as they would follow a class word the pattern above keeps:
-# "ALMOND MILK" is not milk and is a tree nut, so only the second word goes.
-KEEP_FIRST = re.compile(r"\b(ALMOND|SOY|SOYA|CASHEW|HAZELNUT|MACADAMIA|PEANUT|SESAME)( ?(?:MILK|BUTTER))")
-PRECAUTION = re.compile(
-    r"[^.]*(?:MAY CONTAIN|MAY ALSO CONTAIN|TRACES? OF|FACILITY|SHARED EQUIPMENT|SAME EQUIPMENT|"
-    r"MANUFACTURED (?:IN|ON)|PROCESSED (?:IN|ON)|PRODUCED (?:IN|ON)|PACKED (?:IN|ON)|"
-    r"PACKAGED (?:IN|ON)|MADE (?:IN|ON) (?:A|EQUIPMENT|SHARED))[^.]*\.?")
-# "Egg-free" names a class the food lacks. Nothing wider is blanked: a
-# pattern for "no ..." or "free of ..." would swallow the list after it.
-FREE_FROM = re.compile(
-    r"(?:MILK|DAIRY|EGG|EGGS|FISH|SHELLFISH|NUT|NUTS|TREE NUT|TREE NUTS|PEANUT|PEANUTS|WHEAT|"
-    r"GLUTEN|SOY|SESAME)[ -]FREE(?! RANGE)|NON-?DAIRY")
-CONTAINS = re.compile(r"CONTAINS?:?\s+([^.]*)")
-NOT_A_STATEMENT = re.compile(
-    r"^(?:LESS|2|ONE OR|NO |NOT|ANY|OR LESS|\d|UP TO|ADDED|NATURAL|A |AN |ACTIVE|LIVE|BIO|REAL)")
-
 # Words in a label's description that say nothing about what the food is.
 PLAIN = set("""organic original classic traditional authentic premium natural all real style homestyle
 old fashioned non gmo kosher low reduced less sodium fat no sugar added light lite mild medium hot
-spicy extra sauce paste seasoning blend spice spices mix the and with of in a an oz fl lb g kg ml
+spicy extra sauce paste seasoning blend spice spices the and with of in a an oz fl lb g kg ml
 ct count pack pk size family squeeze bottle jar can cup cups pouch tub fresh refrigerated thick
 rich smooth chunky whole roasted toasted ground pure new brand value great select signature best
 choice kitchen kitchens foods food company co""".split())
@@ -114,7 +51,7 @@ mayo mayonnaise aioli butter cheese chicken beef pork turkey tofu salmon tuna sh
 cookie cookies cake pie crust bread bun buns tortilla pasta almonds cashews peanuts pistachios
 almond cashew peanut pistachio hummus pesto ketchup mustard vinaigrette ranch vegan vegetarian
 plant based eggless gluten dairy keto creamy bbq barbecue imitation alternative substitute free
-mock broth stock gravy alfredo""".split())
+mock broth stock gravy alfredo mix tahini salsa yogurt""".split())
 # "Sugar free" says nothing of what the food is made of in the nine classes.
 FREE_OF_NOTHING = {"sugar", "fat", "sodium", "salt", "gmo", "cholesterol", "msg", "preservative"}
 NOT_A_MAKER = {"inc", "llc", "co", "company", "corp", "corporation", "ltd", "the", "usa", "us"}
@@ -130,29 +67,6 @@ def words(text):
 
 def maker(name):
     return " ".join([word for word in words(name) if word not in NOT_A_MAKER][:3])
-
-
-def declared(ingredients):
-    """The classes a label declares, in its ingredient list or in a
-    "Contains" statement. A statement adds to what the list shows and
-    never replaces it: "natural flavor (contains mustard)" says nothing
-    about the eggs listed before it."""
-    text = PRECAUTION.sub(" ", ingredients.upper().replace("\u2019", "'"))
-    statement = ""
-    for found in CONTAINS.finditer(text):
-        part = found.group(1).strip()
-        if part and not NOT_A_STATEMENT.match(part):
-            statement += " " + part
-    listed = text
-    for pattern, keys in STAND_INS:
-        listed = pattern.sub(lambda found: " ".join(
-            "" if any(PATTERNS[key].fullmatch(word) for key in keys) else word
-            for word in found.group(0).split(" ")), listed)
-    listed = FREE_FROM.sub(" ", listed)
-    listed = KEEP_FIRST.sub(lambda m: m.group(1) + " ", listed)
-    listed = NOT_A_CLASS.sub(" ", listed)
-    return {key for key, pattern in PATTERNS.items()
-            if pattern.search(listed) or pattern.search(statement)}
 
 
 def is_the_food(description, brand_words, terms):
@@ -229,12 +143,13 @@ def labels_for(folder, foods):
         for identifier in candidates[row["fdc_id"]]:
             if not is_the_food(descriptions[row["fdc_id"]], brand_words, foods[identifier]):
                 continue
-            key = row.get("gtin_upc") or row["fdc_id"]
+            # One barcode is written with and without leading zeros.
+            key = row.get("gtin_upc", "").lstrip("0") or row["fdc_id"]
             old = found[identifier].get(key)
             if old is None or (date, int(row["fdc_id"])) > (old["date"], old["record"]):
                 found[identifier][key] = {
                     "record": int(row["fdc_id"]), "date": date,
-                    "maker": maker(row.get("brand_owner", "")),
+                    "maker": maker(row.get("brand_owner", "")) or maker(row.get("brand_name", "")),
                     "category": row.get("branded_food_category", ""),
                     "declares": declared(row["ingredients"]),
                     "description": descriptions[row["fdc_id"]]}
@@ -244,7 +159,9 @@ def labels_for(folder, foods):
 def record_of(identifier, terms, labels, date):
     """The evidence record for one food, and the labels it counted. A
     flavored snack is not the food, so only the usual store categories
-    count: those that hold at least 15% of the labels."""
+    count: those that hold at least 15% of the labels. A label that names
+    neither an owner nor a brand shares one nameless maker with the others
+    like it, which can only make a survey thinner."""
     shares = collections.Counter(label["category"] for label in labels)
     usual = {category for category, count in shares.items() if count >= USUAL_SHARE * len(labels)}
     counted = sorted((label for label in labels if label["category"] in usual),
