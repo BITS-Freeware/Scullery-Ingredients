@@ -1,0 +1,10 @@
+{
+  "rule": "lines-word",
+  "why": "“Vegan” left over means the app dropped the food it couldn't check. Counting that as read would hide the line.",
+  "edits": [
+    {
+      "file": "tests/lines/preparation-words.txt",
+      "text": "vegan\n"
+    }
+  ]
+}

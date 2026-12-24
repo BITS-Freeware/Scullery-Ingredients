@@ -1,0 +1,10 @@
+{
+  "rule": "lines-entry",
+  "why": "What a line must not read as is an allergen class or an entry. Anything else can never be found, so the test would always pass.",
+  "edits": [
+    {
+      "file": "tests/lines/cooks/a.tsv",
+      "text": "line\tholds\tmay hold\talso\treads\tnot\nalmond butter\ttree-nuts\t\t\t\tdairy-butter\n"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "rule": "lines-repeated",
+  "why": "The same line twice counts twice in the score. Plurals and capitals fold to the same words.",
+  "edits": [
+    {
+      "file": "tests/lines/cooks/a.tsv",
+      "text": "line\tholds\tmay hold\talso\treads\tnot\negg\tegg\t\t\t\t\nEggs\tegg\t\t\t\t\n"
+    }
+  ]
+}
