@@ -223,8 +223,8 @@ None listed yet.
 
 Each stays until its entry’s batch files a survey or a standard, and only a source removes it.
 
-- **Soy for chocolate, bun, and turkey bacon,** listed in the soy class’s `mayNodes` on 2026-12-25, ahead of their batches. Checkpoint 04’s audit found that the seed gave none of them a soy warning. Surveys run for this, and not yet on file: chocolate, 181 of 255 labels declare soy; buns, 183 of 289; turkey bacon, 2 of 14, both from one maker. The kinds of chocolate under it warn too.
-- **Not added: tree nuts for chocolate.** 22 of those 255 labels declare tree nuts, and the ones read were chocolate with nuts in it, which the terms drew in. The chocolate batch settles it with terms for plain chocolate.
+- **Soy for chocolate, bun, and turkey bacon,** listed in the soy class’s `mayNodes` on 2026-12-25, ahead of their batches. Checkpoint 04’s audit found that the seed gave none of them a soy warning. Surveys run for this, and not yet on file: chocolate, 181 of 255 labels declare soy; buns, 183 of 289 (the terms were bun, buns, hamburger bun, hamburger buns, hot dog bun, hot dog buns, burger buns, and slider buns); turkey bacon, 2 of 14, both from one maker. The kinds of chocolate under it warn too.
+- **Not added: tree nuts for chocolate,** which checkpoint 04 also proposed. 22 of those 255 labels declare tree nuts, and the ones read were chocolate with nuts in it, which the terms drew in. The chocolate batch settles it with terms for plain chocolate.
 
 ## Open questions
 
