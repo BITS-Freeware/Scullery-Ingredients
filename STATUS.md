@@ -1,9 +1,9 @@
 # Status
 
-- **Phase:** 0, Foundation ([docs/ROADMAP.md](docs/ROADMAP.md)), is done: every item of its gate was met on `main` on 2026-12-24 (“The gate” below), and the checkpoint held at the gate is merged with the maintainer’s answers. Phase 1, the review of every seed entry, starts with its table.
+- **Phase:** 1, the review of every seed entry ([docs/ROADMAP.md](docs/ROADMAP.md)). Phase 0, Foundation, is done: every item of its gate was met on `main` on 2026-12-24 (“The gate” below), and the checkpoint held at the gate is merged with the maintainer’s answers. The maintainer approved the Phase 1 table on 2026-12-25, and it is on `main` since pull request 49. No entry has changed yet.
 - **Last done:** Phase 0, step 5, the hidden lines, after step 6, the survey tool. Before them, step 4. `tests/lines/cooks/` holds 1,200 test lines, `tools/reader.py` scores them with the app’s reader, and the first score is recorded. [docs/CHECKS.md](docs/CHECKS.md) says how the lines are written and scored.
 - **Scores on the test lines:** 672 of 1,200 correct on the untouched seed (2026-12-24), and 19 of the 300 hidden lines. The first figure was 673 until the line for plain bagels was corrected to expect what plain bread does. The second set, the public recipe library’s lines, is empty, since the library holds no recipe yet.
-- **Next step:** the maintainer’s approval of the Phase 1 table, which is pull request 49: 56 entries that fail the parent test, read by a separate reviewer. No seed entry changes before it. Once it is approved: the surveys for the foods behind the test lines that are read but lack a class, and then the first batch, vegetables.
+- **Next step:** the surveys for the foods behind the test lines that are read but lack a class, and then the first batch, vegetables. The moves follow [docs/phase-1/moves.tsv](docs/phase-1/moves.tsv) and the three conditions in [docs/phase-1/README.md](docs/phase-1/README.md). Flour blends get an entry that may hold tree nuts before almond flour moves. Chili oil moves only with the source for soy, and rice wine only with the source for wheat. Sesame oil and walnut oil move before the gate under a new approval.
 - **Waiting on the maintainer:** making `validate`, `reader`, `shrank`, and `dco` required checks, and allowing `pull_request_target`, both asked for. On 2026-12-24 the maintainer asked that the open pull requests be merged for him, and new ones as they become available, rule changes included. Still his alone: the label that approves a loosening, and everything [docs/ROADMAP.md](docs/ROADMAP.md) lists under “How to work” as a reason to stop and ask.
 - **Checkpoints:** the first was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The last was [03](docs/checkpoints/03-phase-0-gate.md), held 2026-12-24 at the Phase 0 gate, and its report is merged. The next is due after the first group of Phase 1.
 
@@ -93,7 +93,7 @@ The maintainer chose on 2026-12-24 to let the gate pass where the two readers di
 - **Make `validate`, `shrank`, and `reader` required checks**, with `serial comma`, and require a branch to be up to date with `main` before it merges. Both are repository settings under the rules for `main`.
 - **Approving a loosening.** When `shrank` fails, its report names a label: `loosening approved` and a fingerprint. Adding that label to the pull request is the approval. Nobody else adds it. GitHub lets anyone with triage access add a label, so this is a rule the check can’t enforce.
 - **Allowing `pull_request_target`.** Approved on 2026-12-24 and asked for, and not set yet. With it, `shrank` takes its workflow from `main`, and a pull request can’t edit the check that judges it. Once it is set, put the workflow that uses it back from commit 71b2c41, in a pull request of its own whose first run is watched. Until then, a pull request that edits `.github/workflows/shrank.yml` is caught only by review.
-- **Approving the Phase 1 table.** Pull request 49 holds it. Its `shrank` check fails until the maintainer adds the label that the check’s report names, and that label is the approval. Phase 1 changes no entry before then.
+- **A second approval before the Phase 1 gate.** Sesame oil and walnut oil fail the parent test and still sit under oil. Moving them changes the approved table, so it comes as a pull request of its own, with plain oil saying that it may hold sesame and tree nuts, and it needs the approval label again.
 - **One sentence in `CLAUDE.md`** is out of date since pull request 47: “One whose basis is `unknown` stays out of the built files.” It is the maintainer’s file to change. The roadmap’s rule 5 now says that such an entry is built with a mark.
 - **Who may change `.github/` and `tools/`.** A pull request that changes them changes its own `validate` and `reader`. Today a reviewer reads such a change line by line. A stricter setting is the maintainer’s to choose.
 
@@ -134,6 +134,12 @@ On 2026-12-24 the maintainer accepted all five recommendations of the report, in
 5. **Who decides.** The maintainer decides loosenings, the “Stop and ask” list, and every question a report asks. Anything else is merged once its checks pass and a separate reviewer agrees. Merged as pull request 46.
 
 The report’s changes that needed no answer are all merged: the four rules of work (pull request 40), the style guide’s stale passages (41), version 3 (39), the lessons (42), the roadmap’s order and sizes for Phase 1 (50), the check that a `defined` entry cites its standard by section (51), and the change report reading the Phase 1 table (52). A separate reviewer attacked 51 and 52 before they were merged. Since 52, the table itself is under the approval label.
+
+**The Phase 1 table**
+
+On 2026-12-24 the maintainer asked for a second assessment of the table before deciding. It read every name and every test line with the app’s reader, before and after all 56 moves, found the same single allergen warning lost, and recommended approving the table as it stood, with three conditions. The maintainer had the conditions added to the table’s README that day, in the words “Add them”, and no row changed.
+
+On 2026-12-25 the maintainer approved the table, in the words “All recommendations approved”. That covers the 56 moves, plain flour’s lost tree-nut warning, `alcohol` as the first parent of rice wine, mirin, and sake, and the three conditions. It doesn’t cover moving sesame oil or walnut oil. The approval label was put on pull request 49 that day at the maintainer’s direction and not by his own hand, which he chose for this one label. The rule that nobody else adds it stands for every later approval. The table was merged as pull request 49 once `shrank` passed.
 
 ### What the app’s code says
 

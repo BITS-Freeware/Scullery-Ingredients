@@ -5,6 +5,8 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 ## Open
 
 - 2026-12-24: The list of forgiven preparation words was built from what the first set left over, so it fits the first set. The hidden lines left 75 other such words over. A list that is added to only when a known line fails will always flatter the lines it knows. Checkpoint 03: stays open until the first checkpoint of Phase 3. A longer list loosens that gate, so it needs the maintainer.
+- 2026-12-25: A line with words left over rides on its parent’s warnings. “Gluten-free flour” reads as plain flour, so it warned of tree nuts only while almond flour sat under flour. The change report lists what entries lose, and the approval of the table covered flour’s loss, so no check saw that such blends lose the warning too. A second assessment found it by reading lines with the app’s reader before and after. Before any move that costs a parent a warning, read the lines that name the parent with other words beside it.
+- 2026-12-25: The change report counts entries, and the app’s reader counts names and lines. The table’s moves touch 99 entries by the first count and fewer by the second. Say which count a figure is whenever it is reported.
 
 ## Settled
 
