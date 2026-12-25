@@ -17,47 +17,54 @@
       "kind": "ingredient",
       "name": "onion",
       "parentId": "allium",
-      "aliases": ["onions"]
+      "aliases": ["onions"],
+      "basis": "whole"
     },
     {
       "id": "yellow-onion",
       "kind": "ingredient",
       "name": "yellow onion",
       "parentId": "onion",
-      "aliases": ["brown onion", "white onion", "sweet onion", "spanish onion", "vidalia onion"]
+      "aliases": ["brown onion", "white onion", "sweet onion", "spanish onion", "vidalia onion"],
+      "basis": "whole"
     },
     {
       "id": "red-onion",
       "kind": "ingredient",
       "name": "red onion",
       "parentId": "onion",
-      "aliases": ["purple onion"]
+      "aliases": ["purple onion"],
+      "basis": "whole"
     },
     {
       "id": "pearl-onion",
       "kind": "ingredient",
       "name": "pearl onion",
       "parentId": "onion",
-      "aliases": ["cipollini onion", "cipolline onion"]
+      "aliases": ["cipollini onion", "cipolline onion"],
+      "basis": "whole"
     },
     {
       "id": "shallot",
       "kind": "ingredient",
       "name": "shallot",
-      "parentId": "allium"
+      "parentId": "allium",
+      "basis": "whole"
     },
     {
       "id": "scallion",
       "kind": "ingredient",
       "name": "scallion",
       "parentId": "allium",
-      "aliases": ["green onion", "spring onion"]
+      "aliases": ["green onion", "spring onion"],
+      "basis": "whole"
     },
     {
       "id": "leek",
       "kind": "ingredient",
       "name": "leek",
-      "parentId": "allium"
+      "parentId": "allium",
+      "basis": "whole"
     },
     {
       "id": "garlic",
@@ -67,56 +74,65 @@
       "aliases": [
         "garlic clove", "head garlic", "clove garlic", "cloves garlic", "clove of garlic",
         "cloves of garlic", "garlic bulb"
-      ]
+      ],
+      "basis": "whole"
     },
     {
       "id": "chives",
       "kind": "ingredient",
       "name": "chives",
       "parentId": "allium",
-      "aliases": ["chive"]
+      "aliases": ["chive"],
+      "basis": "whole"
     },
     {
       "id": "tomato",
       "kind": "ingredient",
       "name": "tomato",
       "parentId": "produce",
-      "aliases": ["tomatoes"]
+      "aliases": ["tomatoes"],
+      "basis": "whole"
     },
     {
       "id": "cherry-tomato",
       "kind": "ingredient",
       "name": "cherry tomato",
       "parentId": "tomato",
-      "aliases": ["grape tomato"]
+      "aliases": ["grape tomato"],
+      "basis": "whole"
     },
     {
       "id": "plum-tomato",
       "kind": "ingredient",
       "name": "plum tomato",
       "parentId": "tomato",
-      "aliases": ["roma tomato"]
+      "aliases": ["roma tomato"],
+      "basis": "whole"
     },
     {
       "id": "heirloom-tomato",
       "kind": "ingredient",
       "name": "heirloom tomato",
       "parentId": "tomato",
-      "aliases": ["beefsteak tomato", "beef tomato"]
+      "aliases": ["beefsteak tomato", "beef tomato"],
+      "basis": "whole"
     },
     {
       "id": "sun-dried-tomato",
       "kind": "ingredient",
       "name": "sun-dried tomato",
-      "parentId": "tomato",
+      "parentId": "produce",
       "aliases": ["sundried tomato", "sun dried tomato"],
+      "basis": "surveyed",
+      "contains": ["tomato"],
       "aisle": "Canned & Jarred"
     },
     {
       "id": "tomatillo",
       "kind": "ingredient",
       "name": "tomatillo",
-      "parentId": "produce"
+      "parentId": "produce",
+      "basis": "whole"
     },
     {
       "id": "root-vegetable",
@@ -128,102 +144,116 @@
       "id": "potato",
       "kind": "ingredient",
       "name": "potato",
-      "parentId": "root-vegetable"
+      "parentId": "root-vegetable",
+      "basis": "whole"
     },
     {
       "id": "russet-potato",
       "kind": "ingredient",
       "name": "russet potato",
       "parentId": "potato",
-      "aliases": ["baking potato", "idaho potato"]
+      "aliases": ["baking potato", "idaho potato"],
+      "basis": "whole"
     },
     {
       "id": "yukon-gold-potato",
       "kind": "ingredient",
       "name": "yukon gold potato",
       "parentId": "potato",
-      "aliases": ["yukon gold"]
+      "aliases": ["yukon gold"],
+      "basis": "whole"
     },
     {
       "id": "red-potato",
       "kind": "ingredient",
       "name": "red potato",
       "parentId": "potato",
-      "aliases": ["new potato", "baby potato"]
+      "aliases": ["new potato", "baby potato"],
+      "basis": "whole"
     },
     {
       "id": "sweet-potato",
       "kind": "ingredient",
       "name": "sweet potato",
       "parentId": "root-vegetable",
-      "aliases": ["yam"]
+      "aliases": ["yam"],
+      "basis": "whole"
     },
     {
       "id": "carrot",
       "kind": "ingredient",
       "name": "carrot",
       "parentId": "root-vegetable",
-      "aliases": ["baby carrot"]
+      "aliases": ["baby carrot"],
+      "basis": "whole"
     },
     {
       "id": "beet",
       "kind": "ingredient",
       "name": "beet",
       "parentId": "root-vegetable",
-      "aliases": ["beetroot"]
+      "aliases": ["beetroot"],
+      "basis": "whole"
     },
     {
       "id": "parsnip",
       "kind": "ingredient",
       "name": "parsnip",
-      "parentId": "root-vegetable"
+      "parentId": "root-vegetable",
+      "basis": "whole"
     },
     {
       "id": "ginger",
       "kind": "ingredient",
       "name": "ginger",
       "parentId": "root-vegetable",
-      "aliases": ["ginger root"]
+      "aliases": ["ginger root"],
+      "basis": "whole"
     },
     {
       "id": "turnip",
       "kind": "ingredient",
       "name": "turnip",
       "parentId": "root-vegetable",
-      "aliases": ["rutabaga"]
+      "aliases": ["rutabaga"],
+      "basis": "whole"
     },
     {
       "id": "radish",
       "kind": "ingredient",
       "name": "radish",
       "parentId": "root-vegetable",
-      "aliases": ["daikon", "daikon radish"]
+      "aliases": ["daikon", "daikon radish"],
+      "basis": "whole"
     },
     {
       "id": "celery-root",
       "kind": "ingredient",
       "name": "celery root",
       "parentId": "root-vegetable",
-      "aliases": ["celeriac"]
+      "aliases": ["celeriac"],
+      "basis": "whole"
     },
     {
       "id": "horseradish",
       "kind": "ingredient",
       "name": "horseradish",
       "parentId": "root-vegetable",
-      "aliases": ["prepared horseradish"]
+      "basis": "whole"
     },
     {
       "id": "jicama",
       "kind": "ingredient",
       "name": "jicama",
-      "parentId": "root-vegetable"
+      "parentId": "root-vegetable",
+      "basis": "whole"
     },
     {
       "id": "water-chestnut",
       "kind": "ingredient",
       "name": "water chestnut",
       "parentId": "root-vegetable",
+      "basis": "whole",
       "aisle": "Canned & Jarred"
     },
     {
@@ -231,14 +261,16 @@
       "kind": "ingredient",
       "name": "celery",
       "parentId": "produce",
-      "aliases": ["celery stalk", "celery rib"]
+      "aliases": ["celery stalk", "celery rib"],
+      "basis": "whole"
     },
     {
       "id": "fennel",
       "kind": "ingredient",
       "name": "fennel",
       "parentId": "produce",
-      "aliases": ["fennel bulb", "bulb fennel"]
+      "aliases": ["fennel bulb", "bulb fennel"],
+      "basis": "whole"
     },
     {
       "id": "peppers",
@@ -253,14 +285,17 @@
       "parentId": "peppers",
       "aliases": [
         "red pepper", "green pepper", "sweet pepper", "yellow pepper", "orange pepper", "capsicum"
-      ]
+      ],
+      "basis": "whole"
     },
     {
       "id": "roasted-red-pepper",
       "kind": "ingredient",
       "name": "roasted red pepper",
-      "parentId": "bell-pepper",
+      "parentId": "peppers",
       "aliases": ["roasted pepper", "pimiento", "pimento"],
+      "basis": "surveyed",
+      "contains": ["bell-pepper"],
       "aisle": "Canned & Jarred"
     },
     {
@@ -271,34 +306,39 @@
       "aliases": [
         "chili", "chili pepper", "hot pepper", "chile pepper", "chilli", "thai chile",
         "bird's eye chile", "red chile", "green chile", "fresno chile"
-      ]
+      ],
+      "basis": "whole"
     },
     {
       "id": "jalapeno",
       "kind": "ingredient",
       "name": "jalapeño",
-      "parentId": "chile"
+      "parentId": "chile",
+      "basis": "whole"
     },
     {
       "id": "serrano",
       "kind": "ingredient",
       "name": "serrano",
       "parentId": "chile",
-      "aliases": ["serrano pepper", "serrano chile"]
+      "aliases": ["serrano pepper", "serrano chile"],
+      "basis": "whole"
     },
     {
       "id": "poblano",
       "kind": "ingredient",
       "name": "poblano",
       "parentId": "chile",
-      "aliases": ["poblano pepper"]
+      "aliases": ["poblano pepper"],
+      "basis": "whole"
     },
     {
       "id": "habanero",
       "kind": "ingredient",
       "name": "habanero",
       "parentId": "chile",
-      "aliases": ["scotch bonnet"]
+      "aliases": ["scotch bonnet"],
+      "basis": "whole"
     },
     {
       "id": "chipotle",
@@ -312,11 +352,13 @@
       "id": "dried-chile",
       "kind": "ingredient",
       "name": "dried chile",
-      "parentId": "chile",
+      "parentId": "peppers",
       "aliases": [
         "ancho chile", "guajillo chile", "ancho", "guajillo", "chile de arbol", "arbol chile",
         "pasilla chile"
       ],
+      "basis": "whole",
+      "contains": ["chile"],
       "aisle": "Spices & Baking"
     },
     {
@@ -330,14 +372,16 @@
       "kind": "ingredient",
       "name": "spinach",
       "parentId": "leafy-green",
-      "aliases": ["baby spinach"]
+      "aliases": ["baby spinach"],
+      "basis": "whole"
     },
     {
       "id": "kale",
       "kind": "ingredient",
       "name": "kale",
       "parentId": "leafy-green",
-      "aliases": ["lacinato kale", "tuscan kale"]
+      "aliases": ["lacinato kale", "tuscan kale"],
+      "basis": "whole"
     },
     {
       "id": "lettuce",
@@ -347,48 +391,55 @@
       "aliases": [
         "romaine", "iceberg lettuce", "butter lettuce", "bibb lettuce", "boston lettuce",
         "mixed greens", "salad greens"
-      ]
+      ],
+      "basis": "whole"
     },
     {
       "id": "cabbage",
       "kind": "ingredient",
       "name": "cabbage",
       "parentId": "leafy-green",
-      "aliases": ["head cabbage", "green cabbage", "red cabbage", "napa cabbage", "savoy cabbage"]
+      "aliases": ["head cabbage", "green cabbage", "red cabbage", "napa cabbage", "savoy cabbage"],
+      "basis": "whole"
     },
     {
       "id": "arugula",
       "kind": "ingredient",
       "name": "arugula",
       "parentId": "leafy-green",
-      "aliases": ["rocket", "baby arugula"]
+      "aliases": ["rocket", "baby arugula"],
+      "basis": "whole"
     },
     {
       "id": "swiss-chard",
       "kind": "ingredient",
       "name": "swiss chard",
       "parentId": "leafy-green",
-      "aliases": ["chard", "rainbow chard"]
+      "aliases": ["chard", "rainbow chard"],
+      "basis": "whole"
     },
     {
       "id": "collard-greens",
       "kind": "ingredient",
       "name": "collard greens",
       "parentId": "leafy-green",
-      "aliases": ["collards"]
+      "aliases": ["collards"],
+      "basis": "whole"
     },
     {
       "id": "bok-choy",
       "kind": "ingredient",
       "name": "bok choy",
       "parentId": "leafy-green",
-      "aliases": ["pak choi", "baby bok choy"]
+      "aliases": ["pak choi", "baby bok choy"],
+      "basis": "whole"
     },
     {
       "id": "watercress",
       "kind": "ingredient",
       "name": "watercress",
-      "parentId": "leafy-green"
+      "parentId": "leafy-green",
+      "basis": "whole"
     },
     {
       "id": "brassica",
@@ -401,120 +452,138 @@
       "kind": "ingredient",
       "name": "broccoli",
       "parentId": "brassica",
-      "aliases": ["broccolini"]
+      "aliases": ["broccolini"],
+      "basis": "whole"
     },
     {
       "id": "cauliflower",
       "kind": "ingredient",
       "name": "cauliflower",
-      "parentId": "brassica"
+      "parentId": "brassica",
+      "basis": "whole"
     },
     {
       "id": "brussels-sprout",
       "kind": "ingredient",
       "name": "brussels sprout",
       "parentId": "brassica",
-      "aliases": ["brussel sprout"]
+      "aliases": ["brussel sprout"],
+      "basis": "whole"
     },
     {
       "id": "squash",
       "kind": "ingredient",
       "name": "squash",
       "parentId": "produce",
-      "aliases": ["summer squash", "winter squash"]
+      "aliases": ["summer squash", "winter squash"],
+      "basis": "whole"
     },
     {
       "id": "zucchini",
       "kind": "ingredient",
       "name": "zucchini",
       "parentId": "squash",
-      "aliases": ["courgette"]
+      "aliases": ["courgette"],
+      "basis": "whole"
     },
     {
       "id": "yellow-squash",
       "kind": "ingredient",
       "name": "yellow squash",
-      "parentId": "squash"
+      "parentId": "squash",
+      "basis": "whole"
     },
     {
       "id": "butternut-squash",
       "kind": "ingredient",
       "name": "butternut squash",
-      "parentId": "squash"
+      "parentId": "squash",
+      "basis": "whole"
     },
     {
       "id": "acorn-squash",
       "kind": "ingredient",
       "name": "acorn squash",
-      "parentId": "squash"
+      "parentId": "squash",
+      "basis": "whole"
     },
     {
       "id": "pumpkin",
       "kind": "ingredient",
       "name": "pumpkin",
       "parentId": "squash",
-      "aliases": ["pumpkin puree", "canned pumpkin"]
+      "aliases": ["pumpkin puree", "canned pumpkin"],
+      "basis": "whole"
     },
     {
       "id": "cucumber",
       "kind": "ingredient",
       "name": "cucumber",
       "parentId": "produce",
-      "aliases": ["english cucumber", "persian cucumber"]
+      "aliases": ["english cucumber", "persian cucumber"],
+      "basis": "whole"
     },
     {
       "id": "eggplant",
       "kind": "ingredient",
       "name": "eggplant",
       "parentId": "produce",
-      "aliases": ["aubergine"]
+      "aliases": ["aubergine"],
+      "basis": "whole"
     },
     {
       "id": "asparagus",
       "kind": "ingredient",
       "name": "asparagus",
-      "parentId": "produce"
+      "parentId": "produce",
+      "basis": "whole"
     },
     {
       "id": "mushroom",
       "kind": "ingredient",
       "name": "mushroom",
       "parentId": "produce",
-      "aliases": ["button mushroom", "white mushroom"]
+      "aliases": ["button mushroom", "white mushroom"],
+      "basis": "whole"
     },
     {
       "id": "cremini-mushroom",
       "kind": "ingredient",
       "name": "cremini mushroom",
       "parentId": "mushroom",
-      "aliases": ["baby bella", "chestnut mushroom", "crimini mushroom", "cremini"]
+      "aliases": ["baby bella", "chestnut mushroom", "crimini mushroom", "cremini"],
+      "basis": "whole"
     },
     {
       "id": "shiitake-mushroom",
       "kind": "ingredient",
       "name": "shiitake mushroom",
       "parentId": "mushroom",
-      "aliases": ["shiitake"]
+      "aliases": ["shiitake"],
+      "basis": "whole"
     },
     {
       "id": "portobello-mushroom",
       "kind": "ingredient",
       "name": "portobello mushroom",
       "parentId": "mushroom",
-      "aliases": ["portobello", "portabella"]
+      "aliases": ["portobello", "portabella"],
+      "basis": "whole"
     },
     {
       "id": "oyster-mushroom",
       "kind": "ingredient",
       "name": "oyster mushroom",
-      "parentId": "mushroom"
+      "parentId": "mushroom",
+      "basis": "whole"
     },
     {
       "id": "porcini",
       "kind": "ingredient",
       "name": "porcini",
       "parentId": "mushroom",
-      "aliases": ["dried porcini", "porcini mushroom"]
+      "aliases": ["dried porcini", "porcini mushroom"],
+      "basis": "whole"
     },
     {
       "id": "fresh-legume",
@@ -527,28 +596,32 @@
       "kind": "ingredient",
       "name": "pea",
       "parentId": "fresh-legume",
-      "aliases": ["green pea", "garden pea"]
+      "aliases": ["green pea", "garden pea"],
+      "basis": "whole"
     },
     {
       "id": "snap-pea",
       "kind": "ingredient",
       "name": "snap pea",
       "parentId": "fresh-legume",
-      "aliases": ["sugar snap pea", "snow pea"]
+      "aliases": ["sugar snap pea", "snow pea"],
+      "basis": "whole"
     },
     {
       "id": "green-bean",
       "kind": "ingredient",
       "name": "green bean",
       "parentId": "fresh-legume",
-      "aliases": ["string bean", "haricot vert"]
+      "aliases": ["string bean", "haricot vert"],
+      "basis": "whole"
     },
     {
       "id": "corn",
       "kind": "ingredient",
       "name": "corn",
       "parentId": "fresh-legume",
-      "aliases": ["sweet corn", "corn kernel", "corn on the cob"]
+      "aliases": ["sweet corn", "corn kernel", "corn on the cob"],
+      "basis": "whole"
     }
   ]
 }

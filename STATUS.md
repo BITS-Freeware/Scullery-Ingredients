@@ -1,11 +1,11 @@
 # Status
 
-- **Phase:** 1, the review of every seed entry ([docs/ROADMAP.md](docs/ROADMAP.md)). Phase 0, Foundation, is done: every item of its gate was met on `main` on 2026-12-24 (“The gate” below), and the checkpoint held at the gate is merged with the maintainer’s answers. The maintainer approved the Phase 1 table on 2026-12-25, and it is on `main` since pull request 49. No entry has changed yet.
-- **Last done:** Phase 0, step 5, the hidden lines, after step 6, the survey tool. Before them, step 4. `tests/lines/cooks/` holds 1,200 test lines, `tools/reader.py` scores them with the app’s reader, and the first score is recorded. [docs/CHECKS.md](docs/CHECKS.md) says how the lines are written and scored.
-- **Scores on the test lines:** 672 of 1,200 correct on the untouched seed (2026-12-24), and 19 of the 300 hidden lines. The first figure was 673 until the line for plain bagels was corrected to expect what plain bread does. The second set, the public recipe library’s lines, is empty, since the library holds no recipe yet.
-- **Next step:** the surveys for the foods behind the test lines that are read but lack a class, and then the first batch, vegetables. The moves follow [docs/phase-1/moves.tsv](docs/phase-1/moves.tsv) and the three conditions in [docs/phase-1/README.md](docs/phase-1/README.md). Flour blends get an entry that may hold tree nuts before almond flour moves. Chili oil moves only with the source for soy, and rice wine only with the source for wheat. Sesame oil and walnut oil move before the gate under a new approval.
+- **Phase:** 1, the review of every seed entry ([docs/ROADMAP.md](docs/ROADMAP.md)). Phase 0, Foundation, is done: every item of its gate was met on `main` on 2026-12-24 (“The gate” below), and the checkpoint held at the gate is merged with the maintainer’s answers. The maintainer approved the Phase 1 table on 2026-12-25, and it is on `main` since pull request 49.
+- **Last done:** the first batch of Phase 1: 71 of the 72 vegetables are reviewed (“Seed entries reviewed” below). Chipotle waits for a source and for a ruling.
+- **Scores on the test lines:** 672 of 1,200 correct, on the untouched seed (2026-12-24) and after the first batch of Phase 1 (2026-12-25), and 19 of the 300 hidden lines on the untouched seed. The first figure was 673 until the line for plain bagels was corrected to expect what plain bread does. The second set, the public recipe library’s lines, is empty, since the library holds no recipe yet.
+- **Next step:** checkpoint 04, and then the second batch, which is fruit and herbs (49 entries). Flours and sweeteners follow, with the surveys for their made foods. The moves follow [docs/phase-1/moves.tsv](docs/phase-1/moves.tsv) and the three conditions in [docs/phase-1/README.md](docs/phase-1/README.md). Flour blends get an entry that may hold tree nuts before almond flour moves. Chili oil moves only with the source for soy, and rice wine only with the source for wheat. Sesame oil and walnut oil move before the gate under a new approval.
 - **Waiting on the maintainer:** making `validate`, `reader`, `shrank`, and `dco` required checks, and allowing `pull_request_target`, both asked for. On 2026-12-24 the maintainer asked that the open pull requests be merged for him, and new ones as they become available, rule changes included. Still his alone: the label that approves a loosening, and everything [docs/ROADMAP.md](docs/ROADMAP.md) lists under “How to work” as a reason to stop and ask.
-- **Checkpoints:** the first was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The last was [03](docs/checkpoints/03-phase-0-gate.md), held 2026-12-24 at the Phase 0 gate, and its report is merged. The next is due after the first group of Phase 1.
+- **Checkpoints:** the first was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The last was [03](docs/checkpoints/03-phase-0-gate.md), held 2026-12-24 at the Phase 0 gate, and its report is merged. Checkpoint 04 is held at once after the first batch of Phase 1, because a rule can be read two ways (“Open questions” below). The one after it is due after flours and sweeteners.
 
 ## Phase 0 so far
 
@@ -189,7 +189,28 @@ The license, the contribution terms, and the wording about allergens came on 202
 | 02 | 2026-12-24 | [Phase 0, after step 4](docs/checkpoints/02-phase-0-step-4.md) | Yes |
 | 03 | 2026-12-24 | [Phase 0, at the gate](docs/checkpoints/03-phase-0-gate.md) | Yes |
 
-The next is due after the first group of Phase 1.
+Checkpoint 04 is held at once after the first batch of Phase 1, because the roadmap’s rule on a falling score can be read two ways. The one after it is due after flours and sweeteners, the third batch.
+
+## Seed entries reviewed
+
+An entry is reviewed once the parent test is applied, its `basis` is set, and its names, contents, allergens, and aisle are checked, by a writer and then by a reviewer who didn’t write the change.
+
+| Batch | Seed entries | Reviewed | Time | Cost |
+| --- | --- | --- | --- | --- |
+| 1. Vegetables: the ingredients in `produce/vegetables.json`, but for chipotle | 71 of 72 | 2026-12-25 | About two hours to write, review, and correct | Not measured in dollars: one writing session and one review session |
+
+What batch 1 found:
+
+- 68 entries are `whole` with nothing else to say. Dried chiles are `whole` too, a plain part that contains chile, under the group for peppers as the table says: the labels counted for them list chiles and nothing else.
+- Sun-dried tomato and roasted red pepper are `surveyed`: 27 labels from 23 makers and 59 labels from 40 makers, each a full survey with nothing to declare. Both moved as the table says.
+- **A made food sat in an alias of a whole one.** “Prepared horseradish” was a name of horseradish. It is now an entry of its own, which contains horseradish and may contain egg: 34 labels from 22 makers, 4 of which declare egg. One of the 34 is a sauce by its name, which the tool’s terms can’t set aside, and it declares no egg, so the result is the same without it. “Jarred” and “bottled” horseradish read as it too.
+- **Horseradish sauce is a new entry,** found by the reviewer: the line read as the whole root and warned of nothing. It may contain egg and milk: 18 labels from 15 makers, 16 of which declare egg and 1 milk.
+- One test line was corrected: “prepared horseradish” now expects that it may hold egg, which is what its survey shows.
+- One spelling warning stays: “bird’s eye chile” has no spaced alias. The line reads as chile without it, and the alias would narrow other lines. “Cream-style horseradish” has none either, because the spaced name would take the word “cream” from the line, and with it the certain milk warning.
+
+## Table moves that wait for a source
+
+- **Chipotle** is not reviewed yet, and stays as the seed has it. The table moves it under the group for peppers with `contains: chile`. Its own name doesn’t name the chile, so the `contains` needs a source, and none is cited yet. Until then it stays where it is, as the table’s README says. See “Open questions” for its other name.
 
 ## Entries left `unknown`
 
@@ -201,4 +222,11 @@ None listed yet.
 
 ## Open questions
 
-None listed. The first checkpoint took up the thirteen that stood here, and the maintainer answered them on 2026-12-24.
+For checkpoint 04, each found in batch 1:
+
+1. **Chipotle in adobo** is a name of chipotle in the seed, and it is a canned food with a sauce. As an entry of its own it would be `unknown`: its survey is thin, 9 labels from 7 makers at most, and none declares an allergen. One test line that is correct today would then be one the app couldn’t check, and the score would fall from 672 to 671. The roadmap calls a checkpoint at once when a score falls, and also when a rule can be read two ways, which this one can. So the split is held back, and checkpoint 04 is held at once after this batch. It should say whether a line that becomes uncheckable counts as a fall.
+2. **Bare “horseradish”** reads as the whole root and warns of nothing, though a cook may mean the jar, which may hold egg. A `whole` entry can’t say `mayContain`.
+3. **“Canned pumpkin” and “pumpkin puree”** are names of pumpkin, a `whole` food. They are taken as a plain form of it. The reviewer asks whether a puree is a made food.
+4. **Rutabaga** is a name of turnip, and **snow pea** a name of snap pea. Each is another food, with no effect on allergens. Their own entries belong to Phase 3.
+
+Before these, the first checkpoint took up the thirteen that stood here, and the maintainer answered them on 2026-12-24.

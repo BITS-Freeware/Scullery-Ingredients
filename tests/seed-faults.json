@@ -1,10 +1,6 @@
 {
   "faults": [
     {
-      "entry": "acorn-squash",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "agar",
       "rule": "basis-missing"
     },
@@ -111,15 +107,7 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "arugula",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "asiago",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "asparagus",
       "rule": "basis-missing"
     },
     {
@@ -211,14 +199,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "beet",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "bell-pepper",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "berry",
       "rule": "basis-missing"
     },
@@ -248,10 +228,6 @@
     },
     {
       "entry": "blueberry",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "bok-choy",
       "rule": "basis-missing"
     },
     {
@@ -333,10 +309,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "broccoli",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "brown-rice",
       "rule": "basis-missing"
     },
@@ -353,10 +325,6 @@
       "entry": "brown-sugar>granulated-sugar",
       "rule": "swap-note",
       "about": "maple-syrup"
-    },
-    {
-      "entry": "brussels-sprout",
-      "rule": "basis-missing"
     },
     {
       "entry": "bucatini",
@@ -421,14 +389,6 @@
       "about": "water"
     },
     {
-      "entry": "butternut-squash",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "cabbage",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "caesar-dressing",
       "rule": "basis-missing"
     },
@@ -485,10 +445,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "carrot",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "cashew",
       "rule": "basis-missing"
     },
@@ -506,19 +462,7 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "cauliflower",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "cayenne",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "celery",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "celery-root",
       "rule": "basis-missing"
     },
     {
@@ -544,10 +488,6 @@
     },
     {
       "entry": "cherry",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "cherry-tomato",
       "rule": "basis-missing"
     },
     {
@@ -604,10 +544,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "chile",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "chili-oil",
       "rule": "basis-missing"
     },
@@ -617,10 +553,6 @@
     },
     {
       "entry": "chipotle",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "chives",
       "rule": "basis-missing"
     },
     {
@@ -712,19 +644,11 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "collard-greens",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "condensed-milk",
       "rule": "basis-missing"
     },
     {
       "entry": "coriander",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "corn",
       "rule": "basis-missing"
     },
     {
@@ -815,10 +739,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "cremini-mushroom",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "croissant",
       "rule": "basis-missing"
     },
@@ -838,10 +758,6 @@
     },
     {
       "entry": "crushed-tomatoes",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "cucumber",
       "rule": "basis-missing"
     },
     {
@@ -904,10 +820,6 @@
     },
     {
       "entry": "dried-cherry",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "dried-chile",
       "rule": "basis-missing"
     },
     {
@@ -992,10 +904,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "eggplant",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "english-muffin",
       "rule": "basis-missing"
     },
@@ -1022,10 +930,6 @@
     },
     {
       "entry": "fava-bean",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "fennel",
       "rule": "basis-missing"
     },
     {
@@ -1101,10 +1005,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "garlic",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "garlic-powder",
       "rule": "basis-missing"
     },
@@ -1127,10 +1027,6 @@
     },
     {
       "entry": "gin",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "ginger",
       "rule": "basis-missing"
     },
     {
@@ -1197,10 +1093,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "green-bean",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "ground-beef",
       "rule": "basis-missing"
     },
@@ -1234,10 +1126,6 @@
     },
     {
       "entry": "guanciale",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "habanero",
       "rule": "basis-missing"
     },
     {
@@ -1296,10 +1184,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "heirloom-tomato",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "hemp-seed",
       "rule": "basis-missing"
     },
@@ -1327,10 +1211,6 @@
     },
     {
       "entry": "honey",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "horseradish",
       "rule": "basis-missing"
     },
     {
@@ -1366,23 +1246,11 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "jalapeno",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "jam",
       "rule": "basis-missing"
     },
     {
       "entry": "jasmine-rice",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "jicama",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "kale",
       "rule": "basis-missing"
     },
     {
@@ -1435,10 +1303,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "leek",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "lemon",
       "rule": "basis-missing"
     },
@@ -1452,10 +1316,6 @@
     },
     {
       "entry": "lentil",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "lettuce",
       "rule": "basis-missing"
     },
     {
@@ -1662,10 +1522,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "mushroom",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "mushroom-stock",
       "rule": "basis-missing"
     },
@@ -1740,10 +1596,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "onion",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "onion-powder",
       "rule": "basis-missing"
     },
@@ -1772,10 +1624,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "oyster-mushroom",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "oyster-sauce",
       "rule": "basis-missing"
     },
@@ -1800,10 +1648,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "parsnip",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "pasta",
       "rule": "basis-missing"
     },
@@ -1811,10 +1655,6 @@
       "entry": "pasta",
       "rule": "source-missing",
       "about": "allergen:wheat"
-    },
-    {
-      "entry": "pea",
-      "rule": "basis-missing"
     },
     {
       "entry": "peach",
@@ -1834,10 +1674,6 @@
     },
     {
       "entry": "pear",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "pearl-onion",
       "rule": "basis-missing"
     },
     {
@@ -1945,14 +1781,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "plum-tomato",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "poblano",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "pomegranate",
       "rule": "basis-missing"
     },
@@ -1967,10 +1795,6 @@
     },
     {
       "entry": "poppy-seed",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "porcini",
       "rule": "basis-missing"
     },
     {
@@ -2010,14 +1834,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "portobello-mushroom",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "potato",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "powdered-sugar",
       "rule": "basis-missing"
     },
@@ -2043,10 +1859,6 @@
       "about": "allergen:wheat"
     },
     {
-      "entry": "pumpkin",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "pumpkin-seed",
       "rule": "basis-missing"
     },
@@ -2060,10 +1872,6 @@
     },
     {
       "entry": "rabbit",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "radish",
       "rule": "basis-missing"
     },
     {
@@ -2097,15 +1905,7 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "red-onion",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "red-pepper-flakes",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "red-potato",
       "rule": "basis-missing"
     },
     {
@@ -2170,10 +1970,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "roasted-red-pepper",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "roe",
       "rule": "basis-missing"
     },
@@ -2183,10 +1979,6 @@
     },
     {
       "entry": "rum",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "russet-potato",
       "rule": "basis-missing"
     },
     {
@@ -2243,10 +2035,6 @@
     },
     {
       "entry": "sausage",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "scallion",
       "rule": "basis-missing"
     },
     {
@@ -2311,10 +2099,6 @@
       "about": "allergen:wheat"
     },
     {
-      "entry": "serrano",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "serrano-ham",
       "rule": "basis-missing"
     },
@@ -2327,19 +2111,11 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "shallot",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "sherry",
       "rule": "basis-missing"
     },
     {
       "entry": "sherry-vinegar",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "shiitake-mushroom",
       "rule": "basis-missing"
     },
     {
@@ -2387,10 +2163,6 @@
     },
     {
       "entry": "smoked-salmon",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "snap-pea",
       "rule": "basis-missing"
     },
     {
@@ -2463,15 +2235,7 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "spinach",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "split-pea",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "squash",
       "rule": "basis-missing"
     },
     {
@@ -2503,10 +2267,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "sun-dried-tomato",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "sunflower-butter",
       "rule": "basis-missing"
     },
@@ -2516,14 +2276,6 @@
     },
     {
       "entry": "sushi-rice",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "sweet-potato",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "swiss-chard",
       "rule": "basis-missing"
     },
     {
@@ -2608,14 +2360,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "tomatillo",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "tomato",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "tomato-paste",
       "rule": "basis-missing"
     },
@@ -2669,10 +2413,6 @@
     },
     {
       "entry": "turmeric",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "turnip",
       "rule": "basis-missing"
     },
     {
@@ -2747,14 +2487,6 @@
     },
     {
       "entry": "water",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "water-chestnut",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "watercress",
       "rule": "basis-missing"
     },
     {
@@ -2878,19 +2610,7 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "yellow-onion",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "yellow-squash",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "yogurt",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "yukon-gold-potato",
       "rule": "basis-missing"
     },
     {
@@ -2899,10 +2619,6 @@
     },
     {
       "entry": "ziti",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "zucchini",
       "rule": "basis-missing"
     }
   ]

@@ -1,0 +1,25 @@
+{
+  "id": "sun-dried-tomato",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "sun-dried tomato", "sun-dried tomatoes", "sundried tomato", "sundried tomatoes",
+    "sun dried tomato", "sun dried tomatoes"
+  ],
+  "labels": 27,
+  "makers": 23,
+  "classes": {
+    "milk": {
+      "labels": 1,
+      "makers": 1
+    },
+    "tree-nuts": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2289336, 2289529, 2303937, 2338510, 2383935, 2388798, 2393861, 2399544, 2405652, 2411140,
+    2412070, 2417396, 2418588, 2425093, 2502165, 2504718, 2586416, 2602639, 2605812, 2616133,
+    2624466, 2631541, 2635266, 2654554, 2654772, 2671727, 2679690
+  ]
+}
