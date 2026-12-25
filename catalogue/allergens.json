@@ -79,7 +79,8 @@
         "soybean", "soy-sauce", "soy-milk", "miso", "gochujang", "teriyaki-sauce", "hoisin-sauce"
       ],
       "mayNodes": [
-        "vegan-mayo", "plant-butter", "non-dairy-milk", "vegan-cheese", "margarine", "ponzu"
+        "vegan-mayo", "plant-butter", "non-dairy-milk", "vegan-cheese", "margarine", "ponzu",
+        "chocolate", "bun", "turkey-bacon"
       ],
       "exactMayNodes": ["plant-milk"]
     },

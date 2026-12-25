@@ -70,11 +70,11 @@ cooks	vanilla bean paste	vanilla-bean	paste	none	paste
 cooks	almond extract	almond-extract		tree-nuts (may)						
 cooks	unsweetened cocoa powder	cocoa-powder		none						
 cooks	Dutch-process cocoa powder	cocoa-powder	powder	none	powder					
-cooks	bittersweet chocolate, chopped	chocolate		milk (may)		soy				
-cooks	semisweet chocolate chips	chocolate-chips		milk (may)		soy				
-cooks	dark chocolate (70% cacao)	chocolate	cacao	milk (may)	cacao	soy				
-cooks	milk chocolate, chopped	milk-chocolate		milk (contains)		soy				
-cooks	white chocolate chips	white-chocolate		milk (contains)		soy				
+cooks	bittersweet chocolate, chopped	chocolate		milk (may), soy (may)						
+cooks	semisweet chocolate chips	chocolate-chips		milk (may), soy (may)						
+cooks	dark chocolate (70% cacao)	chocolate	cacao	milk (may), soy (may)	cacao					
+cooks	milk chocolate, chopped	milk-chocolate		milk (contains), soy (may)						
+cooks	white chocolate chips	white-chocolate		milk (contains), soy (may)						
 cooks	cocoa butter	cocoa-butter		none						
 cooks	cacao nibs		cacao nib	none	cacao nib					
 cooks	unflavored gelatin	gelatin		fish (may)				fish		
@@ -199,7 +199,7 @@ cooks	chicken sausage, sliced	chicken-sausage		none
 cooks	ground turkey	ground-turkey		none						
 cooks	turkey breast	turkey		none						
 cooks	whole turkey, thawed	turkey		none						
-cooks	turkey bacon	turkey-bacon		none						
+cooks	turkey bacon	turkey-bacon		soy (may)						
 cooks	turkey sausage	turkey-sausage		none						
 cooks	duck breasts, skin scored	duck	scored	none						
 cooks	duck fat	duck-fat		none						
@@ -622,12 +622,12 @@ cooks	crusty bread, for serving	bread		wheat (contains)
 cooks	white bread, crusts removed	bread	crust removed	wheat (contains)	crust	milk soy				
 cooks	sourdough bread	sourdough		wheat (contains)						
 cooks	baguette, sliced on the bias	baguette	bia	wheat (contains)						
-cooks	brioche buns	brioche bun		egg (contains), milk (contains), sesame (may), wheat (contains)				sesame		
+cooks	brioche buns	brioche bun		egg (contains), milk (contains), sesame (may), soy (may), wheat (contains)				sesame soy		
 cooks	challah	challah		egg (contains), wheat (contains)						
 cooks	pita bread	pita		wheat (contains)						
 cooks	naan	naan		milk (may), wheat (contains)						
 cooks	English muffins, split	english-muffin	split	wheat (contains)		milk soy				
-cooks	hamburger buns	bun		egg (may), milk (may), sesame (may), wheat (contains)		soy				
+cooks	hamburger buns	bun		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
 cooks	ciabatta rolls	ciabatta	roll	wheat (contains)	roll					
 cooks	focaccia	focaccia		wheat (contains)						
 cooks	rye bread	rye-bread		wheat (contains)						
@@ -937,7 +937,7 @@ cooks	pickled jalapeños	jalapeno	pickled	none	pickled
 cooks	salsa roja	salsa	roja	none	roja					
 cooks	guacamole		guacamole	none	guacamole	avocado				
 cooks	refried black beans	black-bean	refried	none	refried					
-cooks	Mexican chocolate	chocolate	mexican	milk (may)	mexican	tree-nuts soy				
+cooks	Mexican chocolate	chocolate	mexican	milk (may), soy (may)	mexican	tree-nuts				
 cooks	piloncillo		piloncillo	none	piloncillo					
 cooks	tajín		tajin	none	tajin					
 cooks	nopales		nopale	none	nopale					
@@ -1174,7 +1174,7 @@ cooks	Biscoff spread		biscoff spread	none	biscoff spread	wheat soy
 cooks	Ro-Tel tomatoes	tomato	ro-tel	none	ro-tel	diced-tomatoes				
 cooks	Lyle’s golden syrup	golden-syrup	lyle s	none	lyle					
 cooks	Bird’s custard powder		bird s custard powder	none	bird custard powder					
-cooks	Baker’s unsweetened chocolate	chocolate	baker s	milk (may)	baker			milk		
+cooks	Baker’s unsweetened chocolate	chocolate	baker s	milk (may), soy (may)	baker			milk soy		
 cooks	Reese’s peanut butter cups	peanut-butter	reese s	peanuts (contains)	reese	milk soy				
 cooks	M&M’s		m m s	none	m m	milk soy peanuts				
 cooks	Hershey’s cocoa	cocoa-powder	hershey s	none	hershey					
