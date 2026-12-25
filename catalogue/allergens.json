@@ -22,7 +22,7 @@
       "name": "Egg",
       "nodes": ["eggs", "mayonnaise", "aioli"],
       "mayNodes": ["pasta"],
-      "exactMayNodes": ["noodle"]
+      "exactMayNodes": ["noodle", "horseradish"]
     },
     {
       "id": "fish",
