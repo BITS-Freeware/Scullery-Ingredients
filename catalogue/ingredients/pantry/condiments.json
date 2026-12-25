@@ -286,6 +286,31 @@
       "kind": "ingredient",
       "name": "wasabi",
       "parentId": "condiment"
+    },
+    {
+      "id": "prepared-horseradish",
+      "kind": "ingredient",
+      "name": "prepared horseradish",
+      "parentId": "condiment",
+      "aliases": [
+        "jarred horseradish", "bottled horseradish", "prepared hot horseradish",
+        "prepared white horseradish"
+      ],
+      "basis": "surveyed",
+      "contains": ["horseradish"],
+      "mayContain": ["egg"],
+      "since": 3
+    },
+    {
+      "id": "horseradish-sauce",
+      "kind": "ingredient",
+      "name": "horseradish sauce",
+      "parentId": "condiment",
+      "aliases": ["creamy horseradish", "creamy horseradish sauce", "cream-style horseradish"],
+      "basis": "surveyed",
+      "contains": ["horseradish"],
+      "mayContain": ["egg", "milk"],
+      "since": 3
     }
   ]
 }

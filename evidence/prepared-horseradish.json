@@ -1,0 +1,28 @@
+{
+  "id": "prepared-horseradish",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "prepared horseradish", "grated horseradish", "fresh grated horseradish", "ground horseradish",
+    "fresh ground horseradish", "pure horseradish", "premium horseradish",
+    "old fashioned horseradish", "extra hot horseradish", "hot horseradish", "jarred horseradish",
+    "bottled horseradish", "white horseradish"
+  ],
+  "labels": 34,
+  "makers": 22,
+  "classes": {
+    "milk": {
+      "labels": 1,
+      "makers": 1
+    },
+    "egg": {
+      "labels": 4,
+      "makers": 3
+    }
+  },
+  "records": [
+    2236547, 2247270, 2279153, 2283019, 2300701, 2309487, 2381668, 2404409, 2404707, 2416879,
+    2418649, 2434776, 2435193, 2441985, 2441986, 2500453, 2503130, 2523956, 2533440, 2540949,
+    2568859, 2589999, 2617210, 2621025, 2626939, 2654101, 2667340, 2688540, 2717830, 2718079,
+    2718365, 2718366, 2718369, 2757224
+  ]
+}

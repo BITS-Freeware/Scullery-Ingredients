@@ -421,7 +421,7 @@ cooks	turnips	turnip		none
 cooks	radishes, thinly sliced	radish		none						
 cooks	daikon radish	radish		none						
 cooks	celery root, peeled	celery-root		none						
-cooks	prepared horseradish	horseradish		none						
+cooks	prepared horseradish	prepared-horseradish		egg (may)						
 cooks	jicama, cut into matchsticks	jicama	matchstick	none						
 cooks	water chestnuts, drained	water-chestnut		none						
 cooks	red bell pepper, seeded and diced	bell-pepper	red	none	red					

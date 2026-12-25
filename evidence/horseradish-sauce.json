@@ -1,0 +1,24 @@
+{
+  "id": "horseradish-sauce",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "horseradish sauce", "creamy horseradish", "creamy horseradish sauce",
+    "cream-style horseradish", "cream style horseradish"
+  ],
+  "labels": 18,
+  "makers": 15,
+  "classes": {
+    "milk": {
+      "labels": 1,
+      "makers": 1
+    },
+    "egg": {
+      "labels": 16,
+      "makers": 14
+    }
+  },
+  "records": [
+    2287843, 2298762, 2320980, 2338454, 2393160, 2432618, 2432620, 2441933, 2442030, 2501764,
+    2533440, 2534211, 2534597, 2542361, 2596530, 2622578, 2632323, 2660801
+  ]
+}
