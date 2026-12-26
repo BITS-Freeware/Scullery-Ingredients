@@ -1211,7 +1211,7 @@ cooks	sheep’s milk cheese	milk cheese	sheep s	milk (contains)	sheep
 cooks	cow’s milk	milk	cow s	milk (contains)	cow					
 cooks	confectioner’s sugar	sugar	confectioner s	none	confectioner	powdered-sugar				
 cooks	hen-of-the-woods mushrooms	mushroom	hen-of-the-wood	none	hen-of-the-wood					
-cooks	half & half			none		milk half-and-half			nothing read	
+cooks	half & half	half-and-half		milk (contains)						
 cooks	mac ’n’ cheese powder	cheese	mac n powder	milk (contains)	mac n powder					
 cooks	yogurt-covered raisins	yogurt-covered-raisin		milk (contains), soy (contains)						
 cooks	chocolate-covered raisins	chocolate-covered-raisin		milk (may), soy (contains)						
@@ -1224,3 +1224,6 @@ cooks	jalapeño poppers	jalapeno-popper		egg (may), milk (contains), soy (may), 
 cooks	sweet potato fries	sweet-potato-fry		wheat (may)						
 cooks	kale chips	kale-chip		sesame (may), soy (may), tree-nuts (may)						
 cooks	blue-cheese-stuffed olives	cheese-stuffed-olive		milk (contains)						
+cooks	almond-stuffed olives	almond olive	stuffed	tree-nuts (contains)	stuffed					
+cooks	parmesan-stuffed olives	parmesan olive	stuffed	milk (contains)	stuffed					
+cooks	chocolate-covered strawberries	chocolate strawberry	covered	milk (may), soy (may)	covered					

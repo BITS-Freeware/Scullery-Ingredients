@@ -43,9 +43,22 @@ class FoldingTests(unittest.TestCase):
         self.assertEqual(words("za'atar"), ["za'atar"])
         self.assertEqual(words("'nduja"), ["nduja"])
 
+    def test_a_hyphen_before_a_coating_word_is_a_space(self):
+        for ending in ("covered", "coated", "dipped", "filled", "stuffed", "crusted", "glazed",
+                       "topped"):
+            self.assertEqual(words(f"almond-{ending} dates"), ["almond", ending, "date"])
+        self.assertEqual(words("Blue-Cheese-Stuffed peppers"),
+                         ["blue-cheese", "stuffed", "pepper"])
+        # Only at the end of a word, and only with a food before it.
+        for word in ("dairy-free", "half-and-half", "-stuffed", "stuffed-crust", "un-stuffing"):
+            self.assertEqual(words(word), [word])
+
+    def test_an_ampersand_is_the_word_and(self):
+        self.assertEqual(words("half & half, chilled"), ["half", "and", "half", "chilled"])
+        self.assertEqual(words("half&half"), ["half", "and", "half"])
+
     def test_any_other_mark_ends_the_word(self):
         self.assertEqual(words("za\u2019atar"), ["za", "atar"])
-        self.assertEqual(words("half & half, chilled"), ["half", "half", "chilled"])
         self.assertEqual(words("soy - sauce ' now"), ["soy", "sauce", "now"])
 
 
@@ -152,8 +165,9 @@ class NamesTests(unittest.TestCase):
         self.assertEqual(names.find("a little olive oil and chicken"), ["olive-oil", "chicken"])
 
     # How the app's reader read two words of one name with each mark
-    # between them, on 2026-12-24.
-    ENDS = ",;/()[]+&"
+    # between them, on 2026-12-24. Version 2 of the program reads "&" as the
+    # word "and" (2026-12-26).
+    ENDS = ",;/()[]+"
     READ_AS_A_SPACE = ".:\u2013\u2014\u2019\"%*!#\u2022\u00ae\u2122_?=|~@$^{}<>\\`\u201c\u201d\u00b7\u2026\u00b0"
 
     def marks(self):
@@ -166,6 +180,14 @@ class NamesTests(unittest.TestCase):
             for line in (f"soy{mark}sauce", f"soy {mark} sauce", f"soy{mark} sauce"):
                 with self.subTest(line):
                     self.assertEqual(names.find(line), ["soy", "sauce"])
+
+    def test_a_name_that_holds_and_is_found_with_an_ampersand(self):
+        entries = [entry("half-and-half", aliases=["half and half"]), entry("salt"),
+                   entry("pepper")]
+        names = Names(entries, Tree(entries))
+        for line in ("half & half", "half&half", "half and half"):
+            self.assertEqual(names.find(line), ["half-and-half"], line)
+        self.assertEqual(names.find("salt & pepper"), ["salt", "pepper"])
 
     def test_any_other_mark_is_read_as_a_space(self):
         names = self.marks()

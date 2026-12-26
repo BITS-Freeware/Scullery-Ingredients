@@ -1,12 +1,12 @@
 {
   "cooks": {
-    "lines": 1225,
-    "readInFull": 697,
-    "readButForPreparation": 763,
-    "nothingRead": 1,
-    "lacking": 227,
+    "lines": 1228,
+    "readInFull": 698,
+    "readButForPreparation": 764,
+    "nothingRead": 0,
+    "lacking": 226,
     "misread": 33,
-    "correct": 703,
+    "correct": 704,
     "warnsOfMore": 83,
     "unchecked": 5,
     "readersDiffer": 9
