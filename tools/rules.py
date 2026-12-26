@@ -18,6 +18,10 @@ import catalogue
 # a label survey is a record in evidence/.
 AGENCY_HOSTS = ("ecfr.gov", "govinfo.gov", "federalregister.gov", "fda.gov", "fsis.usda.gov",
                 "ams.usda.gov")
+# Where the regulations and notices themselves are published. A page there
+# can be a standard of identity under an address the checker doesn't know,
+# so none of them can say that a part is its food.
+REGULATION_HOSTS = ("ecfr.gov", "govinfo.gov", "federalregister.gov")
 # A Codex standard: its page in the list of standards, or the standard's
 # own file, whose name starts CXS.
 CODEX = re.compile(r"/fao-who-codexalimentarius/(codex-texts|sh-proxy)/|/CXS_[0-9]")
@@ -269,12 +273,16 @@ def check_basis(ctx):
             # jalapeño). The checker can't see whether the part was only cut,
             # separated, or dried, or whether the page says what the entry
             # claims, so it warns and a reviewer reads. A standard of identity
-            # is no such page: it is the recipe of a made food.
+            # is no such page: it is the recipe of a made food. The checker
+            # knows a standard only by one form of its address, so no page of
+            # the regulations or the Federal Register counts here at all.
             contents = catalogue.strings(entry, "contains")
             of = ctx.cat.by_id.get(contents[0]) if len(contents) == 1 else None
             by_page = of is not None and any(
                 source["claim"] == f"contains:{contents[0]}"
-                and host_in(source["url"], AGENCY_HOSTS) and not is_standard(source["url"])
+                and host_in(source["url"], AGENCY_HOSTS)
+                and not host_in(source["url"], REGULATION_HOSTS)
+                and not is_standard(source["url"])
                 for source in entry.get("sources", []))
             if (of is None or of.get("basis") != "whole"
                     or not (by_page or ctx.named_in(entry, catalogue.names(of)))):
@@ -282,7 +290,7 @@ def check_basis(ctx):
                                 "a `whole` entry is one food. It may name the one `whole` "
                                 "food it is a part of, when its own name names that food "
                                 "too or a federal agency's page, cited for that `contains`, "
-                                "says so (a standard of identity is no such page); an "
+                                "says so (the regulations and their standards are no such page); an "
                                 "entry that contains anything else is a made food")
             else:
                 how = ("the cited page says it is that food, and that it "

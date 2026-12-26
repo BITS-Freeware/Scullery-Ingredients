@@ -1,0 +1,31 @@
+{
+  "rule": "whole-contains",
+  "why": "A standard of identity is the recipe of a made food, under any address. The printed section of the regulations is the same standard as its page.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "golden-strands",
+        "kind": "ingredient",
+        "name": "golden strands",
+        "parentId": "eggs",
+        "basis": "whole",
+        "contains": [
+          "egg"
+        ],
+        "sources": [
+          {
+            "claim": "contains:egg",
+            "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title21-vol2/pdf/CFR-2024-title21-vol2-sec163-111.pdf",
+            "title": "A page, for the test fixture",
+            "read": "2026-12-25"
+          }
+        ],
+        "since": 3
+      }
+    }
+  ]
+}
