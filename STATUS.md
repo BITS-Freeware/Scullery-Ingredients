@@ -175,6 +175,14 @@ On 2026-12-26 the maintainer approved pull requests 77 and 72 as they stand, and
 
 One condition comes with it, before almond flour moves. “Grain-free baking flour” and “gluten-free 1-to-1 flour” still read as plain flour with pull request 72 in, so they would lose the possible tree-nut warning when almond flour leaves. Add those names to the blend’s entry first, and check “flour blend” and “cup for cup flour,” which read as plain flour too.
 
+**More names for the blend, onion rings, and mashed potatoes**
+
+On 2026-12-26 the maintainer approved pull requests 88, 90, and 91 as they stand, and each has its approval label. The labels hold in any order of merging. The three touch the same files, so each later one needs its conflict settled and its score recorded again. If its report then names another label, the change is a new one and waits for the maintainer.
+
+- **Before almond flour moves,** “GF flour,” “low-carb flour,” and “gluten-free pizza flour” need to read as the blend too. They still read as plain flour with pull request 88 in, so they would lose the possible tree-nut warning. They come in a pull request of their own, after 88. “1:1 flour” alone is accepted as a line that can’t be caught.
+- **“Cup for cup” and “measure for measure” stay as names for now.** Counsel is asked about them before the first release. If either is a trade name, it moves to the trade-name list, so that its lines are still read.
+- **“2 potatoes, mashed”** gains a false warning that the app can end by taking “mashed” after a comma as preparation, as it takes “chopped.” That is planned for the app’s version 1.1, and nothing here waits for it.
+
 ### What the app’s code says
 
 Checked on 2026-12-24 against the app’s code, and tried with its reader program. Two sentences in the pull request for the Phase 0 gate needed it, and that pull request, 26, was corrected before it was merged.
