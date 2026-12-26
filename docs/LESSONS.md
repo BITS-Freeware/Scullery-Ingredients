@@ -17,6 +17,7 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 - 2026-12-26: “1:1 flour” can’t be a name. The app reads “1:1” as two numbers, and the name would also catch “1 1/2 cups flour.” Read a few ordinary lines with amounts whenever a new name starts with a number.
 - 2026-12-26: The rule on made foods named after a `whole` entry was applied to three finished batches in one pass: search the label data for the fried, breaded, stuffed, covered, creamed, pickled, and chip forms of each entry, read a typical line for each, and survey the ones that warn of nothing. It found six foods to fix and a list for Phase 3. Do the same pass at the end of each batch from here on.
 - 2026-12-26: After checkpoint 05, its changes that needed no answer were written while the last fix for a hidden allergen still waited for its label, though the roadmap has all work wait until the fix is merged. Nothing was lost by it. For the next checkpoint: whether rule changes and reports may go on while a fix waits for the maintainer.
+- 2026-12-26: Two foods joined by a hyphen are one word to the app, so “almond-coconut flour” read as plain flour and “almond-flour tortillas” as a tortilla with no tree-nut warning. A second assessment of almond flour’s move found them. When a food moves, try its name joined by a hyphen to the words around it.
 
 ## Settled
 

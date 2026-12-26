@@ -31,6 +31,14 @@ cooks	keto-friendly flour	flour-blend		milk (may), tree-nuts (may), wheat (may)	
 cooks	wheat-free flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	grainless flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	paleo pancake flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	nut-based flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	GF pizza flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	grain-free pizza flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	wheat-free baking flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	ketogenic flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	almond-coconut flour	flour-blend		milk (may), tree-nuts (may), wheat (may)		tree-nuts		milk wheat		
+cooks	almond-flour tortillas	almond-flour tortilla		tree-nuts (contains), wheat (may)				wheat		
+cooks	almond-meal crust	almond-flour	crust	tree-nuts (contains)	crust					
 cooks	coconut flour	coconut-flour		none						
 cooks	rice flour	rice-flour		none						
 cooks	glutinous rice flour	rice-flour	glutinous	none	glutinous					
