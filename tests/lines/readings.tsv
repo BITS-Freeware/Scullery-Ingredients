@@ -439,7 +439,7 @@ cooks	Scotch bonnet pepper	habanero black-pepper		none
 cooks	Thai bird chiles	chile	thai bird	none	thai bird					
 cooks	bird’s eye chili	chile	bird s eye	none	bird eye					
 cooks	Fresno chile	chile		none						
-cooks	chipotle peppers in adobo sauce	chipotle	adobo sauce	none	adobo sauce					
+cooks	chipotle peppers in adobo sauce	chipotle-in-adobo		none						
 cooks	dried ancho chiles, stemmed and seeded	dried-chile	stemmed	none						
 cooks	dried guajillo chiles	dried-chile		none						
 cooks	baby spinach	spinach		none						
@@ -926,7 +926,7 @@ cooks	hominy, drained		hominy	none	hominy	corn
 cooks	queso fresco, crumbled	queso-fresco		milk (contains)						
 cooks	crema Mexicana		crema mexicana	none	crema mexicana	milk				
 cooks	Oaxaca cheese, shredded	cheese	oaxaca	milk (contains)	oaxaca					
-cooks	canned chipotles in adobo	chipotle		none						
+cooks	canned chipotles in adobo	chipotle-in-adobo		none						
 cooks	ancho chile powder	dried-chile	powder	none	powder	chili-powder				
 cooks	pasilla chiles	dried-chile		none						
 cooks	Mexican oregano	dried-oregano	mexican	none	mexican					

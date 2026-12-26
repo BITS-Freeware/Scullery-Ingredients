@@ -344,9 +344,33 @@
       "id": "chipotle",
       "kind": "ingredient",
       "name": "chipotle",
-      "parentId": "chile",
-      "aliases": ["chipotle pepper", "chipotle in adobo", "chipotle chile"],
-      "aisle": "Canned & Jarred"
+      "parentId": "peppers",
+      "aliases": ["chipotle pepper", "chipotle chile"],
+      "basis": "whole",
+      "contains": ["chile"],
+      "aisle": "Spices & Baking",
+      "sources": [
+        {
+          "claim": "contains:chile",
+          "url": "https://www.ams.usda.gov/sites/default/files/media/NOP%20Final%20Rec%20Chipotle%20Chile%20Pepper.pdf",
+          "title": "National Organic Standards Board, formal recommendation on chipotle chile pepper, April 2007",
+          "read": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "chipotle-in-adobo",
+      "kind": "ingredient",
+      "name": "chipotle in adobo",
+      "parentId": "peppers",
+      "aliases": [
+        "chipotle in adobo sauce", "chipotle pepper in adobo", "chipotle pepper in adobo sauce",
+        "chipotle chile in adobo", "chipotle chile in adobo sauce"
+      ],
+      "basis": "surveyed",
+      "contains": ["chipotle"],
+      "aisle": "Canned & Jarred",
+      "since": 3
     },
     {
       "id": "dried-chile",
