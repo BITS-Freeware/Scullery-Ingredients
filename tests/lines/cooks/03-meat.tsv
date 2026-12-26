@@ -37,8 +37,8 @@ beef marrow bones			beef	beef
 beef tallow			beef	beef-tallow	
 beef jerky		soy wheat	beef	beef	
 pastrami			beef meat		
-beef hot dogs			beef	beef-hot-dog	pork
-hot dogs			meat	hot-dog	
+beef hot dogs		milk	beef	beef-hot-dog	pork
+hot dogs		milk	meat	hot-dog	
 pork shoulder, cut into chunks			pork meat	pork-shoulder	
 bone-in pork chops			pork	pork-chop	
 pork loin roast			pork	pork-loin	
@@ -68,12 +68,12 @@ hot Italian sausage			pork	italian-sausage
 fresh Mexican chorizo			pork	chorizo	
 andouille sausage			pork	andouille	
 kielbasa			pork	kielbasa	
-bratwurst			pork	bratwurst	
+bratwurst		milk	pork	bratwurst	
 ’nduja			pork	nduja	
 linguiça			pork	linguica	
 breakfast sausage			meat	sausage	
-salami, sliced			meat	salami	
-soppressata			pork meat		
+salami, sliced		milk	meat	salami	
+soppressata		milk	pork meat		
 capicola			pork	capicola	
 mortadella		tree-nuts	pork	mortadella	
 pepperoni slices			meat	pepperoni	
@@ -88,7 +88,7 @@ goat meat, bone-in			goat meat	goat
 rabbit, cut into pieces			rabbit	rabbit	
 venison loin			venison	venison	
 ground bison			bison	bison	
-meatballs		wheat egg milk	meat	meatball	
+meatballs		wheat egg milk soy	meat	meatball	
 ground meat			meat	ground-meat	
 schmaltz			chicken	schmaltz	
 pan drippings				drippings	
