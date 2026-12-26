@@ -20,8 +20,21 @@ AGENCY_HOSTS = ("ecfr.gov", "govinfo.gov", "federalregister.gov", "fda.gov", "fs
                 "ams.usda.gov")
 # Where the regulations and notices themselves are published. A page there
 # can be a standard of identity under an address the checker doesn't know,
-# so none of them can say that a part is its food.
+# so none of them can say that a part is its food. An agency's own copy of
+# the regulations is the same text: its address says "cfr".
 REGULATION_HOSTS = ("ecfr.gov", "govinfo.gov", "federalregister.gov")
+REGULATION_COPY = re.compile(r"cfr", re.IGNORECASE)
+
+
+def is_regulation(url):
+    """True for a page of the regulations or the Federal Register, on
+    their own sites or copied on an agency's."""
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return True
+    return (host_in(url, REGULATION_HOSTS)
+            or REGULATION_COPY.search(parts.netloc + parts.path + "?" + parts.query) is not None)
 # A Codex standard: its page in the list of standards, or the standard's
 # own file, whose name starts CXS.
 CODEX = re.compile(r"/fao-who-codexalimentarius/(codex-texts|sh-proxy)/|/CXS_[0-9]")
@@ -283,7 +296,7 @@ def check_basis(ctx):
             by_page = of is not None and any(
                 source["claim"] == f"contains:{contents[0]}"
                 and host_in(source["url"], AGENCY_HOSTS)
-                and not host_in(source["url"], REGULATION_HOSTS)
+                and not is_regulation(source["url"])
                 and not is_standard(source["url"])
                 for source in entry.get("sources", []))
             if (of is None or of.get("basis") != "whole"
