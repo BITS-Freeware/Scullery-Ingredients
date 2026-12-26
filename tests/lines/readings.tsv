@@ -1219,11 +1219,15 @@ cooks	cheese-stuffed olives	cheese-stuffed-olive		milk (contains)
 cooks	feta-stuffed olives	cheese-stuffed-olive		milk (contains)						
 cooks	french fried onions	fried-onion		soy (may), wheat (may)						
 cooks	crispy fried onions	fried-onion		soy (may), wheat (may)						
+cooks	mashed potatoes	mashed-potato		milk (may), soy (may)						
+cooks	instant mashed potatoes	mashed-potato		milk (may), soy (may)						
 cooks	creamed spinach	creamed-spinach		milk (contains), soy (may), wheat (may)						
 cooks	jalapeño poppers	jalapeno-popper		egg (may), milk (contains), soy (may), wheat (may)						
 cooks	sweet potato fries	sweet-potato-fry		wheat (may)						
 cooks	kale chips	kale-chip		sesame (may), soy (may), tree-nuts (may)						
 cooks	blue-cheese-stuffed olives	cheese-stuffed-olive		milk (contains)						
+cooks	onion rings	onion-ring		egg (may), milk (may), soy (may), wheat (may)						
+cooks	crispy onion rings	onion-ring		egg (may), milk (may), soy (may), wheat (may)						
 cooks	almond-stuffed olives	almond olive	stuffed	tree-nuts (contains)	stuffed					
 cooks	parmesan-stuffed olives	parmesan olive	stuffed	milk (contains)	stuffed					
 cooks	chocolate-covered strawberries	chocolate strawberry	covered	milk (may), soy (may)	covered					

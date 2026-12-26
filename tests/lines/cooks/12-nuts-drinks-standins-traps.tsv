@@ -157,11 +157,15 @@ cheese-stuffed olives	milk			cheese-stuffed-olive
 feta-stuffed olives	milk			cheese-stuffed-olive	
 french fried onions		wheat soy		fried-onion	
 crispy fried onions		wheat soy		fried-onion	
+mashed potatoes		milk soy		mashed-potato	
+instant mashed potatoes		milk soy		mashed-potato	
 creamed spinach	milk	wheat soy		creamed-spinach	
 jalapeño poppers	milk	wheat egg soy		jalapeno-popper	
 sweet potato fries		wheat		sweet-potato-fry	
 kale chips		sesame soy tree-nuts		kale-chip	
 blue-cheese-stuffed olives	milk			cheese-stuffed-olive	
+onion rings		wheat milk egg soy		onion-ring	
+crispy onion rings		wheat milk egg soy		onion-ring	
 almond-stuffed olives	tree-nuts			almond	
 parmesan-stuffed olives	milk			parmesan	
 chocolate-covered strawberries		milk soy		chocolate strawberry	
