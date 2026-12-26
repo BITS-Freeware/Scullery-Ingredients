@@ -1,0 +1,16 @@
+{
+  "id": "sweet-potato-fry",
+  "dataDate": "2026-10-29",
+  "terms": ["sweet potato fries", "sweet potato french fries", "crinkle cut sweet potato fries"],
+  "labels": 10,
+  "makers": 8,
+  "classes": {
+    "wheat": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2376279, 2429916, 2429919, 2445337, 2473670, 2505247, 2603339, 2609119, 2663724, 2678030
+  ]
+}
