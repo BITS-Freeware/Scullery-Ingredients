@@ -1206,3 +1206,7 @@ cooks	half & half			none		milk half-and-half			nothing read
 cooks	mac ’n’ cheese powder	cheese	mac n powder	milk (contains)	mac n powder					
 cooks	yogurt-covered raisins	yogurt-covered-raisin		milk (contains), soy (contains)						
 cooks	chocolate-covered raisins	chocolate-covered-raisin		milk (may), soy (contains)						
+cooks	cheese-stuffed olives	cheese-stuffed-olive		milk (contains)						
+cooks	feta-stuffed olives	cheese-stuffed-olive		milk (contains)						
+cooks	french fried onions	fried-onion		soy (may), wheat (may)						
+cooks	crispy fried onions	fried-onion		soy (may), wheat (may)						
