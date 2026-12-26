@@ -1,0 +1,37 @@
+{
+  "id": "flour-blend",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "gluten free flour", "gluten-free flour", "gluten free all purpose flour",
+    "gluten-free all purpose flour", "gluten free all-purpose flour",
+    "gluten-free all-purpose flour", "gluten free flour blend", "gluten-free flour blend",
+    "gluten free baking flour", "gluten-free baking flour", "grain free flour", "grain-free flour",
+    "grain free flour blend", "grain-free flour blend", "paleo flour", "paleo baking flour",
+    "paleo flour blend", "keto flour", "keto flour blend", "keto baking flour",
+    "gluten free 1 to 1 baking flour", "gluten free 1-to-1 baking flour",
+    "gluten free measure for measure flour", "gluten-free measure for measure flour",
+    "gluten free multi-purpose flour", "gluten-free multi-purpose flour",
+    "gluten free multipurpose flour", "gluten-free multipurpose flour", "keto wheat flour blend"
+  ],
+  "labels": 26,
+  "makers": 13,
+  "classes": {
+    "milk": {
+      "labels": 2,
+      "makers": 2
+    },
+    "tree-nuts": {
+      "labels": 4,
+      "makers": 3
+    },
+    "wheat": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2277395, 2382061, 2388588, 2396015, 2405557, 2409086, 2424704, 2424722, 2429028, 2474644,
+    2482931, 2575153, 2596456, 2600541, 2601094, 2601095, 2601099, 2605586, 2606549, 2619177,
+    2623066, 2628810, 2636514, 2671879, 2680651, 2680656
+  ]
+}
