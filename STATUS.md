@@ -3,9 +3,9 @@
 - **Phase:** 1, the review of every seed entry ([docs/ROADMAP.md](docs/ROADMAP.md)). Phase 0, Foundation, is done: every item of its gate was met on `main` on 2026-12-24 (“The gate” below), and the checkpoint held at the gate is merged with the maintainer’s answers. The maintainer approved the Phase 1 table on 2026-12-25, and it is on `main` since pull request 49.
 - **Last done:** the first batch of Phase 1: 71 of the 72 vegetables are reviewed (“Seed entries reviewed” below). Chipotle waits for a source and for a ruling.
 - **Scores on the test lines:** 680 of 1,203 correct once chocolate, buns, and turkey bacon warn of soy. Before that, 675 of 1,203 (2026-12-25): the 672 of 1,200 that the untouched seed had (2026-12-24) and the first batch of Phase 1 kept, and three lines for horseradish added with its fix. The hidden lines stood at 19 of 300 on the untouched seed. The first figure was 673 until the line for plain bagels was corrected to expect what plain bread does. The second set, the public recipe library’s lines, is empty, since the library holds no recipe yet.
-- **Next step:** the changes checkpoint 04 proposed that need no answer and aren’t made yet (chipotle in adobo as its own entry, four rules of work, a check on survey terms, and a worked example), and then the second batch, which is fruit and herbs (49 entries). Flours and sweeteners follow, with the surveys for their made foods. The moves follow [docs/phase-1/moves.tsv](docs/phase-1/moves.tsv) and the three conditions in [docs/phase-1/README.md](docs/phase-1/README.md). Flour blends get an entry that may hold tree nuts before almond flour moves. Chili oil moves only with the source for soy, and rice wine only with the source for wheat. Sesame oil and walnut oil move before the gate under a new approval.
+- **Next step:** the changes checkpoint 04 proposed that aren’t made yet, those that needed no answer and the four the maintainer’s answers call for (“Answers from the maintainer” below), and then the second batch, which is fruit and herbs (49 entries). Flours and sweeteners follow, with the surveys for their made foods. The moves follow [docs/phase-1/moves.tsv](docs/phase-1/moves.tsv) and the three conditions in [docs/phase-1/README.md](docs/phase-1/README.md). Flour blends get an entry that may hold tree nuts before almond flour moves. Chili oil moves only with the source for soy, and rice wine only with the source for wheat. Sesame oil and walnut oil move before the gate under a new approval.
 - **Waiting on the maintainer:** making `validate`, `reader`, `shrank`, and `dco` required checks, and allowing `pull_request_target`, both asked for. On 2026-12-24 the maintainer asked that the open pull requests be merged for him, and new ones as they become available, rule changes included. Still his alone: the label that approves a loosening, and everything [docs/ROADMAP.md](docs/ROADMAP.md) lists under “How to work” as a reason to stop and ask.
-- **Checkpoints:** the first was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The last was [04](docs/checkpoints/04-phase-1-batch-1.md), held 2026-12-25 after the first batch of Phase 1, because a rule can be read two ways. It found one hidden allergen, fixed in pull request 56, and asks the maintainer four questions (“Open questions” below). The next is due after flours and sweeteners.
+- **Checkpoints:** the first was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The last was [04](docs/checkpoints/04-phase-1-batch-1.md), held 2026-12-25 after the first batch of Phase 1, because a rule can be read two ways. It found one hidden allergen, fixed in pull request 56, and asked the maintainer four questions, answered on 2026-12-25. The next is due after flours and sweeteners.
 
 ## Phase 0 so far
 
@@ -94,7 +94,7 @@ The maintainer chose on 2026-12-24 to let the gate pass where the two readers di
 - **Approving a loosening.** When `shrank` fails, its report names a label: `loosening approved` and a fingerprint. Adding that label to the pull request is the approval. Nobody else adds it. GitHub lets anyone with triage access add a label, so this is a rule the check can’t enforce.
 - **Allowing `pull_request_target`.** Approved on 2026-12-24 and asked for, and not set yet. With it, `shrank` takes its workflow from `main`, and a pull request can’t edit the check that judges it. Once it is set, put the workflow that uses it back from commit 71b2c41, in a pull request of its own whose first run is watched. Until then, a pull request that edits `.github/workflows/shrank.yml` is caught only by review.
 - **A second approval before the Phase 1 gate.** Sesame oil and walnut oil fail the parent test and still sit under oil. Moving them changes the approved table, so it comes as a pull request of its own, with plain oil saying that it may hold sesame and tree nuts, and it needs the approval label again.
-- **Checkpoint 04’s four questions,** and the two names counsel listed (“Open questions” below).
+- **Two names counsel listed** (“Open questions” below).
 - **One sentence in `CLAUDE.md`** is out of date since pull request 47: “One whose basis is `unknown` stays out of the built files.” It is the maintainer’s file to change. The roadmap’s rule 5 now says that such an entry is built with a mark.
 - **Who may change `.github/` and `tools/`.** A pull request that changes them changes its own `validate` and `reader`. Today a reviewer reads such a change line by line. A stricter setting is the maintainer’s to choose.
 
@@ -141,6 +141,17 @@ The report’s changes that needed no answer are all merged: the four rules of w
 On 2026-12-24 the maintainer asked for a second assessment of the table before deciding. It read every name and every test line with the app’s reader, before and after all 56 moves, found the same single allergen warning lost, and recommended approving the table as it stood, with three conditions. The maintainer had the conditions added to the table’s README that day, in the words “Add them”, and no row changed.
 
 On 2026-12-25 the maintainer approved the table, in the words “All recommendations approved”. That covers the 56 moves, plain flour’s lost tree-nut warning, `alcohol` as the first parent of rice wine, mirin, and sake, and the three conditions. It doesn’t cover moving sesame oil or walnut oil. The approval label was put on pull request 49 that day at the maintainer’s direction and not by his own hand, which he chose for this one label. The rule that nobody else adds it stands for every later approval. The table was merged as pull request 49 once `shrank` passed.
+
+**Checkpoint 04**
+
+On 2026-12-25 the maintainer accepted all four of the report’s recommendations, in the words “Use all four”. Each change the answers call for goes in as its own pull request that names the checkpoint.
+
+1. **A falling score.** A correct test line that can no longer be checked is no fall, when the only cause is that its entry is now `unknown` and no line lost a warning. This file lists each such line.
+2. **A plain part.** It may name its food on the word of a federal agency’s page when its own name doesn’t, and a plant part may be smoked, with nothing added. Chipotle can then be `whole`, contain chile, and move as the table says.
+3. **A puree** of one food, with nothing added, is a plain form of it when a full survey’s labels list that food alone, as the labels for canned pumpkin do.
+4. **A test line’s `reads`** may change, without the approval label, to a new entry that certainly contains the old one. It goes on the reviewer’s list, and only when the line expects no less of any allergen.
+
+The answers don’t cover the two names counsel listed, “broccolini” and “Vidalia onion”, which are still open.
 
 ### What the app’s code says
 
@@ -228,14 +239,10 @@ Each stays until its entry’s batch files a survey or a standard, and only a so
 
 ## Open questions
 
-Checkpoint 04 asks the maintainer four questions, each with its recommendation. None is answered yet, and work goes on meanwhile on what they don’t touch.
+Checkpoint 04’s four questions are answered (“Answers from the maintainer” above). Two things are still the maintainer’s:
 
-1. **Does a correct test line that becomes uncheckable count as a falling score?** Recommended: no, when the only cause is that its entry is now `unknown` and no line lost a warning.
-2. **May a plain part name its food on the word of a federal agency’s page, when its own name doesn’t, and may it be smoked?** Recommended: yes to both, the second for plants only, with nothing added. Chipotle could then be `whole`, contain chile, and move as the table says. Until then it stays where it is.
-3. **Is a puree of one food, with nothing added, a plain form of it?** Recommended: yes, when a full survey’s labels list that food alone, as all 38 labels for canned pumpkin do.
-4. **May a test line’s `reads` change, without the approval label, to a new entry that certainly contains the old one?** Recommended: yes, on the reviewer’s list, when the line expects no less of any allergen.
-
-Also the maintainer’s: “broccolini” and “Vidalia onion” are still names of reviewed entries, though counsel’s notes list the first as a trade name and the second as a protected name.
+- **“Broccolini”** is still a name of broccoli, and counsel’s notes list it as a trade name.
+- **“Vidalia onion”** is still a name of yellow onion, and counsel’s notes list it as a protected name.
 
 What the checkpoint settled without a question: chipotle in adobo has a full survey with better terms (11 labels from 8 makers, nothing to declare), so it can be its own `surveyed` entry and no score falls. Rutabaga and snow pea wait for Phase 3.
 
