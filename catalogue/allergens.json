@@ -13,7 +13,7 @@
       "nodes": ["dairy", "milk-chocolate", "white-chocolate"],
       "mayNodes": [
         "chocolate", "chocolate-chips", "margarine", "non-dairy-creamer", "cream-soup",
-        "whipped-topping"
+        "whipped-topping", "hot-dog", "bratwurst", "salami"
       ],
       "exactMayNodes": []
     },
@@ -21,7 +21,7 @@
       "id": "egg",
       "name": "Egg",
       "nodes": ["eggs", "mayonnaise", "aioli"],
-      "mayNodes": ["pasta"],
+      "mayNodes": ["pasta", "imitation-crab"],
       "exactMayNodes": ["noodle", "horseradish"]
     },
     {
@@ -70,19 +70,22 @@
         "soy-sauce", "teriyaki-sauce"
       ],
       "mayNodes": [
-        "soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour", "fried-onion"
+        "soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour",
+        "chickpea-flour", "meatball", "imitation-crab", "fried-onion"
       ],
-      "exactMayNodes": ["flour", "noodle", "tortilla", "cracker"]
+      "exactMayNodes": ["flour", "noodle", "tortilla", "cracker", "soybean"]
     },
     {
       "id": "soy",
       "name": "Soy",
       "nodes": [
-        "soybean", "soy-sauce", "soy-milk", "miso", "gochujang", "teriyaki-sauce", "hoisin-sauce"
+        "soybean", "soy-sauce", "soy-milk", "miso", "gochujang", "teriyaki-sauce", "hoisin-sauce",
+        "yogurt-covered-raisin", "chocolate-covered-raisin"
       ],
       "mayNodes": [
         "vegan-mayo", "plant-butter", "non-dairy-milk", "vegan-cheese", "margarine", "ponzu",
-        "chocolate", "bun", "turkey-bacon", "fried-onion"
+        "chocolate", "bun", "turkey-bacon", "meatball", "imitation-crab", "beef-hot-dog",
+        "fried-onion"
       ],
       "exactMayNodes": ["plant-milk"]
     },

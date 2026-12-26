@@ -19,7 +19,7 @@ cooks	coconut flour	coconut-flour		none
 cooks	rice flour	rice-flour		none						
 cooks	glutinous rice flour	rice-flour	glutinous	none	glutinous					
 cooks	buckwheat flour	buckwheat-flour		none						
-cooks	chickpea flour	chickpea-flour		none						
+cooks	chickpea flour	chickpea-flour		wheat (may)			wheat	wheat		
 cooks	oat flour	oats flour		tree-nuts (may), wheat (may)			wheat	tree-nuts wheat		
 cooks	cornstarch	cornstarch		none						
 cooks	corn flour	corn flour		tree-nuts (may), wheat (may)			wheat	tree-nuts wheat		
@@ -103,6 +103,7 @@ cooks	marshmallow creme	marshmallow	creme	fish (may)	creme	egg		fish
 cooks	dulce de leche	dulce-de-leche		milk (contains)						
 cooks	xanthan gum	xanthan-gum		none						
 cooks	gel food coloring		gel food coloring	none	gel food coloring					
+cooks	soy flour	soybean flour		soy (contains), tree-nuts (may), wheat (may)						
 cooks	milk	milk		milk (contains)						
 cooks	2% milk	skim-milk		milk (contains)						
 cooks	skim milk	skim-milk		milk (contains)						
@@ -222,8 +223,8 @@ cooks	beef marrow bones	beef	marrow bone	none	marrow bone
 cooks	beef tallow	beef-tallow		none						
 cooks	beef jerky	beef	jerky	none	jerky	soy wheat				
 cooks	pastrami		pastrami	none	pastrami	beef meat				
-cooks	beef hot dogs	beef-hot-dog		none						
-cooks	hot dogs	hot-dog		none						
+cooks	beef hot dogs	beef-hot-dog		milk (may), soy (may)						
+cooks	hot dogs	hot-dog		milk (may)						
 cooks	pork shoulder, cut into chunks	pork-shoulder	chunk	none						
 cooks	bone-in pork chops	pork-chop		none						
 cooks	pork loin roast	pork-loin	roast	none	roast					
@@ -253,12 +254,12 @@ cooks	hot Italian sausage	italian-sausage		none
 cooks	fresh Mexican chorizo	chorizo		none						
 cooks	andouille sausage	andouille		none						
 cooks	kielbasa	kielbasa		none						
-cooks	bratwurst	bratwurst		none						
+cooks	bratwurst	bratwurst		milk (may)						
 cooks	’nduja	nduja		none						
 cooks	linguiça	linguica		none						
 cooks	breakfast sausage	pork-sausage		none						
-cooks	salami, sliced	salami		none						
-cooks	soppressata	salami		none						
+cooks	salami, sliced	salami		milk (may)						
+cooks	soppressata	salami		milk (may)						
 cooks	capicola	capicola		none						
 cooks	mortadella	mortadella		none		tree-nuts				
 cooks	pepperoni slices	pepperoni		none						
@@ -273,7 +274,7 @@ cooks	goat meat, bone-in	goat		none
 cooks	rabbit, cut into pieces	rabbit		none						
 cooks	venison loin	venison	loin	none	loin					
 cooks	ground bison	bison		none						
-cooks	meatballs	meatball		egg (may), milk (may)		wheat				
+cooks	meatballs	meatball		egg (may), milk (may), soy (may), wheat (may)						
 cooks	ground meat	ground-meat		none						
 cooks	schmaltz	schmaltz		none						
 cooks	pan drippings	drippings		none						
@@ -328,8 +329,8 @@ cooks	caviar	roe		fish (contains)
 cooks	tobiko	roe		fish (contains)		soy wheat				
 cooks	bottarga, grated		bottarga	none	bottarga	fish				
 cooks	bonito flakes	bonito-flakes		fish (contains)						
-cooks	imitation crab	imitation-crab		crustacean-shellfish (may), fish (contains)		wheat egg soy				
-cooks	surimi	imitation-crab		crustacean-shellfish (may), fish (contains)		wheat egg soy				
+cooks	imitation crab	imitation-crab		crustacean-shellfish (may), egg (may), fish (contains), soy (may), wheat (may)						
+cooks	surimi	imitation-crab		crustacean-shellfish (may), egg (may), fish (contains), soy (may), wheat (may)						
 cooks	fish sticks	fish		fish (contains)		wheat milk egg soy				
 cooks	smoked whitefish	fish	smoked	fish (contains)	smoked					
 cooks	large shrimp, peeled and deveined	shrimp	deveined	crustacean-shellfish (contains)						
@@ -367,7 +368,7 @@ cooks	fish sauce	fish-sauce		fish (contains)
 cooks	oyster sauce	oyster-sauce		none		wheat soy				
 cooks	shrimp paste	shrimp-paste		crustacean-shellfish (contains)						
 cooks	dried anchovies	anchovy		fish (contains)						
-cooks	crab sticks	imitation-crab		crustacean-shellfish (may), fish (contains)		wheat egg soy				
+cooks	crab sticks	imitation-crab		crustacean-shellfish (may), egg (may), fish (contains), soy (may), wheat (may)						
 cooks	gefilte fish	fish	gefilte	fish (contains)	gefilte	egg wheat				
 cooks	smoked mackerel, flaked	mackerel	smoked flaked	fish (contains)	smoked					
 cooks	taramasalata		taramasalata	none	taramasalata	fish wheat				
@@ -613,7 +614,7 @@ cooks	lima beans	lima-bean		none
 cooks	black-eyed peas	black-eyed-pea		none						
 cooks	fava beans, shelled	fava-bean	shelled	none						
 cooks	shelled edamame	edamame	shelled	soy (contains)						
-cooks	dried soybeans	soybean		soy (contains)						
+cooks	dried soybeans	soybean		soy (contains), wheat (may)				wheat		
 cooks	mung beans		mung bean	none	mung bean					
 cooks	adzuki beans		adzuki bean	none	adzuki bean					
 cooks	baked beans		baked bean	none	baked bean					
@@ -862,6 +863,7 @@ cooks	red bean paste		red bean paste	none	red bean paste
 cooks	tapioca pearls		tapioca pearl	none	tapioca pearl					
 cooks	roasted peanuts, crushed	peanut		peanuts (contains)						
 cooks	tsuyu		tsuyu	none	tsuyu	soy fish wheat				
+cooks	2 tablespoons soy	soybean		soy (contains), wheat (may)						
 cooks	Thai red curry paste	curry-paste	thai	crustacean-shellfish (may), fish (may), peanuts (may)	thai			peanuts		
 cooks	green curry paste	curry-paste		crustacean-shellfish (may), fish (may), peanuts (may)				peanuts		
 cooks	massaman curry paste	curry-paste	massaman	crustacean-shellfish (may), fish (may), peanuts (may)	massaman					
@@ -1157,7 +1159,7 @@ cooks	Cool Whip	whipped-topping		milk (may)		milk
 cooks	Hondashi	dashi		fish (contains)		milk				
 cooks	Maldon salt	sea-salt		none						
 cooks	Tabasco		tabasco	none	tabasco	hot-sauce				
-cooks	Frank’s RedHot	hot-dog	s redhot	none	redhot	hot-sauce				
+cooks	Frank’s RedHot	hot-dog	s redhot	milk (may)	redhot	hot-sauce		milk		
 cooks	Old Bay seasoning		old bay seasoning	none	old bay seasoning					
 cooks	Velveeta		velveeta	none	velveeta	milk				
 cooks	Bisquick		bisquick	none	bisquick	wheat				
@@ -1202,6 +1204,8 @@ cooks	confectioner’s sugar	sugar	confectioner s	none	confectioner	powdered-sug
 cooks	hen-of-the-woods mushrooms	mushroom	hen-of-the-wood	none	hen-of-the-wood					
 cooks	half & half			none		milk half-and-half			nothing read	
 cooks	mac ’n’ cheese powder	cheese	mac n powder	milk (contains)	mac n powder					
+cooks	yogurt-covered raisins	yogurt-covered-raisin		milk (contains), soy (contains)						
+cooks	chocolate-covered raisins	chocolate-covered-raisin		milk (may), soy (contains)						
 cooks	cheese-stuffed olives	cheese-stuffed-olive		milk (contains)						
 cooks	feta-stuffed olives	cheese-stuffed-olive		milk (contains)						
 cooks	french fried onions	fried-onion		soy (may), wheat (may)						

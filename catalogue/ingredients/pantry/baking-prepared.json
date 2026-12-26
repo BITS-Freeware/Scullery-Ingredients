@@ -269,14 +269,44 @@
       "basis": "surveyed"
     },
     {
+      "id": "yogurt-covered-raisin",
+      "kind": "ingredient",
+      "name": "yogurt-covered raisin",
+      "parentId": "prepared",
+      "aliases": [
+        "yogurt covered raisin", "yogurt raisin", "yogurt-coated raisin", "yogurt coated raisin"
+      ],
+      "basis": "surveyed",
+      "contains": ["raisin", "yogurt"],
+      "aisle": "Dry goods",
+      "since": 3
+    },
+    {
+      "id": "chocolate-covered-raisin",
+      "kind": "ingredient",
+      "name": "chocolate covered raisin",
+      "parentId": "prepared",
+      "aliases": [
+        "chocolate-covered raisin", "chocolate raisin", "chocolate-coated raisin",
+        "chocolate coated raisin", "dark chocolate-covered raisin", "dark chocolate covered raisin",
+        "dark chocolate raisin"
+      ],
+      "basis": "surveyed",
+      "contains": ["raisin", "chocolate"],
+      "aisle": "Dry goods",
+      "since": 3
+    },
+    {
       "id": "cheese-stuffed-olive",
       "kind": "ingredient",
       "name": "cheese-stuffed olive",
       "parentId": "prepared",
       "aliases": [
         "cheese-stuffed olives", "cheese stuffed olive", "cheese stuffed olives",
-        "blue cheese-stuffed olive", "blue cheese-stuffed olives", "feta-stuffed olive",
-        "feta-stuffed olives"
+        "cheese-stuffed green olive", "cheese-stuffed green olives", "blue cheese-stuffed olive",
+        "blue cheese-stuffed olives", "blue cheese-stuffed green olive",
+        "blue cheese-stuffed green olives", "feta-stuffed olive", "feta-stuffed olives",
+        "feta-stuffed green olive", "feta-stuffed green olives"
       ],
       "basis": "surveyed",
       "contains": ["olive", "cheese"],
