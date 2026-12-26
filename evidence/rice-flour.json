@@ -1,0 +1,15 @@
+{
+  "id": "rice-flour",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "rice flour", "white rice flour", "brown rice flour", "glutinous rice flour",
+    "sweet rice flour"
+  ],
+  "labels": 19,
+  "makers": 12,
+  "classes": {},
+  "records": [
+    2273376, 2290253, 2397511, 2400980, 2404952, 2404968, 2407238, 2428562, 2435517, 2508664,
+    2596407, 2601087, 2601093, 2665301, 2670633, 2671800, 2671827, 2677122, 2678832
+  ]
+}

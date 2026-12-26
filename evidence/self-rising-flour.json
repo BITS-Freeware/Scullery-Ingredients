@@ -1,0 +1,17 @@
+{
+  "id": "self-rising-flour",
+  "dataDate": "2026-10-29",
+  "terms": ["self rising flour", "self-rising flour"],
+  "labels": 13,
+  "makers": 12,
+  "classes": {
+    "wheat": {
+      "labels": 13,
+      "makers": 12
+    }
+  },
+  "records": [
+    2286244, 2472791, 2473295, 2474556, 2476700, 2482910, 2483762, 2484350, 2487867, 2516987,
+    2596137, 2602656, 2735636
+  ]
+}

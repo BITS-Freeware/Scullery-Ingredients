@@ -10,55 +10,48 @@
       "id": "flour",
       "kind": "ingredient",
       "name": "flour",
-      "parentId": "pantry"
+      "parentId": "pantry",
+      "basis": "surveyed"
     },
     {
       "id": "all-purpose-flour",
       "kind": "ingredient",
       "name": "all-purpose flour",
       "parentId": "flour",
-      "aliases": ["plain flour", "ap flour", "all purpose flour"]
+      "aliases": ["plain flour", "ap flour", "all purpose flour"],
+      "basis": "surveyed"
     },
     {
       "id": "bread-flour",
       "kind": "ingredient",
       "name": "bread flour",
       "parentId": "flour",
-      "aliases": ["strong flour"]
+      "aliases": ["strong flour"],
+      "basis": "surveyed"
     },
     {
       "id": "whole-wheat-flour",
       "kind": "ingredient",
       "name": "whole wheat flour",
       "parentId": "flour",
-      "aliases": ["wholemeal flour", "whole-wheat flour"]
+      "aliases": ["wholemeal flour", "whole-wheat flour"],
+      "basis": "surveyed"
     },
     {
       "id": "cake-flour",
       "kind": "ingredient",
       "name": "cake flour",
       "parentId": "flour",
-      "aliases": ["pastry flour"]
+      "aliases": ["pastry flour"],
+      "basis": "surveyed"
     },
     {
       "id": "self-rising-flour",
       "kind": "ingredient",
       "name": "self-rising flour",
       "parentId": "flour",
-      "aliases": ["self-raising flour"]
-    },
-    {
-      "id": "semolina",
-      "kind": "ingredient",
-      "name": "semolina",
-      "parentId": "flour",
-      "aliases": ["semolina flour"]
-    },
-    {
-      "id": "rye-flour",
-      "kind": "ingredient",
-      "name": "rye flour",
-      "parentId": "flour"
+      "aliases": ["self-raising flour"],
+      "basis": "surveyed"
     },
     {
       "id": "almond-flour",
@@ -66,40 +59,8 @@
       "name": "almond flour",
       "parentId": "flour",
       "aliases": ["almond meal", "ground almond"],
+      "basis": "surveyed",
       "contains": ["almond"]
-    },
-    {
-      "id": "coconut-flour",
-      "kind": "ingredient",
-      "name": "coconut flour",
-      "parentId": "flour"
-    },
-    {
-      "id": "rice-flour",
-      "kind": "ingredient",
-      "name": "rice flour",
-      "parentId": "flour"
-    },
-    {
-      "id": "chickpea-flour",
-      "kind": "ingredient",
-      "name": "chickpea flour",
-      "parentId": "flour",
-      "aliases": ["gram flour", "besan"],
-      "contains": ["chickpea"]
-    },
-    {
-      "id": "buckwheat-flour",
-      "kind": "ingredient",
-      "name": "buckwheat flour",
-      "parentId": "flour"
-    },
-    {
-      "id": "masa-harina",
-      "kind": "ingredient",
-      "name": "masa harina",
-      "parentId": "flour",
-      "aliases": ["masa"]
     },
     {
       "id": "sweetener",
@@ -111,41 +72,48 @@
       "id": "sugar",
       "kind": "ingredient",
       "name": "sugar",
-      "parentId": "sweetener"
+      "parentId": "sweetener",
+      "basis": "surveyed"
     },
     {
       "id": "granulated-sugar",
       "kind": "ingredient",
       "name": "granulated sugar",
       "parentId": "sugar",
-      "aliases": ["white sugar", "caster sugar", "superfine sugar"]
+      "aliases": ["white sugar", "caster sugar", "superfine sugar"],
+      "basis": "surveyed"
     },
     {
       "id": "brown-sugar",
       "kind": "ingredient",
       "name": "brown sugar",
       "parentId": "sugar",
-      "aliases": ["light brown sugar", "dark brown sugar"]
+      "aliases": ["light brown sugar", "dark brown sugar"],
+      "basis": "surveyed"
     },
     {
       "id": "powdered-sugar",
       "kind": "ingredient",
       "name": "powdered sugar",
-      "parentId": "sugar",
-      "aliases": ["confectioners' sugar", "confectioners sugar", "icing sugar"]
+      "parentId": "sweetener",
+      "aliases": ["confectioners' sugar", "confectioners sugar", "icing sugar"],
+      "basis": "surveyed",
+      "contains": ["sugar"]
     },
     {
       "id": "turbinado-sugar",
       "kind": "ingredient",
       "name": "turbinado sugar",
       "parentId": "sugar",
-      "aliases": ["demerara sugar", "raw sugar"]
+      "aliases": ["demerara sugar", "raw sugar"],
+      "basis": "surveyed"
     },
     {
       "id": "coconut-sugar",
       "kind": "ingredient",
       "name": "coconut sugar",
-      "parentId": "sugar"
+      "parentId": "sugar",
+      "basis": "surveyed"
     },
     {
       "id": "honey",
@@ -153,6 +121,7 @@
       "name": "honey",
       "parentId": "sweetener",
       "aliases": ["raw honey"],
+      "basis": "surveyed",
       "aisle": "Canned & Jarred"
     },
     {
@@ -161,6 +130,7 @@
       "name": "maple syrup",
       "parentId": "sweetener",
       "aliases": ["pure maple syrup"],
+      "basis": "surveyed",
       "aisle": "Canned & Jarred"
     },
     {
@@ -169,6 +139,7 @@
       "name": "corn syrup",
       "parentId": "sweetener",
       "aliases": ["light corn syrup", "dark corn syrup"],
+      "basis": "surveyed",
       "aisle": "Canned & Jarred"
     },
     {
@@ -177,6 +148,7 @@
       "name": "molasses",
       "parentId": "sweetener",
       "aliases": ["blackstrap molasses"],
+      "basis": "surveyed",
       "aisle": "Canned & Jarred"
     },
     {
@@ -185,6 +157,7 @@
       "name": "agave nectar",
       "parentId": "sweetener",
       "aliases": ["agave syrup", "agave"],
+      "basis": "surveyed",
       "aisle": "Canned & Jarred"
     },
     {
@@ -192,6 +165,7 @@
       "kind": "ingredient",
       "name": "golden syrup",
       "parentId": "sweetener",
+      "basis": "unknown",
       "aisle": "Canned & Jarred"
     }
   ]

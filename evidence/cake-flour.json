@@ -1,0 +1,20 @@
+{
+  "id": "cake-flour",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "cake flour", "pastry flour", "unbleached cake flour", "bleached cake flour",
+    "cake and pastry flour", "whole wheat pastry flour", "self-rising cake flour"
+  ],
+  "labels": 12,
+  "makers": 9,
+  "classes": {
+    "wheat": {
+      "labels": 12,
+      "makers": 9
+    }
+  },
+  "records": [
+    2286460, 2400839, 2434616, 2449706, 2475277, 2479646, 2482924, 2601091, 2601117, 2632587,
+    2634268, 2678594
+  ]
+}

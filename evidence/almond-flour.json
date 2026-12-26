@@ -1,0 +1,21 @@
+{
+  "id": "almond-flour",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "almond flour", "almond meal", "blanched almond flour", "ground almonds",
+    "super fine almond flour", "superfine almond flour"
+  ],
+  "labels": 30,
+  "makers": 20,
+  "classes": {
+    "tree-nuts": {
+      "labels": 30,
+      "makers": 20
+    }
+  },
+  "records": [
+    2265625, 2338184, 2367243, 2386656, 2386657, 2386688, 2397406, 2399558, 2399834, 2410093,
+    2432750, 2434722, 2436555, 2446259, 2550077, 2550168, 2596786, 2599273, 2605585, 2606548,
+    2609751, 2623168, 2634074, 2660192, 2670442, 2671868, 2671871, 2671872, 2671897, 2671908
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "semolina",
+  "dataDate": "2026-10-29",
+  "terms": ["semolina", "semolina flour", "durum semolina", "durum wheat semolina"],
+  "labels": 14,
+  "makers": 7,
+  "classes": {
+    "wheat": {
+      "labels": 14,
+      "makers": 7
+    }
+  },
+  "records": [
+    2308445, 2387642, 2401603, 2426778, 2438688, 2495616, 2627996, 2627997, 2653006, 2679676,
+    2680205, 2719564, 2722768, 2722881
+  ]
+}

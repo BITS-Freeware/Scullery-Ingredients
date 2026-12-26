@@ -1,0 +1,19 @@
+{
+  "terms": [
+    {
+      "entry": "self-rising-flour",
+      "term": "self rising flour",
+      "reason": "The line reads as plain flour, which may hold wheat. The name joins this entry once almond flour has moved out from under flour: before that, the line would lose flour’s possible tree-nut warning, which needs the maintainer’s approval."
+    },
+    {
+      "entry": "whole-wheat-flour",
+      "term": "whole wheat graham flour",
+      "reason": "The line reads as plain flour, which may hold wheat. The name joins this entry once almond flour has moved out from under flour: before that, the line would lose flour’s possible tree-nut warning, which needs the maintainer’s approval."
+    },
+    {
+      "entry": "whole-wheat-flour",
+      "term": "graham flour",
+      "reason": "The line reads as plain flour, which may hold wheat. The name joins this entry once almond flour has moved out from under flour: before that, the line would lose flour’s possible tree-nut warning, which needs the maintainer’s approval."
+    }
+  ]
+}
