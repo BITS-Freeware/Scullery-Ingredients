@@ -277,7 +277,7 @@ Each keeps every warning it had, which was none, and rye flour gains a possible 
 Each stays until its entry’s batch files a survey or a standard, and only a source removes it.
 
 - **Soy for chocolate, bun, and turkey bacon,** listed in the soy class’s `mayNodes` on 2026-12-25, ahead of their batches. Checkpoint 04’s audit found that the seed gave none of them a soy warning. Surveys run for this, and not yet on file: chocolate, 181 of 255 labels declare soy; buns, 183 of 289 (the terms were bun, buns, hamburger bun, hamburger buns, hot dog bun, hot dog buns, burger buns, and slider buns); turkey bacon, 2 of 14, both from one maker. The kinds of chocolate under it warn too.
-- **Wheat for rye flour,** listed in the wheat class’s `mayNodes` on 2026-12-25. Rye flour’s survey is thin and declares nothing. The reviewer found a label for light rye flour, older than the surveys’ cutoff, that lists wheat gluten, and rye is milled where wheat is. The entry is `unknown`, so the warning needs no source, and only a full survey removes it.
+- **Wheat for rye flour,** listed in the wheat class’s `mayNodes` on 2026-12-25. Rye flour’s survey is thin and declares nothing. The reviewer found a label for light rye flour, older than the surveys’ cutoff, that lists wheat gluten. The belief behind the listing is that rye is often milled beside wheat. The entry is `unknown`, so the warning needs no source, and only a full survey removes it.
 - **Not added: tree nuts for chocolate,** which checkpoint 04 also proposed. 22 of those 255 labels declare tree nuts, and the ones read were chocolate with nuts in it, which the terms drew in. The chocolate batch settles it with terms for plain chocolate.
 
 ## Open questions
