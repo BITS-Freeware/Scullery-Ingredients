@@ -1,0 +1,20 @@
+{
+  "rule": "survey-term",
+  "warning": true,
+  "entries": [
+    "soy-sauce"
+  ],
+  "why": "A survey’s term is what labels call the food, and cooks write the same words. “Seasoning sauce” counted labels toward soy sauce’s survey, and as a recipe line it reads as nothing, so it warns of neither wheat nor soy.",
+  "edits": [
+    {
+      "file": "evidence/soy-sauce.json",
+      "at": [
+        "terms"
+      ],
+      "set": [
+        "soy sauce",
+        "seasoning sauce"
+      ]
+    }
+  ]
+}
