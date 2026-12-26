@@ -237,6 +237,15 @@
       "contains": ["coconut"]
     },
     {
+      "id": "almond-flour",
+      "kind": "ingredient",
+      "name": "almond flour",
+      "parentId": "baking",
+      "aliases": ["almond meal", "ground almond"],
+      "basis": "surveyed",
+      "contains": ["almond"]
+    },
+    {
       "id": "rice-flour",
       "kind": "ingredient",
       "name": "rice flour",
