@@ -96,10 +96,9 @@ The maintainer chose on 2026-12-24 to let the gate pass where the two readers di
 - **The approval label for the flour-blend entry.** Condition 1 on the Phase 1 table asks for an entry that reads “gluten-free flour,” “grain-free flour blend,” “paleo flour,” and “keto flour” and may hold tree nuts, before almond flour moves. The entry is written, with a full survey: 26 labels from 13 makers, with tree nuts on 4 and milk on 2, so it may hold both, and it keeps the possible wheat warning those lines carry today. Those lines read as plain flour on `main`, so the change report counts each of its names as a loosening, 50 in all: the line no longer may be one of flour’s kinds, or it reads as the blend beside a tortilla chip. No allergen warning is lost. The pull request’s `shrank` check names the label, which nobody else adds. Almond flour’s move waits for it.
 - **The approval label for fried onions and cheese-stuffed olives** (pull request 77). “French fried onions” reads as plain onion and warns of nothing, though 36 of 40 labels declare wheat, and “cheese-stuffed olives” reads as plain olive, though all 27 labels declare milk. The two new entries fix that. The change report counts nine loosenings, each a made-up line: a new name followed by a word that made another name, such as “fried onion powder,” which read as onion powder, and “cheese-stuffed olive oil,” which read as olive oil. None loses an allergen warning. The pull request’s `shrank` check names the label.
 - **Checkpoint 05’s four questions** are answered (“Answers from the maintainer” below).
-- **A request to the app,** approved on 2026-12-26: read a hyphen as a space before “covered,” “coated,” “dipped,” “filled,” “stuffed,” “crusted,” “glazed,” and “topped,” so that “cheese-stuffed olives” reads as “cheese stuffed olives” does. A word that ends in “-free” stays whole. Entries can’t reach every coating or filling, and a change to the app can’t reach the versions already in use, so both are needed. The app’s code is outside this repository, and passing the request on is the maintainer’s.
+- **A request to the app,** approved on 2026-12-26: read a hyphen as a space before “covered,” “coated,” “dipped,” “filled,” “stuffed,” “crusted,” “glazed,” and “topped,” so that “cheese-stuffed olives” reads as “cheese stuffed olives” does. A word that ends in “-free” stays whole. Entries can’t reach every coating or filling, and a change to the app can’t reach the versions already in use, so both are needed. Passed on the same day, and the change is being made for the app’s version 1.0. The reader program pinned here doesn’t have it yet, so nothing in `tools/` changes until the program’s next release.
 - **A second approval before the Phase 1 gate.** Sesame oil and walnut oil fail the parent test and still sit under oil. Moving them changes the approved table, so it comes as a pull request of its own, with plain oil saying that it may hold sesame and tree nuts, and it needs the approval label again.
 - **Two names counsel listed** (“Open questions” below).
-- **One sentence in `CLAUDE.md`** is out of date since pull request 47: “One whose basis is `unknown` stays out of the built files.” It is the maintainer’s file to change. The roadmap’s rule 5 now says that such an entry is built with a mark.
 - **Who may change `.github/` and `tools/`.** A pull request that changes them changes its own `validate` and `reader`. Today a reviewer reads such a change line by line. A stricter setting is the maintainer’s to choose.
 
 ## Answers from the maintainer
@@ -169,6 +168,12 @@ On 2026-12-26 the maintainer accepted all four of the report’s recommendations
 4. **Four names leave their entries,** in one pull request with the label: “broccolini” and “craisin” go to the trade-name list once a label record is checked for each, Vidalia onion gets its own entry under yellow onion, and “unsweetened coconut” comes out.
 
 The third and fourth are changes to the catalogue, and they wait, as all such work does, until the last fix for a hidden allergen (pull request 77) is merged.
+
+**The flour blends, and fried onions with stuffed olives**
+
+On 2026-12-26 the maintainer approved pull requests 77 and 72 as they stand, and each has its approval label. The labels hold in either order of merging. The two add entries at the same place in one file, so the second to merge needs its conflict settled and its score recorded again. If its report then names another label, the change is a new one and waits for the maintainer.
+
+One condition comes with it, before almond flour moves. “Grain-free baking flour” and “gluten-free 1-to-1 flour” still read as plain flour with pull request 72 in, so they would lose the possible tree-nut warning when almond flour leaves. Add those names to the blend’s entry first, and check “flour blend” and “cup for cup flour,” which read as plain flour too.
 
 ### What the app’s code says
 
