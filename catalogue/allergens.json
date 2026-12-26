@@ -69,7 +69,9 @@
         "pizza-dough", "udon", "ramen-noodle", "lo-mein", "wonton-wrapper", "egg-roll-wrapper",
         "soy-sauce", "teriyaki-sauce"
       ],
-      "mayNodes": ["soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour"],
+      "mayNodes": [
+        "soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour", "fried-onion"
+      ],
       "exactMayNodes": ["flour", "noodle", "tortilla", "cracker"]
     },
     {
@@ -80,7 +82,7 @@
       ],
       "mayNodes": [
         "vegan-mayo", "plant-butter", "non-dairy-milk", "vegan-cheese", "margarine", "ponzu",
-        "chocolate", "bun", "turkey-bacon"
+        "chocolate", "bun", "turkey-bacon", "fried-onion"
       ],
       "exactMayNodes": ["plant-milk"]
     },

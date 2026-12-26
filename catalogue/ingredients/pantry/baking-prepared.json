@@ -267,6 +267,32 @@
       "parentId": "baking",
       "aliases": ["masa"],
       "basis": "surveyed"
+    },
+    {
+      "id": "cheese-stuffed-olive",
+      "kind": "ingredient",
+      "name": "cheese-stuffed olive",
+      "parentId": "prepared",
+      "aliases": [
+        "cheese-stuffed olives", "cheese stuffed olive", "cheese stuffed olives",
+        "blue cheese-stuffed olive", "blue cheese-stuffed olives", "feta-stuffed olive",
+        "feta-stuffed olives"
+      ],
+      "basis": "surveyed",
+      "contains": ["olive", "cheese"],
+      "aisle": "Canned & Jarred",
+      "since": 3
+    },
+    {
+      "id": "fried-onion",
+      "kind": "ingredient",
+      "name": "fried onion",
+      "parentId": "prepared",
+      "aliases": ["french fried onion", "french-fried onion", "crispy fried onion", "crispy onion"],
+      "basis": "surveyed",
+      "contains": ["onion"],
+      "aisle": "Canned & Jarred",
+      "since": 3
     }
   ]
 }
