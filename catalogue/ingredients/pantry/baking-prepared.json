@@ -212,6 +212,61 @@
       "aliases": ["dairy-free cheese", "plant-based cheese", "nondairy cheese", "cashew cheese"],
       "mayContain": ["tree-nut", "soybean"],
       "aisle": "Dairy & Eggs"
+    },
+    {
+      "id": "semolina",
+      "kind": "ingredient",
+      "name": "semolina",
+      "parentId": "baking",
+      "aliases": ["semolina flour"],
+      "basis": "surveyed"
+    },
+    {
+      "id": "rye-flour",
+      "kind": "ingredient",
+      "name": "rye flour",
+      "parentId": "baking",
+      "basis": "unknown"
+    },
+    {
+      "id": "coconut-flour",
+      "kind": "ingredient",
+      "name": "coconut flour",
+      "parentId": "baking",
+      "basis": "surveyed",
+      "contains": ["coconut"]
+    },
+    {
+      "id": "rice-flour",
+      "kind": "ingredient",
+      "name": "rice flour",
+      "parentId": "baking",
+      "basis": "surveyed",
+      "contains": ["rice"]
+    },
+    {
+      "id": "chickpea-flour",
+      "kind": "ingredient",
+      "name": "chickpea flour",
+      "parentId": "baking",
+      "aliases": ["gram flour", "besan"],
+      "basis": "unknown",
+      "contains": ["chickpea"]
+    },
+    {
+      "id": "buckwheat-flour",
+      "kind": "ingredient",
+      "name": "buckwheat flour",
+      "parentId": "baking",
+      "basis": "unknown"
+    },
+    {
+      "id": "masa-harina",
+      "kind": "ingredient",
+      "name": "masa harina",
+      "parentId": "baking",
+      "aliases": ["masa"],
+      "basis": "surveyed"
     }
   ]
 }

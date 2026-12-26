@@ -5,10 +5,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "agave-nectar",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "aioli",
       "rule": "basis-missing"
     },
@@ -21,15 +17,6 @@
       "entry": "aioli",
       "rule": "source-missing",
       "about": "contains:egg"
-    },
-    {
-      "entry": "all-purpose-flour",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "all-purpose-flour",
-      "rule": "source-missing",
-      "about": "allergen:wheat"
     },
     {
       "entry": "allspice",
@@ -51,15 +38,6 @@
     {
       "entry": "almond-extract",
       "rule": "basis-missing"
-    },
-    {
-      "entry": "almond-flour",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "almond-flour",
-      "rule": "source-missing",
-      "about": "allergen:tree-nuts"
     },
     {
       "entry": "almond-milk",
@@ -232,15 +210,6 @@
       "about": "allergen:wheat"
     },
     {
-      "entry": "bread-flour",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "bread-flour",
-      "rule": "source-missing",
-      "about": "allergen:wheat"
-    },
-    {
       "entry": "bread-flour>all-purpose-flour",
       "rule": "swap-note",
       "about": "bread"
@@ -281,10 +250,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "brown-sugar",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "brown-sugar>granulated-sugar",
       "rule": "swap-note",
       "about": "honey"
@@ -296,10 +261,6 @@
     },
     {
       "entry": "bucatini",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "buckwheat-flour",
       "rule": "basis-missing"
     },
     {
@@ -378,15 +339,6 @@
     {
       "entry": "cajun-seasoning",
       "rule": "basis-missing"
-    },
-    {
-      "entry": "cake-flour",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "cake-flour",
-      "rule": "source-missing",
-      "about": "allergen:wheat"
     },
     {
       "entry": "canadian-bacon",
@@ -504,10 +456,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "chickpea-flour",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "chili-oil",
       "rule": "basis-missing"
     },
@@ -568,19 +516,11 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "coconut-flour",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "coconut-milk",
       "rule": "basis-missing"
     },
     {
       "entry": "coconut-oil",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "coconut-sugar",
       "rule": "basis-missing"
     },
     {
@@ -601,10 +541,6 @@
     },
     {
       "entry": "coriander",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "corn-syrup",
       "rule": "basis-missing"
     },
     {
@@ -897,10 +833,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "flour",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "focaccia",
       "rule": "basis-missing"
     },
@@ -976,10 +908,6 @@
       "about": "contains:soybean"
     },
     {
-      "entry": "golden-syrup",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "gouda",
       "rule": "basis-missing"
     },
@@ -991,10 +919,6 @@
       "entry": "graham-cracker",
       "rule": "source-missing",
       "about": "allergen:wheat"
-    },
-    {
-      "entry": "granulated-sugar",
-      "rule": "basis-missing"
     },
     {
       "entry": "greek-yogurt",
@@ -1116,10 +1040,6 @@
       "entry": "hoisin-sauce",
       "rule": "source-missing",
       "about": "contains:soybean"
-    },
-    {
-      "entry": "honey",
-      "rule": "basis-missing"
     },
     {
       "entry": "hot-dog",
@@ -1272,10 +1192,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "maple-syrup",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "margarine",
       "rule": "basis-missing"
     },
@@ -1299,10 +1215,6 @@
       "entry": "marshmallow",
       "rule": "source-missing",
       "about": "contains:gelatin"
-    },
-    {
-      "entry": "masa-harina",
-      "rule": "basis-missing"
     },
     {
       "entry": "mascarpone",
@@ -1368,10 +1280,6 @@
       "entry": "mixed-nuts",
       "rule": "source-missing",
       "about": "contains:tree-nut"
-    },
-    {
-      "entry": "molasses",
-      "rule": "basis-missing"
     },
     {
       "entry": "monterey-jack",
@@ -1670,10 +1578,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "powdered-sugar",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "prosciutto",
       "rule": "basis-missing"
     },
@@ -1749,10 +1653,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "rice-flour",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "rice-milk",
       "rule": "basis-missing"
     },
@@ -1799,10 +1699,6 @@
     },
     {
       "entry": "rye-bread",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "rye-flour",
       "rule": "basis-missing"
     },
     {
@@ -1889,24 +1785,6 @@
     },
     {
       "entry": "seitan",
-      "rule": "source-missing",
-      "about": "allergen:wheat"
-    },
-    {
-      "entry": "self-rising-flour",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "self-rising-flour",
-      "rule": "source-missing",
-      "about": "allergen:wheat"
-    },
-    {
-      "entry": "semolina",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "semolina",
       "rule": "source-missing",
       "about": "allergen:wheat"
     },
@@ -2067,10 +1945,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "sugar",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "sumac",
       "rule": "basis-missing"
     },
@@ -2185,10 +2059,6 @@
     },
     {
       "entry": "tuna",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "turbinado-sugar",
       "rule": "basis-missing"
     },
     {
@@ -2350,10 +2220,6 @@
     },
     {
       "entry": "whole-wheat-bread",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "whole-wheat-flour",
       "rule": "basis-missing"
     },
     {

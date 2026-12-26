@@ -1,0 +1,12 @@
+{
+  "id": "corn-syrup",
+  "dataDate": "2026-10-29",
+  "terms": ["corn syrup", "light corn syrup", "dark corn syrup"],
+  "labels": 14,
+  "makers": 10,
+  "classes": {},
+  "records": [
+    2243571, 2253914, 2270599, 2279069, 2286132, 2366777, 2413995, 2544075, 2544257, 2581087,
+    2600189, 2632893, 2632894, 2661887
+  ]
+}

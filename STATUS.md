@@ -1,9 +1,9 @@
 # Status
 
 - **Phase:** 1, the review of every seed entry ([docs/ROADMAP.md](docs/ROADMAP.md)). Phase 0, Foundation, is done: every item of its gate was met on `main` on 2026-12-24 (“The gate” below), and the checkpoint held at the gate is merged with the maintainer’s answers. The maintainer approved the Phase 1 table on 2026-12-25, and it is on `main` since pull request 49.
-- **Last done:** the second batch of Phase 1: all 49 fruit and herbs are reviewed, after the 72 vegetables (“Seed entries reviewed” below). 121 of the 605 seed ingredients are reviewed. Every change checkpoint 04 proposed is merged but one, which is the maintainer’s (“Open questions” below).
-- **Scores on the test lines:** 681 of 1,203 correct, since chipotle in adobo is an entry of its own and its line is read whole. It was 680 once chocolate, buns, and turkey bacon warned of soy. Before that, 675 of 1,203 (2026-12-25): the 672 of 1,200 that the untouched seed had (2026-12-24) and the first batch of Phase 1 kept, and three lines for horseradish added with its fix. The hidden lines stood at 19 of 300 on the untouched seed. The first figure was 673 until the line for plain bagels was corrected to expect what plain bread does. The second set, the public recipe library’s lines, is empty, since the library holds no recipe yet.
-- **Next step:** the third batch, which is flours and sweeteners (26 entries) with the surveys for their made foods. The checkpoint due after it follows. The moves follow [docs/phase-1/moves.tsv](docs/phase-1/moves.tsv) and the three conditions in [docs/phase-1/README.md](docs/phase-1/README.md). Flour blends get an entry that may hold tree nuts before almond flour moves. Chili oil moves only with the source for soy, and rice wine only with the source for wheat. Sesame oil and walnut oil move before the gate under a new approval.
+- **Last done:** the third batch of Phase 1, which is flours and sweeteners. 25 of its 26 entries are reviewed, after the 72 vegetables and the 49 fruit and herbs (“Seed entries reviewed” below). 146 of the 605 seed ingredients are reviewed. Almond flour has its basis and waits to move.
+- **Scores on the test lines:** 677 of 1,203 correct, and 5 lines that can’t be checked because their entries are now `unknown` (“Entries left `unknown`” below). That is no fall by the roadmap’s rule: no line lost a warning. It was 681 before, since chipotle in adobo is an entry of its own and its line is read whole. It was 680 once chocolate, buns, and turkey bacon warned of soy. Before that, 675 of 1,203 (2026-12-25): the 672 of 1,200 that the untouched seed had (2026-12-24) and the first batch of Phase 1 kept, and three lines for horseradish added with its fix. The hidden lines stood at 19 of 300 on the untouched seed. The first figure was 673 until the line for plain bagels was corrected to expect what plain bread does. The second set, the public recipe library’s lines, is empty, since the library holds no recipe yet.
+- **Next step:** the checkpoint due after flours and sweeteners, in a fresh session. Then the entry for flour blends, which needs the maintainer’s approval label (“Needs the maintainer” below), and after it almond flour’s move and the names “self rising flour” and “graham flour”. Meat and seafood are the next batches. The moves follow [docs/phase-1/moves.tsv](docs/phase-1/moves.tsv) and the three conditions in [docs/phase-1/README.md](docs/phase-1/README.md). Chili oil moves only with the source for soy, and rice wine only with the source for wheat. Sesame oil and walnut oil move before the gate under a new approval.
 - **Waiting on the maintainer:** making `validate`, `reader`, `shrank`, and `dco` required checks, and allowing `pull_request_target`, both asked for. On 2026-12-24 the maintainer asked that the open pull requests be merged for him, and new ones as they become available, rule changes included. Still his alone: the label that approves a loosening, and everything [docs/ROADMAP.md](docs/ROADMAP.md) lists under “How to work” as a reason to stop and ask.
 - **Checkpoints:** the first was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The last was [04](docs/checkpoints/04-phase-1-batch-1.md), held 2026-12-25 after the first batch of Phase 1, because a rule can be read two ways. It found one hidden allergen, fixed in pull request 56, and asked the maintainer four questions, answered on 2026-12-25. The next is due after flours and sweeteners.
 
@@ -93,6 +93,7 @@ The maintainer chose on 2026-12-24 to let the gate pass where the two readers di
 - **Make `validate`, `shrank`, and `reader` required checks**, with `serial comma`, and require a branch to be up to date with `main` before it merges. Both are repository settings under the rules for `main`.
 - **Approving a loosening.** When `shrank` fails, its report names a label: `loosening approved` and a fingerprint. Adding that label to the pull request is the approval. Nobody else adds it. GitHub lets anyone with triage access add a label, so this is a rule the check can’t enforce.
 - **Allowing `pull_request_target`.** Approved on 2026-12-24 and asked for, and not set yet. With it, `shrank` takes its workflow from `main`, and a pull request can’t edit the check that judges it. Once it is set, put the workflow that uses it back from commit 71b2c41, in a pull request of its own whose first run is watched. Until then, a pull request that edits `.github/workflows/shrank.yml` is caught only by review.
+- **The approval label for the flour-blend entry.** Condition 1 on the Phase 1 table asks for an entry that reads “gluten-free flour,” “grain-free flour blend,” “paleo flour,” and “keto flour” and may hold tree nuts, before almond flour moves. Those lines read as plain flour today, so the change report counts each new name as a loosening: the line no longer may be one of flour’s kinds. No allergen warning is lost. The entry comes as its own pull request, and `shrank` waits there for the label.
 - **A second approval before the Phase 1 gate.** Sesame oil and walnut oil fail the parent test and still sit under oil. Moving them changes the approved table, so it comes as a pull request of its own, with plain oil saying that it may hold sesame and tree nuts, and it needs the approval label again.
 - **Two names counsel listed** (“Open questions” below).
 - **One sentence in `CLAUDE.md`** is out of date since pull request 47: “One whose basis is `unknown` stays out of the built files.” It is the maintainer’s file to change. The roadmap’s rule 5 now says that such an entry is built with a mark.
@@ -212,8 +213,22 @@ An entry is reviewed once the parent test is applied, its `basis` is set, and it
 
 | Batch | Seed entries | Reviewed | Time | Cost |
 | --- | --- | --- | --- | --- |
+| 3. Flours and sweeteners: the ingredients in `pantry/flours-sweeteners.json`, but for almond flour’s move | 25 of 26 | 2026-12-25 | About an hour and a half to write, review, and correct | Not measured in dollars: one writing session and one review session |
 | 2. Fruit and herbs: the ingredients in `produce/fruit.json` and `produce/herbs.json` | 49 of 49 | 2026-12-25 | Under an hour to write, review, and correct | Not measured in dollars: one writing session and one review session |
 | 1. Vegetables: the ingredients in `produce/vegetables.json` | 72 of 72 | 2026-12-25 | About two hours to write, review, and correct, and chipotle afterwards | Not measured in dollars: one writing session and two review sessions, and chipotle within the review of checkpoint 04’s changes |
+
+What batch 3 found:
+
+- **Every flour and sweetener is a made food,** so each needs a survey or a standard. 22 are `surveyed`, and 30 surveys are now on file.
+- **The wheat flours hold wheat by their labels:** all-purpose (95 of 98 labels), bread (20 of 20), cake (12 of 12), self-rising (13 of 13), and semolina (14 of 14). That backs their listing in the wheat class, which had no source. Whole wheat flour’s survey is thin, 7 labels from 5 makers, all with wheat: the plain term “whole wheat flour” also counts tortillas, which the survey tool takes for the flour, and three of those declare soy.
+- **Plain flour** is `surveyed` across everything sold as flour: 195 of 271 labels declare wheat, so it may hold wheat, as the seed has it.
+- **The sugars and syrups** declare nothing: sugar, granulated, brown, powdered, turbinado, and coconut sugar, honey, maple syrup, corn syrup, molasses, and agave, each on a full survey.
+- **Seven flours moved under the group for baking, and powdered sugar under the group for sweeteners,** as the table says. Coconut flour, rice flour, and chickpea flour now contain their food, and powdered sugar contains sugar.
+- **Four entries are `unknown`:** rye flour, buckwheat flour, chickpea flour, and golden syrup (“Entries left `unknown`” below).
+- **Almond flour is `surveyed`** (30 of 30 labels declare tree nuts) and still sits under flour. Condition 1 keeps it there until the entry for flour blends is on `main`.
+- **The new check on survey terms found three names the catalogue lacks:** “self rising flour” without the hyphen, “graham flour,” and “whole wheat graham flour” each read as plain flour, which only may hold wheat. They are listed in `tests/survey-terms.json` with the reason they wait: as names of their entries today, each line would lose plain flour’s possible tree-nut warning. They join once almond flour has moved.
+- No warning is lost, and no test line’s text or expectations change. Five test lines can’t be checked now, because their entries are `unknown`. Every change the report lists follows the approved table or narrows a reading inside one parent.
+- **Rye flour may hold wheat,** added on belief by the reviewer’s finding (“`mayContain` items added on belief” below).
 
 What batch 2 found:
 
@@ -240,17 +255,29 @@ What batch 1 found:
 
 ## Table moves that wait for a source
 
-None. Chipotle moved once the maintainer answered checkpoint 04’s second question.
+None waits for a source. Chipotle moved once the maintainer answered checkpoint 04’s second question.
+
+**Almond flour waits for condition 1.** It moves under the group for baking once the entry for flour blends and its test lines are on `main`, and that entry waits for the maintainer’s label.
 
 ## Entries left `unknown`
 
-None listed yet.
+Four, all from the third batch. The app reports a line that names one as a line it couldn’t check.
+
+| Entry | Why | Test lines that can’t be checked now |
+| --- | --- | --- |
+| `rye-flour` | 5 labels from 4 makers, a thin survey that declares nothing, and a thin survey can’t clear a food | “rye flour” |
+| `buckwheat-flour` | 5 labels from 4 makers, the same | “buckwheat flour” |
+| `chickpea-flour` | 7 labels from 5 makers, the same. It contains chickpea | “chickpea flour” |
+| `golden-syrup` | 1 label | “golden syrup” and “Lyle’s golden syrup” |
+
+Each keeps every warning it had, which was none, and rye flour gains a possible wheat warning. Each can be established by a newer label download, or by labels read another way that the maintainer allows.
 
 ## `mayContain` items added on belief
 
 Each stays until its entry’s batch files a survey or a standard, and only a source removes it.
 
 - **Soy for chocolate, bun, and turkey bacon,** listed in the soy class’s `mayNodes` on 2026-12-25, ahead of their batches. Checkpoint 04’s audit found that the seed gave none of them a soy warning. Surveys run for this, and not yet on file: chocolate, 181 of 255 labels declare soy; buns, 183 of 289 (the terms were bun, buns, hamburger bun, hamburger buns, hot dog bun, hot dog buns, burger buns, and slider buns); turkey bacon, 2 of 14, both from one maker. The kinds of chocolate under it warn too.
+- **Wheat for rye flour,** listed in the wheat class’s `mayNodes` on 2026-12-25. Rye flour’s survey is thin and declares nothing. The reviewer found a label for light rye flour, older than the surveys’ cutoff, that lists wheat gluten. The belief behind the listing is that rye is often milled beside wheat. The entry is `unknown`, so the warning needs no source, and only a full survey removes it.
 - **Not added: tree nuts for chocolate,** which checkpoint 04 also proposed. 22 of those 255 labels declare tree nuts, and the ones read were chocolate with nuts in it, which the terms drew in. The chocolate batch settles it with terms for plain chocolate.
 
 ## Open questions
@@ -259,6 +286,8 @@ Checkpoint 04’s four questions are answered (“Answers from the maintainer”
 
 - **“Broccolini”** is still a name of broccoli, and counsel’s notes list it as a trade name.
 - **“Vidalia onion”** is still a name of yellow onion, and counsel’s notes list it as a protected name.
+- **Plain flour and the federal standard.** The standard of identity for flour defines it as wheat flour, and the catalogue says that plain “flour” only may hold wheat, because cooks write “flour” after other words: “oat flour,” “cassava flour.” The next checkpoint takes up whether plain flour should hold wheat for certain.
+- **The survey tool takes “tortillas” for a plain word,** so the term “whole wheat flour” counts whole wheat tortillas. The next checkpoint takes up the tool’s list of plain words.
 - **Foods named “-covered”.** A line such as “yogurt-covered raisins” reads as the plain food and warns of nothing, because the app keeps a hyphenated word whole and the catalogue has no entry for the coated food. The next checkpoint takes it up: entries for the common ones with both spellings, a word for the app’s list, or both.
 - **“Craisin”** is still a name of dried cranberry, and counsel’s notes list it as a trade name. Taking it out is checkpoint 04’s eighth change, which needs the maintainer, with “broccolini”.
 - **“Unsweetened coconut”** is still a name of coconut. It takes the words that “unsweetened coconut milk” needs, and removing it changes how such lines read, each rightly (the style guide’s example 11). The change report counts those as loosenings, so it needs the approval label.

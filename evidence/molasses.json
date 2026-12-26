@@ -1,0 +1,12 @@
+{
+  "id": "molasses",
+  "dataDate": "2026-10-29",
+  "terms": ["molasses", "blackstrap molasses", "unsulphured molasses"],
+  "labels": 14,
+  "makers": 9,
+  "classes": {},
+  "records": [
+    2241803, 2243023, 2306624, 2378102, 2396770, 2396774, 2440282, 2526725, 2537319, 2541035,
+    2567565, 2617287, 2617290, 2651539
+  ]
+}

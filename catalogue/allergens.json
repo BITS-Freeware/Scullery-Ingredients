@@ -69,7 +69,7 @@
         "pizza-dough", "udon", "ramen-noodle", "lo-mein", "wonton-wrapper", "egg-roll-wrapper",
         "soy-sauce", "teriyaki-sauce"
       ],
-      "mayNodes": ["soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce"],
+      "mayNodes": ["soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour"],
       "exactMayNodes": ["flour", "noodle", "tortilla", "cracker"]
     },
     {
