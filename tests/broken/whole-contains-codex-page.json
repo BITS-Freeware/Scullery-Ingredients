@@ -1,0 +1,31 @@
+{
+  "rule": "whole-contains",
+  "why": "Only a federal agency’s page can say that a part is its food. A Codex text is a standard for a made food, and it doesn’t make “golden strands” a plain part of egg.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "golden-strands",
+        "kind": "ingredient",
+        "name": "golden strands",
+        "parentId": "eggs",
+        "basis": "whole",
+        "contains": [
+          "egg"
+        ],
+        "sources": [
+          {
+            "claim": "contains:egg",
+            "url": "https://www.fao.org/input/download/standards/363/CXS_117e.pdf",
+            "title": "A page, for the test fixture",
+            "read": "2026-12-25"
+          }
+        ],
+        "since": 3
+      }
+    }
+  ]
+}
