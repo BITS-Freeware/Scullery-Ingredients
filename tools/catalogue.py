@@ -124,7 +124,13 @@ def fold(text):
 # The marks at which the app's reader ends a name: it reads no name across
 # one. It reads every other mark as a space. Seen by running the reader on
 # two words with each mark between them; tests/test_catalogue.py lists them.
-ENDS_A_NAME = ",;/()[]+&"
+# An ampersand is neither: the app reads it as the word "and".
+ENDS_A_NAME = ",;/()[]+"
+
+# A hyphen before one of these, at the end of a word, is a space to the app:
+# "almond-stuffed" is almond and "stuffed". Every other hyphen stays in its
+# word, as in "dairy-free".
+COATINGS = {"covered", "coated", "dipped", "filled", "stuffed", "crusted", "glazed", "topped"}
 
 
 def is_word_character(character):
@@ -133,16 +139,20 @@ def is_word_character(character):
 
 def split_words(text):
     """The text's words and the marks that end a name: a list of
-    ("word", w) and ("mark", character) pairs. Any other mark is a space.
-    A hyphen that stands alone ends a name too, and an apostrophe that
-    stands alone is nothing."""
+    ("word", w) and ("mark", character) pairs. An ampersand is the word
+    "and", and any other mark is a space. A hyphen that stands alone ends a
+    name too, and an apostrophe that stands alone is nothing."""
     parts = []
     current = ""
 
     def close():
         nonlocal current
         if current.strip("-'"):
-            parts.append(("word", singular(current)))
+            food, _, ending = current.rpartition("-")
+            if food and ending in COATINGS:
+                parts.extend((("word", singular(food)), ("word", ending)))
+            else:
+                parts.append(("word", singular(current)))
         elif "-" in current:
             parts.append(("mark", "-"))
         current = ""
@@ -152,7 +162,9 @@ def split_words(text):
             current += character
             continue
         close()
-        if character in ENDS_A_NAME:
+        if character == "&":
+            parts.append(("word", "and"))
+        elif character in ENDS_A_NAME:
             parts.append(("mark", character))
     close()
     return parts
@@ -160,8 +172,8 @@ def split_words(text):
 
 def words(text):
     """The folded words of a name: lowercase, no accents, simple plurals
-    removed. A hyphen or a straight apostrophe is part of a word, and any
-    other mark ends it."""
+    removed. A straight apostrophe is part of a word, and so is a hyphen,
+    but for the one before a coating word. Any other mark ends it."""
     return [word for kind, word in split_words(text) if kind == "word"]
 
 

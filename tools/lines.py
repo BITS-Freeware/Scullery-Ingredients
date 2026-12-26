@@ -242,7 +242,9 @@ def check(cat, report):
     for name, lines in found.items():
         seen = {}
         for line in lines:
-            key = tuple(catalogue.words(line.text))
+            # "half & half" tests that the app reads "&" as "and", so it isn't
+            # a repeat of "half and half".
+            key = (tuple(catalogue.words(line.text)), "&" in line.text)
             if key in seen:
                 report.fail("lines-repeated", line.where,
                             f"“{line.text}” is the same line as {seen[key]}", line.text)
