@@ -4,12 +4,7 @@
   "terms": ["turkey pepperoni", "uncured turkey pepperoni"],
   "labels": 10,
   "makers": 8,
-  "classes": {
-    "milk": {
-      "labels": 1,
-      "makers": 1
-    }
-  },
+  "classes": {},
   "records": [
     2272419, 2337921, 2497098, 2533921, 2565751, 2595836, 2614833, 2634812, 2638247, 2674534
   ]

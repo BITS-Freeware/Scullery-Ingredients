@@ -9,8 +9,8 @@
   "makers": 49,
   "classes": {
     "milk": {
-      "labels": 2,
-      "makers": 2
+      "labels": 1,
+      "makers": 1
     },
     "soy": {
       "labels": 13,

@@ -120,10 +120,16 @@ STAND_INS = [
 ]
 STAND_INS = [(re.compile(rf"(?<![A-Z])(?:{qualifier})((?: [A-Z]+){{1,2}})"), keys)
              for qualifier, keys in STAND_INS]
-# "Wheat free" names a class the food lacks.
+# "Wheat free" names a class the food lacks. So do "lactic acid starter
+# culture (not from milk)", "calcium lactate (not derived from dairy)", and
+# "non soy lecithin": each says what an ingredient isn't made from. Only
+# those words are dropped, so milk named elsewhere in the list is read.
+LACKED = (r"(?:MILK|DAIRY|EGG|EGGS|FISH|SHELLFISH|NUT|NUTS|TREE NUT|TREE NUTS|PEANUT|PEANUTS|"
+          r"WHEAT|GLUTEN|SOY|SOYBEAN|SOYBEANS|SESAME)")
 FREE_FROM = whole(
-    r"(?:MILK|DAIRY|EGG|EGGS|FISH|SHELLFISH|NUT|NUTS|TREE NUT|TREE NUTS|PEANUT|PEANUTS|WHEAT|"
-    r"GLUTEN|SOY|SESAME) FREE(?! RANGE)|NON ?DAIRY")
+    rf"{LACKED} FREE(?! RANGE)|NON ?DAIRY|NOT DAIRY|"
+    rf"(?:NOT|NON) (?:(?:DERIVED|MADE|SOURCED|OBTAINED) )?FROM {LACKED}|"
+    rf"NON (?:MILK|WHEAT|GLUTEN|SOY|PEANUT|PEANUTS|EGG|EGGS)")
 
 # A line about the facility is dropped from where it starts to the end of
 # its sentence or its brackets, and never backward: most lists hold no
