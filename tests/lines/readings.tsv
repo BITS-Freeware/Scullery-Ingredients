@@ -614,7 +614,7 @@ cooks	lima beans	lima-bean		none
 cooks	black-eyed peas	black-eyed-pea		none						
 cooks	fava beans, shelled	fava-bean	shelled	none						
 cooks	shelled edamame	edamame	shelled	soy (contains)						
-cooks	dried soybeans	soybean		soy (contains)						
+cooks	dried soybeans	soybean		soy (contains), wheat (may)				wheat		
 cooks	mung beans		mung bean	none	mung bean					
 cooks	adzuki beans		adzuki bean	none	adzuki bean					
 cooks	baked beans		baked bean	none	baked bean					
@@ -863,6 +863,7 @@ cooks	red bean paste		red bean paste	none	red bean paste
 cooks	tapioca pearls		tapioca pearl	none	tapioca pearl					
 cooks	roasted peanuts, crushed	peanut		peanuts (contains)						
 cooks	tsuyu		tsuyu	none	tsuyu	soy fish wheat				
+cooks	2 tablespoons soy	soybean		soy (contains), wheat (may)						
 cooks	Thai red curry paste	curry-paste	thai	crustacean-shellfish (may), fish (may), peanuts (may)	thai			peanuts		
 cooks	green curry paste	curry-paste		crustacean-shellfish (may), fish (may), peanuts (may)				peanuts		
 cooks	massaman curry paste	curry-paste	massaman	crustacean-shellfish (may), fish (may), peanuts (may)	massaman					
@@ -1203,3 +1204,5 @@ cooks	confectioner’s sugar	sugar	confectioner s	none	confectioner	powdered-sug
 cooks	hen-of-the-woods mushrooms	mushroom	hen-of-the-wood	none	hen-of-the-wood					
 cooks	half & half			none		milk half-and-half			nothing read	
 cooks	mac ’n’ cheese powder	cheese	mac n powder	milk (contains)	mac n powder					
+cooks	yogurt-covered raisins	yogurt-covered-raisin		milk (contains), soy (contains)						
+cooks	chocolate-covered raisins	chocolate-covered-raisin		milk (may), soy (contains)						

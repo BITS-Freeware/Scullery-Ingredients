@@ -267,6 +267,34 @@
       "parentId": "baking",
       "aliases": ["masa"],
       "basis": "surveyed"
+    },
+    {
+      "id": "yogurt-covered-raisin",
+      "kind": "ingredient",
+      "name": "yogurt-covered raisin",
+      "parentId": "prepared",
+      "aliases": [
+        "yogurt covered raisin", "yogurt raisin", "yogurt-coated raisin", "yogurt coated raisin"
+      ],
+      "basis": "surveyed",
+      "contains": ["raisin", "yogurt"],
+      "aisle": "Dry goods",
+      "since": 3
+    },
+    {
+      "id": "chocolate-covered-raisin",
+      "kind": "ingredient",
+      "name": "chocolate covered raisin",
+      "parentId": "prepared",
+      "aliases": [
+        "chocolate-covered raisin", "chocolate raisin", "chocolate-coated raisin",
+        "chocolate coated raisin", "dark chocolate-covered raisin", "dark chocolate covered raisin",
+        "dark chocolate raisin"
+      ],
+      "basis": "surveyed",
+      "contains": ["raisin", "chocolate"],
+      "aisle": "Dry goods",
+      "since": 3
     }
   ]
 }
