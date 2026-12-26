@@ -215,6 +215,27 @@ def follows_table(item, old, new, expect):
                for allergen, (was, now) in item.get("allergens", {}).items())
 
 
+def follows_food(item, new, reads_now):
+    """True when a test line's `reads` only followed a food to a newer
+    entry that certainly contains it (docs/ROADMAP.md, "What needs the
+    approval"), so that the reviewer reads it and the maintainer needn't
+    approve it: "prepared horseradish" read as horseradish and now reads
+    as prepared-horseradish, which contains horseradish.
+
+    The line lost nothing but entries in `reads`, so it expects no less of
+    any allergen and names all it named in `also` and `not`. Each entry it
+    lost is contained, for certain, by an entry it now reads as, and that
+    entry was added since the seed. `reads_now` gives the `reads` of every
+    line with this text on the new side, and each of them must do so."""
+    if item["what"] != "test line" or item.get("gone") or set(item["expects"]) != {"reads"}:
+        return False
+    every = reads_now.get(item["name"])
+    return bool(every) and all(
+        any("since" in new.by_id.get(other, {}) and lost in new.tree.contained(other)
+            for other in now)
+        for now in every for lost in item["expects"]["reads"])
+
+
 def weights(entry):
     found = {}
     for weight in entry.get("weights", []):
@@ -323,7 +344,7 @@ def compare(old, new):
     report = {key: [] for key in (
         "loosenings", "added", "aliasesAdded", "aliasesRemoved", "moved", "retired",
         "leftOut", "nowUnknown", "nowEstablished", "grew", "readsDifferently", "noLongerRead", "weights", "swaps", "swapsRemoved",
-        "preparationWords", "narrowed", "byTable")}
+        "preparationWords", "narrowed", "byTable", "followed")}
     loose = report["loosenings"]
     for identifier, entry in new.by_id.items():
         before = old.by_id.get(identifier)
@@ -428,6 +449,12 @@ def compare(old, new):
     # The tests are the net under all of this, so a weaker test is a
     # loosening too.
     loose += [{"what": "test line", **change} for change in lines.weakened(old.root, new.root)]
+    reads_now = {}
+    for found in lines.read(new.root)[0].values():
+        for line in found:
+            reads_now.setdefault(line.text, []).append(line.reads)
+    report["followed"] = [item for item in loose if follows_food(item, new, reads_now)]
+    loose[:] = [item for item in loose if item not in report["followed"]]
     for item in app_readings(old, new):
         exact = item["what"] == "app line" and narrowed(item, item["was"], item["now"], old, new)
         (report["narrowed"] if exact else loose).append(item)
@@ -595,8 +622,9 @@ def markdown(report):
                 lines += [f"## {title} ({len(items)})", ""]
                 lines += [f"- {sentence(item)}." for item in items] + [""]
         del lines[-1]
-    elif report["narrowed"] or report["byTable"]:
+    elif report["narrowed"] or report["byTable"] or report["followed"]:
         count, moved = len(report["narrowed"]), len(report["byTable"])
+        followed = len(report["followed"])
         parts = []
         if count:
             parts.append("**1 reading became more exact**" if count == 1
@@ -604,8 +632,11 @@ def markdown(report):
         if moved:
             parts.append("**1 change follows the approved Phase 1 table**" if moved == 1
                          else f"**{moved} changes follow the approved Phase 1 table**")
+        if followed:
+            parts.append("**1 test line follows a food to a newer entry**" if followed == 1
+                         else f"**{followed} test lines follow a food to a newer entry**")
         lines.append("No loosening needs the maintainer's approval. " + ", and ".join(parts)
-                     + (", and it is" if count + moved == 1 else ", and they are")
+                     + (", and it is" if count + moved + followed == 1 else ", and they are")
                      + " listed below for the reviewer to read.")
     else:
         lines.append("No loosening: no ingredient and no name holds less than it did.")
@@ -643,6 +674,8 @@ def markdown(report):
         ("Other changes that follow the approved Phase 1 table, for the reviewer",
          [i for i in report["byTable"] if "allergens" not in i],
          lambda i: sentence(i, whole=True) + "."),
+        ("Test lines whose `reads` follows a food to a newer entry that contains it, "
+         "for the reviewer", report["followed"], lambda i: sentence(i, whole=True) + "."),
         ("Preparation words added", report["preparationWords"], lambda i: f"“{i}”"),
         ("Substitutions whose `with` changed", report["swaps"],
          lambda i: f"`{i['use']}` for `{i['need']}`: with {', '.join(i['with']) or 'nothing'}"),

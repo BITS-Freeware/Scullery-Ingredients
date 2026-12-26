@@ -743,6 +743,82 @@ class NarrowedTests(unittest.TestCase):
                 {"contents": {"steel-cut-oat": levels}}, ["oat"], ["jumbo-oat"], old, new))
 
 
+class FollowedTests(unittest.TestCase):
+    """A test line's `reads` may follow a food to a newer entry that
+    certainly contains it, and nothing else about the line may weaken."""
+
+    HEAD = "line\tholds\tmay hold\talso\treads\tnot\n"
+    JAR = {"id": "golden-strands", "kind": "ingredient", "name": "golden strands",
+           "parentId": "pantry", "basis": "surveyed", "contains": ["egg"], "since": 3}
+
+    def lines(self, row):
+        return {"file": "tests/lines/cooks/a.tsv", "text": self.HEAD + row}
+
+    def entry(self, **changes):
+        return {"file": STAPLES, "at": ["entries"], "append": {**self.JAR, **changes}}
+
+    def setUp(self):
+        self.before = [self.lines("golden strands\tegg\t\t\tegg\t\n")]
+        self.after = self.lines("golden strands\tegg\t\t\tgolden-strands\t\n")
+
+    def test_reads_may_follow_a_food_to_a_newer_entry_that_contains_it(self):
+        found = changed(self.entry(), self.after, before=self.before)
+        self.assertEqual(found["loosenings"], [])
+        self.assertEqual(found["followed"], [
+            {"what": "test line", "name": "golden strands", "expects": {"reads": ["egg"]}}])
+        text = report.markdown(found)
+        self.assertIn("**1 test line follows a food to a newer entry**", text)
+        self.assertIn("follows a food to a newer entry that contains it, for the reviewer (1)",
+                      text)
+
+    def test_the_new_entry_must_contain_the_old_one_for_certain(self):
+        for changes in ({"contains": []}, {"contains": [], "mayContain": ["egg"]},
+                        {"contains": ["milk"]}):
+            jar = {key: value for key, value in {**self.JAR, **changes}.items() if value != []}
+            found = changed({"file": STAPLES, "at": ["entries"], "append": jar}, self.after,
+                            before=self.before)
+            self.assertEqual({item["what"] for item in found["loosenings"]}, {"test line"},
+                             changes)
+            self.assertEqual(found["followed"], [])
+
+    def old(self):
+        """An entry of the seed, which carries no `since`, that contains egg."""
+        seed = {key: value for key, value in self.JAR.items() if key != "since"}
+        return {"file": STAPLES, "at": ["entries"],
+                "append": {**seed, "id": "egg-wash", "name": "egg wash"}}
+
+    def test_an_entry_of_the_seed_is_no_newer_entry(self):
+        after = self.lines("golden strands\tegg\t\t\tegg-wash\t\n")
+        found = changed(after, before=self.before + [self.old()])
+        self.assertEqual({item["what"] for item in found["loosenings"]}, {"test line"})
+        self.assertEqual(found["followed"], [])
+
+    def test_nothing_else_about_the_line_may_expect_less(self):
+        before = [self.lines("golden strands\tegg\tmilk\tpantry\tegg\twheat\n")]
+        for row in ("golden strands\t\tmilk\tpantry\tgolden-strands\twheat\n",
+                    "golden strands\tegg\t\tpantry\tgolden-strands\twheat\n",
+                    "golden strands\tegg\tmilk\t\tgolden-strands\twheat\n",
+                    "golden strands\tegg\tmilk\tpantry\tgolden-strands\t\n",
+                    ""):
+            found = changed(self.entry(), self.lines(row), before=before)
+            self.assertEqual({item["what"] for item in found["loosenings"]}, {"test line"}, row)
+            self.assertEqual(found["followed"], [])
+        kept = self.lines("golden strands\tegg\tmilk\tpantry\tgolden-strands\twheat\n")
+        found = changed(self.entry(), kept, before=before)
+        self.assertEqual(found["loosenings"], [])
+        self.assertEqual(len(found["followed"]), 1)
+
+    def test_every_line_with_that_text_must_follow(self):
+        other = {"file": "tests/lines/cooks/b.tsv",
+                 "text": self.HEAD + "golden strands\tegg\t\t\tegg\t\n"}
+        stays = {"file": "tests/lines/cooks/b.tsv",
+                 "text": self.HEAD + "golden strands\tegg\t\t\tegg-wash\t\n"}
+        found = changed(self.entry(), self.after, stays,
+                        before=self.before + [other, self.old()])
+        self.assertTrue(found["loosenings"])
+        self.assertEqual(found["followed"], [])
+
+
 class WordsTests(unittest.TestCase):
     def test_the_report_in_words(self):
         found = changed(staple("mayonnaise", "contains", delete=True),
