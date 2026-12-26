@@ -15,6 +15,10 @@ spelt flour	wheat
 rye flour				rye-flour	
 almond flour	tree-nuts			almond-flour	wheat
 blanched almond flour	tree-nuts			almond-flour	wheat
+gluten-free flour		tree-nuts milk		flour-blend	
+grain-free flour blend		tree-nuts milk		flour-blend	
+paleo flour		tree-nuts milk		flour-blend	
+keto flour		tree-nuts milk		flour-blend	
 coconut flour				coconut-flour	wheat tree-nuts
 rice flour				rice-flour	wheat
 glutinous rice flour					wheat

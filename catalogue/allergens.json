@@ -73,7 +73,7 @@
         "soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour",
         "chickpea-flour", "meatball", "imitation-crab", "fish-stick"
       ],
-      "exactMayNodes": ["flour", "noodle", "tortilla", "cracker", "soybean"]
+      "exactMayNodes": ["flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend"]
     },
     {
       "id": "soy",
