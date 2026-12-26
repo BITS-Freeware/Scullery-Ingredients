@@ -7,11 +7,11 @@ cooks	whole wheat flour	whole-wheat-flour		wheat (contains)
 cooks	white whole wheat flour	whole-wheat-flour	white	wheat (contains)	white					
 cooks	self-rising flour	self-rising-flour		wheat (contains)						
 cooks	pastry flour	cake-flour		wheat (contains)						
-cooks	00 flour	flour		tree-nuts (may), wheat (may)		wheat		tree-nuts		
-cooks	flour	flour		tree-nuts (may), wheat (may)				tree-nuts		
+cooks	00 flour	flour		wheat (may)		wheat				
+cooks	flour	flour		wheat (may)						
 cooks	plain flour	all-purpose-flour		wheat (contains)						
-cooks	strong white bread flour	bread flour	strong	tree-nuts (may), wheat (contains)	strong	bread-flour		tree-nuts		
-cooks	spelt flour	flour	spelt	tree-nuts (may), wheat (may)	spelt	wheat		tree-nuts		
+cooks	strong white bread flour	bread flour	strong	wheat (contains)	strong	bread-flour				
+cooks	spelt flour	flour	spelt	wheat (may)	spelt	wheat				
 cooks	rye flour	rye-flour		wheat (may)				wheat		
 cooks	almond flour	almond-flour		tree-nuts (contains)						
 cooks	blanched almond flour	almond flour		tree-nuts (contains), wheat (may)		almond-flour	wheat	wheat		
@@ -32,9 +32,9 @@ cooks	rice flour	rice-flour		none
 cooks	glutinous rice flour	rice-flour	glutinous	none	glutinous					
 cooks	buckwheat flour	buckwheat-flour		none						
 cooks	chickpea flour	chickpea-flour		wheat (may)			wheat	wheat		
-cooks	oat flour	oats flour		tree-nuts (may), wheat (may)			wheat	tree-nuts wheat		
+cooks	oat flour	oats flour		wheat (may)			wheat	wheat		
 cooks	cornstarch	cornstarch		none						
-cooks	corn flour	corn flour		tree-nuts (may), wheat (may)			wheat	tree-nuts wheat		
+cooks	corn flour	corn flour		wheat (may)			wheat	wheat		
 cooks	fine cornmeal	cornmeal	fine	none	fine					
 cooks	semolina flour	semolina		wheat (contains)						
 cooks	tapioca starch	tapioca-starch		none						
@@ -115,7 +115,7 @@ cooks	marshmallow creme	marshmallow	creme	fish (may)	creme	egg		fish
 cooks	dulce de leche	dulce-de-leche		milk (contains)						
 cooks	xanthan gum	xanthan-gum		none						
 cooks	gel food coloring		gel food coloring	none	gel food coloring					
-cooks	soy flour	soybean flour		soy (contains), tree-nuts (may), wheat (may)						
+cooks	soy flour	soybean flour		soy (contains), wheat (may)						
 cooks	milk	milk		milk (contains)						
 cooks	2% milk	skim-milk		milk (contains)						
 cooks	skim milk	skim-milk		milk (contains)						
@@ -899,7 +899,7 @@ cooks	banana leaves	banana		none
 cooks	bánh mì rolls		banh mi roll	none	banh mi roll	wheat				
 cooks	rice paper	rice-paper		none						
 cooks	plain yogurt (dahi)	yogurt	dahi	milk (contains)	dahi					
-cooks	atta flour	flour	atta	tree-nuts (may), wheat (may)	atta	wheat		tree-nuts		
+cooks	atta flour	flour	atta	wheat (may)	atta	wheat				
 cooks	chana dal		chana dal	none	chana dal					
 cooks	toor dal		toor dal	none	toor dal					
 cooks	urad dal		urad dal	none	urad dal					
@@ -975,7 +975,7 @@ cooks	jerk seasoning		jerk seasoning	none	jerk seasoning
 cooks	allspice berries	allspice berry		none						
 cooks	dark rum	rum		none						
 cooks	coconut milk	coconut-milk		none						
-cooks	cassava flour	flour	cassava	tree-nuts (may), wheat (may)	cassava		wheat	tree-nuts wheat		
+cooks	cassava flour	flour	cassava	wheat (may)	cassava		wheat	wheat		
 cooks	farofa		farofa	none	farofa					
 cooks	dendê oil	oil	dende	peanuts (may), sesame (may), tree-nuts (may)	dende			peanuts sesame tree-nuts		
 cooks	hearts of palm, sliced		heart palm	none	heart palm					
@@ -983,7 +983,7 @@ cooks	dulce de leche, for filling	dulce-de-leche	filling	milk (contains)	filling
 cooks	cajeta		cajeta	none	cajeta	milk				
 cooks	queso blanco		queso blanco	none	queso blanco	milk cheese				
 cooks	chimichurri		chimichurri	none	chimichurri					
-cooks	arepa flour (masarepa)	flour	arepa masarepa	tree-nuts (may), wheat (may)	arepa masarepa		wheat	tree-nuts wheat		
+cooks	arepa flour (masarepa)	flour	arepa masarepa	wheat (may)	arepa masarepa		wheat	wheat		
 cooks	tahini	tahini		sesame (contains)						
 cooks	tahini, well stirred	tahini	well stirred	sesame (contains)	well stirred					
 cooks	hummus		hummus	none	hummus	sesame chickpea				
@@ -1024,11 +1024,11 @@ cooks	merguez sausages	merguez sausage		milk (may), soy (may)				milk soy
 cooks	lamb mince	lamb ground-meat		none		ground-lamb				
 cooks	berbere		berbere	none	berbere					
 cooks	injera		injera	none	injera	wheat				
-cooks	teff flour	flour	teff	tree-nuts (may), wheat (may)	teff		wheat	tree-nuts wheat		
+cooks	teff flour	flour	teff	wheat (may)	teff		wheat	wheat		
 cooks	niter kibbeh		niter kibbeh	none	niter kibbeh	milk				
 cooks	egusi seeds		egusi seed	none	egusi seed					
 cooks	palm oil	oil	palm	peanuts (may), sesame (may), tree-nuts (may)	palm			peanuts sesame tree-nuts		
-cooks	fufu flour	flour	fufu	tree-nuts (may), wheat (may)	fufu			tree-nuts wheat		
+cooks	fufu flour	flour	fufu	wheat (may)	fufu			wheat		
 cooks	suya spice		suya spice	none	suya spice	peanuts				
 cooks	groundnut paste		groundnut paste	none	groundnut paste	peanuts peanut-butter				
 cooks	harissa	harissa		none						
@@ -1040,7 +1040,7 @@ cooks	Arborio or carnaroli rice	arborio-rice rice		none
 cooks	guanciale, cut into batons	guanciale	baton	none	baton					
 cooks	Pecorino Romano	pecorino		milk (contains)						
 cooks	mascarpone, at room temperature	mascarpone		milk (contains)						
-cooks	’00’ pasta flour	pasta flour		egg (may), tree-nuts (may), wheat (contains)				egg tree-nuts		
+cooks	’00’ pasta flour	pasta flour		egg (may), wheat (contains)				egg		
 cooks	semolina	semolina		wheat (contains)						
 cooks	polenta, coarse	cornmeal	coarse	none	coarse					
 cooks	bresaola		bresaola	none	bresaola	beef				
