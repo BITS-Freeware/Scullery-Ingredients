@@ -1,0 +1,27 @@
+{
+  "rule": "survey-term-listed",
+  "why": "A list that can’t be read excuses nothing, and says so.",
+  "edits": [
+    {
+      "file": "evidence/soy-sauce.json",
+      "at": [
+        "terms"
+      ],
+      "set": [
+        "soy sauce",
+        "seasoning sauce"
+      ]
+    },
+    {
+      "file": "tests/survey-terms.json",
+      "write": {
+        "terms": [
+          {
+            "entry": "soy-sauce",
+            "term": "seasoning sauce"
+          }
+        ]
+      }
+    }
+  ]
+}

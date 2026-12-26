@@ -1,0 +1,27 @@
+{
+  "why": "A term that reads as less than its survey shows passes once it is listed with a written reason.",
+  "edits": [
+    {
+      "file": "evidence/soy-sauce.json",
+      "at": [
+        "terms"
+      ],
+      "set": [
+        "soy sauce",
+        "seasoning sauce"
+      ]
+    },
+    {
+      "file": "tests/survey-terms.json",
+      "write": {
+        "terms": [
+          {
+            "entry": "soy-sauce",
+            "term": "seasoning sauce",
+            "reason": "The labels call some soy sauces a seasoning sauce, and no cook writes that for soy sauce."
+          }
+        ]
+      }
+    }
+  ]
+}

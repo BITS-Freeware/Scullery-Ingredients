@@ -18,6 +18,10 @@ import catalogue
 # a label survey is a record in evidence/.
 AGENCY_HOSTS = ("ecfr.gov", "govinfo.gov", "federalregister.gov", "fda.gov", "fsis.usda.gov",
                 "ams.usda.gov")
+# Where the regulations and notices themselves are published. A page there
+# can be a standard of identity under an address the checker doesn't know,
+# so none of them can say that a part is its food.
+REGULATION_HOSTS = ("ecfr.gov", "govinfo.gov", "federalregister.gov")
 # A Codex standard: its page in the list of standards, or the standard's
 # own file, whose name starts CXS.
 CODEX = re.compile(r"/fao-who-codexalimentarius/(codex-texts|sh-proxy)/|/CXS_[0-9]")
@@ -41,6 +45,8 @@ BRANDS = ["cool whip", "crisco", "hondashi", "maldon", "nutella", "soyrizo"]
 NO_PLURAL = {"agave", "asparagus", "brie", "couscous", "fraiche", "leche", "merguez", "ponzu",
              "roe", "schmaltz", "shoyu", "tofu"}
 ESTABLISHED = ("whole", "defined", "surveyed")
+# Survey terms known to read as less than their survey shows, with reasons.
+TERMS = "tests/survey-terms.json"
 CUP_ML = 236.5882365
 VOLUME = {"cup": 1, "tbsp": 16, "tsp": 48}
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
@@ -269,12 +275,16 @@ def check_basis(ctx):
             # jalapeño). The checker can't see whether the part was only cut,
             # separated, or dried, or whether the page says what the entry
             # claims, so it warns and a reviewer reads. A standard of identity
-            # is no such page: it is the recipe of a made food.
+            # is no such page: it is the recipe of a made food. The checker
+            # knows a standard only by one form of its address, so no page of
+            # the regulations or the Federal Register counts here at all.
             contents = catalogue.strings(entry, "contains")
             of = ctx.cat.by_id.get(contents[0]) if len(contents) == 1 else None
             by_page = of is not None and any(
                 source["claim"] == f"contains:{contents[0]}"
-                and host_in(source["url"], AGENCY_HOSTS) and not is_standard(source["url"])
+                and host_in(source["url"], AGENCY_HOSTS)
+                and not host_in(source["url"], REGULATION_HOSTS)
+                and not is_standard(source["url"])
                 for source in entry.get("sources", []))
             if (of is None or of.get("basis") != "whole"
                     or not (by_page or ctx.named_in(entry, catalogue.names(of)))):
@@ -282,7 +292,7 @@ def check_basis(ctx):
                                 "a `whole` entry is one food. It may name the one `whole` "
                                 "food it is a part of, when its own name names that food "
                                 "too or a federal agency's page, cited for that `contains`, "
-                                "says so (a standard of identity is no such page); an "
+                                "says so (the regulations and their standards are no such page); an "
                                 "entry that contains anything else is a made food")
             else:
                 how = ("the cited page says it is that food, and that it "
@@ -366,6 +376,73 @@ def check_evidence(ctx):
             ctx.report.fail("survey-disagrees", key,
                             "a thin survey can't clear a food; with no warning it stays "
                             "`unknown`")
+
+
+def listed_terms(ctx):
+    """The survey terms that are known to read as less than their survey
+    shows, each with its written reason: {(entry, term): reason}. A file
+    that can't be read as such a list is a failure, and counts as empty."""
+    path = os.path.join(ctx.cat.root, TERMS)
+    if not os.path.isfile(path):
+        return {}
+    try:
+        rows = catalogue.read_json(path)["terms"]
+        found = {(row["entry"], row["term"]): row["reason"] for row in rows}
+        good = (len(found) == len(rows) and all(set(row) == {"entry", "term", "reason"}
+                                               for row in rows)
+                and all(isinstance(part, str) for key in found for part in key))
+    except (OSError, ValueError, KeyError, TypeError):
+        good = False
+    if not good:
+        ctx.report.fail("survey-term-listed", TERMS,
+                        "the list is {\"terms\": [{entry, term, reason}]}, with each term "
+                        "of an entry listed once")
+        return {}
+    return found
+
+
+def check_survey_terms(ctx):
+    """Each term of a survey on file, read as a recipe line, warns of at
+    least what the survey shows. A cook writes the same words the labels
+    carry, so a term that reads as another entry can hide what the survey
+    found: "extra hot horseradish" read as the plain root while the jar's
+    survey showed egg. One that falls short is a warning, cleared by a
+    written reason in tests/survey-terms.json, and a listing that clears
+    nothing is a failure, so the list can't outlive its reasons."""
+    listed = listed_terms(ctx)
+    short = set()
+    for key, record in sorted(ctx.cat.evidence.items()):
+        entry = ctx.cat.by_id.get(key)
+        if is_label_record(key) or entry is None or entry.get("kind") != "ingredient":
+            continue
+        _, levels = survey_levels(record)
+        for term in record.get("terms", []):
+            if not isinstance(term, str):
+                continue
+            read = [identifier for _, _, identifier
+                    in ctx.names.read_words(catalogue.words(term))]
+            held = ctx.tree.allergens(ctx.cat.classes(), read)
+            lacking = sorted(allergen for allergen, level in levels.items()
+                             if held.get(allergen) is None
+                             or (level == "contains" and held[allergen] != "contains"))
+            if not lacking:
+                continue
+            short.add((key, term))
+            reason = listed.get((key, term))
+            if reason is None:
+                ctx.report.warn("survey-term", key,
+                                f"the survey's term “{term}”, read as a recipe line, is "
+                                f"{', '.join(read) or 'nothing'} and warns of less than the "
+                                f"survey shows ({', '.join(lacking)}): give the entry that "
+                                f"name, or list the term in {TERMS} with the reason")
+            elif not isinstance(reason, str) or not reason.strip():
+                ctx.report.fail("survey-term-listed", key,
+                                f"the term “{term}” is listed in {TERMS} with no reason", term)
+    for key, term in sorted(set(listed) - short):
+        ctx.report.fail("survey-term-listed", key,
+                        f"the term “{term}” is listed in {TERMS}, and it isn't a term of "
+                        "that entry's survey that reads as less than the survey shows; take "
+                        "the listing out", term)
 
 
 def check_sources(ctx):
@@ -653,6 +730,7 @@ def check_all(cat, report, started=None):
     ctx = Context(cat, report)
     check_basis(ctx)
     check_evidence(ctx)
+    check_survey_terms(ctx)
     check_sources(ctx)
     check_may_restated(ctx, set(started))
     check_names(ctx)
