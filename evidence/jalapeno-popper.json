@@ -1,0 +1,34 @@
+{
+  "id": "jalapeno-popper",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "jalapeno poppers", "jalapeno popper", "stuffed jalapenos", "cream cheese stuffed jalapenos",
+    "cheddar stuffed jalapenos", "cream cheese jalapeno poppers", "stuffed jalapeno peppers",
+    "bacon wrapped jalapenos"
+  ],
+  "labels": 22,
+  "makers": 17,
+  "classes": {
+    "milk": {
+      "labels": 22,
+      "makers": 17
+    },
+    "egg": {
+      "labels": 1,
+      "makers": 1
+    },
+    "wheat": {
+      "labels": 13,
+      "makers": 9
+    },
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2286525, 2340253, 2420041, 2422537, 2422933, 2422939, 2425783, 2463254, 2485057, 2500570,
+    2502420, 2508869, 2620366, 2620567, 2630559, 2630560, 2637752, 2641780, 2656362, 2659020,
+    2659021, 2668772
+  ]
+}

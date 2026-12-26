@@ -10,7 +10,7 @@
     {
       "id": "milk",
       "name": "Milk",
-      "nodes": ["dairy", "milk-chocolate", "white-chocolate"],
+      "nodes": ["dairy", "milk-chocolate", "white-chocolate", "creamed-spinach", "jalapeno-popper"],
       "mayNodes": [
         "chocolate", "chocolate-chips", "margarine", "non-dairy-creamer", "cream-soup",
         "whipped-topping", "hot-dog", "bratwurst", "salami", "fish-stick"
@@ -21,7 +21,7 @@
       "id": "egg",
       "name": "Egg",
       "nodes": ["eggs", "mayonnaise", "aioli"],
-      "mayNodes": ["pasta", "imitation-crab"],
+      "mayNodes": ["pasta", "imitation-crab", "jalapeno-popper"],
       "exactMayNodes": ["noodle", "horseradish"]
     },
     {
@@ -48,7 +48,8 @@
         "hazelnut-spread"
       ],
       "mayNodes": [
-        "almond-extract", "non-dairy-milk", "plant-butter", "vegan-cheese", "mixed-nuts"
+        "almond-extract", "non-dairy-milk", "plant-butter", "vegan-cheese", "mixed-nuts",
+        "kale-chip"
       ],
       "exactMayNodes": ["plant-milk"]
     },
@@ -71,7 +72,8 @@
       ],
       "mayNodes": [
         "soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour",
-        "chickpea-flour", "meatball", "imitation-crab", "fish-stick", "fried-onion"
+        "chickpea-flour", "meatball", "imitation-crab", "fish-stick", "fried-onion",
+        "creamed-spinach", "sweet-potato-fry", "jalapeno-popper"
       ],
       "exactMayNodes": ["flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend"]
     },
@@ -85,7 +87,7 @@
       "mayNodes": [
         "vegan-mayo", "plant-butter", "non-dairy-milk", "vegan-cheese", "margarine", "ponzu",
         "chocolate", "bun", "turkey-bacon", "meatball", "imitation-crab", "beef-hot-dog",
-        "fish-stick", "fried-onion"
+        "fish-stick", "fried-onion", "creamed-spinach", "jalapeno-popper", "kale-chip"
       ],
       "exactMayNodes": ["plant-milk"]
     },
@@ -93,7 +95,7 @@
       "id": "sesame",
       "name": "Sesame",
       "nodes": ["sesame-seed", "tahini", "sesame-oil"],
-      "mayNodes": ["bagel", "bun"],
+      "mayNodes": ["bagel", "bun", "kale-chip"],
       "exactMayNodes": []
     }
   ]
