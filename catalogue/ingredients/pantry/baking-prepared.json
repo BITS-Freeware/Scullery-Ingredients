@@ -350,6 +350,20 @@
       "since": 3
     },
     {
+      "id": "onion-ring",
+      "kind": "ingredient",
+      "name": "onion ring",
+      "parentId": "prepared",
+      "aliases": [
+        "fried onion ring", "french fried onion ring", "french-fried onion ring",
+        "crispy fried onion ring", "crispy onion ring"
+      ],
+      "basis": "surveyed",
+      "contains": ["onion"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
       "id": "cheese-stuffed-olive",
       "kind": "ingredient",
       "name": "cheese-stuffed olive",
@@ -360,7 +374,8 @@
         "blue cheese-stuffed olives", "blue cheese-stuffed green olive",
         "blue cheese-stuffed green olives", "feta-stuffed olive", "feta-stuffed olives",
         "feta-stuffed green olive", "feta-stuffed green olives", "blue-cheese-stuffed olives",
-        "blue-cheese-stuffed green olives"
+        "blue-cheese-stuffed green olives", "blue-cheese-stuffed olive",
+        "blue-cheese-stuffed green olive"
       ],
       "basis": "surveyed",
       "contains": ["olive", "cheese"],
