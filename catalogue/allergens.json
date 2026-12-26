@@ -70,7 +70,7 @@
         "soy-sauce", "teriyaki-sauce"
       ],
       "mayNodes": ["soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour"],
-      "exactMayNodes": ["flour", "noodle", "tortilla", "cracker"]
+      "exactMayNodes": ["flour", "noodle", "tortilla", "cracker", "flour-blend"]
     },
     {
       "id": "soy",

@@ -15,6 +15,10 @@ cooks	spelt flour	flour	spelt	tree-nuts (may), wheat (may)	spelt	wheat		tree-nut
 cooks	rye flour	rye-flour		wheat (may)				wheat		
 cooks	almond flour	almond-flour		tree-nuts (contains)						
 cooks	blanched almond flour	almond flour		tree-nuts (contains), wheat (may)		almond-flour	wheat	wheat		
+cooks	gluten-free flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	grain-free flour blend	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	paleo flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	keto flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	coconut flour	coconut-flour		none						
 cooks	rice flour	rice-flour		none						
 cooks	glutinous rice flour	rice-flour	glutinous	none	glutinous					

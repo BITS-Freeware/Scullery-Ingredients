@@ -267,6 +267,27 @@
       "parentId": "baking",
       "aliases": ["masa"],
       "basis": "surveyed"
+    },
+    {
+      "id": "flour-blend",
+      "kind": "ingredient",
+      "name": "alternative flour blend",
+      "parentId": "baking",
+      "aliases": [
+        "gluten-free flour blend", "gluten free flour blend", "gluten-free flour",
+        "gluten free flour", "gluten-free baking flour", "gluten free baking flour",
+        "grain-free flour", "grain free flour", "grain-free flour blend", "grain free flour blend",
+        "paleo flour", "paleo flour blend", "paleo baking flour", "keto flour", "keto flour blend",
+        "keto baking flour", "gluten-free multipurpose flour", "gluten free multipurpose flour",
+        "keto wheat flour blend", "gluten-free 1-to-1 baking flour",
+        "gluten free 1-to-1 baking flour", "gluten free 1 to 1 baking flour",
+        "gluten-free measure for measure flour", "gluten free measure for measure flour",
+        "gluten-free multi-purpose flour", "gluten free multi-purpose flour",
+        "gluten-free multi purpose flour", "gluten free multi purpose flour"
+      ],
+      "basis": "surveyed",
+      "mayContain": ["almond-flour", "milk"],
+      "since": 3
     }
   ]
 }
