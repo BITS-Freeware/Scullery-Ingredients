@@ -208,12 +208,12 @@ cooks	ground chicken	ground-chicken		none
 cooks	chicken livers, trimmed	chicken-liver		none						
 cooks	chicken tenders	chicken-breast		none						
 cooks	Cornish game hens		cornish game hen	none	cornish game hen	chicken meat				
-cooks	chicken sausage, sliced	chicken-sausage		none						
+cooks	chicken sausage, sliced	chicken-sausage		milk (may)						
 cooks	ground turkey	ground-turkey		none						
 cooks	turkey breast	turkey		none						
 cooks	whole turkey, thawed	turkey		none						
 cooks	turkey bacon	turkey-bacon		soy (may)						
-cooks	turkey sausage	turkey-sausage		none						
+cooks	turkey sausage	turkey-sausage		milk (may), soy (may)						
 cooks	duck breasts, skin scored	duck	scored	none						
 cooks	duck fat	duck-fat		none						
 cooks	ground beef (80% lean)	ground-beef		none						
@@ -263,20 +263,21 @@ cooks	chicharrones		chicharrone	none	chicharrone	pork pork-rind
 cooks	bacon fat	bacon-fat		none						
 cooks	sweet Italian sausage, casings removed	italian-sausage	casing removed	none	casing					
 cooks	hot Italian sausage	italian-sausage		none						
-cooks	fresh Mexican chorizo	chorizo		none						
-cooks	andouille sausage	andouille		none						
-cooks	kielbasa	kielbasa		none						
+cooks	fresh Mexican chorizo	chorizo		soy (may)						
+cooks	andouille sausage	andouille		milk (may)						
+cooks	kielbasa	kielbasa		soy (may)						
 cooks	bratwurst	bratwurst		milk (may)						
+cooks	4 brats	bratwurst		milk (may)						
 cooks	’nduja	nduja		none						
 cooks	linguiça	linguica		none						
 cooks	breakfast sausage	pork-sausage		none						
 cooks	salami, sliced	salami		milk (may)						
 cooks	soppressata	salami		milk (may)						
 cooks	capicola	capicola		none						
-cooks	mortadella	mortadella		none		tree-nuts				
+cooks	mortadella	mortadella		milk (may), tree-nuts (may)						
 cooks	pepperoni slices	pepperoni		none						
-cooks	turkey pepperoni	turkey-pepperoni		none						
-cooks	bologna	bologna		none						
+cooks	turkey pepperoni	turkey-pepperoni		milk (may)						
+cooks	bologna	bologna		soy (may)						
 cooks	ground lamb	ground-lamb		none						
 cooks	boneless leg of lamb	lamb		none						
 cooks	lamb shoulder chops	lamb	chop	none	chop					
@@ -295,7 +296,7 @@ cooks	foie gras		foie gra	none	foie gra	meat
 cooks	beef liver	beef	liver	none	liver					
 cooks	tripe		tripe	none	tripe	meat				
 cooks	pig’s feet		pig s feet	none	pig feet	pork				
-cooks	blood sausage	sausage	blood	none	blood	wheat pork				
+cooks	blood sausage	sausage	blood	milk (may), soy (may)	blood	wheat pork		milk soy		
 cooks	Spam		spam	none	spam	pork meat				
 cooks	liverwurst		liverwurst	none	liverwurst	milk pork meat				
 cooks	salmon fillets, skin on	salmon		fish (contains)						
@@ -867,7 +868,7 @@ cooks	vegetarian oyster sauce		vegetarian	none	vegetarian	soy wheat				reads oys
 cooks	fish cake	fish	cake	fish (contains)	cake	wheat egg soy				
 cooks	narutomaki		narutomaki	none	narutomaki	fish wheat egg soy				
 cooks	char siu		char siu	none	char siu	soy wheat pork				
-cooks	lap cheong (Chinese sausage)	sausage	lap cheong chinese	none	lap cheong chinese	soy wheat pork				
+cooks	lap cheong (Chinese sausage)	sausage	lap cheong chinese	milk (may), soy (may)	lap cheong chinese	wheat pork		milk		
 cooks	Chinese five spice		chinese five spice	none	chinese five spice	five-spice				
 cooks	shichimi togarashi		shichimi togarashi	none	shichimi togarashi	sesame				
 cooks	matcha powder	tea	powder	none	powder					
@@ -956,7 +957,7 @@ cooks	piloncillo		piloncillo	none	piloncillo
 cooks	tajín		tajin	none	tajin					
 cooks	nopales		nopale	none	nopale					
 cooks	huitlacoche		huitlacoche	none	huitlacoche					
-cooks	chorizo, casings removed	chorizo	casing removed	none	casing					
+cooks	chorizo, casings removed	chorizo	casing removed	soy (may)	casing					
 cooks	soyrizo	soy-chorizo		soy (contains)						
 cooks	carnitas		carnita	none	carnita	pork				
 cooks	lard, for frying	lard		none						
@@ -1019,7 +1020,7 @@ cooks	blanched almonds	almond		tree-nuts (contains)
 cooks	Medjool dates	date		none						
 cooks	halva		halva	none	halva	sesame tree-nuts				
 cooks	tahini sauce	tahini	sauce	sesame (contains)	sauce					
-cooks	merguez sausages	merguez sausage		none						
+cooks	merguez sausages	merguez sausage		milk (may), soy (may)				milk soy		
 cooks	lamb mince	lamb ground-meat		none		ground-lamb				
 cooks	berbere		berbere	none	berbere					
 cooks	injera		injera	none	injera	wheat				
@@ -1097,7 +1098,7 @@ cooks	coconut yogurt	coconut yogurt		milk (contains)		soy tree-nuts	milk	milk
 cooks	flax egg	flaxseed		none						
 cooks	egg replacer	egg	replacer	egg (contains)	replacer		egg	egg		
 cooks	aquafaba		aquafaba	none	aquafaba					
-cooks	vegan sausage		vegan	none	vegan	soy wheat				reads sausage; none
+cooks	vegan sausage		vegan	none	vegan	soy wheat				reads sausage; milk (may), soy (may)
 cooks	plant-based ground beef		plant-based	none	plant-based	soy wheat				reads ground-beef; none
 cooks	seitan	seitan		wheat (contains)		soy				
 cooks	textured vegetable protein	textured-vegetable-protein		soy (contains)						

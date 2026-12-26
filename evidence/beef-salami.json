@@ -1,0 +1,14 @@
+{
+  "id": "beef-salami",
+  "dataDate": "2026-10-29",
+  "terms": ["beef salami", "kosher beef salami", "all beef salami"],
+  "labels": 8,
+  "makers": 6,
+  "classes": {
+    "soy": {
+      "labels": 3,
+      "makers": 2
+    }
+  },
+  "records": [2270946, 2425511, 2602137, 2602139, 2624404, 2666871, 2677225, 2678428]
+}

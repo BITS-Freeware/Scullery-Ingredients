@@ -1,0 +1,26 @@
+{
+  "id": "turkey-sausage",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "turkey sausage", "turkey italian sausage", "turkey kielbasa", "turkey breakfast sausage",
+    "turkey sausage links", "turkey sausage patties", "turkey smoked sausage",
+    "smoked turkey sausage", "italian turkey sausage", "turkey polska kielbasa"
+  ],
+  "labels": 30,
+  "makers": 14,
+  "classes": {
+    "milk": {
+      "labels": 4,
+      "makers": 3
+    },
+    "soy": {
+      "labels": 7,
+      "makers": 3
+    }
+  },
+  "records": [
+    2216323, 2302486, 2316635, 2319809, 2423259, 2494464, 2499945, 2499946, 2501332, 2524076,
+    2560325, 2561690, 2561697, 2585830, 2614723, 2614732, 2619164, 2620404, 2621122, 2622068,
+    2622542, 2623971, 2623976, 2623977, 2623984, 2630460, 2642080, 2655916, 2673203, 2676163
+  ]
+}
