@@ -352,7 +352,7 @@ Never let more than 250 changed entries go by without one. Hold one at once, wha
 
 - a merged entry turns out to have hidden an allergen;
 - the same kind of fault turns up in two batches;
-- a score on either set of test lines falls;
+- a score on either set of test lines falls (a correct line that can no longer be checked is no fall, when the only cause is that its entry is now `unknown` and no line lost a warning, and `STATUS.md` lists each such line);
 - a rule can be read two ways, or two rules disagree;
 - a tool gives a wrong answer that its tests didn’t catch;
 - a batch leaves more than one entry in five `unknown`, or sends more than one in five to the maintainer.
