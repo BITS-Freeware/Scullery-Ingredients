@@ -1,0 +1,27 @@
+{
+  "id": "beef-stick",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "beef stick", "beef sticks", "original beef stick", "original beef sticks", "beef snack stick",
+    "beef snack sticks", "smoked beef sticks", "beef snack sticks original", "mild beef sticks",
+    "hickory smoked beef sticks", "grass-fed beef sticks", "grass fed beef sticks"
+  ],
+  "labels": 32,
+  "makers": 25,
+  "classes": {
+    "milk": {
+      "labels": 2,
+      "makers": 2
+    },
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2273582, 2305122, 2314120, 2365336, 2368968, 2374590, 2374745, 2378493, 2386648, 2387768,
+    2387769, 2415096, 2415752, 2421275, 2440061, 2451126, 2511051, 2523525, 2523707, 2535502,
+    2542493, 2547652, 2554731, 2607313, 2614628, 2618151, 2629769, 2652237, 2653462, 2661408,
+    2664285, 2664594
+  ]
+}
