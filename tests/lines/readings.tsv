@@ -335,7 +335,7 @@ cooks	bottarga, grated		bottarga	none	bottarga	fish
 cooks	bonito flakes	bonito-flakes		fish (contains)						
 cooks	imitation crab	imitation-crab		crustacean-shellfish (may), egg (may), fish (contains), soy (may), wheat (may)						
 cooks	surimi	imitation-crab		crustacean-shellfish (may), egg (may), fish (contains), soy (may), wheat (may)						
-cooks	fish sticks	fish		fish (contains)		wheat milk egg soy				
+cooks	fish sticks	fish-stick		fish (contains), milk (may), soy (may), wheat (may)		wheat egg				
 cooks	smoked whitefish	fish	smoked	fish (contains)	smoked					
 cooks	large shrimp, peeled and deveined	shrimp	deveined	crustacean-shellfish (contains)						
 cooks	jumbo shrimp, shell-on	shrimp	shell-on	crustacean-shellfish (contains)						
