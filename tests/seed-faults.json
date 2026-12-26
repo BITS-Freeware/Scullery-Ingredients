@@ -57,10 +57,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "andouille",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "angel-hair",
       "rule": "basis-missing"
     },
@@ -137,14 +133,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "beef-hot-dog",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "beef-salami",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "beef-stock",
       "rule": "basis-missing"
     },
@@ -177,10 +165,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "bologna",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "bone-broth",
       "rule": "basis-missing"
     },
@@ -190,10 +174,6 @@
     },
     {
       "entry": "brandy",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "bratwurst",
       "rule": "basis-missing"
     },
     {
@@ -431,10 +411,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "chicken-sausage",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "chicken-stock",
       "rule": "basis-missing"
     },
@@ -469,10 +445,6 @@
     },
     {
       "entry": "chocolate-chips",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "chorizo",
       "rule": "basis-missing"
     },
     {
@@ -1042,10 +1014,6 @@
       "about": "contains:soybean"
     },
     {
-      "entry": "hot-dog",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "hot-sauce",
       "rule": "basis-missing"
     },
@@ -1059,10 +1027,6 @@
     },
     {
       "entry": "imitation-crab",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "italian-sausage",
       "rule": "basis-missing"
     },
     {
@@ -1087,10 +1051,6 @@
     },
     {
       "entry": "kidney-bean",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "kielbasa",
       "rule": "basis-missing"
     },
     {
@@ -1140,10 +1100,6 @@
     },
     {
       "entry": "lime-juice",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "linguica",
       "rule": "basis-missing"
     },
     {
@@ -1235,14 +1191,6 @@
       "about": "contains:egg"
     },
     {
-      "entry": "meatball",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "merguez",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "milk",
       "rule": "basis-missing"
     },
@@ -1286,10 +1234,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "mortadella",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "mozzarella",
       "rule": "basis-missing"
     },
@@ -1315,10 +1259,6 @@
     },
     {
       "entry": "naan",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "nduja",
       "rule": "basis-missing"
     },
     {
@@ -1445,10 +1385,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "pepperoni",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "pesto",
       "rule": "basis-missing"
     },
@@ -1563,10 +1499,6 @@
     },
     {
       "entry": "pork-rind",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "pork-sausage",
       "rule": "basis-missing"
     },
     {
@@ -1710,10 +1642,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "salami",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "salmon",
       "rule": "basis-missing"
     },
@@ -1739,10 +1667,6 @@
     },
     {
       "entry": "sardine",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "sausage",
       "rule": "basis-missing"
     },
     {
@@ -2057,14 +1981,6 @@
     },
     {
       "entry": "turkey-bacon",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "turkey-pepperoni",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "turkey-sausage",
       "rule": "basis-missing"
     },
     {

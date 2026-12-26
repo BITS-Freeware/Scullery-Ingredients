@@ -1,0 +1,24 @@
+{
+  "id": "chicken-sausage",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "chicken sausage", "chicken sausages", "chicken italian sausage", "chicken apple sausage",
+    "chicken breakfast sausage", "italian chicken sausage", "apple chicken sausage",
+    "chicken sausage links", "smoked chicken sausage"
+  ],
+  "labels": 50,
+  "makers": 30,
+  "classes": {
+    "milk": {
+      "labels": 7,
+      "makers": 7
+    }
+  },
+  "records": [
+    2256381, 2265372, 2273219, 2283749, 2284767, 2287909, 2290425, 2302258, 2309823, 2374778,
+    2393246, 2394717, 2398177, 2398210, 2406377, 2406386, 2415184, 2422863, 2432860, 2454455,
+    2483066, 2496570, 2504905, 2544863, 2553523, 2563192, 2563195, 2565726, 2601489, 2601491,
+    2614868, 2614873, 2614874, 2616443, 2616553, 2616554, 2622540, 2625062, 2627842, 2628204,
+    2634270, 2634385, 2641843, 2652772, 2652773, 2654237, 2656993, 2664225, 2666538, 2670608
+  ]
+}

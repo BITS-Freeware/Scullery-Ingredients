@@ -1,0 +1,22 @@
+{
+  "id": "mortadella",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "mortadella", "italian mortadella", "uncured mortadella", "mortadella with pistachios",
+    "mortadella with pistachio nuts", "italian mortadella with pistachio nuts",
+    "mortadella with pistachio", "traditional mortadella"
+  ],
+  "labels": 8,
+  "makers": 7,
+  "classes": {
+    "milk": {
+      "labels": 2,
+      "makers": 2
+    },
+    "tree-nuts": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [2305022, 2430830, 2541957, 2580493, 2607152, 2607331, 2616634, 2641745]
+}

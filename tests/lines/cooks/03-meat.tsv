@@ -10,12 +10,12 @@ ground chicken			chicken	ground-chicken
 chicken livers, trimmed			chicken	chicken-liver	
 chicken tenders			chicken	chicken	
 Cornish game hens			chicken meat		
-chicken sausage, sliced			chicken meat	chicken-sausage	
+chicken sausage, sliced		milk	chicken meat	chicken-sausage	
 ground turkey			turkey meat	ground-turkey	
 turkey breast			turkey	turkey	
 whole turkey, thawed			turkey	turkey	
 turkey bacon		soy	turkey	turkey-bacon	pork
-turkey sausage			turkey	turkey-sausage	
+turkey sausage		milk soy	turkey	turkey-sausage	
 duck breasts, skin scored			duck meat	duck	
 duck fat			duck	duck-fat	
 ground beef (80% lean)			beef meat	ground-beef	
@@ -65,8 +65,8 @@ chicharrones			pork	pork-rind
 bacon fat			pork	bacon-fat	
 sweet Italian sausage, casings removed			pork meat	italian-sausage	
 hot Italian sausage			pork	italian-sausage	
-fresh Mexican chorizo			pork	chorizo	
-andouille sausage			pork	andouille	
+fresh Mexican chorizo		soy	pork	chorizo	
+andouille sausage		milk	pork	andouille	
 kielbasa			pork	kielbasa	
 bratwurst		milk	pork	bratwurst	
 ’nduja			pork	nduja	
@@ -75,10 +75,10 @@ breakfast sausage			meat	sausage
 salami, sliced		milk	meat	salami	
 soppressata		milk	pork meat		
 capicola			pork	capicola	
-mortadella		tree-nuts	pork	mortadella	
+mortadella		tree-nuts milk	pork	mortadella	
 pepperoni slices			meat	pepperoni	
-turkey pepperoni			turkey	turkey-pepperoni	
-bologna			meat	bologna	
+turkey pepperoni		milk	turkey	turkey-pepperoni	
+bologna		soy	meat	bologna	
 ground lamb			lamb meat	ground-lamb	
 boneless leg of lamb			lamb	lamb	
 lamb shoulder chops			lamb	lamb	
