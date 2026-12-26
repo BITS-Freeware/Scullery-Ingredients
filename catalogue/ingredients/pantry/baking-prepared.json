@@ -295,6 +295,17 @@
       "contains": ["raisin", "chocolate"],
       "aisle": "Dry goods",
       "since": 3
+    },
+    {
+      "id": "fish-stick",
+      "kind": "ingredient",
+      "name": "fish stick",
+      "parentId": "prepared",
+      "aliases": ["fish finger", "breaded fish stick"],
+      "basis": "surveyed",
+      "contains": ["fish"],
+      "aisle": "Frozen",
+      "since": 3
     }
   ]
 }
