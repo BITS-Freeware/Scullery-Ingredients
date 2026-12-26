@@ -1,0 +1,31 @@
+{
+  "rule": "whole-contains",
+  "why": "A whole part of the regulations holds many standards, and it can’t say that one entry is a plain part of a food.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "golden-strands",
+        "kind": "ingredient",
+        "name": "golden strands",
+        "parentId": "eggs",
+        "basis": "whole",
+        "contains": [
+          "egg"
+        ],
+        "sources": [
+          {
+            "claim": "contains:egg",
+            "url": "https://www.ecfr.gov/current/title-21/part-163",
+            "title": "A page, for the test fixture",
+            "read": "2026-12-25"
+          }
+        ],
+        "since": 3
+      }
+    }
+  ]
+}

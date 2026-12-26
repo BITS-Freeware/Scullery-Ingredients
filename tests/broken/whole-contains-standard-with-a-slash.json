@@ -1,0 +1,31 @@
+{
+  "rule": "whole-contains",
+  "why": "A standard’s address with a slash at its end is still the standard. No page of the regulations says that a part is its food.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "golden-strands",
+        "kind": "ingredient",
+        "name": "golden strands",
+        "parentId": "eggs",
+        "basis": "whole",
+        "contains": [
+          "egg"
+        ],
+        "sources": [
+          {
+            "claim": "contains:egg",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-163/subpart-B/section-163.111/",
+            "title": "A page, for the test fixture",
+            "read": "2026-12-25"
+          }
+        ],
+        "since": 3
+      }
+    }
+  ]
+}

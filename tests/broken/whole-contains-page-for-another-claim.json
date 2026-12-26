@@ -1,0 +1,35 @@
+{
+  "rule": "whole-contains",
+  "also": [
+    "source-missing",
+    "source-claim"
+  ],
+  "why": "The page has to be cited for the `contains` itself. A source for another claim says nothing about what the part is.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/dairy/dairy.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "golden-strands",
+        "kind": "ingredient",
+        "name": "golden strands",
+        "parentId": "eggs",
+        "basis": "whole",
+        "contains": [
+          "egg"
+        ],
+        "sources": [
+          {
+            "claim": "mayContain:egg",
+            "url": "https://www.ams.usda.gov/sites/default/files/media/a-page-for-the-test-fixture.pdf",
+            "title": "A page, for the test fixture",
+            "read": "2026-12-25"
+          }
+        ],
+        "since": 3
+      }
+    }
+  ]
+}

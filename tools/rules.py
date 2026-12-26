@@ -18,6 +18,10 @@ import catalogue
 # a label survey is a record in evidence/.
 AGENCY_HOSTS = ("ecfr.gov", "govinfo.gov", "federalregister.gov", "fda.gov", "fsis.usda.gov",
                 "ams.usda.gov")
+# Where the regulations and notices themselves are published. A page there
+# can be a standard of identity under an address the checker doesn't know,
+# so none of them can say that a part is its food.
+REGULATION_HOSTS = ("ecfr.gov", "govinfo.gov", "federalregister.gov")
 # A Codex standard: its page in the list of standards, or the standard's
 # own file, whose name starts CXS.
 CODEX = re.compile(r"/fao-who-codexalimentarius/(codex-texts|sh-proxy)/|/CXS_[0-9]")
@@ -266,20 +270,37 @@ def check_basis(ctx):
             ctx.report.fail("basis-missing", identifier, "an ingredient states its `basis`")
         if basis == "whole" and "contains" in entry:
             # One exception: a plain part of one food, such as egg yolk,
-            # names that food. The checker can't see whether the part was
-            # only cut, separated, or dried, so it warns and a reviewer reads.
+            # names that food. Its own name says so, or a federal agency's
+            # page does, cited for that `contains` (chipotle is a smoked
+            # jalapeño). The checker can't see whether the part was only cut,
+            # separated, or dried, or whether the page says what the entry
+            # claims, so it warns and a reviewer reads. A standard of identity
+            # is no such page: it is the recipe of a made food. The checker
+            # knows a standard only by one form of its address, so no page of
+            # the regulations or the Federal Register counts here at all.
             contents = catalogue.strings(entry, "contains")
             of = ctx.cat.by_id.get(contents[0]) if len(contents) == 1 else None
+            by_page = of is not None and any(
+                source["claim"] == f"contains:{contents[0]}"
+                and host_in(source["url"], AGENCY_HOSTS)
+                and not host_in(source["url"], REGULATION_HOSTS)
+                and not is_standard(source["url"])
+                for source in entry.get("sources", []))
             if (of is None or of.get("basis") != "whole"
-                    or not ctx.named_in(entry, catalogue.names(of))):
+                    or not (by_page or ctx.named_in(entry, catalogue.names(of)))):
                 ctx.report.fail("whole-contains", identifier,
                                 "a `whole` entry is one food. It may name the one `whole` "
                                 "food it is a part of, when its own name names that food "
-                                "too; an entry that contains anything else is a made food")
+                                "too or a federal agency's page, cited for that `contains`, "
+                                "says so (the regulations and their standards are no such page); an "
+                                "entry that contains anything else is a made food")
             else:
+                how = ("the cited page says it is that food, and that it "
+                       if by_page and not ctx.named_in(entry, catalogue.names(of)) else "it ")
                 ctx.report.warn("whole-part", identifier,
-                                f"`whole`, and it contains {contents[0]!r}: confirm that it "
-                                "is only cut, separated, or dried from that one food. A food "
+                                f"`whole`, and it contains {contents[0]!r}: confirm that {how}"
+                                "is only cut, separated, or dried from that one food, or "
+                                "smoked with nothing added if it is a plant. A food "
                                 "that is ground, pressed, rendered, or mixed is a made food")
         if basis == "whole" and "mayContain" in entry:
             ctx.report.fail("whole-may", identifier,
