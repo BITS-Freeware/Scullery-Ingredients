@@ -266,6 +266,16 @@ class TheFoodItselfTests(unittest.TestCase):
         self.assertFalse(self.itself("Gluten Free Soy Sauce"))
         self.assertFalse(self.itself("Za'atar Pistachios", terms=("za'atar",)))
 
+    def test_another_food_named_in_the_plural_rules_a_label_out(self):
+        # "Tortilla" was on the list and "tortillas" was not, so whole
+        # wheat tortillas counted as whole wheat flour.
+        self.assertFalse(self.itself("WHOLE WHEAT FLOUR TORTILLAS", terms=("whole wheat flour",)))
+        self.assertFalse(self.itself("FLOUR TORTILLAS", terms=("flour",)))
+        self.assertFalse(self.itself("ALMOND FLOUR PANCAKES", terms=("almond flour",)))
+        self.assertFalse(self.itself("RICE FLOUR SANDWICHES", terms=("rice flour",)))
+        self.assertFalse(self.itself("OLIVE HUMMUS DIPS", terms=("olive",)))
+        self.assertTrue(self.itself("WHOLE WHEAT FLOUR", terms=("whole wheat flour",)))
+
     def test_sugar_free_is_the_food_and_egg_free_is_not(self):
         self.assertTrue(self.itself("Sugar Free Ketchup", terms=("ketchup",)))
         self.assertTrue(self.itself("Fat-Free Mayonnaise", terms=("mayonnaise",)))

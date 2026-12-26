@@ -13,7 +13,7 @@
       "nodes": ["dairy", "milk-chocolate", "white-chocolate"],
       "mayNodes": [
         "chocolate", "chocolate-chips", "margarine", "non-dairy-creamer", "cream-soup",
-        "whipped-topping", "hot-dog", "bratwurst", "salami"
+        "whipped-topping", "hot-dog", "bratwurst", "salami", "fish-stick"
       ],
       "exactMayNodes": []
     },
@@ -71,7 +71,7 @@
       ],
       "mayNodes": [
         "soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour",
-        "chickpea-flour", "meatball", "imitation-crab", "fried-onion"
+        "chickpea-flour", "meatball", "imitation-crab", "fish-stick", "fried-onion"
       ],
       "exactMayNodes": ["flour", "noodle", "tortilla", "cracker", "soybean"]
     },
@@ -85,7 +85,7 @@
       "mayNodes": [
         "vegan-mayo", "plant-butter", "non-dairy-milk", "vegan-cheese", "margarine", "ponzu",
         "chocolate", "bun", "turkey-bacon", "meatball", "imitation-crab", "beef-hot-dog",
-        "fried-onion"
+        "fish-stick", "fried-onion"
       ],
       "exactMayNodes": ["plant-milk"]
     },

@@ -1,0 +1,34 @@
+{
+  "id": "fish-stick",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "fish sticks", "breaded fish sticks", "fish fingers", "crunchy fish sticks",
+    "crispy fish sticks", "battered fish sticks", "breaded fish fingers", "pollock fish sticks",
+    "cod fish sticks", "fish stick"
+  ],
+  "labels": 30,
+  "makers": 17,
+  "classes": {
+    "milk": {
+      "labels": 12,
+      "makers": 7
+    },
+    "fish": {
+      "labels": 30,
+      "makers": 17
+    },
+    "wheat": {
+      "labels": 27,
+      "makers": 16
+    },
+    "soy": {
+      "labels": 4,
+      "makers": 2
+    }
+  },
+  "records": [
+    2246004, 2246019, 2248671, 2282843, 2283873, 2289308, 2396323, 2397126, 2397129, 2408298,
+    2415854, 2462224, 2465145, 2468740, 2473115, 2473116, 2473117, 2506786, 2522489, 2549732,
+    2569915, 2589901, 2601613, 2601614, 2612169, 2617200, 2666565, 2673110, 2673111, 2677986
+  ]
+}
