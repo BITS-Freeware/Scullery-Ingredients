@@ -43,9 +43,9 @@ import lines as test_lines  # noqa: E402
 
 REPOSITORY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROGRAM = "scullery-library-check"
-ARCHIVE = ("https://github.com/BITS-Freeware/Scullery-Recipes/releases/download/tools-v1/"
+ARCHIVE = ("https://github.com/BITS-Freeware/Scullery-Recipes/releases/download/tools-v2/"
            "scullery-library-check-linux-x86_64.tar.gz")
-SHA256 = "703ced548f60796c04cd11e02e8fe2c4d7ef7fd717f476ed4c9374d50b807721"
+SHA256 = "36493307b7f2b5cad958f3db314edd65fbe65622a097cc9ddf991e03586f6878"
 BUNDLE = "SculleryKit_RecipeCore.bundle"
 REPLACED = ("ingredient-taxonomy.json", "allergen-table.json")
 
@@ -192,7 +192,7 @@ STAND_INS = {"vegan", "vegetarian", "veggie", "dairy-free", "non-dairy", "nondai
              "imitation", "faux", "mock"}
 # What splits a line into parts. The app tries the last word of the last
 # food it found after the words of each other part.
-PART_MARKS, PART_WORDS = ",;()[]+&/", {"and", "plus", "with", "or"}
+PART_MARKS, PART_WORDS = ",;()[]+/", {"and", "plus", "with", "or"}
 # What starts another choice between foods.
 CHOICE_MARK, CHOICE_WORD = "/", "or"
 RANK = {None: 0, "may": 1, "contains": 2}

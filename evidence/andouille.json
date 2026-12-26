@@ -1,0 +1,25 @@
+{
+  "id": "andouille",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "andouille", "andouille sausage", "andouille smoked sausage", "cajun andouille sausage",
+    "smoked andouille sausage", "cajun style andouille smoked sausage"
+  ],
+  "labels": 28,
+  "makers": 22,
+  "classes": {
+    "milk": {
+      "labels": 2,
+      "makers": 2
+    },
+    "soy": {
+      "labels": 2,
+      "makers": 1
+    }
+  },
+  "records": [
+    2218183, 2291804, 2314150, 2386867, 2399624, 2435389, 2451224, 2463368, 2483333, 2485046,
+    2496530, 2524085, 2544348, 2544634, 2547982, 2581729, 2586525, 2592937, 2601566, 2614422,
+    2616276, 2622071, 2622370, 2622377, 2629243, 2666535, 2667403, 2667773
+  ]
+}

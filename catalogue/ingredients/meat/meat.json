@@ -12,6 +12,7 @@
       "name": "sausage",
       "parentId": "meat",
       "aliases": ["sausage link", "link sausage", "smoked sausage", "sausage meat", "bulk sausage"],
+      "basis": "surveyed",
       "mayContain": ["pork", "beef", "chicken", "turkey", "lamb"]
     },
     {
@@ -20,6 +21,7 @@
       "name": "hot dog",
       "parentId": "sausage",
       "aliases": ["frankfurter", "frank", "wiener"],
+      "basis": "surveyed",
       "mayContain": ["pork", "beef", "chicken", "turkey"]
     },
     {
@@ -28,6 +30,7 @@
       "name": "bologna",
       "parentId": "meat",
       "aliases": ["baloney"],
+      "basis": "surveyed",
       "mayContain": ["pork", "beef", "chicken", "turkey"]
     },
     {
@@ -51,6 +54,7 @@
       "kind": "ingredient",
       "name": "meatball",
       "parentId": "meat",
+      "basis": "surveyed",
       "mayContain": ["beef", "pork", "lamb", "turkey", "chicken", "egg", "dairy"]
     },
     {
@@ -116,7 +120,8 @@
       "name": "chicken sausage",
       "parentId": "chicken",
       "aliases": ["chicken italian sausage", "chicken apple sausage"],
-      "alsoUnder": ["sausage"]
+      "alsoUnder": ["sausage"],
+      "basis": "surveyed"
     },
     {
       "id": "duck",
@@ -205,13 +210,16 @@
       "name": "beef hot dog",
       "parentId": "beef",
       "aliases": ["beef frank", "all-beef hot dog"],
-      "alsoUnder": ["hot-dog"]
+      "alsoUnder": ["hot-dog"],
+      "basis": "surveyed"
     },
     {
       "id": "beef-salami",
       "kind": "ingredient",
       "name": "beef salami",
-      "parentId": "beef"
+      "parentId": "meat",
+      "basis": "surveyed",
+      "contains": ["beef"]
     },
     {
       "id": "pork",
@@ -352,28 +360,32 @@
       "name": "pork sausage",
       "parentId": "pork",
       "aliases": ["breakfast sausage"],
-      "alsoUnder": ["sausage"]
+      "alsoUnder": ["sausage"],
+      "basis": "surveyed"
     },
     {
       "id": "italian-sausage",
       "kind": "ingredient",
       "name": "italian sausage",
       "parentId": "pork-sausage",
-      "aliases": ["sweet italian sausage", "hot italian sausage", "mild italian sausage"]
+      "aliases": ["sweet italian sausage", "hot italian sausage", "mild italian sausage"],
+      "basis": "surveyed"
     },
     {
       "id": "chorizo",
       "kind": "ingredient",
       "name": "chorizo",
       "parentId": "pork-sausage",
-      "aliases": ["mexican chorizo", "spanish chorizo", "chouriço"]
+      "aliases": ["mexican chorizo", "spanish chorizo", "chouriço"],
+      "basis": "surveyed"
     },
     {
       "id": "andouille",
       "kind": "ingredient",
       "name": "andouille",
       "parentId": "pork-sausage",
-      "aliases": ["andouille sausage"]
+      "aliases": ["andouille sausage"],
+      "basis": "surveyed"
     },
     {
       "id": "kielbasa",
@@ -381,6 +393,7 @@
       "name": "kielbasa",
       "parentId": "pork-sausage",
       "aliases": ["polish sausage"],
+      "basis": "surveyed",
       "mayContain": ["beef"]
     },
     {
@@ -388,26 +401,42 @@
       "kind": "ingredient",
       "name": "bratwurst",
       "parentId": "pork-sausage",
-      "mayContain": ["veal"]
+      "aliases": ["brat"],
+      "basis": "surveyed",
+      "mayContain": ["veal"],
+      "aliasesSince": {
+        "brat": 3
+      }
     },
     {
       "id": "nduja",
       "kind": "ingredient",
       "name": "nduja",
-      "parentId": "pork-sausage"
+      "parentId": "pork-sausage",
+      "basis": "unknown"
     },
     {
       "id": "linguica",
       "kind": "ingredient",
       "name": "linguiça",
-      "parentId": "pork-sausage"
+      "parentId": "pork-sausage",
+      "basis": "unknown"
     },
     {
       "id": "salami",
       "kind": "ingredient",
       "name": "salami",
       "parentId": "pork",
-      "aliases": ["genoa salami", "soppressata", "sopressata", "hard salami"]
+      "aliases": [
+        "genoa salami", "soppressata", "sopressata", "hard salami", "salame", "genoa salame",
+        "hard salame"
+      ],
+      "basis": "surveyed",
+      "aliasesSince": {
+        "salame": 3,
+        "genoa salame": 3,
+        "hard salame": 3
+      }
     },
     {
       "id": "capicola",
@@ -420,13 +449,15 @@
       "id": "mortadella",
       "kind": "ingredient",
       "name": "mortadella",
-      "parentId": "pork"
+      "parentId": "pork",
+      "basis": "surveyed"
     },
     {
       "id": "pepperoni",
       "kind": "ingredient",
       "name": "pepperoni",
       "parentId": "pork",
+      "basis": "surveyed",
       "mayContain": ["beef"]
     },
     {
@@ -449,7 +480,8 @@
       "name": "turkey sausage",
       "parentId": "turkey",
       "aliases": ["turkey italian sausage", "turkey kielbasa"],
-      "alsoUnder": ["sausage"]
+      "alsoUnder": ["sausage"],
+      "basis": "surveyed"
     },
     {
       "id": "turkey-bacon",
@@ -461,7 +493,9 @@
       "id": "turkey-pepperoni",
       "kind": "ingredient",
       "name": "turkey pepperoni",
-      "parentId": "turkey"
+      "parentId": "meat",
+      "basis": "surveyed",
+      "contains": ["turkey"]
     },
     {
       "id": "lamb",
@@ -486,6 +520,7 @@
       "parentId": "lamb",
       "aliases": ["lamb sausage"],
       "alsoUnder": ["sausage"],
+      "basis": "unknown",
       "mayContain": ["beef"]
     },
     {

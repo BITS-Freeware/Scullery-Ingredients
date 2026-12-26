@@ -14,9 +14,10 @@
       "mayNodes": [
         "chocolate", "chocolate-chips", "margarine", "non-dairy-creamer", "cream-soup",
         "whipped-topping", "hot-dog", "bratwurst", "salami", "fish-stick", "mashed-potato",
-        "onion-ring"
+        "onion-ring", "chicken-sausage", "andouille", "mortadella", "turkey-sausage",
+        "turkey-pepperoni"
       ],
-      "exactMayNodes": []
+      "exactMayNodes": ["sausage"]
     },
     {
       "id": "egg",
@@ -50,7 +51,7 @@
       ],
       "mayNodes": [
         "almond-extract", "non-dairy-milk", "plant-butter", "vegan-cheese", "mixed-nuts",
-        "kale-chip"
+        "kale-chip", "mortadella"
       ],
       "exactMayNodes": ["plant-milk"]
     },
@@ -89,9 +90,10 @@
         "vegan-mayo", "plant-butter", "non-dairy-milk", "vegan-cheese", "margarine", "ponzu",
         "chocolate", "bun", "turkey-bacon", "meatball", "imitation-crab", "beef-hot-dog",
         "fish-stick", "mashed-potato", "fried-onion", "creamed-spinach", "jalapeno-popper",
-        "kale-chip", "onion-ring"
+        "kale-chip", "onion-ring", "bologna", "beef-salami", "chorizo", "turkey-sausage",
+        "kielbasa"
       ],
-      "exactMayNodes": ["plant-milk"]
+      "exactMayNodes": ["plant-milk", "sausage"]
     },
     {
       "id": "sesame",

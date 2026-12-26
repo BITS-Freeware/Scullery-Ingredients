@@ -39,6 +39,31 @@
       "entry": "jalapeno-popper",
       "term": "bacon wrapped jalapenos",
       "reason": "The line reads as bacon and jalapeño and warns of nothing, though every label shows milk. It names a dish that shares the word, and the line leaves a word over, so it is on the list for Phase 3 in `STATUS.md`. A name for it here would take bacon out of the line."
+    },
+    {
+      "entry": "chicken-sausage",
+      "term": "chicken breakfast sausage",
+      "reason": "The line reads as chicken and pork sausage, since “breakfast sausage” is a name of pork sausage. As a name of this entry the line would stop holding pork sausage, which the change report counts as a loosening, so the name comes in a pull request of its own with the maintainer’s label."
+    },
+    {
+      "entry": "turkey-sausage",
+      "term": "turkey breakfast sausage",
+      "reason": "The line reads as turkey and pork sausage, since “breakfast sausage” is a name of pork sausage. As a name of this entry the line would stop holding pork sausage, which the change report counts as a loosening, so the name comes in a pull request of its own with the maintainer’s label."
+    },
+    {
+      "entry": "turkey-sausage",
+      "term": "turkey polska kielbasa",
+      "reason": "The line reads as turkey and kielbasa, since “polska kielbasa” is a name of kielbasa. As a name of this entry the line would stop holding kielbasa, which the change report counts as a loosening, so the name comes in a pull request of its own with the maintainer’s label."
+    },
+    {
+      "entry": "beef-hot-dog",
+      "term": "beef frankfurters",
+      "reason": "The line reads as beef and hot dog, which may hold milk and gives no soy warning. As a name of this entry the line would stop holding beef’s other kinds, which the change report counts as a loosening, so the name comes in a pull request of its own with the maintainer’s label."
+    },
+    {
+      "entry": "beef-hot-dog",
+      "term": "beef wieners",
+      "reason": "The line reads as beef and hot dog, which may hold milk and gives no soy warning. As a name of this entry the line would stop holding beef’s other kinds, which the change report counts as a loosening, so the name comes in a pull request of its own with the maintainer’s label."
     }
   ]
 }
