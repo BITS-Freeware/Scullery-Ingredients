@@ -1,0 +1,20 @@
+{
+  "rule": "survey-term",
+  "warning": true,
+  "entries": [
+    "soy-sauce"
+  ],
+  "why": "The survey shows that soy sauce holds wheat and soy for certain. A term that reads as an entry that only may hold them warns of less, and a possible warning is no certain one.",
+  "edits": [
+    {
+      "file": "evidence/soy-sauce.json",
+      "at": [
+        "terms"
+      ],
+      "set": [
+        "soy sauce",
+        "mayonnaise"
+      ]
+    }
+  ]
+}

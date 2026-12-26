@@ -197,6 +197,22 @@ class CheckTests(unittest.TestCase):
             self.assertEqual(allowed, [])
             self.assertEqual({f[0] for f in report.failures}, {"basis-missing", "unreadable"})
 
+    def test_a_listed_survey_term_gives_no_warning(self):
+        """With its reason written down, the term is neither a warning nor
+        a failure. Without the listing, it is the warning."""
+        example = helpers.catalogue.read_json(
+            os.path.join(helpers.ALLOWED, "survey-term-listed-with-a-reason.json"))
+        with tempfile.TemporaryDirectory() as folder:
+            root = helpers.copy_fixture(folder)
+            helpers.apply(root, example["edits"][0])
+            report, _ = check.check(root)
+            self.assertEqual([w[:2] for w in report.warnings if w[0] == "survey-term"],
+                             [("survey-term", "soy-sauce")])
+            helpers.apply(root, example["edits"][1])
+            report, _ = check.check(root)
+            self.assertEqual(report.failures, [])
+            self.assertEqual([w for w in report.warnings if w[0] == "survey-term"], [])
+
     def test_every_allowed_example_passes(self):
         """Ordinary edits a rule might wrongly refuse. A check that cries
         wolf gets switched off."""
