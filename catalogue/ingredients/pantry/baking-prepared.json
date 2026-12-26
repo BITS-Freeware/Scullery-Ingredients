@@ -308,6 +308,17 @@
       "since": 3
     },
     {
+      "id": "mashed-potato",
+      "kind": "ingredient",
+      "name": "mashed potato",
+      "parentId": "prepared",
+      "aliases": ["instant mashed potato", "instant potato"],
+      "basis": "surveyed",
+      "contains": ["potato"],
+      "aisle": "Dry goods",
+      "since": 3
+    },
+    {
       "id": "creamed-spinach",
       "kind": "ingredient",
       "name": "creamed spinach",
