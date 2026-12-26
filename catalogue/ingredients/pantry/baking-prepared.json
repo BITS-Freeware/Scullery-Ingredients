@@ -350,7 +350,14 @@
         "gluten free 1-to-1 baking flour", "gluten free 1 to 1 baking flour",
         "gluten-free measure for measure flour", "gluten free measure for measure flour",
         "gluten-free multi-purpose flour", "gluten free multi-purpose flour",
-        "gluten-free multi purpose flour", "gluten free multi purpose flour"
+        "gluten-free multi purpose flour", "gluten free multi purpose flour", "flour blend",
+        "grain-free baking flour", "grain free baking flour", "gluten-free 1-to-1 flour",
+        "gluten free 1-to-1 flour", "gluten free 1 to 1 flour", "1-to-1 flour",
+        "1-to-1 baking flour", "1 to 1 baking flour", "measure for measure flour",
+        "measure-for-measure flour", "gluten-free measure-for-measure flour", "cup-for-cup flour",
+        "gluten-free cup-for-cup flour", "cup for cup flour", "gluten-free cup for cup flour",
+        "1 to 1 flour", "gluten free cup for cup flour", "gluten-free 1:1 flour",
+        "gluten-free 1:1 baking flour"
       ],
       "basis": "surveyed",
       "mayContain": ["almond-flour", "milk"],
