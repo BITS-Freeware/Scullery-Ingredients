@@ -432,7 +432,10 @@
         "one to one baking flour", "gluten-free one-to-one flour", "gluten free one to one flour",
         "gluten-free one-to-one baking flour", "gluten free one to one baking flour",
         "1 for 1 flour", "1 for 1 baking flour", "gluten free 1:1 flour",
-        "gluten free 1:1 baking flour"
+        "gluten free 1:1 baking flour", "gf flour", "gf flour blend", "gf baking flour",
+        "low-carb flour", "low carb flour", "low-carb baking flour", "low carb baking flour",
+        "low-carb flour blend", "low carb flour blend", "gluten-free pizza flour",
+        "gluten free pizza flour"
       ],
       "basis": "surveyed",
       "mayContain": ["almond-flour", "milk"],
