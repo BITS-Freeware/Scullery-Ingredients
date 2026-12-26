@@ -213,7 +213,7 @@ An entry is reviewed once the parent test is applied, its `basis` is set, and it
 
 | Batch | Seed entries | Reviewed | Time | Cost |
 | --- | --- | --- | --- | --- |
-| 3. Flours and sweeteners: the ingredients in `pantry/flours-sweeteners.json`, but for almond flour’s move | 25 of 26 | 2026-12-25 | BATCH3TIME | Not measured in dollars: one writing session and one review session |
+| 3. Flours and sweeteners: the ingredients in `pantry/flours-sweeteners.json`, but for almond flour’s move | 25 of 26 | 2026-12-25 | About an hour and a half to write, review, and correct | Not measured in dollars: one writing session and one review session |
 | 2. Fruit and herbs: the ingredients in `produce/fruit.json` and `produce/herbs.json` | 49 of 49 | 2026-12-25 | Under an hour to write, review, and correct | Not measured in dollars: one writing session and one review session |
 | 1. Vegetables: the ingredients in `produce/vegetables.json` | 72 of 72 | 2026-12-25 | About two hours to write, review, and correct, and chipotle afterwards | Not measured in dollars: one writing session and two review sessions, and chipotle within the review of checkpoint 04’s changes |
 
@@ -227,7 +227,8 @@ What batch 3 found:
 - **Four entries are `unknown`:** rye flour, buckwheat flour, chickpea flour, and golden syrup (“Entries left `unknown`” below).
 - **Almond flour is `surveyed`** (30 of 30 labels declare tree nuts) and still sits under flour. Condition 1 keeps it there until the entry for flour blends is on `main`.
 - **The new check on survey terms found three names the catalogue lacks:** “self rising flour” without the hyphen, “graham flour,” and “whole wheat graham flour” each read as plain flour, which only may hold wheat. They are listed in `tests/survey-terms.json` with the reason they wait: as names of their entries today, each line would lose plain flour’s possible tree-nut warning. They join once almond flour has moved.
-- No warning is lost and no test line changes. Every change the report lists follows the approved table or narrows a reading inside one parent.
+- No warning is lost, and no test line’s text or expectations change. Five test lines can’t be checked now, because their entries are `unknown`. Every change the report lists follows the approved table or narrows a reading inside one parent.
+- **Rye flour may hold wheat,** added on belief by the reviewer’s finding (“`mayContain` items added on belief” below).
 
 What batch 2 found:
 
@@ -269,13 +270,14 @@ Four, all from the third batch. The app reports a line that names one as a line 
 | `chickpea-flour` | 7 labels from 5 makers, the same. It contains chickpea | “chickpea flour” |
 | `golden-syrup` | 1 label | “golden syrup” and “Lyle’s golden syrup” |
 
-Each keeps every warning it had, which was none. Each can be established by a newer label download, or by labels read another way that the maintainer allows.
+Each keeps every warning it had, which was none, and rye flour gains a possible wheat warning. Each can be established by a newer label download, or by labels read another way that the maintainer allows.
 
 ## `mayContain` items added on belief
 
 Each stays until its entry’s batch files a survey or a standard, and only a source removes it.
 
 - **Soy for chocolate, bun, and turkey bacon,** listed in the soy class’s `mayNodes` on 2026-12-25, ahead of their batches. Checkpoint 04’s audit found that the seed gave none of them a soy warning. Surveys run for this, and not yet on file: chocolate, 181 of 255 labels declare soy; buns, 183 of 289 (the terms were bun, buns, hamburger bun, hamburger buns, hot dog bun, hot dog buns, burger buns, and slider buns); turkey bacon, 2 of 14, both from one maker. The kinds of chocolate under it warn too.
+- **Wheat for rye flour,** listed in the wheat class’s `mayNodes` on 2026-12-25. Rye flour’s survey is thin and declares nothing. The reviewer found a label for light rye flour, older than the surveys’ cutoff, that lists wheat gluten, and rye is milled where wheat is. The entry is `unknown`, so the warning needs no source, and only a full survey removes it.
 - **Not added: tree nuts for chocolate,** which checkpoint 04 also proposed. 22 of those 255 labels declare tree nuts, and the ones read were chocolate with nuts in it, which the terms drew in. The chocolate batch settles it with terms for plain chocolate.
 
 ## Open questions

@@ -12,7 +12,7 @@ cooks	flour	flour		tree-nuts (may), wheat (may)				tree-nuts
 cooks	plain flour	all-purpose-flour		wheat (contains)						
 cooks	strong white bread flour	bread flour	strong	tree-nuts (may), wheat (contains)	strong	bread-flour		tree-nuts		
 cooks	spelt flour	flour	spelt	tree-nuts (may), wheat (may)	spelt	wheat		tree-nuts		
-cooks	rye flour	rye-flour		none						
+cooks	rye flour	rye-flour		wheat (may)				wheat		
 cooks	almond flour	almond-flour		tree-nuts (contains)						
 cooks	blanched almond flour	almond flour		tree-nuts (contains), wheat (may)		almond-flour	wheat	wheat		
 cooks	coconut flour	coconut-flour		none						
