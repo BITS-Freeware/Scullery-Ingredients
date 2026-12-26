@@ -89,7 +89,10 @@
       "kind": "ingredient",
       "name": "soybean",
       "parentId": "beans-lentils",
-      "aliases": ["soy bean", "soya bean"]
+      "aliases": ["soy bean", "soya bean", "soy"],
+      "aliasesSince": {
+        "soy": 3
+      }
     },
     {
       "id": "edamame",
