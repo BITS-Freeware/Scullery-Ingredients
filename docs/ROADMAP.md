@@ -268,11 +268,11 @@ Then go through all 605 ingredients, one batch to a pull request, in this order:
 
 1. Vegetables (72 entries), then fruit and herbs (49). Only a few are made foods.
 2. Flours and sweeteners (26), ahead of the rest of Pantry, so that the first checkpoint sees standards, surveys, and moves.
-3. Meat (71) and Seafood (34), then Dairy and Eggs (57) and Nuts and Seeds (19).
+3. Meat (71) in three batches, the made foods first, since they hide the most: sausages, salami, and meatballs (21); hams, bacon, and other cured or deli meats (16); then the plain cuts, ground meat included (34). Then Seafood (34), with imitation crab, fish sticks, and smoked or cured fish surveyed first. Then Dairy and Eggs (57) and Nuts and Seeds (19).
 4. The rest of Pantry (208), with a checkpoint halfway.
 5. Spices (47), then Drinks (22).
 
-A batch holds up to 75 entries where most are whole foods, and up to 30 where most are made foods. The trial at the Phase 0 gate sorted 313 of the 605 as made foods, and not the 200 first guessed: 82 probably have a federal standard, 17 are alcoholic drinks, and 214 need a survey. Record the time and the cost of each batch in `STATUS.md`, so that a checkpoint can weigh them.
+A batch holds up to 75 entries where most are whole foods, and up to 30 where most are made foods. Meat’s 71 entries hold 37 cured or prepared foods, which is why it is split. A standard for a meat product names the meat and seldom rules out milk, soy, or wheat, so survey each such food as well as citing its standard. The trial at the Phase 0 gate sorted 313 of the 605 as made foods, and not the 200 first guessed: 82 probably have a federal standard, 17 are alcoholic drinks, and 214 need a survey. Record the time and the cost of each batch in `STATUS.md`, so that a checkpoint can weigh them.
 
 **Surveys first.** In 49 test lines the app reads the food and misses a class. Survey the foods behind those lines before their batch, even where a standard exists: breads, crackers, chocolates, tortillas, stocks, imitation crab, gochujang, oyster sauce, chili oil, and za’atar. Add a `mayContain` on belief where the survey isn’t full.
 
