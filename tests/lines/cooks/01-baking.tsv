@@ -27,6 +27,18 @@ one-to-one baking flour		tree-nuts milk		flour-blend
 GF flour		tree-nuts milk		flour-blend	
 low-carb flour		tree-nuts milk		flour-blend	
 gluten-free pizza flour		tree-nuts milk		flour-blend	
+keto-friendly flour		tree-nuts milk		flour-blend	
+wheat-free flour		tree-nuts milk		flour-blend	
+grainless flour		tree-nuts milk		flour-blend	
+paleo pancake flour		tree-nuts milk		flour-blend	
+nut-based flour		tree-nuts milk		flour-blend	
+GF pizza flour		tree-nuts milk		flour-blend	
+grain-free pizza flour		tree-nuts milk		flour-blend	
+wheat-free baking flour		tree-nuts milk		flour-blend	
+ketogenic flour		tree-nuts milk		flour-blend	
+almond-coconut flour	tree-nuts			flour-blend	
+almond-flour tortillas	tree-nuts			almond-flour tortilla	
+almond-meal crust	tree-nuts			almond-flour	
 coconut flour				coconut-flour	wheat tree-nuts
 rice flour				rice-flour	wheat
 glutinous rice flour					wheat
@@ -115,4 +127,4 @@ marshmallow creme	egg
 dulce de leche	milk			dulce-de-leche	
 xanthan gum				xanthan-gum	
 gel food coloring					
-soy flour	soy	wheat tree-nuts		soybean flour	
+soy flour	soy	wheat		soybean flour	

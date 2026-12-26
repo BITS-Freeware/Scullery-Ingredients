@@ -186,6 +186,24 @@ class ReadingTests(unittest.TestCase):
         ("Shortening (palm oil, soy lecithin)", {"soy"},
          "soy lecithin in an oil's brackets is still soy"),
         ("Soybeans, salt and canola oil", {"soy"}, "soybeans before an oil are soybeans"),
+        # What an ingredient is said not to come from.
+        ("Turkey, salt, lactic acid starter culture (not from milk), spices", set(),
+         "a culture that isn't from milk is no milk"),
+        ("Beef, lactic acid starter culture (non from milk), sodium nitrite", set(),
+         "the same, as some labels misspell it"),
+        ("Rice flour, calcium lactate (not derived from dairy), whey", {"milk"},
+         "milk named elsewhere in the list is still milk"),
+        ("Glucose syrup (not from wheat), sugar", set(), "a syrup that isn't from wheat"),
+        ("Dextrose (non-wheat sourced), non-soy lecithin, non-peanut spread (peas)", set(),
+         "non before wheat, soy, or peanut names what the ingredient isn't"),
+        ("Palm kernel oil, non milk, titanium dioxide", {"milk"},
+         "non milk alone may be nonfat milk, so it is read"),
+        ("Non milk fat solids, non egg powder", {"milk", "egg"},
+         "and so are non milk fat and non egg"),
+        ("Pork, milk (not from concentrate), salt", {"milk"},
+         "not from something else leaves the milk before it"),
+        ("Lactic acid (not from milk) and nonfat milk", {"milk"},
+         "nonfat milk is milk"),
     ]
 
     def test_each_label_is_read_as_it_says(self):
