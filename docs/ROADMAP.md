@@ -142,7 +142,7 @@ A test line that the two read differently is listed in `tests/lines/differ.tsv` 
 
 **A part of one food.** A `whole` entry holds no other entry, with one exception. A part that is only cut, separated, or dried from one `whole` food, and that fails the parent test under it, sits under a group and names that food in one `contains`: egg yolk contains egg, and chicken liver contains chicken. Its own name names the food too, or a federal agency’s page says that it is that food and the entry cites the page for that `contains`: chipotle is a smoked jalapeño. A standard of identity is no such page, since it is the recipe of a made food, and the checker takes no page of the regulations or the Federal Register for one. A part of a plant may also be smoked, with nothing added. A food that is ground, pressed, or rendered, such as almond flour, a nut oil, or lard, is a made food and needs a standard or a survey. A puree of one food with nothing added is a plain form of it, and its name may stay on the `whole` entry, when a full survey’s labels list that food alone, as the labels for canned pumpkin do. The pull request that keeps the name shows the survey. The checker can’t see how a part was made or what a cited page says, so it warns of each such entry (`whole-part`), and the reviewer says in the pull request why each is a plain part and opens the page.
 
-A made food is anything with a recipe of its own: a sauce, paste, mix, dough, baked good, cured meat, or stand-in. It is never `whole`. Every made food needs a standard or a survey, even one whose name says what is in it: peanut butter has a federal standard, and the entry cites it. A made food with neither stays `unknown`.
+A made food is anything with a recipe of its own: a sauce, paste, mix, dough, baked good, cured meat, or stand-in. It is never `whole`. A plant food that is brined, cured, or pickled is a made food too, and files its survey: olives come in brine, salt, or oil, and their labels say what else. Count labels before calling a dried or canned food `whole`: nearly all dried cranberries are sweetened, and raisins are not. Every made food needs a standard or a survey, even one whose name says what is in it: peanut butter has a federal standard, and the entry cites it. A made food with neither stays `unknown`.
 
 **An `unknown` entry in the build.** The build keeps an `unknown` entry like any other, with its names and its warnings, and the entry’s `basis` in the built file is the mark. The app reports a line that names it as one it couldn’t check. Leaving such an entry out would cost more: with “chili oil” left out, the line reads as chile and oil. The maintainer decided this on 2026-12-24, and that the catalogue’s half is built now. What follows from it:
 
@@ -268,11 +268,11 @@ Then go through all 605 ingredients, one batch to a pull request, in this order:
 
 1. Vegetables (72 entries), then fruit and herbs (49). Only a few are made foods.
 2. Flours and sweeteners (26), ahead of the rest of Pantry, so that the first checkpoint sees standards, surveys, and moves.
-3. Meat (71) and Seafood (34), then Dairy and Eggs (57) and Nuts and Seeds (19).
+3. Meat (71) in three batches, the made foods first, since they hide the most: sausages, salami, and meatballs (21); hams, bacon, and other cured or deli meats (16); then the plain cuts, ground meat included (34). Then Seafood (34), with imitation crab, fish sticks, and smoked or cured fish surveyed first. Then Dairy and Eggs (57) and Nuts and Seeds (19).
 4. The rest of Pantry (208), with a checkpoint halfway.
 5. Spices (47), then Drinks (22).
 
-A batch holds up to 75 entries where most are whole foods, and up to 30 where most are made foods. The trial at the Phase 0 gate sorted 313 of the 605 as made foods, and not the 200 first guessed: 82 probably have a federal standard, 17 are alcoholic drinks, and 214 need a survey. Record the time and the cost of each batch in `STATUS.md`, so that a checkpoint can weigh them.
+A batch holds up to 75 entries where most are whole foods, and up to 30 where most are made foods. Meat’s 71 entries hold 37 cured or prepared foods, which is why it is split. A standard for a meat product names the meat and seldom rules out milk, soy, or wheat, so survey each such food as well as citing its standard. The trial at the Phase 0 gate sorted 313 of the 605 as made foods, and not the 200 first guessed: 82 probably have a federal standard, 17 are alcoholic drinks, and 214 need a survey. Record the time and the cost of each batch in `STATUS.md`, so that a checkpoint can weigh them.
 
 **Surveys first.** In 49 test lines the app reads the food and misses a class. Survey the foods behind those lines before their batch, even where a standard exists: breads, crackers, chocolates, tortillas, stocks, imitation crab, gochujang, oyster sauce, chili oil, and za’atar. Add a `mayContain` on belief where the survey isn’t full.
 
@@ -417,6 +417,7 @@ Write down anything learned that isn’t a rule yet as one dated line in `docs/L
 - retiring an entry;
 - a new field, group, aisle, or allergen class;
 - a trade name, or a word that may have become an ordinary name;
+- a new entry whose names read today as a general parent, even when every warning stays: the line stops holding the parent’s other kinds, so the change report counts a loosening for each name, and one label covers the pull request. Give such an entry a pull request of its own;
 - a source that isn’t on the allowed list, or a change to the survey thresholds;
 - the license, legal wording, or the trade-name list as a whole;
 - a release.
