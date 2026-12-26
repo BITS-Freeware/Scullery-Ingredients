@@ -23,8 +23,8 @@ Ask one question of every entry: would this hide something from someone with an 
 
 Three things follow from how the app splits words:
 
-- **Hyphens and straight apostrophes are part of a word.** Give both spellings of a hyphenated name: “half-and-half” and “half and half”.
-- **Seven marks end a name:** a comma, a semicolon, a slash, parentheses, square brackets, a plus sign, and an ampersand. No name is read across one, so a name never holds one, and the checker refuses it. “Half & half” can’t be made to read by listing it.
+- **Hyphens and straight apostrophes are part of a word.** Give both spellings of a hyphenated name: “half-and-half” and “half and half”. One kind needs a single spelling: a hyphen before “covered”, “coated”, “dipped”, “filled”, “stuffed”, “crusted”, “glazed”, or “topped” is read as a space.
+- **Six marks end a name:** a comma, a semicolon, a slash, parentheses, square brackets, and a plus sign. No name is read across one, so a name never holds one, and the checker refuses it. An ampersand is the word “and”: “half & half” reads as “half and half” does, with no alias of its own.
 - **Any other mark is read as a space, a curly apostrophe included.** A phone types a curly one. Where a line with the curly one would go unread or lose its food, the name gets an alias with a space in its place, and one with nothing if cooks write it so: “za’atar”, “za atar”, and “zaatar”. A phone’s curly “za’atar” then reads as “za atar”. Where the food is read anyway, leave the spaced alias out (example 3).
 - **Some plurals fold to a word the singular doesn’t.** “Olives” becomes “olif”, and “cookies” becomes “cooky”. List the plural as an alias. The checker warns when one is missing.
 
