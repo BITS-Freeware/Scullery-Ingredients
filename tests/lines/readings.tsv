@@ -24,6 +24,9 @@ cooks	gluten-free 1-to-1 flour	flour-blend		milk (may), tree-nuts (may), wheat (
 cooks	cup for cup flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	1-for-1 flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	one-to-one baking flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	GF flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	low-carb flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	gluten-free pizza flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	coconut flour	coconut-flour		none						
 cooks	rice flour	rice-flour		none						
 cooks	glutinous rice flour	rice-flour	glutinous	none	glutinous					
