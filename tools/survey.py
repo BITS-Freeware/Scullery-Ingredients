@@ -52,6 +52,19 @@ cookie cookies cake pie crust bread bun buns tortilla pasta almonds cashews pean
 almond cashew peanut pistachio hummus pesto ketchup mustard vinaigrette ranch vegan vegetarian
 plant based eggless gluten dairy keto creamy bbq barbecue imitation alternative substitute free
 mock broth stock gravy alfredo mix tahini salsa yogurt""".split())
+
+
+def plural(word):
+    if word.endswith(("ch", "sh", "x", "ss")):
+        return word + "es"
+    if word.endswith("y") and word[-2:-1] not in "aeiou":
+        return word[:-1] + "ies"
+    return word if word.endswith("s") else word + "s"
+
+
+# A label names another food in the plural as often as not: "tortillas"
+# as well as "tortilla".
+ANOTHER_FOOD |= {plural(word) for word in ANOTHER_FOOD}
 # "Sugar free" says nothing of what the food is made of in the nine classes.
 FREE_OF_NOTHING = {"sugar", "fat", "sodium", "salt", "gmo", "cholesterol", "msg", "preservative"}
 NOT_A_MAKER = {"inc", "llc", "co", "company", "corp", "corporation", "ltd", "the", "usa", "us"}
