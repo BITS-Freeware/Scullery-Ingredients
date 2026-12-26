@@ -226,6 +226,8 @@ cooks	turkey breast	turkey		none
 cooks	whole turkey, thawed	turkey		none						
 cooks	turkey bacon	turkey-bacon		soy (may)						
 cooks	turkey sausage	turkey-sausage		milk (may), soy (may)						
+cooks	turkey breakfast sausage	turkey-sausage		milk (may), soy (may)						
+cooks	chicken breakfast sausage	chicken-sausage		milk (may)						
 cooks	duck breasts, skin scored	duck	scored	none						
 cooks	duck fat	duck-fat		none						
 cooks	ground beef (80% lean)	ground-beef		none						
@@ -245,9 +247,12 @@ cooks	thinly sliced roast beef	roast-beef		none
 cooks	veal cutlets	veal		none						
 cooks	beef marrow bones	beef	marrow bone	none	marrow bone					
 cooks	beef tallow	beef-tallow		none						
-cooks	beef jerky	beef	jerky	none	jerky	soy wheat				
+cooks	beef jerky	beef-jerky		soy (may), wheat (may)						
+cooks	beef sticks	beef-stick		none						
 cooks	pastrami		pastrami	none	pastrami	beef meat				
 cooks	beef hot dogs	beef-hot-dog		milk (may), soy (may)						
+cooks	beef frankfurters	beef-hot-dog		milk (may), soy (may)						
+cooks	all-beef franks	beef-hot-dog		milk (may), soy (may)						
 cooks	hot dogs	hot-dog		milk (may)						
 cooks	pork shoulder, cut into chunks	pork-shoulder	chunk	none						
 cooks	bone-in pork chops	pork-chop		none						

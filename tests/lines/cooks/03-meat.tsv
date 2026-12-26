@@ -16,6 +16,8 @@ turkey breast			turkey	turkey
 whole turkey, thawed			turkey	turkey	
 turkey bacon		soy	turkey	turkey-bacon	pork
 turkey sausage		milk soy	turkey	turkey-sausage	
+turkey breakfast sausage		milk soy	turkey	turkey-sausage	
+chicken breakfast sausage		milk	chicken meat	chicken-sausage	
 duck breasts, skin scored			duck meat	duck	
 duck fat			duck	duck-fat	
 ground beef (80% lean)			beef meat	ground-beef	
@@ -35,9 +37,12 @@ thinly sliced roast beef			beef	roast-beef
 veal cutlets			beef	veal	
 beef marrow bones			beef	beef	
 beef tallow			beef	beef-tallow	
-beef jerky		soy wheat	beef	beef	
+beef jerky		soy wheat	beef	beef-jerky	
+beef sticks			beef	beef-stick	
 pastrami			beef meat		
 beef hot dogs		milk soy	beef	beef-hot-dog	pork
+beef frankfurters		milk soy	beef	beef-hot-dog	pork
+all-beef franks		milk soy	beef	beef-hot-dog	pork
 hot dogs		milk	meat	hot-dog	
 pork shoulder, cut into chunks			pork meat	pork-shoulder	
 bone-in pork chops			pork	pork-chop	
