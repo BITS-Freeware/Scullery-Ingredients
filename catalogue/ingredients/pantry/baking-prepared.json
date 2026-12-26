@@ -312,9 +312,7 @@
       "kind": "ingredient",
       "name": "mashed potato",
       "parentId": "prepared",
-      "aliases": [
-        "instant mashed potato", "instant potato", "potato flake", "instant potato flake"
-      ],
+      "aliases": ["instant mashed potato", "instant potato"],
       "basis": "surveyed",
       "contains": ["potato"],
       "aisle": "Dry goods",
