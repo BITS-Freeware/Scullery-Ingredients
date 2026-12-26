@@ -87,10 +87,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "apple",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "apple-butter",
       "rule": "basis-missing"
     },
@@ -99,19 +95,11 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "apricot",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "arborio-rice",
       "rule": "basis-missing"
     },
     {
       "entry": "asiago",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "avocado",
       "rule": "basis-missing"
     },
     {
@@ -147,19 +135,11 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "banana",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "barbecue-sauce",
       "rule": "basis-missing"
     },
     {
       "entry": "barley",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "basil",
       "rule": "basis-missing"
     },
     {
@@ -199,10 +179,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "berry",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "bison",
       "rule": "basis-missing"
     },
@@ -219,15 +195,7 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "blackberry",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "blue-cheese",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "blueberry",
       "rule": "basis-missing"
     },
     {
@@ -487,10 +455,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "cherry",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "chestnut",
       "rule": "basis-missing"
     },
@@ -572,10 +536,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "cilantro",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "cinnamon",
       "rule": "basis-missing"
     },
@@ -597,10 +557,6 @@
     },
     {
       "entry": "cocoa-powder",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "coconut",
       "rule": "basis-missing"
     },
     {
@@ -689,10 +645,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "cranberry",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "crawfish",
       "rule": "basis-missing"
     },
@@ -761,10 +713,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "curry-leaf",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "curry-paste",
       "rule": "basis-missing"
     },
@@ -787,10 +735,6 @@
       "about": "contains:bonito-flakes"
     },
     {
-      "entry": "date",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "deli-meat",
       "rule": "basis-missing"
     },
@@ -803,23 +747,7 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "dill",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "dried-apricot",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "dried-basil",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "dried-cherry",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "dried-cranberry",
       "rule": "basis-missing"
     },
     {
@@ -941,10 +869,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "fig",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "fish",
       "rule": "basis-missing"
     },
@@ -982,10 +906,6 @@
     },
     {
       "entry": "fontina",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "fresh-oregano",
       "rule": "basis-missing"
     },
     {
@@ -1074,14 +994,6 @@
     },
     {
       "entry": "granulated-sugar",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "grape",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "grapefruit",
       "rule": "basis-missing"
     },
     {
@@ -1238,10 +1150,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "jackfruit",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "jam",
       "rule": "basis-missing"
     },
@@ -1263,10 +1171,6 @@
     },
     {
       "entry": "kielbasa",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "kiwi",
       "rule": "basis-missing"
     },
     {
@@ -1299,15 +1203,7 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "lemon",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "lemon-juice",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "lemongrass",
       "rule": "basis-missing"
     },
     {
@@ -1323,15 +1219,7 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "lime",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "lime-juice",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "lime-leaf",
       "rule": "basis-missing"
     },
     {
@@ -1381,14 +1269,6 @@
     },
     {
       "entry": "manchego",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "mandarin",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "mango",
       "rule": "basis-missing"
     },
     {
@@ -1447,10 +1327,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "melon",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "merguez",
       "rule": "basis-missing"
     },
@@ -1464,10 +1340,6 @@
     },
     {
       "entry": "milk-powder",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "mint",
       "rule": "basis-missing"
     },
     {
@@ -1584,19 +1456,11 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "olive",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "olive-oil",
       "rule": "basis-missing"
     },
     {
       "entry": "onion-powder",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "orange",
       "rule": "basis-missing"
     },
     {
@@ -1640,10 +1504,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "parsley",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "pasta",
       "rule": "basis-missing"
     },
@@ -1651,10 +1511,6 @@
       "entry": "pasta",
       "rule": "source-missing",
       "about": "allergen:wheat"
-    },
-    {
-      "entry": "peach",
-      "rule": "basis-missing"
     },
     {
       "entry": "peanut",
@@ -1666,10 +1522,6 @@
     },
     {
       "entry": "peanut-oil",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "pear",
       "rule": "basis-missing"
     },
     {
@@ -1734,10 +1586,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "pineapple",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "pinto-bean",
       "rule": "basis-missing"
     },
@@ -1771,14 +1619,6 @@
       "entry": "plant-milk",
       "rule": "exact-may-group",
       "about": "tree-nuts"
-    },
-    {
-      "entry": "plum",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "pomegranate",
-      "rule": "basis-missing"
     },
     {
       "entry": "ponzu",
@@ -1842,10 +1682,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "prune",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "puff-pastry",
       "rule": "basis-missing"
     },
@@ -1871,10 +1707,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "raisin",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "ramen-noodle",
       "rule": "basis-missing"
     },
@@ -1891,10 +1723,6 @@
       "entry": "ranch-dressing",
       "rule": "source-missing",
       "about": "contains:buttermilk"
-    },
-    {
-      "entry": "raspberry",
-      "rule": "basis-missing"
     },
     {
       "entry": "ravioli",
@@ -1914,10 +1742,6 @@
     },
     {
       "entry": "refried-beans",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "rhubarb",
       "rule": "basis-missing"
     },
     {
@@ -1970,10 +1794,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "rosemary",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "rum",
       "rule": "basis-missing"
     },
@@ -1987,10 +1807,6 @@
     },
     {
       "entry": "saffron",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "sage",
       "rule": "basis-missing"
     },
     {
@@ -2251,10 +2067,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "strawberry",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "sugar",
       "rule": "basis-missing"
     },
@@ -2305,10 +2117,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "tarragon",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "tea",
       "rule": "basis-missing"
     },
@@ -2341,10 +2149,6 @@
     },
     {
       "entry": "textured-vegetable-protein",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "thyme",
       "rule": "basis-missing"
     },
     {

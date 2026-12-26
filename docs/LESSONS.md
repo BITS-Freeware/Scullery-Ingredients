@@ -5,6 +5,7 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 ## Open
 
 - 2026-12-24: The list of forgiven preparation words was built from what the first set left over, so it fits the first set. The hidden lines left 75 other such words over. A list that is added to only when a known line fails will always flatter the lines it knows. Checkpoint 03: stays open until the first checkpoint of Phase 3. A longer list loosens that gate, so it needs the maintainer.
+- 2026-12-25: A dried fruit’s name doesn’t say whether it is sweetened. Counting the labels that list the fruit alone told the made foods from the plain parts: nearly all dried cranberries and most dried cherries are sweetened, and raisins, prunes, dates, and dried apricots are not. Count before calling a dried or canned food `whole`.
 
 ## Settled
 
