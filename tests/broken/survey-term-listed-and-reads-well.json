@@ -1,0 +1,18 @@
+{
+  "rule": "survey-term-listed",
+  "why": "The list excuses only a term that reads as less than its survey shows. “Soy sauce” reads as soy sauce, so its listing clears nothing and has to come out.",
+  "edits": [
+    {
+      "file": "tests/survey-terms.json",
+      "write": {
+        "terms": [
+          {
+            "entry": "soy-sauce",
+            "term": "soy sauce",
+            "reason": "The labels call some soy sauces a seasoning sauce, and no cook writes that for soy sauce."
+          }
+        ]
+      }
+    }
+  ]
+}

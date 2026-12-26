@@ -109,7 +109,7 @@ Field names match the seed, so the app’s current reader takes the built file a
 
 **A name belongs to one entry.** When cooks use one word for two things, US usage wins: “coriander” is the seed and “cilantro” the leaf. When the word truly can’t say, use a general entry that lists the possibilities in `mayContain`, as “stock” does.
 
-**Allergens** cover the nine the FDA names: milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame. A class lists entries that hold it (`nodes`), entries that commonly do (`mayNodes`), and entries that may only when the line names nothing more exact (`exactMayNodes`, such as plain “flour” for wheat). Coconut is not a tree nut here, which follows the FDA’s guidance of 2025. Chestnut stays one, as in the seed.
+**Allergens** cover the nine the FDA names: milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame. A class lists entries that hold it (`nodes`), entries that commonly do (`mayNodes`), and entries that may only when the line names nothing more exact (`exactMayNodes`, such as plain “flour” for wheat). Coconut is not a tree nut here, which follows the FDA’s guidance of 2025. Chestnut stays one, as in the seed. When a whole food’s plain name is also what cooks call a made food, the entry stays `whole` and is listed in the `exactMayNodes` of each class the made food may hold: “horseradish” is the root and also the jar, which may hold egg.
 
 Record what a food contains as a plain fact even where no US class uses it: barley, rye, mustard, celery, and mollusks. Another country’s list is then a second set of classes over the same facts.
 
@@ -206,7 +206,8 @@ Three things are as the checker has them, and the maintainer accepted them on 20
 It warns, and a written reason in the pull request clears the warning, when:
 
 - a derived density falls outside 0.05 to 2.0 grams per milliliter, taking a cup as 236.5882365 ml;
-- a name’s plural folds to different words than the name, and the plural isn’t listed.
+- a name’s plural folds to different words than the name, and the plural isn’t listed;
+- a term of a survey on file, read as a recipe line, warns of less than the survey shows. Cooks write what labels say, so the entry takes the term as a name, or the reason goes in `tests/survey-terms.json`. A listing there that clears nothing is an error.
 
 **Folding.** The app compares names in lowercase, without accents, as whole words, with simple plurals removed. For a word of more than three letters: *ies* becomes *y*, *oes* becomes *o*, *ves* becomes *f*, *es* drops after *ch*, *sh*, *ss*, or *x*, and otherwise a final *s* drops unless the word ends in *ss* or *us*. The checker folds the same way, and a test compares the two on a file of accented and hyphenated names.
 
@@ -352,7 +353,7 @@ Never let more than 250 changed entries go by without one. Hold one at once, wha
 
 - a merged entry turns out to have hidden an allergen;
 - the same kind of fault turns up in two batches;
-- a score on either set of test lines falls;
+- a score on either set of test lines falls (a correct line that can no longer be checked is no fall, when the only cause is that its entry is now `unknown` and no line lost a warning, and `STATUS.md` lists each such line);
 - a rule can be read two ways, or two rules disagree;
 - a tool gives a wrong answer that its tests didn’t catch;
 - a batch leaves more than one entry in five `unknown`, or sends more than one in five to the maintainer.
@@ -401,6 +402,9 @@ Write down anything learned that isn’t a rule yet as one dated line in `docs/L
 - **A set of expectations is reviewed whole, never by sample.** One writer’s knowledge misses whole kinds of food, and a sample misses them too.
 - **A change to how labels are read is run over every label.** Run the changed `tools/labels.py` and the version before it over every current label in the download, and have the reviewer read the classes that were lost. A pattern that drops words is the dangerous kind.
 - **The reviewer reads a survey’s terms.** Which labels count moves the counts more than how a label is read. Try other terms when a survey isn’t full, or when it clears a food.
+- **Read lines that name the parent, before a move that costs it a warning.** A line with other words beside the parent’s name rides on the parent’s warnings: “gluten-free flour” reads as plain flour. Read such lines with the app’s reader before the move and after it.
+- **Read every name of a `whole` entry.** Ask of each whether it is that food, a plain form of it, or a food with a recipe. A food with a recipe gets its own entry, as prepared horseradish did.
+- **Read the samples of every survey,** one that only adds a warning included. A term that ends in a bare food word draws in sauces and other foods. When a survey is thin, look through the labels’ own descriptions for other wordings.
 - **Try every open pull request together before calling any of them ready.** Two that each change a sentence or two can collide, and merging them all on a trial copy finds it.
 - **Break a new rule on purpose and watch its test fail.** A test that can’t reach a rule says nothing about it.
 - **Stop at every checkpoint.** The schedule and the steps are in “Checkpoints.” The first three set the size and order of the long run, so don’t plan past them in detail.
