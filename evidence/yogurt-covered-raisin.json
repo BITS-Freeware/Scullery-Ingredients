@@ -1,0 +1,21 @@
+{
+  "id": "yogurt-covered-raisin",
+  "dataDate": "2026-10-29",
+  "terms": ["yogurt covered raisins", "yogurt raisins", "yogurt covered raisin"],
+  "labels": 20,
+  "makers": 19,
+  "classes": {
+    "milk": {
+      "labels": 20,
+      "makers": 19
+    },
+    "soy": {
+      "labels": 20,
+      "makers": 19
+    }
+  },
+  "records": [
+    2268099, 2276027, 2285608, 2369160, 2370435, 2376226, 2389968, 2398926, 2417526, 2445765,
+    2464450, 2502280, 2508298, 2544407, 2581624, 2581684, 2586831, 2636355, 2639333, 2640150
+  ]
+}

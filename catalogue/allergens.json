@@ -79,11 +79,12 @@
       "id": "soy",
       "name": "Soy",
       "nodes": [
-        "soybean", "soy-sauce", "soy-milk", "miso", "gochujang", "teriyaki-sauce", "hoisin-sauce"
+        "soybean", "soy-sauce", "soy-milk", "miso", "gochujang", "teriyaki-sauce", "hoisin-sauce",
+        "yogurt-covered-raisin", "chocolate-covered-raisin"
       ],
       "mayNodes": [
         "vegan-mayo", "plant-butter", "non-dairy-milk", "vegan-cheese", "margarine", "ponzu",
-        "chocolate", "bun", "turkey-bacon", "meatball", "imitation-crab"
+        "chocolate", "bun", "turkey-bacon", "meatball", "imitation-crab", "beef-hot-dog"
       ],
       "exactMayNodes": ["plant-milk"]
     },

@@ -222,7 +222,7 @@ cooks	beef marrow bones	beef	marrow bone	none	marrow bone
 cooks	beef tallow	beef-tallow		none						
 cooks	beef jerky	beef	jerky	none	jerky	soy wheat				
 cooks	pastrami		pastrami	none	pastrami	beef meat				
-cooks	beef hot dogs	beef-hot-dog		milk (may)						
+cooks	beef hot dogs	beef-hot-dog		milk (may), soy (may)						
 cooks	hot dogs	hot-dog		milk (may)						
 cooks	pork shoulder, cut into chunks	pork-shoulder	chunk	none						
 cooks	bone-in pork chops	pork-chop		none						
@@ -1202,3 +1202,5 @@ cooks	confectioner’s sugar	sugar	confectioner s	none	confectioner	powdered-sug
 cooks	hen-of-the-woods mushrooms	mushroom	hen-of-the-wood	none	hen-of-the-wood					
 cooks	half & half			none		milk half-and-half			nothing read	
 cooks	mac ’n’ cheese powder	cheese	mac n powder	milk (contains)	mac n powder					
+cooks	yogurt-covered raisins	yogurt-covered-raisin		milk (contains), soy (contains)						
+cooks	chocolate-covered raisins	chocolate-covered-raisin		milk (may), soy (contains)						
