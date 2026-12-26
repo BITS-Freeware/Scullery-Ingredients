@@ -298,7 +298,7 @@
         "olives", "kalamata olive", "kalamata olives", "black olive", "black olives", "green olive",
         "green olives"
       ],
-      "basis": "whole",
+      "basis": "surveyed",
       "aisle": "Canned & Jarred"
     }
   ]
