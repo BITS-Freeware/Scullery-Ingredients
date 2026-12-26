@@ -1885,11 +1885,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "soy-milk",
-      "rule": "source-missing",
-      "about": "contains:soybean"
-    },
-    {
       "entry": "soy-sauce",
       "rule": "basis-missing"
     },
@@ -1897,11 +1892,6 @@
       "entry": "soy-sauce",
       "rule": "source-missing",
       "about": "allergen:wheat"
-    },
-    {
-      "entry": "soy-sauce",
-      "rule": "source-missing",
-      "about": "contains:soybean"
     },
     {
       "entry": "soybean",
