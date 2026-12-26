@@ -11,82 +11,95 @@
       "kind": "ingredient",
       "name": "parsley",
       "parentId": "fresh-herb",
-      "aliases": ["flat-leaf parsley", "italian parsley", "curly parsley"]
+      "aliases": ["flat-leaf parsley", "italian parsley", "curly parsley"],
+      "basis": "whole"
     },
     {
       "id": "cilantro",
       "kind": "ingredient",
       "name": "cilantro",
       "parentId": "fresh-herb",
-      "aliases": ["coriander leaf", "fresh coriander"]
+      "aliases": ["coriander leaf", "fresh coriander"],
+      "basis": "whole"
     },
     {
       "id": "basil",
       "kind": "ingredient",
       "name": "basil",
       "parentId": "fresh-herb",
-      "aliases": ["thai basil"]
+      "aliases": ["thai basil"],
+      "basis": "whole"
     },
     {
       "id": "thyme",
       "kind": "ingredient",
       "name": "thyme",
-      "parentId": "fresh-herb"
+      "parentId": "fresh-herb",
+      "basis": "whole"
     },
     {
       "id": "rosemary",
       "kind": "ingredient",
       "name": "rosemary",
-      "parentId": "fresh-herb"
+      "parentId": "fresh-herb",
+      "basis": "whole"
     },
     {
       "id": "mint",
       "kind": "ingredient",
       "name": "mint",
-      "parentId": "fresh-herb"
+      "parentId": "fresh-herb",
+      "basis": "whole"
     },
     {
       "id": "dill",
       "kind": "ingredient",
       "name": "dill",
-      "parentId": "fresh-herb"
+      "parentId": "fresh-herb",
+      "basis": "whole"
     },
     {
       "id": "sage",
       "kind": "ingredient",
       "name": "sage",
-      "parentId": "fresh-herb"
+      "parentId": "fresh-herb",
+      "basis": "whole"
     },
     {
       "id": "tarragon",
       "kind": "ingredient",
       "name": "tarragon",
-      "parentId": "fresh-herb"
+      "parentId": "fresh-herb",
+      "basis": "whole"
     },
     {
       "id": "fresh-oregano",
       "kind": "ingredient",
       "name": "fresh oregano",
-      "parentId": "fresh-herb"
+      "parentId": "fresh-herb",
+      "basis": "whole"
     },
     {
       "id": "lemongrass",
       "kind": "ingredient",
       "name": "lemongrass",
-      "parentId": "fresh-herb"
+      "parentId": "fresh-herb",
+      "basis": "whole"
     },
     {
       "id": "curry-leaf",
       "kind": "ingredient",
       "name": "curry leaf",
-      "parentId": "fresh-herb"
+      "parentId": "fresh-herb",
+      "basis": "whole"
     },
     {
       "id": "lime-leaf",
       "kind": "ingredient",
       "name": "makrut lime leaf",
       "parentId": "fresh-herb",
-      "aliases": ["kaffir lime leaf", "lime leaf"]
+      "aliases": ["kaffir lime leaf", "lime leaf"],
+      "basis": "whole"
     }
   ]
 }

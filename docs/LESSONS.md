@@ -5,6 +5,9 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 ## Open
 
 - 2026-12-24: The list of forgiven preparation words was built from what the first set left over, so it fits the first set. The hidden lines left 75 other such words over. A list that is added to only when a known line fails will always flatter the lines it knows. Checkpoint 03: stays open until the first checkpoint of Phase 3. A longer list loosens that gate, so it needs the maintainer.
+- 2026-12-25: A dried fruit’s name doesn’t say whether it is sweetened. Counting the labels that list the fruit alone told the made foods from the plain parts: nearly all dried cranberries and most dried cherries are sweetened, and raisins, prunes, dates, and dried apricots are not. Count before calling a dried or canned food `whole`.
+- 2026-12-25: The style guide’s first example gives olive as `whole`, and nearly every olive label lists brine, salt, or oil. The roadmap calls a cured meat a made food and says nothing of a brined or cured plant food. The reviewer asked for a survey or a reason. For the next checkpoint: which it is, and whether such an entry files its survey.
+- 2026-12-25: A hyphen hides a coating. “Yogurt-covered raisins” reads as raisin with one word left over and warns of nothing, while “yogurt covered raisins” warns of milk. A reviewer found it by trying lines a cook would write for a made food beside each `whole` one. Try the hyphenated spelling of every “-covered”, “-coated”, “-filled”, and “-stuffed” food a batch’s entries can carry.
 
 ## Settled
 

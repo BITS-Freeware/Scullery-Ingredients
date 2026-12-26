@@ -1,0 +1,16 @@
+{
+  "id": "dried-cherry",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "dried cherries", "dried cherry", "dried tart cherries", "dried montmorency cherries",
+    "dried sweet cherries", "dried bing cherries"
+  ],
+  "labels": 26,
+  "makers": 23,
+  "classes": {},
+  "records": [
+    2215339, 2265471, 2286579, 2289974, 2290336, 2293827, 2375200, 2413868, 2416202, 2450258,
+    2451078, 2460588, 2473511, 2475622, 2482268, 2504855, 2510043, 2573098, 2581948, 2615780,
+    2619959, 2628140, 2634219, 2662050, 2671302, 2679304
+  ]
+}

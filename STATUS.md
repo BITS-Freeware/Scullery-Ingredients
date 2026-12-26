@@ -1,9 +1,9 @@
 # Status
 
 - **Phase:** 1, the review of every seed entry ([docs/ROADMAP.md](docs/ROADMAP.md)). Phase 0, Foundation, is done: every item of its gate was met on `main` on 2026-12-24 (“The gate” below), and the checkpoint held at the gate is merged with the maintainer’s answers. The maintainer approved the Phase 1 table on 2026-12-25, and it is on `main` since pull request 49.
-- **Last done:** the first batch of Phase 1: all 72 vegetables are reviewed (“Seed entries reviewed” below). Chipotle, the last of them, followed the maintainer’s answer on plain parts.
+- **Last done:** the second batch of Phase 1: all 49 fruit and herbs are reviewed, after the 72 vegetables (“Seed entries reviewed” below). 121 of the 605 seed ingredients are reviewed. Every change checkpoint 04 proposed is merged but one, which is the maintainer’s (“Open questions” below).
 - **Scores on the test lines:** 681 of 1,203 correct, since chipotle in adobo is an entry of its own and its line is read whole. It was 680 once chocolate, buns, and turkey bacon warned of soy. Before that, 675 of 1,203 (2026-12-25): the 672 of 1,200 that the untouched seed had (2026-12-24) and the first batch of Phase 1 kept, and three lines for horseradish added with its fix. The hidden lines stood at 19 of 300 on the untouched seed. The first figure was 673 until the line for plain bagels was corrected to expect what plain bread does. The second set, the public recipe library’s lines, is empty, since the library holds no recipe yet.
-- **Next step:** the changes checkpoint 04 proposed that aren’t made yet, those that needed no answer and the four the maintainer’s answers call for (“Answers from the maintainer” below), and then the second batch, which is fruit and herbs (49 entries). Flours and sweeteners follow, with the surveys for their made foods. The moves follow [docs/phase-1/moves.tsv](docs/phase-1/moves.tsv) and the three conditions in [docs/phase-1/README.md](docs/phase-1/README.md). Flour blends get an entry that may hold tree nuts before almond flour moves. Chili oil moves only with the source for soy, and rice wine only with the source for wheat. Sesame oil and walnut oil move before the gate under a new approval.
+- **Next step:** the third batch, which is flours and sweeteners (26 entries) with the surveys for their made foods. The checkpoint due after it follows. The moves follow [docs/phase-1/moves.tsv](docs/phase-1/moves.tsv) and the three conditions in [docs/phase-1/README.md](docs/phase-1/README.md). Flour blends get an entry that may hold tree nuts before almond flour moves. Chili oil moves only with the source for soy, and rice wine only with the source for wheat. Sesame oil and walnut oil move before the gate under a new approval.
 - **Waiting on the maintainer:** making `validate`, `reader`, `shrank`, and `dco` required checks, and allowing `pull_request_target`, both asked for. On 2026-12-24 the maintainer asked that the open pull requests be merged for him, and new ones as they become available, rule changes included. Still his alone: the label that approves a loosening, and everything [docs/ROADMAP.md](docs/ROADMAP.md) lists under “How to work” as a reason to stop and ask.
 - **Checkpoints:** the first was [01](docs/checkpoints/01-phase-0-step-1.md), held 2026-12-23. The last was [04](docs/checkpoints/04-phase-1-batch-1.md), held 2026-12-25 after the first batch of Phase 1, because a rule can be read two ways. It found one hidden allergen, fixed in pull request 56, and asked the maintainer four questions, answered on 2026-12-25. The next is due after flours and sweeteners.
 
@@ -144,12 +144,14 @@ On 2026-12-25 the maintainer approved the table, in the words “All recommendat
 
 **Checkpoint 04**
 
-On 2026-12-25 the maintainer accepted all four of the report’s recommendations, in the words “Use all four”. Each change the answers call for goes in as its own pull request that names the checkpoint.
+On 2026-12-25 the maintainer accepted all four of the report’s recommendations, in the words “Use all four”. Each change the answers call for went in as its own pull request that names the checkpoint, after a separate reviewer attacked the ones that change a check.
 
-1. **A falling score.** A correct test line that can no longer be checked is no fall, when the only cause is that its entry is now `unknown` and no line lost a warning. This file lists each such line.
-2. **A plain part.** It may name its food on the word of a federal agency’s page when its own name doesn’t, and a plant part may be smoked, with nothing added. Chipotle can then be `whole`, contain chile, and move as the table says.
-3. **A puree** of one food, with nothing added, is a plain form of it when a full survey’s labels list that food alone, as the labels for canned pumpkin do.
-4. **A test line’s `reads`** may change, without the approval label, to a new entry that certainly contains the old one. It goes on the reviewer’s list, and only when the line expects no less of any allergen.
+1. **A falling score.** A correct test line that can no longer be checked is no fall, when the only cause is that its entry is now `unknown` and no line lost a warning. This file lists each such line. Merged as pull request 61.
+2. **A plain part.** It may name its food on the word of a federal agency’s page when its own name doesn’t, and a plant part may be smoked, with nothing added. Merged as pull request 65: the page must be an agency’s own, and no page of the regulations or the Federal Register counts. Chipotle followed in pull request 68.
+3. **A puree** of one food, with nothing added, is a plain form of it when a full survey’s labels list that food alone, as the labels for canned pumpkin do. Merged as pull request 62.
+4. **A test line’s `reads`** may change, without the approval label, to a new entry that certainly contains the old one. It goes on the reviewer’s list, and only when the line expects no less of any allergen. Merged as pull request 66: the new entry is one added since the seed, with an established basis.
+
+The report’s other changes are merged too: the fix for plain horseradish (56), soy for chocolate, buns, and turkey bacon (58), four rules of work (60), a worked example (63), the lessons (64), and the check that each survey term, read as a line, warns of what the survey shows (67).
 
 The answers don’t cover the two names counsel listed, “broccolini” and “Vidalia onion”, which are still open.
 
@@ -210,7 +212,19 @@ An entry is reviewed once the parent test is applied, its `basis` is set, and it
 
 | Batch | Seed entries | Reviewed | Time | Cost |
 | --- | --- | --- | --- | --- |
+| 2. Fruit and herbs: the ingredients in `produce/fruit.json` and `produce/herbs.json` | 49 of 49 | 2026-12-25 | Under an hour to write, review, and correct | Not measured in dollars: one writing session and one review session |
 | 1. Vegetables: the ingredients in `produce/vegetables.json` | 72 of 72 | 2026-12-25 | About two hours to write, review, and correct, and chipotle afterwards | Not measured in dollars: one writing session and two review sessions, and chipotle within the review of checkpoint 04’s changes |
+
+What batch 2 found:
+
+- 46 entries are `whole` with nothing else to say: the fresh fruit, the 13 fresh herbs, raisins, prunes, dates, olives, and coconut. Labels were counted for the dried ones: 129 of 153 raisin labels, 78 of 89 prune labels, and 114 of 119 date labels list the fruit alone or with a preservative, and none of the surveys shows one of the nine allergens on two makers’ labels.
+- Dried apricot is `whole` too, a plain part that contains apricot: 42 of 54 labels list the fruit alone or with a preservative, and none declares an allergen.
+- **Dried cranberries and dried cherries are made foods.** 101 of 104 dried cranberry labels and 22 of 26 dried cherry labels are sweetened. Each is `surveyed` and contains its fruit, and each survey is full with nothing to declare (104 labels from 49 makers, and 26 from 23).
+- **Sweetened coconut is a new entry.** It was a name of coconut, and it has a recipe. It is `surveyed` and contains coconut: 26 labels from 15 makers, nothing to declare. Its longer names, such as “sweetened shredded coconut,” stayed out: each takes the word “coconut” from a longer name, and the change report listed 100 lines that would then read as sweetened coconut and milk, cream, or flour. Such a line still reads as coconut.
+- **Olives are `whole`, as the style guide’s first example has them,** though they come brined: of 360 labels from 112 makers, nearly all list brine, salt, or oil beside the olives, and none of the nine allergens is on two makers’ labels (fish is on one). The reviewer asked for that count. Whether a brined or cured plant food is a plain form or a made food is for the next checkpoint.
+- No table row touches this batch, no warning is lost, and no test line changes. The score stays at 681.
+- **Found by the reviewer, and on `main` before this batch:** “yogurt-covered raisins” and “chocolate-covered raisins,” written with the hyphen, read as raisin with a word left over and warn of nothing. Without the hyphen they warn of milk. Labels for yogurt-covered raisins (20 from 19 makers, by the reviewer’s count) show milk and soy. The catalogue has no entry for either food. They are listed under “Open questions” for the next checkpoint, with every other “-covered” food.
+- Left for later: “dried tart cherries” reads as cherry with a word left over, and peach still answers to “nectarine.” Neither affects an allergen.
 
 What batch 1 found:
 
@@ -245,6 +259,9 @@ Checkpoint 04’s four questions are answered (“Answers from the maintainer”
 
 - **“Broccolini”** is still a name of broccoli, and counsel’s notes list it as a trade name.
 - **“Vidalia onion”** is still a name of yellow onion, and counsel’s notes list it as a protected name.
+- **Foods named “-covered”.** A line such as “yogurt-covered raisins” reads as the plain food and warns of nothing, because the app keeps a hyphenated word whole and the catalogue has no entry for the coated food. The next checkpoint takes it up: entries for the common ones with both spellings, a word for the app’s list, or both.
+- **“Craisin”** is still a name of dried cranberry, and counsel’s notes list it as a trade name. Taking it out is checkpoint 04’s eighth change, which needs the maintainer, with “broccolini”.
+- **“Unsweetened coconut”** is still a name of coconut. It takes the words that “unsweetened coconut milk” needs, and removing it changes how such lines read, each rightly (the style guide’s example 11). The change report counts those as loosenings, so it needs the approval label.
 
 What the checkpoint settled without a question: chipotle in adobo is its own `surveyed` entry, and no score fell. Rutabaga and snow pea wait for Phase 3.
 
