@@ -4,15 +4,21 @@
   "terms": [
     "white whole wheat flour", "stone ground whole wheat flour", "whole wheat flour stone ground",
     "whole grain whole wheat flour", "whole wheat graham flour", "graham flour",
-    "premium whole wheat flour", "100% stone ground whole wheat flour", "wholemeal flour"
+    "premium whole wheat flour", "100% stone ground whole wheat flour", "wholemeal flour",
+    "whole wheat flour"
   ],
-  "labels": 7,
-  "makers": 5,
+  "labels": 34,
+  "makers": 23,
   "classes": {
     "wheat": {
-      "labels": 7,
-      "makers": 5
+      "labels": 33,
+      "makers": 22
     }
   },
-  "records": [2432323, 2517409, 2602660, 2623630, 2659715, 2719570, 2723062]
+  "records": [
+    2304970, 2388857, 2392804, 2400819, 2418260, 2430917, 2431970, 2432323, 2433175, 2461400,
+    2474372, 2481491, 2490376, 2496001, 2602659, 2602660, 2605582, 2606550, 2608066, 2608067,
+    2611708, 2623630, 2624420, 2634078, 2634869, 2635794, 2653947, 2654372, 2659715, 2659738,
+    2660193, 2664171, 2667756, 2677239
+  ]
 }
