@@ -361,6 +361,20 @@
       "since": 3
     },
     {
+      "id": "onion-ring",
+      "kind": "ingredient",
+      "name": "onion ring",
+      "parentId": "prepared",
+      "aliases": [
+        "fried onion ring", "french fried onion ring", "french-fried onion ring",
+        "crispy fried onion ring", "crispy onion ring"
+      ],
+      "basis": "surveyed",
+      "contains": ["onion"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
       "id": "cheese-stuffed-olive",
       "kind": "ingredient",
       "name": "cheese-stuffed olive",
@@ -371,7 +385,8 @@
         "blue cheese-stuffed olives", "blue cheese-stuffed green olive",
         "blue cheese-stuffed green olives", "feta-stuffed olive", "feta-stuffed olives",
         "feta-stuffed green olive", "feta-stuffed green olives", "blue-cheese-stuffed olives",
-        "blue-cheese-stuffed green olives"
+        "blue-cheese-stuffed green olives", "blue-cheese-stuffed olive",
+        "blue-cheese-stuffed green olive"
       ],
       "basis": "surveyed",
       "contains": ["olive", "cheese"],
@@ -404,7 +419,20 @@
         "gluten free 1-to-1 baking flour", "gluten free 1 to 1 baking flour",
         "gluten-free measure for measure flour", "gluten free measure for measure flour",
         "gluten-free multi-purpose flour", "gluten free multi-purpose flour",
-        "gluten-free multi purpose flour", "gluten free multi purpose flour"
+        "gluten-free multi purpose flour", "gluten free multi purpose flour", "flour blend",
+        "grain-free baking flour", "grain free baking flour", "gluten-free 1-to-1 flour",
+        "gluten free 1-to-1 flour", "gluten free 1 to 1 flour", "1-to-1 flour",
+        "1-to-1 baking flour", "1 to 1 baking flour", "measure for measure flour",
+        "measure-for-measure flour", "gluten-free measure-for-measure flour", "cup-for-cup flour",
+        "gluten-free cup-for-cup flour", "cup for cup flour", "gluten-free cup for cup flour",
+        "1 to 1 flour", "gluten free cup for cup flour", "gluten-free 1:1 flour",
+        "gluten-free 1:1 baking flour", "1-for-1 flour", "1-for-1 baking flour",
+        "gluten-free 1-for-1 flour", "gluten free 1-for-1 flour", "gluten free 1 for 1 flour",
+        "1:1 baking flour", "one-to-one flour", "one to one flour", "one-to-one baking flour",
+        "one to one baking flour", "gluten-free one-to-one flour", "gluten free one to one flour",
+        "gluten-free one-to-one baking flour", "gluten free one to one baking flour",
+        "1 for 1 flour", "1 for 1 baking flour", "gluten free 1:1 flour",
+        "gluten free 1:1 baking flour"
       ],
       "basis": "surveyed",
       "mayContain": ["almond-flour", "milk"],

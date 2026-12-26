@@ -19,6 +19,11 @@ cooks	gluten-free flour	flour-blend		milk (may), tree-nuts (may), wheat (may)			
 cooks	grain-free flour blend	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	paleo flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	keto flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	grain-free baking flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	gluten-free 1-to-1 flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	cup for cup flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	1-for-1 flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	one-to-one baking flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	coconut flour	coconut-flour		none						
 cooks	rice flour	rice-flour		none						
 cooks	glutinous rice flour	rice-flour	glutinous	none	glutinous					
@@ -1221,3 +1226,5 @@ cooks	jalapeño poppers	jalapeno-popper		egg (may), milk (contains), soy (may), 
 cooks	sweet potato fries	sweet-potato-fry		wheat (may)						
 cooks	kale chips	kale-chip		sesame (may), soy (may), tree-nuts (may)						
 cooks	blue-cheese-stuffed olives	cheese-stuffed-olive		milk (contains)						
+cooks	onion rings	onion-ring		egg (may), milk (may), soy (may), wheat (may)						
+cooks	crispy onion rings	onion-ring		egg (may), milk (may), soy (may), wheat (may)						
