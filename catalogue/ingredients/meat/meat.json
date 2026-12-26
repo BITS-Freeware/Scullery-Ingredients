@@ -401,8 +401,12 @@
       "kind": "ingredient",
       "name": "bratwurst",
       "parentId": "pork-sausage",
+      "aliases": ["brat"],
       "basis": "surveyed",
-      "mayContain": ["veal"]
+      "mayContain": ["veal"],
+      "aliasesSince": {
+        "brat": 3
+      }
     },
     {
       "id": "nduja",

@@ -24,6 +24,9 @@ cooks	gluten-free 1-to-1 flour	flour-blend		milk (may), tree-nuts (may), wheat (
 cooks	cup for cup flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	1-for-1 flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	one-to-one baking flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	GF flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	low-carb flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	gluten-free pizza flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	coconut flour	coconut-flour		none						
 cooks	rice flour	rice-flour		none						
 cooks	glutinous rice flour	rice-flour	glutinous	none	glutinous					
@@ -262,8 +265,9 @@ cooks	sweet Italian sausage, casings removed	italian-sausage	casing removed	none
 cooks	hot Italian sausage	italian-sausage		none						
 cooks	fresh Mexican chorizo	chorizo		soy (may)						
 cooks	andouille sausage	andouille		milk (may)						
-cooks	kielbasa	kielbasa		none						
+cooks	kielbasa	kielbasa		soy (may)						
 cooks	bratwurst	bratwurst		milk (may)						
+cooks	4 brats	bratwurst		milk (may)						
 cooks	’nduja	nduja		none						
 cooks	linguiça	linguica		none						
 cooks	breakfast sausage	pork-sausage		none						
