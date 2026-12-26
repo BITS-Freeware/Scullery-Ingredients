@@ -237,6 +237,19 @@
       "contains": ["coconut"]
     },
     {
+      "id": "almond-flour",
+      "kind": "ingredient",
+      "name": "almond flour",
+      "parentId": "baking",
+      "aliases": ["almond meal", "ground almond", "almond-flours", "almond-meal"],
+      "basis": "surveyed",
+      "contains": ["almond"],
+      "aliasesSince": {
+        "almond-flours": 3,
+        "almond-meal": 3
+      }
+    },
+    {
       "id": "rice-flour",
       "kind": "ingredient",
       "name": "rice flour",
@@ -435,7 +448,15 @@
         "gluten free 1:1 baking flour", "gf flour", "gf flour blend", "gf baking flour",
         "low-carb flour", "low carb flour", "low-carb baking flour", "low carb baking flour",
         "low-carb flour blend", "low carb flour blend", "gluten-free pizza flour",
-        "gluten free pizza flour"
+        "gluten free pizza flour", "keto-friendly flour", "keto friendly flour",
+        "paleo-friendly flour", "paleo friendly flour", "wheat-free flour", "wheat free flour",
+        "grainless flour", "no-grain flour", "no grain flour", "zero-carb flour", "zero carb flour",
+        "lower-carb flour", "lower carb flour", "low-carbohydrate flour", "low carbohydrate flour",
+        "keto pizza flour", "paleo pizza flour", "keto pancake flour", "paleo pancake flour",
+        "gluten-free pancake flour", "gluten free pancake flour", "almond-coconut flour",
+        "coconut-almond flour", "nut-based flour", "gf pizza flour", "grain-free pizza flour",
+        "grain free pizza flour", "wheat-free baking flour", "wheat free baking flour",
+        "ketogenic flour"
       ],
       "basis": "surveyed",
       "mayContain": ["almond-flour", "milk"],

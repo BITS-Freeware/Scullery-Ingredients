@@ -54,15 +54,6 @@
       "basis": "surveyed"
     },
     {
-      "id": "almond-flour",
-      "kind": "ingredient",
-      "name": "almond flour",
-      "parentId": "flour",
-      "aliases": ["almond meal", "ground almond"],
-      "basis": "surveyed",
-      "contains": ["almond"]
-    },
-    {
       "id": "sweetener",
       "kind": "category",
       "name": "Sugars and syrups",
