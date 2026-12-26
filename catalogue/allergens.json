@@ -13,7 +13,7 @@
       "nodes": ["dairy", "milk-chocolate", "white-chocolate", "creamed-spinach", "jalapeno-popper"],
       "mayNodes": [
         "chocolate", "chocolate-chips", "margarine", "non-dairy-creamer", "cream-soup",
-        "whipped-topping", "hot-dog", "bratwurst", "salami", "fish-stick"
+        "whipped-topping", "hot-dog", "bratwurst", "salami", "fish-stick", "onion-ring"
       ],
       "exactMayNodes": []
     },
@@ -21,7 +21,7 @@
       "id": "egg",
       "name": "Egg",
       "nodes": ["eggs", "mayonnaise", "aioli"],
-      "mayNodes": ["pasta", "imitation-crab", "jalapeno-popper"],
+      "mayNodes": ["pasta", "imitation-crab", "jalapeno-popper", "onion-ring"],
       "exactMayNodes": ["noodle", "horseradish"]
     },
     {
@@ -73,7 +73,7 @@
       "mayNodes": [
         "soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour",
         "chickpea-flour", "meatball", "imitation-crab", "fish-stick", "fried-onion",
-        "creamed-spinach", "sweet-potato-fry", "jalapeno-popper"
+        "creamed-spinach", "sweet-potato-fry", "jalapeno-popper", "onion-ring"
       ],
       "exactMayNodes": ["flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend"]
     },
@@ -87,7 +87,8 @@
       "mayNodes": [
         "vegan-mayo", "plant-butter", "non-dairy-milk", "vegan-cheese", "margarine", "ponzu",
         "chocolate", "bun", "turkey-bacon", "meatball", "imitation-crab", "beef-hot-dog",
-        "fish-stick", "fried-onion", "creamed-spinach", "jalapeno-popper", "kale-chip"
+        "fish-stick", "fried-onion", "creamed-spinach", "jalapeno-popper", "kale-chip",
+        "onion-ring"
       ],
       "exactMayNodes": ["plant-milk"]
     },

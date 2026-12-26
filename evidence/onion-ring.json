@@ -1,0 +1,35 @@
+{
+  "id": "onion-ring",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "onion rings", "breaded onion rings", "battered onion rings", "beer battered onion rings",
+    "crispy onion rings", "onion ring", "fried onion rings", "french fried onion rings",
+    "thick cut onion rings", "panko onion rings", "gourmet onion rings", "craft beer onion rings",
+    "breaded minced onion rings"
+  ],
+  "labels": 26,
+  "makers": 23,
+  "classes": {
+    "milk": {
+      "labels": 20,
+      "makers": 18
+    },
+    "egg": {
+      "labels": 2,
+      "makers": 2
+    },
+    "wheat": {
+      "labels": 24,
+      "makers": 22
+    },
+    "soy": {
+      "labels": 5,
+      "makers": 5
+    }
+  },
+  "records": [
+    2214164, 2215612, 2242122, 2277107, 2281533, 2288138, 2292679, 2329438, 2387800, 2403688,
+    2427009, 2433476, 2453902, 2494930, 2502422, 2506467, 2524186, 2534021, 2539221, 2545923,
+    2617172, 2630700, 2636338, 2637174, 2666564, 2678185
+  ]
+}
