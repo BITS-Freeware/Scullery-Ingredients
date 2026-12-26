@@ -225,14 +225,20 @@ def follows_food(item, new, reads_now):
     The line lost nothing but entries in `reads`, so it expects no less of
     any allergen and names all it named in `also` and `not`. Each entry it
     lost is contained, for certain, by an entry it now reads as, and that
-    entry was added since the seed. `reads_now` gives the `reads` of every
-    line with this text on the new side, and each of them must do so."""
+    entry was added since the seed, has an established basis, and isn't
+    retired: what an `unknown` entry holds isn't known. `reads_now` gives
+    the `reads` of every line with this text on the new side, and each of
+    them must do so."""
     if item["what"] != "test line" or item.get("gone") or set(item["expects"]) != {"reads"}:
         return False
+
+    def newer(identifier):
+        entry = new.by_id.get(identifier, {})
+        return ("since" in entry and entry.get("status") != "retired"
+                and entry.get("basis") in ("whole", "defined", "surveyed"))
     every = reads_now.get(item["name"])
     return bool(every) and all(
-        any("since" in new.by_id.get(other, {}) and lost in new.tree.contained(other)
-            for other in now)
+        any(newer(other) and lost in new.tree.contained(other) for other in now)
         for now in every for lost in item["expects"]["reads"])
 
 

@@ -793,6 +793,13 @@ class FollowedTests(unittest.TestCase):
         self.assertEqual({item["what"] for item in found["loosenings"]}, {"test line"})
         self.assertEqual(found["followed"], [])
 
+    def test_the_new_entry_must_be_established_and_in_use(self):
+        for changes in ({"basis": "unknown"}, {"status": "retired"}):
+            found = changed(self.entry(**changes), self.after, before=self.before)
+            self.assertEqual({item["what"] for item in found["loosenings"]}, {"test line"},
+                             changes)
+            self.assertEqual(found["followed"], [])
+
     def test_nothing_else_about_the_line_may_expect_less(self):
         before = [self.lines("golden strands\tegg\tmilk\tpantry\tegg\twheat\n")]
         for row in ("golden strands\t\tmilk\tpantry\tgolden-strands\twheat\n",
