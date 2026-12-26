@@ -308,6 +308,48 @@
       "since": 3
     },
     {
+      "id": "creamed-spinach",
+      "kind": "ingredient",
+      "name": "creamed spinach",
+      "parentId": "prepared",
+      "basis": "surveyed",
+      "contains": ["spinach"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
+      "id": "jalapeno-popper",
+      "kind": "ingredient",
+      "name": "jalapeño popper",
+      "parentId": "prepared",
+      "aliases": ["jalapeno popper", "stuffed jalapeño", "stuffed jalapeno"],
+      "basis": "surveyed",
+      "contains": ["jalapeno"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
+      "id": "sweet-potato-fry",
+      "kind": "ingredient",
+      "name": "sweet potato fry",
+      "parentId": "prepared",
+      "aliases": ["sweet potato french fry"],
+      "basis": "surveyed",
+      "contains": ["sweet-potato"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
+      "id": "kale-chip",
+      "kind": "ingredient",
+      "name": "kale chip",
+      "parentId": "prepared",
+      "basis": "surveyed",
+      "contains": ["kale"],
+      "aisle": "Dry goods",
+      "since": 3
+    },
+    {
       "id": "cheese-stuffed-olive",
       "kind": "ingredient",
       "name": "cheese-stuffed olive",
@@ -317,7 +359,8 @@
         "cheese-stuffed green olive", "cheese-stuffed green olives", "blue cheese-stuffed olive",
         "blue cheese-stuffed olives", "blue cheese-stuffed green olive",
         "blue cheese-stuffed green olives", "feta-stuffed olive", "feta-stuffed olives",
-        "feta-stuffed green olive", "feta-stuffed green olives"
+        "feta-stuffed green olive", "feta-stuffed green olives", "blue-cheese-stuffed olives",
+        "blue-cheese-stuffed green olives"
       ],
       "basis": "surveyed",
       "contains": ["olive", "cheese"],

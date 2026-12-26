@@ -1,0 +1,25 @@
+{
+  "id": "creamed-spinach",
+  "dataDate": "2026-10-29",
+  "terms": ["creamed spinach"],
+  "labels": 12,
+  "makers": 9,
+  "classes": {
+    "milk": {
+      "labels": 12,
+      "makers": 9
+    },
+    "wheat": {
+      "labels": 5,
+      "makers": 3
+    },
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2287722, 2290847, 2382772, 2410974, 2412977, 2417316, 2426220, 2461265, 2483300, 2487242,
+    2597836, 2607878
+  ]
+}
