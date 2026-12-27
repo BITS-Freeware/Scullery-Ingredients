@@ -174,7 +174,7 @@ The thresholds below were set by a pilot of 25 made foods on the download of 202
 - **Nothing to declare:** a full survey in which no class reaches the `mayContain` threshold. Without a full survey, an entry that carries no warning stays `unknown`.
 - **A survey never removes** what a definition, the seed, or an earlier survey records. That is a loosening, and it goes to the maintainer.
 
-Labels for imported foods are thin in this data. A red curry paste survey finds few labels and no shrimp, though many such pastes hold shrimp paste. That is why a thin survey never clears a food, and why a `mayContain` added on belief stays until a source removes it.
+Labels for imported foods are thin in this data. A red curry paste survey finds few labels and no shrimp, though many such pastes hold shrimp paste. That is why a thin survey never clears a food, and why a `mayContain` added on belief stays until a source removes it. Such a warning stays while any counted label truly declares the class. Once a full survey shows no label that does, it may come off, with the maintainer’s label.
 
 ### Trade names
 
@@ -383,7 +383,7 @@ A checkpoint proposes and never decides. The maintainer decides, in the maintain
 
 - **At a gate:** the next phase waits until the report is merged and the maintainer has answered each question that phase rests on. A merge by anyone else is never an answer.
 - **Inside a phase:** once the report is open, work goes on, except on anything a proposed change would touch.
-- **After a hidden allergen:** all work waits until the fix is merged and the checkpoint has said how the entry got through.
+- **After a hidden allergen:** the fix comes first. No other work is written until the fix is written, reviewed, and green. When the fix then waits only for the maintainer’s label, other work goes on, on entries and names the fix doesn’t touch, and no release is made until the fix is merged. The checkpoint still says how the entry got through.
 
 ### Between checkpoints
 
@@ -409,6 +409,10 @@ Write down anything learned that isn’t a rule yet as one dated line in `docs/L
 - **Read every name of a `whole` entry.** Ask of each whether it is that food, a plain form of it, or a food with a recipe. A food with a recipe gets its own entry, as prepared horseradish did.
 - **Read lines for the made foods named after a `whole` entry.** Cooks name them fried, stuffed, covered, coated, filled, and as a dip or a bar, with a hyphen and without. Read each with the app’s reader. When labels show an allergen that such a line doesn’t warn of, the made food gets its own entry and a test line, or goes on the list for Phase 3, as “What counts as hiding” says.
 - **Read the samples of every survey,** one that only adds a warning included. A term that ends in a bare food word draws in sauces and other foods. When a survey is thin, look through the labels’ own descriptions for other wordings.
+- **Say what a survey leaves out.** With every survey, list the commonest label descriptions that hold the entry’s name and aren’t counted, with a reason for each kind. When a result rests on one or two labels, or on one maker, read those labels and say so.
+- **End each batch with the pass for made foods** named after its entries, and fix what it finds before the next batch.
+- **Write a test line’s expectation from the food,** never from what the catalogue says today, and give the reason when a cook wouldn’t expect it. Correcting a line that expects too much still needs the label, since a check can’t tell a wrong expectation from a lost one.
+- **An entry has enough names** when every wording that two makers use on labels reads right, and a round of 50 new lines, read by the reviewer, finds none that loses a warning. The reviewer closes the set. Lines left over are listed in `STATUS.md`, and one that loses a warning always goes to the maintainer.
 - **Try every open pull request together before calling any of them ready.** Two that each change a sentence or two can collide, and merging them all on a trial copy finds it.
 - **Break a new rule on purpose and watch its test fail.** A test that can’t reach a rule says nothing about it.
 - **Stop at every checkpoint.** The schedule and the steps are in “Checkpoints.” The first three set the size and order of the long run, so don’t plan past them in detail.
