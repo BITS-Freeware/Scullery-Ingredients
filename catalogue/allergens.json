@@ -22,7 +22,7 @@
         "pita", "english-muffin", "flatbread", "whole-wheat-bread", "chicken-nugget",
         "chicken-patty", "breaded-chicken", "buffalo-wing", "chicken-bouillon", "beef-bouillon",
         "beef-base", "gravy", "chicken-base", "soup-base", "breaded-fish", "breaded-shrimp",
-        "clam-strip", "breaded-calamari", "breaded-scallop"
+        "clam-strip", "breaded-calamari", "breaded-scallop", "chicken-marsala"
       ],
       "exactMayNodes": ["sausage", "bread", "stock"]
     },
@@ -34,7 +34,7 @@
         "pasta", "imitation-crab", "jalapeno-popper", "onion-ring", "chicken-tender", "seafood-mix",
         "breadcrumbs", "naan", "flatbread", "croissant", "chicken-nugget", "buffalo-wing",
         "breaded-chicken", "spring-roll-wrapper", "grana-padano", "breaded-fish", "breaded-shrimp",
-        "clam-strip", "stuffed-clam", "breaded-calamari", "breaded-scallop"
+        "clam-strip", "stuffed-clam", "breaded-calamari", "breaded-scallop", "chicken-parmesan"
       ],
       "exactMayNodes": ["noodle", "horseradish", "bread"]
     },
@@ -84,7 +84,7 @@
         "crouton", "graham-cracker", "pastry-dough", "pie-crust", "puff-pastry", "phyllo-dough",
         "pizza-dough", "udon", "ramen-noodle", "lo-mein", "wonton-wrapper", "egg-roll-wrapper",
         "soy-sauce", "teriyaki-sauce", "boneless-wing", "breaded-fish", "breaded-shrimp",
-        "clam-strip", "stuffed-clam"
+        "clam-strip", "stuffed-clam", "chicken-parmesan"
       ],
       "mayNodes": [
         "soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour",
@@ -94,7 +94,7 @@
         "za-atar", "rice-wine", "dashi", "chicken-nugget", "chicken-patty", "breaded-chicken",
         "buffalo-wing", "turkey-jerky", "pork-jerky", "chicken-bouillon", "beef-bouillon",
         "spring-roll-wrapper", "beef-base", "gravy", "chicken-base", "soup-base",
-        "breaded-calamari", "breaded-scallop"
+        "breaded-calamari", "breaded-scallop", "chicken-marsala"
       ],
       "exactMayNodes": [
         "flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend", "stock"
@@ -122,7 +122,7 @@
         "pork-jerky", "beef-sausage", "chicken-bouillon", "beef-bouillon", "spring-roll-wrapper",
         "beef-base", "steak-seasoning", "gravy", "chicken-base", "soup-base", "steak-sauce",
         "breaded-fish", "breaded-shrimp", "clam-strip", "stuffed-clam", "breaded-calamari",
-        "breaded-scallop"
+        "breaded-scallop", "chicken-parmesan", "chicken-marsala"
       ],
       "exactMayNodes": ["plant-milk", "sausage", "tuna", "bread", "stock"]
     },

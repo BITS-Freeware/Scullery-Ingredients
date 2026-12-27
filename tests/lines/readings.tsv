@@ -359,6 +359,8 @@ cooks	hamburger patties	beef-patty		soy (may)
 cooks	beef crumbles	beef-crumble		soy (may)						
 cooks	turkey jerky	turkey-jerky		soy (may), wheat (may)						
 cooks	pork jerky	pork-jerky		sesame (may), soy (may), wheat (may)						
+cooks	frozen chicken parmesan	chicken-parmesan		egg (may), milk (contains), soy (may), wheat (contains)						
+cooks	chicken marsala	chicken-marsala		milk (may), soy (may), wheat (may)						
 cooks	deli turkey	deli-turkey		none						
 cooks	sliced deli turkey breast	deli-turkey		none						
 cooks	turkey gravy	turkey-gravy		milk (may), soy (may), wheat (may)						
