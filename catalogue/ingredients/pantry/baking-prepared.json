@@ -361,7 +361,9 @@
         "beer-battered fish", "beer battered fish fillet", "beer-battered fish fillet",
         "beer battered cod", "beer-battered cod", "beer battered cod fillet",
         "beer battered haddock", "beer-battered haddock", "beer battered pollock",
-        "beer-battered pollock"
+        "beer-battered pollock", "beer battered haddock fillet", "beer battered pollock fillet",
+        "beer battered alaska pollock", "beer battered alaska pollock fillet",
+        "beer battered whiting", "beer battered halibut"
       ],
       "basis": "surveyed",
       "contains": ["beer"],
