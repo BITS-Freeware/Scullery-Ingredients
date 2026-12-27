@@ -1,0 +1,26 @@
+{
+  "id": "seafood-mix",
+  "dataDate": "2026-10-29",
+  "terms": ["seafood mix", "seafood medley", "seafood blend", "mixed seafood", "seafood mixes"],
+  "labels": 6,
+  "makers": 6,
+  "classes": {
+    "egg": {
+      "labels": 1,
+      "makers": 1
+    },
+    "fish": {
+      "labels": 1,
+      "makers": 1
+    },
+    "crustacean-shellfish": {
+      "labels": 6,
+      "makers": 6
+    },
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [2424814, 2430211, 2441034, 2441632, 2616058, 2669496]
+}

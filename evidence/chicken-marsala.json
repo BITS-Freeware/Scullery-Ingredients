@@ -1,0 +1,22 @@
+{
+  "id": "chicken-marsala",
+  "dataDate": "2026-10-29",
+  "terms": ["chicken marsala"],
+  "labels": 6,
+  "makers": 6,
+  "classes": {
+    "milk": {
+      "labels": 5,
+      "makers": 5
+    },
+    "wheat": {
+      "labels": 3,
+      "makers": 3
+    },
+    "soy": {
+      "labels": 4,
+      "makers": 4
+    }
+  },
+  "records": [2322496, 2366356, 2419691, 2455684, 2586957, 2620777]
+}

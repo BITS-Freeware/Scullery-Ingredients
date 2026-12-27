@@ -1,0 +1,43 @@
+{
+  "id": "breaded-chicken",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "breaded chicken", "breaded chicken breasts", "breaded chicken breast",
+    "breaded chicken tenderloins", "breaded chicken tenderloin",
+    "breaded chicken breast tenderloins", "breaded chicken breast tenderloin",
+    "breaded chicken breast chunks", "breaded chicken chunks",
+    "fully cooked breaded chicken breast", "uncooked breaded chicken breast",
+    "breaded boneless skinless chicken breasts", "breaded boneless skinless chicken breast",
+    "breaded boneless chicken breasts", "breaded boneless chicken breast",
+    "breaded chicken cutlets", "breaded chicken cutlet", "breaded chicken breast cutlets",
+    "breaded chicken breast cutlet", "breaded chicken fillets", "breaded chicken fillet",
+    "breaded chicken breast fillets", "breaded chicken breast fillet"
+  ],
+  "labels": 48,
+  "makers": 13,
+  "classes": {
+    "milk": {
+      "labels": 8,
+      "makers": 3
+    },
+    "egg": {
+      "labels": 2,
+      "makers": 2
+    },
+    "wheat": {
+      "labels": 43,
+      "makers": 11
+    },
+    "soy": {
+      "labels": 7,
+      "makers": 4
+    }
+  },
+  "records": [
+    2274774, 2286596, 2339500, 2373542, 2373545, 2381469, 2386720, 2388860, 2496153, 2496183,
+    2496195, 2496206, 2496217, 2496229, 2496261, 2496341, 2524883, 2525175, 2594924, 2600312,
+    2600378, 2617889, 2617894, 2617917, 2623699, 2639673, 2666563, 2667233, 2667235, 2671411,
+    2677024, 2691845, 2703683, 2717399, 2737431, 2737579, 2738799, 2739509, 2739579, 2739835,
+    2739841, 2739865, 2739895, 2739932, 2740146, 2740153, 2740186, 2740192
+  ]
+}

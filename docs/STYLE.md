@@ -93,7 +93,7 @@ A new group is the one to watch here: “the parent becomes a group” means a g
 }
 ```
 
-- **Basis:** one plant food, but it comes brined or cured, so it is a made food and `surveyed`. Its record in `evidence/` counts 360 labels from 112 makers, and none of the nine allergens reaches the threshold, so the entry lists no contents. A plant food with nothing added, such as an onion, is `whole` and needs no source. Giving an entry its basis fixes one of the seed’s listed faults, and the line for it comes off `tests/seed-faults.json` in the same pull request.
+- **Basis:** one plant food, but it comes brined or cured, so it is a made food and `surveyed`. Its record in `evidence/` counts 357 labels from 110 makers, and none of the nine allergens reaches the threshold, so the entry lists no contents. A plant food with nothing added, such as an onion, is `whole` and needs no source. Giving an entry its basis fixes one of the seed’s listed faults, and the line for it comes off `tests/seed-faults.json` in the same pull request.
 - **Names:** “olives” is listed because it folds to “olif”, which isn’t “olive”. Without the alias, the line “olives” goes unread. Most plurals need no alias: “onions” folds to “onion”.
 - **Every alias of the seed stays.** A removed name changes how lines read: without “black olive”, the line “black olive oil” reads as olive oil alone, and the change report lists what the old reading held.
 - **Aisle:** it differs from the parent’s, so it is given.
@@ -301,9 +301,9 @@ The seed lists “unsweetened coconut” as an alias of `coconut`.
 
 The seed lists “prepared horseradish” as an alias of `horseradish`, a `whole` root.
 
-- **What is wrong:** the jar is a made food. Of 34 labels from 22 makers, 4 from 3 makers declare egg, and horseradish sauce nearly always does (16 of 18 labels). A line that named either read as the root and warned of nothing.
+- **What is wrong:** the jar is a made food. Of 33 labels from 22 makers, 4 from 3 makers declare egg, and horseradish sauce nearly always does (16 of 18 labels). A line that named either read as the root and warned of nothing.
 - **The fix, in three parts:** `prepared-horseradish` and `horseradish-sauce` are entries of their own, each `surveyed` and each containing `horseradish`. The alias leaves the root. The root stays `whole` and is listed in egg’s `exactMayNodes`, because cooks write “horseradish” for the jar too, and three of the four labels that declare egg are named “extra hot horseradish”, which reads as the root.
-- **Read the survey’s samples.** The first survey used the bare term “horseradish”, which drew in sauces, and it said that 17 of 51 labels declare egg. Terms for the jar alone gave 4 of 34.
+- **Read the survey’s samples.** The first survey used the bare term “horseradish”, which drew in sauces, and it said that 17 of 51 labels declare egg. Terms for the jar alone gave 4 of 34, and 4 of 33 once the survey tool set a sauce aside.
 - **A name that holds an allergen’s word stays out.** “Cream style horseradish” and “horseradish cream” were tried as names of the sauce. Each takes “cream” out of the line, so a line that held milk for certain held it only as possible, and the change report listed 710 such lines. The names came out. “Cream-style horseradish”, with the hyphen, takes no word from another entry and stayed.
 - **What the test lines expect:** “horseradish” and “extra hot horseradish” may hold egg, and “cream style horseradish” holds milk and may hold egg.
 - **Where the facts come from:** the records in `evidence/`, the app’s reader, and the change report, each run on 2026-12-25.
@@ -319,5 +319,6 @@ A new name changes how other lines read, because the app takes the longest name 
 - **A preparation word in a name catches the cook’s own preparing.** The app carries a word across a comma, so with the name “mashed potato” the line “2 potatoes, mashed” reads as the made food and gains its possible milk and soy. A name of that shape has a cost. The pull request states it, and the maintainer chooses.
 - **A number in a name catches amounts.** “1:1 flour” can’t be a name: the app reads “1:1” as two numbers, and the name would also catch “1 1/2 cups flour.” The name is “1-to-1 flour.” Read a few ordinary lines with amounts whenever a name starts with a number.
 - **Expect the change report to count made-up lines.** A new name followed by a word that starts another name makes a line the report counts as a loosening: “fried onion powder” read as onion powder, and “cheese-stuffed olive oil” as olive oil. Nobody writes such lines, and the pull request still needs the label. Give a name that ends in a food word its own pull request.
+- **Keep a move and a new entry under one parent apart.** A new entry for a name of a parent, in the same pull request as a move of another entry out of that parent, makes the change report count loosenings on lines it makes up from the new names. Give the move and the new entry a pull request each.
 - **Read the change report before the checker’s tally.** The report is what shows a line that lost a warning.
 - **Where the facts come from:** the dated lines in [LESSONS.md](LESSONS.md), and the app’s reader, run on 2026-12-27.

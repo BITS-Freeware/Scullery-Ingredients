@@ -29,8 +29,20 @@
       "kind": "ingredient",
       "name": "hot link",
       "parentId": "sausage",
+      "aliases": ["hot beef link"],
       "basis": "surveyed",
       "mayContain": ["pork", "beef", "chicken", "turkey", "lamb"],
+      "since": 3
+    },
+    {
+      "id": "beef-sausage",
+      "kind": "ingredient",
+      "name": "beef sausage",
+      "parentId": "sausage",
+      "aliases": ["beef link", "beef smoked sausage", "smoked beef sausage"],
+      "basis": "surveyed",
+      "contains": ["beef"],
+      "mayContain": ["pork", "chicken", "turkey", "lamb"],
       "since": 3
     },
     {
@@ -76,7 +88,7 @@
       "kind": "ingredient",
       "name": "chicken",
       "parentId": "meat",
-      "aliases": ["cooked chicken", "chicken meat"],
+      "aliases": ["chicken meat"],
       "basis": "whole"
     },
     {
@@ -149,12 +161,16 @@
       "kind": "ingredient",
       "name": "chicken sausage",
       "parentId": "sausage",
-      "aliases": ["chicken italian sausage", "chicken apple sausage", "chicken breakfast sausage"],
+      "aliases": [
+        "chicken italian sausage", "chicken apple sausage", "chicken breakfast sausage",
+        "chicken link"
+      ],
       "basis": "surveyed",
       "contains": ["chicken"],
       "mayContain": ["pork", "beef"],
       "aliasesSince": {
-        "chicken breakfast sausage": 3
+        "chicken breakfast sausage": 3,
+        "chicken link": 3
       }
     },
     {
@@ -164,21 +180,59 @@
       "parentId": "meat",
       "aliases": [
         "chicken strip", "chicken finger", "chicken breast tender", "chicken breast strip",
-        "breaded chicken tender", "breaded chicken strip"
+        "breaded chicken tender", "breaded chicken strip", "breaded chicken breast tender",
+        "breaded chicken breast strip", "breaded chicken finger"
       ],
       "basis": "surveyed",
       "contains": ["chicken"],
       "since": 3
     },
     {
-      "id": "chicken-cutlet",
+      "id": "chicken-nugget",
       "kind": "ingredient",
-      "name": "chicken cutlet",
+      "name": "chicken nugget",
       "parentId": "meat",
       "aliases": [
-        "chicken breast cutlet", "breaded chicken cutlet", "breaded chicken breast cutlet"
+        "chicken breast nugget", "popcorn chicken", "chicken bite", "chicken breast bite",
+        "breaded chicken nugget", "breaded chicken breast nugget", "breaded chicken bite",
+        "breaded chicken breast bite"
       ],
-      "basis": "unknown",
+      "basis": "surveyed",
+      "contains": ["chicken"],
+      "since": 3
+    },
+    {
+      "id": "chicken-patty",
+      "kind": "ingredient",
+      "name": "chicken patty",
+      "parentId": "meat",
+      "aliases": ["chicken breast patty", "chicken burger"],
+      "basis": "surveyed",
+      "contains": ["chicken"],
+      "since": 3
+    },
+    {
+      "id": "breaded-chicken",
+      "kind": "ingredient",
+      "name": "breaded chicken",
+      "parentId": "meat",
+      "aliases": [
+        "breaded chicken breast", "breaded chicken tenderloin", "breaded chicken breast tenderloin",
+        "breaded boneless skinless chicken breast", "breaded boneless chicken breast",
+        "breaded chicken cutlet", "breaded chicken breast cutlet", "breaded chicken fillet",
+        "breaded chicken breast fillet"
+      ],
+      "basis": "surveyed",
+      "contains": ["chicken"],
+      "since": 3
+    },
+    {
+      "id": "buffalo-wing",
+      "kind": "ingredient",
+      "name": "buffalo chicken wing",
+      "parentId": "meat",
+      "aliases": ["buffalo wing", "buffalo style chicken wing", "buffalo style wing", "hot wing"],
+      "basis": "surveyed",
       "contains": ["chicken"],
       "since": 3
     },
@@ -217,9 +271,16 @@
       "aliases": [
         "beef steak", "sirloin", "ribeye", "rib-eye", "flank steak", "skirt steak", "strip steak",
         "new york strip", "filet mignon", "hanger steak", "flat iron steak", "tri-tip",
-        "sirloin steak"
+        "sirloin steak", "cooked beef strip steak", "fajita beef strip steak",
+        "grilled beef strip steak", "seasoned beef strip steak"
       ],
-      "basis": "whole"
+      "basis": "whole",
+      "aliasesSince": {
+        "cooked beef strip steak": 3,
+        "fajita beef strip steak": 3,
+        "grilled beef strip steak": 3,
+        "seasoned beef strip steak": 3
+      }
     },
     {
       "id": "beef-chuck",
@@ -322,11 +383,21 @@
       "since": 3
     },
     {
-      "id": "cooked-beef-strip",
+      "id": "beef-patty",
       "kind": "ingredient",
-      "name": "cooked beef strip",
+      "name": "beef patty",
       "parentId": "meat",
-      "aliases": ["grilled beef strip", "seasoned beef strip", "fajita beef strip"],
+      "aliases": ["hamburger patty", "beef burger", "ground beef patty"],
+      "basis": "surveyed",
+      "contains": ["beef"],
+      "since": 3
+    },
+    {
+      "id": "beef-crumble",
+      "kind": "ingredient",
+      "name": "beef crumble",
+      "parentId": "meat",
+      "aliases": ["ground beef crumble"],
       "basis": "unknown",
       "contains": ["beef"],
       "since": 3
@@ -338,6 +409,24 @@
       "parentId": "meat",
       "basis": "surveyed",
       "contains": ["beef"],
+      "since": 3
+    },
+    {
+      "id": "turkey-jerky",
+      "kind": "ingredient",
+      "name": "turkey jerky",
+      "parentId": "meat",
+      "basis": "surveyed",
+      "contains": ["turkey"],
+      "since": 3
+    },
+    {
+      "id": "pork-jerky",
+      "kind": "ingredient",
+      "name": "pork jerky",
+      "parentId": "meat",
+      "basis": "unknown",
+      "contains": ["pork"],
       "since": 3
     },
     {
@@ -536,9 +625,12 @@
       "kind": "ingredient",
       "name": "pork sausage",
       "parentId": "sausage",
-      "aliases": ["breakfast sausage"],
+      "aliases": ["breakfast sausage", "pork link"],
       "basis": "surveyed",
-      "contains": ["pork"]
+      "contains": ["pork"],
+      "aliasesSince": {
+        "pork link": 3
+      }
     },
     {
       "id": "italian-sausage",
@@ -675,14 +767,15 @@
       "parentId": "sausage",
       "aliases": [
         "turkey italian sausage", "turkey kielbasa", "turkey breakfast sausage",
-        "turkey polska kielbasa"
+        "turkey polska kielbasa", "turkey link"
       ],
       "basis": "surveyed",
       "contains": ["turkey"],
       "mayContain": ["pork", "beef"],
       "aliasesSince": {
         "turkey breakfast sausage": 3,
-        "turkey polska kielbasa": 3
+        "turkey polska kielbasa": 3,
+        "turkey link": 3
       }
     },
     {
@@ -692,6 +785,15 @@
       "parentId": "meat",
       "basis": "surveyed",
       "contains": ["turkey"]
+    },
+    {
+      "id": "turkey-ham",
+      "kind": "ingredient",
+      "name": "turkey ham",
+      "parentId": "meat",
+      "basis": "unknown",
+      "contains": ["turkey"],
+      "since": 3
     },
     {
       "id": "turkey-pepperoni",
@@ -764,6 +866,25 @@
       "name": "ground bison",
       "parentId": "bison",
       "basis": "unknown",
+      "since": 3
+    },
+    {
+      "id": "chicken-cutlet",
+      "kind": "ingredient",
+      "name": "chicken cutlet",
+      "parentId": "chicken-breast",
+      "aliases": ["chicken breast cutlet", "chicken fillet", "chicken breast fillet"],
+      "basis": "whole",
+      "since": 3
+    },
+    {
+      "id": "cooked-beef-strip",
+      "kind": "ingredient",
+      "name": "cooked beef strip",
+      "parentId": "meat",
+      "aliases": ["grilled beef strip", "seasoned beef strip", "fajita beef strip"],
+      "basis": "unknown",
+      "contains": ["beef"],
       "since": 3
     }
   ]

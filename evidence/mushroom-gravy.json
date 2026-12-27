@@ -1,0 +1,25 @@
+{
+  "id": "mushroom-gravy",
+  "dataDate": "2026-10-29",
+  "terms": ["mushroom gravy", "mushroom gravy mix", "mushroom gravy mixes"],
+  "labels": 13,
+  "makers": 11,
+  "classes": {
+    "milk": {
+      "labels": 9,
+      "makers": 7
+    },
+    "wheat": {
+      "labels": 12,
+      "makers": 10
+    },
+    "soy": {
+      "labels": 11,
+      "makers": 9
+    }
+  },
+  "records": [
+    2249004, 2250493, 2340147, 2408372, 2411549, 2419215, 2428822, 2465608, 2471874, 2560374,
+    2566859, 2598876, 2620230
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "beef-crumble",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "beef crumbles", "beef crumble", "cooked beef crumbles", "fully cooked beef crumbles",
+    "seasoned beef crumbles", "ground beef crumbles", "ground beef crumble"
+  ],
+  "labels": 9,
+  "makers": 4,
+  "classes": {
+    "soy": {
+      "labels": 5,
+      "makers": 3
+    }
+  },
+  "records": [2504148, 2603459, 2603460, 2676973, 2700550, 2700818, 2701440, 2719349, 2738094]
+}

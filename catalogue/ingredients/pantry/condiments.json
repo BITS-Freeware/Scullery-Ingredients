@@ -114,7 +114,96 @@
       "kind": "ingredient",
       "name": "buffalo sauce",
       "parentId": "condiment",
-      "mayContain": ["dairy"]
+      "aliases": ["buffalo wing sauce", "hot wing sauce", "wing sauce"],
+      "mayContain": ["dairy"],
+      "aliasesSince": {
+        "buffalo wing sauce": 3,
+        "hot wing sauce": 3,
+        "wing sauce": 3
+      }
+    },
+    {
+      "id": "gravy",
+      "kind": "ingredient",
+      "name": "gravy",
+      "parentId": "condiment",
+      "aliases": ["brown gravy", "gravy mix", "brown gravy mix"],
+      "basis": "surveyed",
+      "mayContain": ["beef", "chicken", "pork"],
+      "since": 3
+    },
+    {
+      "id": "turkey-gravy",
+      "kind": "ingredient",
+      "name": "turkey gravy",
+      "parentId": "gravy",
+      "aliases": ["turkey gravy mix"],
+      "basis": "surveyed",
+      "contains": ["turkey"],
+      "mayContain": ["chicken"],
+      "since": 3
+    },
+    {
+      "id": "chicken-gravy",
+      "kind": "ingredient",
+      "name": "chicken gravy",
+      "parentId": "gravy",
+      "aliases": ["chicken gravy mix"],
+      "basis": "surveyed",
+      "contains": ["chicken"],
+      "since": 3
+    },
+    {
+      "id": "beef-gravy",
+      "kind": "ingredient",
+      "name": "beef gravy",
+      "parentId": "gravy",
+      "aliases": ["beef gravy mix"],
+      "basis": "surveyed",
+      "contains": ["beef"],
+      "mayContain": ["chicken"],
+      "since": 3
+    },
+    {
+      "id": "pork-gravy",
+      "kind": "ingredient",
+      "name": "pork gravy",
+      "parentId": "gravy",
+      "aliases": ["pork gravy mix"],
+      "basis": "surveyed",
+      "contains": ["pork"],
+      "mayContain": ["beef", "chicken"],
+      "since": 3
+    },
+    {
+      "id": "mushroom-gravy",
+      "kind": "ingredient",
+      "name": "mushroom gravy",
+      "parentId": "gravy",
+      "aliases": ["mushroom gravy mix"],
+      "basis": "surveyed",
+      "contains": ["mushroom"],
+      "mayContain": ["beef", "sherry"],
+      "since": 3
+    },
+    {
+      "id": "sausage-gravy",
+      "kind": "ingredient",
+      "name": "sausage gravy",
+      "parentId": "gravy",
+      "aliases": ["sausage gravy mix", "country sausage gravy"],
+      "basis": "surveyed",
+      "contains": ["sausage"],
+      "mayContain": ["pork", "beef", "chicken"],
+      "since": 3
+    },
+    {
+      "id": "steak-sauce",
+      "kind": "ingredient",
+      "name": "steak sauce",
+      "parentId": "condiment",
+      "basis": "surveyed",
+      "since": 3
     },
     {
       "id": "fish-sauce",
@@ -129,7 +218,12 @@
       "kind": "ingredient",
       "name": "oyster sauce",
       "parentId": "condiment",
-      "contains": ["oyster"]
+      "aliases": ["oyster flavored sauce", "oyster flavoured sauce"],
+      "contains": ["oyster"],
+      "aliasesSince": {
+        "oyster flavored sauce": 3,
+        "oyster flavoured sauce": 3
+      }
     },
     {
       "id": "hoisin-sauce",

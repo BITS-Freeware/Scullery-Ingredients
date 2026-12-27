@@ -5,7 +5,8 @@
     "chicken tenders", "chicken strips", "chicken breast tenders", "chicken breast strips",
     "breaded chicken tenders", "breaded chicken strips", "crispy chicken tenders",
     "crispy chicken strips", "chicken fingers", "chicken tender", "breaded chicken breast tenders",
-    "breaded chicken breast strips"
+    "breaded chicken breast strips", "breaded chicken breast tender",
+    "breaded chicken breast strip", "breaded chicken fingers", "breaded chicken finger"
   ],
   "labels": 53,
   "makers": 27,

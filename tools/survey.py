@@ -58,7 +58,11 @@ mayo mayonnaise aioli butter cheese chicken beef pork turkey tofu salmon tuna sh
 cookie cookies cake pie crust bread bun buns tortilla pasta almonds cashews peanuts pistachios
 almond cashew peanut pistachio hummus pesto ketchup mustard vinaigrette ranch vegan vegetarian
 plant based eggless gluten dairy keto creamy bbq barbecue imitation alternative substitute free
-mock broth stock gravy alfredo mix tahini salsa yogurt""".split())
+mock broth stock gravy alfredo mix tahini salsa yogurt spaghetti penne rigatoni
+fusilli rotini macaroni linguine fettuccine farfalle orecchiette lasagna ziti orzo chiocciole
+capellini tagliatelle pappardelle bucatini ditalini gemelli cavatappi conchiglie conchiglioni
+farfallini cavatelli casarecce radiatori campanelle paccheri tubetti rotelle pastina lasagne
+linguini vermicelli elbow""".split())
 
 
 def plural(word):
@@ -75,6 +79,25 @@ ANOTHER_FOOD |= {plural(word) for word in ANOTHER_FOOD}
 # "Sugar free" says nothing of what the food is made of in the nine classes.
 FREE_OF_NOTHING = {"sugar", "fat", "sodium", "salt", "gmo", "cholesterol", "msg", "preservative"}
 NOT_A_MAKER = {"inc", "llc", "co", "company", "corp", "corporation", "ltd", "the", "usa", "us"}
+# Plain words that make another food of the term they follow, unless a term
+# holds them: a "buffalo wing sauce" is no buffalo wing, and a "steak
+# seasoning" is no steak. Any words may stand between, as in "buffalo wing
+# dipping sauce". A word that joins two foods, a comma, or "&" ends the
+# reach, so "meatballs in tomato sauce", "meatballs & sauce", and "kimchi
+# with fish sauce" are still the food. One such place anywhere rules the
+# label out, since a description often says the name twice: "buffalo wing
+# sauce, buffalo wing". A description that names a sauce and no term before
+# its first comma is ruled out too: "hot sauce, garlic" is no garlic.
+MADE_OF_IT = {"sauce", "paste", "seasoning"}
+# A food made with the term and named after it: "buttermilk waffles" are no
+# buttermilk, and "corned beef hash" is no corned beef. These words read as
+# "sauce" does, only after a term, so "horseradish sauce & spread" is still
+# the sauce, and "cherry pie filling & topping" is still the filling. A
+# food that is itself sold as a candy or a spread needs that word in a term.
+MADE_OF_IT |= set("""waffle biscuit muffin spread nougat lollipop candy replacer cone hash bruschetta
+tapenade terrine casserole frosting mochi topping""".split())
+MADE_OF_IT |= {plural(word) for word in MADE_OF_IT}
+JOINS = {"with", "w", "in", "on", "over", "for", "and", "or", "plus", "of", "a", "an", "the"}
 
 
 class Refused(Exception):
@@ -89,12 +112,59 @@ def maker(name):
     return " ".join([word for word in words(name) if word not in NOT_A_MAKER][:3])
 
 
+def made_of_it(description, terms):
+    """Whether a label is a sauce, a paste, or a seasoning named after the
+    food: one of those words follows a term, or the part before the first
+    comma names such a thing and no term, as in "sauce, buffalo wing" or
+    "hot sauce, garlic". A term that holds the word keeps its labels."""
+    named = {word for term in terms for word in words(term)}
+    first = words(description.split(",")[0])
+    while first and first[-1] not in MADE_OF_IT and (first[-1] in PLAIN or first[-1][0].isdigit()):
+        first.pop()
+    if (first and first[-1] in MADE_OF_IT and first[-1] not in named
+            and catalogue.singular(first[-1]) not in named
+            and not any(first[at:at + len(wanted)] == wanted for term in terms
+                        for wanted in [words(term)] for at in range(len(first)))):
+        return True
+    found = description
+    for mark in (",", "&", "+", "/"):
+        found = found.replace(mark, " and ")
+    found = words(found)
+    if found and found[0] in MADE_OF_IT and found[0] not in named:
+        return True
+    for term in terms:
+        wanted = words(term)
+        for start in range(len(found) - len(wanted) + 1):
+            if found[start:start + len(wanted)] != wanted:
+                continue
+            for word in found[start + len(wanted):]:
+                if word in MADE_OF_IT:
+                    if word not in named:
+                        return True
+                    break
+                if word in JOINS:
+                    break
+    return False
+
+
 def is_the_food(description, brand_words, terms):
     """Whether a label is for the food itself: its description holds one
     of the terms and at most one other word that isn't a size, a brand, a
     plain descriptor, or a word of some term, and no word for another food
     or a stand-in unless a term holds that word. So the term "dark soy
-    sauce" lets "dark" stand anywhere in a soy sauce's description."""
+    sauce" lets "dark" stand anywhere in a soy sauce's description.
+    "Sauce", "paste", and "seasoning" are plain words that rule a label
+    out when one follows a term, as made_of_it() says."""
+    return extra_words(description, brand_words, terms) is not None
+
+
+def extra_words(description, brand_words, terms):
+    """None when a label isn't for the food itself, as is_the_food() says.
+    Otherwise the words it was let through with: the one word, if any,
+    that isn't a term, a size, a brand, or a plain descriptor, and the
+    word "style" when the description holds it."""
+    if made_of_it(description, terms):
+        return None
     found = words(description)
     found = [word for at, word in enumerate(found)
              if not (word == "free" and at and found[at - 1] in FREE_OF_NOTHING)]
@@ -112,8 +182,10 @@ def is_the_food(description, brand_words, terms):
             # they still rule a label out: a soup from a maker named for
             # its soups is a soup.
             if len(rest) <= 1 and not set(others) & ANOTHER_FOOD:
-                return True
-    return False
+                # "Style" is a plain descriptor, and it is shown all the
+                # same: a food "in the style of" another may be another.
+                return rest + (["style"] if "style" in others else [])
+    return None
 
 
 def data_date(folder, given=None):
@@ -193,8 +265,8 @@ def labels_for(folder, foods, left=None):
         brand_words = set(words(row.get("brand_owner", "")) + words(row.get("brand_name", ""))
                           + words(row.get("subbrand_name", "")))
         for identifier in candidates[row["fdc_id"]]:
-            counts = is_the_food(descriptions[row["fdc_id"]], brand_words, foods[identifier])
-            into = found[identifier] if counts else others[identifier]
+            extra = extra_words(descriptions[row["fdc_id"]], brand_words, foods[identifier])
+            into = found[identifier] if extra is not None else others[identifier]
             # One barcode is written with and without leading zeros.
             key = row.get("gtin_upc", "").lstrip("0") or row["fdc_id"]
             old = into.get(key)
@@ -204,7 +276,7 @@ def labels_for(folder, foods, left=None):
                     "maker": maker(row.get("brand_owner", "")) or maker(row.get("brand_name", "")),
                     "category": row.get("branded_food_category", ""),
                     "declares": declared(row["ingredients"]),
-                    "description": descriptions[row["fdc_id"]]}
+                    "description": descriptions[row["fdc_id"]], "extra": extra or []}
     if left is not None:
         for identifier, labels in others.items():
             left[identifier] = [dict(label, why="another food") for key, label in labels.items()
@@ -303,6 +375,10 @@ def left_out(labels, terms=(), listed=LISTED):
         kinds[" ".join(words(label["description"]))].append(label)
     lines = [f"  left out: {len(labels)} labels that hold a term, in {len(kinds)} descriptions; "
              f"they declare {tally(labels)}"]
+    aisle = [label for label in labels if label["why"] == "another aisle"]
+    if aisle:
+        lines.append(f"    of them, {len(aisle)} are the food in another aisle; "
+                     f"they declare {tally(aisle)}")
     commonest = sorted(kinds.items(), key=lambda kind: (-len(kind[1]), kind[0]))
     for description, group in commonest[:listed]:
         aisle = all(label["why"] == "another aisle" for label in group)
@@ -316,6 +392,46 @@ def left_out(labels, terms=(), listed=LISTED):
         commonest = sorted(added.items(), key=lambda one: (-one[1], one[0]))
         lines.append("    their other words: " + ", ".join(
             f"{word} {count}" for word, count in commonest[:listed]))
+    return lines
+
+
+def let_through(record, counted):
+    """The words beyond the terms that counted labels were let through
+    with, as lines to print: each word with its number of labels, the
+    commonest first, and all of them, since a list of words for another
+    food always misses one. "Hash" after "corned beef" is another food,
+    and nothing but a reader can tell. A word is marked when the survey
+    shows something else without its labels, so its labels are read first.
+    The mark only takes those labels away: it doesn't choose the aisles
+    again, and it may mean no more than a full survey that becomes a thin
+    one."""
+    groups = collections.defaultdict(list)
+    for label in counted:
+        for word in label.get("extra", []):
+            groups[catalogue.singular(word)].append(label["record"])
+    if not groups:
+        return ["  let through: no counted label holds a word beyond the terms"]
+    shown = rules.survey_levels(record)
+    parts, decide = [], 0
+    for word, records in sorted(groups.items(), key=lambda group: (-len(group[1]), group[0])):
+        rest = [label for label in counted if label["record"] not in set(records)]
+        makers = {label["maker"] for label in rest}
+        classes = {key: {"labels": sum(key in label["declares"] for label in rest),
+                         "makers": len({label["maker"] for label in rest
+                                        if key in label["declares"]})} for key in CLASSES}
+        without = {"labels": len(rest), "makers": len(makers),
+                   "classes": {key: count for key, count in classes.items() if count["labels"]}}
+        decides = rules.survey_levels(without) != shown
+        decide += decides
+        parts.append(f"{word} {len(records)}{' (decides)' if decides else ''}")
+    labels = len({number for records in groups.values() for number in records})
+    lines = [f"  let through: {labels} of {record['labels']} labels hold a word beyond the terms, "
+             f"{len(groups)} word{'s' if len(groups) != 1 else ''} in all; "
+             f"read them for another food"]
+    if decide:
+        lines.append(f"    without the labels of a word marked \"decides\", the survey shows "
+                     f"something else: {decide} such word{'s' if decide != 1 else ''}")
+    lines.append("    " + ", ".join(parts))
     return lines
 
 
@@ -442,7 +558,8 @@ def main():
         sys.exit(f"survey: {error}")
     for identifier, (record, counted) in found.items():
         print(summary(record))
-        for line in close_calls(record, counted) + left_out(left[identifier], record["terms"]):
+        for line in (close_calls(record, counted) + let_through(record, counted)
+                     + left_out(left[identifier], record["terms"])):
             print(line)
         for key, number, description in exceptions(record, counted):
             print(f"  no {key}: record {number}, {description}")
