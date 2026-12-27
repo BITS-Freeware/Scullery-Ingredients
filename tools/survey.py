@@ -135,10 +135,29 @@ def read_rows(folder, name):
         yield from csv.DictReader(handle)
 
 
+def holds_a_term(description, terms):
+    """Whether a description holds a term as whole words, the last of them
+    in the singular or the plural. So "ham" isn't held by a hamburger bun
+    or a graham cracker, and "hot link" is held by "hot links"."""
+    found = words(description)
+    for term in terms:
+        wanted = words(term)
+        if not wanted:
+            continue
+        for start in range(len(found) - len(wanted) + 1):
+            last = found[start + len(wanted) - 1]
+            if (found[start:start + len(wanted) - 1] == wanted[:-1]
+                    and (last == wanted[-1] or plural(last) == wanted[-1]
+                         or last == plural(wanted[-1]))):
+                return True
+    return False
+
+
 def labels_for(folder, foods, left=None):
     """{food id: [label]} for each food in {id: [term]}: one current US
     label per barcode, the newest. When left is a dict, it gets the labels
-    whose description holds a term and that aren't for the food itself."""
+    whose description holds a term as whole words and that aren't for the
+    food itself."""
     needles = {identifier: [" ".join(words(term)) for term in terms]
                for identifier, terms in foods.items()}
     candidates = collections.defaultdict(list)
@@ -178,7 +197,8 @@ def labels_for(folder, foods, left=None):
     if left is not None:
         for identifier, labels in others.items():
             left[identifier] = [dict(label, why="another food") for key, label in labels.items()
-                                if key not in found[identifier]]
+                                if key not in found[identifier]
+                                and holds_a_term(label["description"], foods[identifier])]
     return {identifier: list(labels.values()) for identifier, labels in found.items()}
 
 
