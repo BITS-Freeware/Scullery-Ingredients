@@ -99,6 +99,7 @@ The maintainer chose on 2026-12-24 to let the gate pass where the two readers di
 - **A request to the app,** approved on 2026-12-26: read a hyphen as a space before “covered,” “coated,” “dipped,” “filled,” “stuffed,” “crusted,” “glazed,” and “topped,” so that “cheese-stuffed olives” reads as “cheese stuffed olives” does. A word that ends in “-free” stays whole. Entries can’t reach every coating or filling, and a change to the app can’t reach the versions already in use, so both are needed. Done for the app’s version 1.0, with “&” read as “and”, and version 2 of the reader program has both. The tools here read lines the same way.
 - **A second approval before the Phase 1 gate.** Sesame oil and walnut oil fail the parent test and still sit under oil. Moving them changes the approved table, so it comes as a pull request of its own, with plain oil saying that it may hold sesame and tree nuts, and it needs the approval label again.
 - **Two names counsel listed** (“Open questions” below).
+- **Checkpoint 07’s four questions** ([the report](docs/checkpoints/07-phase-1-hams-and-bacon.md), “Questions for the maintainer”): whether “chicken tenders” and “chicken strips” warn even when a cook means raw chicken; whether a plain cut of a surveyed food, such as lardons, may rest on that food’s survey; whether European product specifications join the allowed sources; and whether the label tool stops reading “soy bean oil” and six like it as an allergen. The report recommends yes, yes, no, and no.
 - **Who may change `.github/` and `tools/`.** A pull request that changes them changes its own `validate` and `reader`. Today a reviewer reads such a change line by line. A stricter setting is the maintainer’s to choose.
 
 ## Answers from the maintainer
@@ -244,12 +245,15 @@ The license, the contribution terms, and the wording about allergens came on 202
 | 04 | 2026-12-25 | [Phase 1, after the vegetables](docs/checkpoints/04-phase-1-batch-1.md) | Yes |
 | 05 | 2026-12-26 | [Phase 1, after flours and sweeteners](docs/checkpoints/05-phase-1-flours-and-sweeteners.md) | Yes |
 | 06 | 2026-12-27 | [Phase 1, after the label tool’s fault](docs/checkpoints/06-phase-1-label-tool.md) | Yes |
+| 07 | 2026-12-27 | [Phase 1, after hams, bacon, and deli meats](docs/checkpoints/07-phase-1-hams-and-bacon.md) | Yes |
 
 Checkpoint 04 was held at once after the first batch of Phase 1, because the roadmap’s rule on a falling score can be read two ways. Its first proposed change, the fix for plain horseradish, is merged as pull request 56. The next is due after flours and sweeteners, the third batch.
 
 Checkpoint 05 was held on schedule after the third batch. It also found that an event after the second batch had called for one at once and was missed: that batch’s reviewer found “yogurt-covered raisins” warning of nothing, and the finding was recorded as an open question while the third batch went ahead. From here on, a line that warns of nothing where labels show an allergen stops the work for its fix, whoever finds it.
 
 Checkpoint 06 was held at once after the label tool was found to read “not from milk” as milk. It audited the tool against every label and all 61 surveys in place of the usual draw of 30 entries, which the next checkpoint owes. The tool is sound enough to go on with, and no survey rests on a misreading it found. It has four questions for the maintainer and seven proposed changes; changes 1 to 3 come before the fifth batch. Changes 1 and 2 are merged as pull request 104: the label tool reads the wordings the audit found it missing, which adds a class to 170 labels, takes none away, and changes no survey. Change 3 is made too: under each result, `tools/survey.py` prints the count behind every class with a note where one or two labels would change it, and the commonest descriptions it left out. The next is due after seafood.
+
+Checkpoint 07 was held at once after the fifth batch, because “pork skins” and “bacon bits” hid an allergen and 6 of the batch’s 16 entries are `unknown`. It made the draw of 30 entries that checkpoint 06 owed. The six are right. Both names were in the starting data or read through a word the app skips, and no rule asked anyone to look there. “Chicken tenders” and “chicken strips” hide wheat, milk, egg, or soy the same way, and their fix comes before any other work. “Hot links” reads as nothing. It has four questions for the maintainer and eight proposed changes. The next is due after seafood.
 
 ## Seed entries reviewed
 
