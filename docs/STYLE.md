@@ -307,3 +307,17 @@ The seed lists “prepared horseradish” as an alias of `horseradish`, a `whole
 - **A name that holds an allergen’s word stays out.** “Cream style horseradish” and “horseradish cream” were tried as names of the sauce. Each takes “cream” out of the line, so a line that held milk for certain held it only as possible, and the change report listed 710 such lines. The names came out. “Cream-style horseradish”, with the hyphen, takes no word from another entry and stayed.
 - **What the test lines expect:** “horseradish” and “extra hot horseradish” may hold egg, and “cream style horseradish” holds milk and may hold egg.
 - **Where the facts come from:** the records in `evidence/`, the app’s reader, and the change report, each run on 2026-12-25.
+
+### 13. Before you add a name
+
+A new name changes how other lines read, because the app takes the longest name at each word. Each point below went wrong once in Phase 1.
+
+- **Read the plural.** “Olives” folds to “olif,” so the name “cheese-stuffed olive” alone left “cheese-stuffed olives” reading as plain olive. The plural is listed as a name too. Write the test line the way a cook writes it.
+- **Read it joined by a hyphen.** A hyphen makes one word of two, so “almond-coconut flour” read as plain flour, and “almond-flour tortillas” as a tortilla with no tree-nut warning. Each spelling a cook writes is a name. Only a hyphen before a coating word, such as “covered” or “stuffed,” reads as a space, so “yogurt-covered raisins” needs no second spelling.
+- **Ask what else a short name means.** With “soy” as a name of soybean, “2 tablespoons soy” read in full as soybean and gave no wheat warning, though the cook means soy sauce. A line read in full looks checked. The entry now says it may hold wheat.
+- **Take no word from a stronger entry.** “Milk chocolate covered cherry,” as a name of a coated cherry that only may hold milk, would have taken the line from milk chocolate, which holds milk for certain. The change report caught it, and the entry was dropped. Example 12 has another.
+- **A preparation word in a name catches the cook’s own preparing.** The app carries a word across a comma, so with the name “mashed potato” the line “2 potatoes, mashed” reads as the made food and gains its possible milk and soy. A name of that shape has a cost. The pull request states it, and the maintainer chooses.
+- **A number in a name catches amounts.** “1:1 flour” can’t be a name: the app reads “1:1” as two numbers, and the name would also catch “1 1/2 cups flour.” The name is “1-to-1 flour.” Read a few ordinary lines with amounts whenever a name starts with a number.
+- **Expect the change report to count made-up lines.** A new name followed by a word that starts another name makes a line the report counts as a loosening: “fried onion powder” read as onion powder, and “cheese-stuffed olive oil” as olive oil. Nobody writes such lines, and the pull request still needs the label. Give a name that ends in a food word its own pull request.
+- **Read the change report before the checker’s tally.** The report is what shows a line that lost a warning.
+- **Where the facts come from:** the dated lines in [LESSONS.md](LESSONS.md), and the app’s reader, run on 2026-12-27.
