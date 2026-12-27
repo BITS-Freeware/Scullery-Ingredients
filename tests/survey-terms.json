@@ -21,21 +21,6 @@
       "reason": "The line reads as all-purpose flour, which holds wheat for certain. As a name of the blend it would lose that warning, which is wrong for this food and still needs the maintainer’s approval."
     },
     {
-      "entry": "self-rising-flour",
-      "term": "self rising flour",
-      "reason": "The line reads as plain flour, which may hold wheat. The name joins this entry once almond flour has moved out from under flour: before that, the line would lose flour’s possible tree-nut warning, which needs the maintainer’s approval."
-    },
-    {
-      "entry": "whole-wheat-flour",
-      "term": "whole wheat graham flour",
-      "reason": "The line reads as plain flour, which may hold wheat. The name joins this entry once almond flour has moved out from under flour: before that, the line would lose flour’s possible tree-nut warning, which needs the maintainer’s approval."
-    },
-    {
-      "entry": "whole-wheat-flour",
-      "term": "graham flour",
-      "reason": "The line reads as plain flour, which may hold wheat. The name joins this entry once almond flour has moved out from under flour: before that, the line would lose flour’s possible tree-nut warning, which needs the maintainer’s approval."
-    },
-    {
       "entry": "jalapeno-popper",
       "term": "bacon wrapped jalapenos",
       "reason": "The line reads as bacon and jalapeño and warns of nothing, though every label shows milk. It names a dish that shares the word, and the line leaves a word over, so it is on the list for Phase 3 in `STATUS.md`. A name for it here would take bacon out of the line."
@@ -66,89 +51,14 @@
       "reason": "The line reads as beef and hot dog, which may hold milk and gives no soy warning. As a name of this entry the line would stop holding beef’s other kinds, which the change report counts as a loosening, so the name comes in a pull request of its own with the maintainer’s label."
     },
     {
-      "entry": "pork-rind",
-      "term": "fried pork skins",
-      "reason": "“pork skins” reads as pork and not as pork rinds; the name is added in a pull request of its own, which needs the maintainer’s label"
+      "entry": "bacon-bit",
+      "term": "bacon pieces",
+      "reason": "On a label this is the jar of real bits, and none of the labels that declare soy carries the name. As a recipe line it is most often bacon cut into pieces, so the line keeps reading as bacon, which holds pork for certain."
     },
     {
-      "entry": "pork-rind",
-      "term": "pork skins",
-      "reason": "“pork skins” reads as pork and not as pork rinds; the name is added in a pull request of its own, which needs the maintainer’s label"
-    },
-    {
-      "entry": "pork-rind",
-      "term": "barbecue flavor pork skins barbecue",
-      "reason": "“pork skins” reads as pork and not as pork rinds; the name is added in a pull request of its own, which needs the maintainer’s label"
-    },
-    {
-      "entry": "pork-rind",
-      "term": "bbq flavor fried pork skins bbq",
-      "reason": "“pork skins” reads as pork and not as pork rinds; the name is added in a pull request of its own, which needs the maintainer’s label"
-    },
-    {
-      "entry": "pork-rind",
-      "term": "bbq fried pork skins bbq",
-      "reason": "“pork skins” reads as pork and not as pork rinds; the name is added in a pull request of its own, which needs the maintainer’s label"
-    },
-    {
-      "entry": "pork-rind",
-      "term": "hot spicy flavor pork skins",
-      "reason": "“pork skins” reads as pork and not as pork rinds; the name is added in a pull request of its own, which needs the maintainer’s label"
-    },
-    {
-      "entry": "pork-rind",
-      "term": "lime chili flavor fried pork skins strips lime chili",
-      "reason": "“pork skins” reads as pork and not as pork rinds; the name is added in a pull request of its own, which needs the maintainer’s label"
-    },
-    {
-      "entry": "pork-rind",
-      "term": "lime chili fried pork skins lime chili",
-      "reason": "“pork skins” reads as pork and not as pork rinds; the name is added in a pull request of its own, which needs the maintainer’s label"
-    },
-    {
-      "entry": "pork-rind",
-      "term": "mildly seasoned with red pepper fried pork skins mildly seasoned with red pepper",
-      "reason": "“pork skins” reads as pork and not as pork rinds; the name is added in a pull request of its own, which needs the maintainer’s label"
-    },
-    {
-      "entry": "pork-rind",
-      "term": "nashville hot chicken flavored fried pork skins nashville hot chicken",
-      "reason": "“pork skins” reads as pork and not as pork rinds; the name is added in a pull request of its own, which needs the maintainer’s label"
-    },
-    {
-      "entry": "pork-rind",
-      "term": "original flavor pork skins",
-      "reason": "“pork skins” reads as pork and not as pork rinds; the name is added in a pull request of its own, which needs the maintainer’s label"
-    },
-    {
-      "entry": "pork-rind",
-      "term": "papa tubs old fashioned wash pot style pork skins papa tubs",
-      "reason": "“pork skins” reads as pork and not as pork rinds; the name is added in a pull request of its own, which needs the maintainer’s label"
-    },
-    {
-      "entry": "pork-rind",
-      "term": "salt and vinegar fried pork skins salt and vinegar",
-      "reason": "“pork skins” reads as pork and not as pork rinds; the name is added in a pull request of its own, which needs the maintainer’s label"
-    },
-    {
-      "entry": "pork-rind",
-      "term": "salt pepper fried pork skins salt pepper",
-      "reason": "“pork skins” reads as pork and not as pork rinds; the name is added in a pull request of its own, which needs the maintainer’s label"
-    },
-    {
-      "entry": "pork-rind",
-      "term": "salt vinegar pork skins salt vinegar",
-      "reason": "“pork skins” reads as pork and not as pork rinds; the name is added in a pull request of its own, which needs the maintainer’s label"
-    },
-    {
-      "entry": "pork-rind",
-      "term": "seasoned strips fried pork skins seasoned strips",
-      "reason": "“pork skins” reads as pork and not as pork rinds; the name is added in a pull request of its own, which needs the maintainer’s label"
-    },
-    {
-      "entry": "pork-rind",
-      "term": "spicy vina kurr flavored fried pork skins spicy vina kurr",
-      "reason": "“pork skins” reads as pork and not as pork rinds; the name is added in a pull request of its own, which needs the maintainer’s label"
+      "entry": "bacon-bit",
+      "term": "real bacon pieces",
+      "reason": "On a label this is the jar of real bits, and none of the labels that declare soy carries the name. As a recipe line it is most often bacon cut into pieces, so the line keeps reading as bacon, which holds pork for certain."
     }
   ]
 }

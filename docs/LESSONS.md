@@ -5,6 +5,7 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 ## Open
 
 - 2026-12-24: The list of forgiven preparation words was built from what the first set left over, so it fits the first set. The hidden lines left 75 other such words over. A list that is added to only when a known line fails will always flatter the lines it knows. Checkpoint 03: stays open until the first checkpoint of Phase 3. A longer list loosens that gate, so it needs the maintainer.
+- 2026-12-27: The app skips “links” as it skips “skins,” “strips,” and “sticks.” “Hot links” read as nothing, and a meat followed by “links” reads as the plain meat. A term that the survey doesn’t count, “hot beef links,” still drew the check on survey terms, which is how the second kind was seen.
 
 ## Settled
 
