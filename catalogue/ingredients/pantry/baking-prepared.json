@@ -168,15 +168,93 @@
       "kind": "ingredient",
       "name": "cream of mushroom soup",
       "parentId": "prepared",
-      "aliases": ["cream of celery soup", "condensed cream soup"],
-      "contains": ["dairy"]
+      "aliases": [
+        "cream of celery soup", "condensed cream soup", "cream of mushroom", "cream of celery"
+      ],
+      "basis": "surveyed",
+      "contains": ["dairy"],
+      "aliasesSince": {
+        "cream of mushroom": 3,
+        "cream of celery": 3
+      }
     },
     {
       "id": "cream-of-chicken-soup",
       "kind": "ingredient",
       "name": "cream of chicken soup",
       "parentId": "prepared",
+      "basis": "surveyed",
       "contains": ["chicken", "dairy"]
+    },
+    {
+      "id": "chowder",
+      "kind": "ingredient",
+      "name": "chowder",
+      "parentId": "prepared",
+      "basis": "surveyed",
+      "since": 3
+    },
+    {
+      "id": "clam-chowder",
+      "kind": "ingredient",
+      "name": "clam chowder",
+      "parentId": "chowder",
+      "basis": "surveyed",
+      "contains": ["clam"],
+      "since": 3
+    },
+    {
+      "id": "bisque",
+      "kind": "ingredient",
+      "name": "bisque",
+      "parentId": "prepared",
+      "basis": "surveyed",
+      "since": 3
+    },
+    {
+      "id": "lobster-bisque",
+      "kind": "ingredient",
+      "name": "lobster bisque",
+      "parentId": "bisque",
+      "basis": "surveyed",
+      "contains": ["lobster"],
+      "since": 3
+    },
+    {
+      "id": "lobster-base",
+      "kind": "ingredient",
+      "name": "lobster base",
+      "parentId": "prepared",
+      "basis": "unknown",
+      "contains": ["lobster"],
+      "since": 3
+    },
+    {
+      "id": "shrimp-base",
+      "kind": "ingredient",
+      "name": "shrimp base",
+      "parentId": "prepared",
+      "basis": "unknown",
+      "contains": ["shrimp"],
+      "since": 3
+    },
+    {
+      "id": "crab-base",
+      "kind": "ingredient",
+      "name": "crab base",
+      "parentId": "prepared",
+      "basis": "unknown",
+      "contains": ["crab"],
+      "since": 3
+    },
+    {
+      "id": "fish-base",
+      "kind": "ingredient",
+      "name": "fish base",
+      "parentId": "prepared",
+      "basis": "unknown",
+      "contains": ["fish"],
+      "since": 3
     },
     {
       "id": "creamed-corn",

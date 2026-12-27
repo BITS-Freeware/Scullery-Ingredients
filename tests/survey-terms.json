@@ -34,6 +34,11 @@
       "entry": "bacon-bit",
       "term": "real bacon pieces",
       "reason": "On a label this is the jar of real bits, and none of the labels that declare soy carries the name. As a recipe line it is most often bacon cut into pieces, so the line keeps reading as bacon, which holds pork for certain."
+    },
+    {
+      "entry": "cream-of-chicken-soup",
+      "term": "cream of chicken",
+      "reason": "Hides one. On a label these words are the soup with its words in another order, and the line reads as cream and chicken, which warns of milk and not of the soup’s soy and wheat. The name is added in a pull request of its own, because it changes how many made-up lines read, such as “cream of chicken tenders.”"
     }
   ]
 }

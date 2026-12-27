@@ -1,0 +1,40 @@
+{
+  "id": "bisque",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "bisque", "bisques", "tomato bisque", "crab bisque", "shrimp bisque", "seafood bisque",
+    "lobster bisque", "lobster bisques"
+  ],
+  "labels": 18,
+  "makers": 14,
+  "classes": {
+    "milk": {
+      "labels": 18,
+      "makers": 14
+    },
+    "egg": {
+      "labels": 1,
+      "makers": 1
+    },
+    "fish": {
+      "labels": 1,
+      "makers": 1
+    },
+    "crustacean-shellfish": {
+      "labels": 12,
+      "makers": 9
+    },
+    "wheat": {
+      "labels": 11,
+      "makers": 8
+    },
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2272098, 2451256, 2455702, 2455836, 2461032, 2464440, 2465135, 2466948, 2467759, 2486775,
+    2571006, 2622347, 2637817, 2654484, 2660237, 2676097, 2677902, 2680600
+  ]
+}

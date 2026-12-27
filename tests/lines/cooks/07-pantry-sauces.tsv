@@ -114,8 +114,18 @@ full-fat coconut milk				coconut-milk	milk tree-nuts
 light coconut milk				coconut-milk	milk
 coconut cream				coconut-cream	milk cream
 cream of coconut					milk cream
-canned cream of mushroom soup	milk	wheat soy		cream-soup	
-condensed cream of chicken soup	milk	wheat soy	chicken	cream-of-chicken-soup	
+canned cream of mushroom soup	milk soy	wheat		cream-soup	
+condensed cream of chicken soup	milk soy	wheat	chicken	cream-of-chicken-soup	
 creamed corn		milk		creamed-corn	
 nutritional yeast				nutritional-yeast	
 liquid smoke					
+clam chowder		fish milk soy wheat	clam	clam-chowder	
+corn chowder		fish milk soy wheat	corn	corn chowder	
+lobster bisque	crustacean-shellfish milk	egg fish soy wheat	lobster	lobster-bisque	
+tomato bisque	milk	crustacean-shellfish egg fish soy wheat	tomato	tomato bisque	
+1 can cream of mushroom	milk soy	wheat		cream-soup	
+lobster base	crustacean-shellfish	fish milk soy	lobster	lobster-base	
+fish base	fish	milk		fish-base	
+beef stew seasoning mix		milk soy wheat		stew-seasoning	
+chili seasoning mix		wheat		chili-seasoning	
+fajita seasoning mix		milk soy wheat		seasoning-mix	

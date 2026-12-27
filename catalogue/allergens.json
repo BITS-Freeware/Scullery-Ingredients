@@ -10,12 +10,16 @@
     {
       "id": "milk",
       "name": "Milk",
-      "nodes": ["dairy", "milk-chocolate", "white-chocolate", "creamed-spinach", "jalapeno-popper"],
+      "nodes": [
+        "dairy", "milk-chocolate", "white-chocolate", "creamed-spinach", "jalapeno-popper",
+        "bisque"
+      ],
       "mayNodes": [
         "chocolate", "chocolate-chips", "margarine", "non-dairy-creamer", "cream-soup",
         "whipped-topping", "hot-dog", "bratwurst", "salami", "fish-stick", "mashed-potato",
         "onion-ring", "chicken-sausage", "andouille", "mortadella", "turkey-sausage", "deli-meat",
-        "pork-rind", "chicken-tender", "hot-link"
+        "pork-rind", "chicken-tender", "hot-link", "chowder", "lobster-base", "shrimp-base",
+        "crab-base", "fish-base", "stew-seasoning", "seasoning-mix", "taco-seasoning"
       ],
       "exactMayNodes": ["sausage"]
     },
@@ -23,7 +27,9 @@
       "id": "egg",
       "name": "Egg",
       "nodes": ["eggs", "mayonnaise", "aioli"],
-      "mayNodes": ["pasta", "imitation-crab", "jalapeno-popper", "onion-ring", "chicken-tender"],
+      "mayNodes": [
+        "pasta", "imitation-crab", "jalapeno-popper", "onion-ring", "chicken-tender", "bisque"
+      ],
       "exactMayNodes": ["noodle", "horseradish"]
     },
     {
@@ -31,7 +37,8 @@
       "name": "Fish",
       "nodes": ["fish", "fish-sauce", "fish-stock"],
       "mayNodes": [
-        "worcestershire-sauce", "seafood-stock", "seafood-mix", "dashi", "curry-paste", "xo-sauce"
+        "worcestershire-sauce", "seafood-stock", "seafood-mix", "dashi", "curry-paste", "xo-sauce",
+        "chowder", "lobster-base", "shrimp-base", "crab-base", "bisque"
       ],
       "exactMayNodes": []
     },
@@ -39,7 +46,7 @@
       "id": "crustacean-shellfish",
       "name": "Crustacean shellfish",
       "nodes": ["crustacean", "shrimp-paste", "shrimp-stock", "xo-sauce"],
-      "mayNodes": ["seafood-stock", "seafood-mix", "curry-paste"],
+      "mayNodes": ["seafood-stock", "seafood-mix", "curry-paste", "bisque"],
       "exactMayNodes": []
     },
     {
@@ -76,7 +83,8 @@
         "soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour",
         "chickpea-flour", "meatball", "imitation-crab", "fish-stick", "fried-onion",
         "creamed-spinach", "sweet-potato-fry", "jalapeno-popper", "onion-ring", "deli-meat",
-        "chicken-tender", "beef-jerky"
+        "chicken-tender", "beef-jerky", "chowder", "bisque", "cream-of-chicken-soup",
+        "chili-seasoning", "stew-seasoning", "seasoning-mix", "taco-seasoning"
       ],
       "exactMayNodes": ["flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend"]
     },
@@ -85,7 +93,7 @@
       "name": "Soy",
       "nodes": [
         "soybean", "soy-sauce", "soy-milk", "miso", "gochujang", "teriyaki-sauce", "hoisin-sauce",
-        "yogurt-covered-raisin", "chocolate-covered-raisin"
+        "yogurt-covered-raisin", "chocolate-covered-raisin", "cream-soup", "cream-of-chicken-soup"
       ],
       "mayNodes": [
         "vegan-mayo", "plant-butter", "non-dairy-milk", "vegan-cheese", "margarine", "ponzu",
@@ -93,7 +101,8 @@
         "fish-stick", "mashed-potato", "fried-onion", "creamed-spinach", "jalapeno-popper",
         "kale-chip", "onion-ring", "bologna", "beef-salami", "chorizo", "turkey-sausage",
         "kielbasa", "deli-meat", "chicken-tender", "bacon-bit", "hot-link", "beef-jerky",
-        "beef-stick"
+        "beef-stick", "chowder", "lobster-base", "shrimp-base", "crab-base", "stew-seasoning",
+        "seasoning-mix", "bisque"
       ],
       "exactMayNodes": ["plant-milk", "sausage"]
     },
