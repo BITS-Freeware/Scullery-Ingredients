@@ -1,0 +1,44 @@
+{
+  "id": "breaded-shrimp",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "breaded shrimp", "popcorn shrimp", "butterfly shrimp", "breaded butterfly shrimp",
+    "fried shrimp", "tempura shrimp", "shrimp tempura", "panko shrimp", "crispy shrimp",
+    "battered shrimp", "beer battered shrimp", "breaded popcorn shrimp", "jumbo butterfly shrimp",
+    "panko breaded shrimp", "crunchy shrimp", "jumbo breaded shrimp", "fried popcorn shrimp",
+    "crispy popcorn shrimp", "crispy breaded shrimp", "crunchy breaded shrimp",
+    "breaded jumbo shrimp", "tempura battered shrimp", "crispy butterfly shrimp",
+    "crunchy butterfly shrimp", "jumbo popcorn shrimp", "breaded prawn", "fried prawn",
+    "tempura prawn", "battered prawn", "butterfly prawn", "breaded butterflied shrimp",
+    "deep fried shrimp", "deep-fried shrimp", "fantail shrimp", "breaded prawns", "tempura prawns"
+  ],
+  "labels": 27,
+  "makers": 16,
+  "classes": {
+    "milk": {
+      "labels": 11,
+      "makers": 5
+    },
+    "egg": {
+      "labels": 3,
+      "makers": 3
+    },
+    "crustacean-shellfish": {
+      "labels": 27,
+      "makers": 16
+    },
+    "wheat": {
+      "labels": 27,
+      "makers": 16
+    },
+    "soy": {
+      "labels": 4,
+      "makers": 3
+    }
+  },
+  "records": [
+    2218357, 2267246, 2284762, 2294920, 2383334, 2391124, 2401378, 2404862, 2419991, 2428964,
+    2455309, 2479804, 2489021, 2505022, 2508358, 2508359, 2543606, 2566196, 2602277, 2612284,
+    2621623, 2621624, 2621625, 2621628, 2621629, 2636361, 2678479
+  ]
+}

@@ -332,6 +332,105 @@
       "since": 3
     },
     {
+      "id": "breaded-fish",
+      "kind": "ingredient",
+      "name": "breaded fish",
+      "parentId": "prepared",
+      "aliases": [
+        "battered fish", "beer battered fish", "beer-battered fish", "breaded fish fillet",
+        "battered fish fillet", "beer battered fish fillet", "beer-battered fish fillet",
+        "crispy fish fillet", "crunchy fish fillet", "fried fish", "fried fish fillet",
+        "breaded cod", "battered cod", "beer battered cod", "beer-battered cod",
+        "breaded cod fillet", "battered cod fillet", "beer battered cod fillet", "breaded haddock",
+        "battered haddock", "beer battered haddock", "beer-battered haddock",
+        "breaded haddock fillet", "breaded flounder", "breaded flounder fillet", "breaded tilapia",
+        "breaded tilapia fillet", "breaded pollock", "breaded pollock fillet", "breaded whiting",
+        "breaded catfish", "breaded sole", "breaded perch", "battered pollock",
+        "beer battered pollock", "beer-battered pollock", "breaded alaska pollock fillet",
+        "fried cod", "fried catfish", "fried haddock", "breaded halibut", "battered halibut"
+      ],
+      "basis": "surveyed",
+      "contains": ["fish"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
+      "id": "breaded-shrimp",
+      "kind": "ingredient",
+      "name": "breaded shrimp",
+      "parentId": "prepared",
+      "aliases": [
+        "popcorn shrimp", "breaded popcorn shrimp", "butterfly shrimp", "breaded butterfly shrimp",
+        "fried shrimp", "tempura shrimp", "shrimp tempura", "crispy shrimp", "crunchy shrimp",
+        "battered shrimp", "beer battered shrimp", "beer-battered shrimp", "breaded jumbo shrimp",
+        "jumbo breaded shrimp", "breaded prawn", "fried prawn", "tempura prawn", "battered prawn",
+        "butterfly prawn", "breaded butterflied shrimp", "deep fried shrimp", "deep-fried shrimp",
+        "fantail shrimp"
+      ],
+      "basis": "surveyed",
+      "contains": ["shrimp"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
+      "id": "clam-strip",
+      "kind": "ingredient",
+      "name": "clam strip",
+      "parentId": "prepared",
+      "aliases": [
+        "breaded clam strip", "fried clam strip", "crispy clam strip", "crunchy clam strip",
+        "fried clam", "breaded clam", "beer battered clam strip", "oven crispy clam strip"
+      ],
+      "basis": "unknown",
+      "contains": ["clam"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
+      "id": "stuffed-clam",
+      "kind": "ingredient",
+      "name": "stuffed clam",
+      "parentId": "prepared",
+      "aliases": [
+        "baked stuffed clam", "stuffed quahog", "clams casino", "baked clam", "stuffy",
+        "clams oreganata"
+      ],
+      "basis": "unknown",
+      "contains": ["clam"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
+      "id": "breaded-calamari",
+      "kind": "ingredient",
+      "name": "breaded calamari",
+      "parentId": "prepared",
+      "aliases": [
+        "fried calamari", "crispy calamari", "battered calamari", "breaded calamari ring",
+        "fried calamari ring", "breaded squid", "fried squid", "battered squid",
+        "breaded calamari strip", "oven ready breaded calamari", "tempura calamari",
+        "crunchy calamari", "calamari fries"
+      ],
+      "basis": "unknown",
+      "contains": ["squid"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
+      "id": "breaded-scallop",
+      "kind": "ingredient",
+      "name": "breaded scallop",
+      "parentId": "prepared",
+      "aliases": [
+        "fried scallop", "battered scallop", "breaded sea scallop", "breaded bay scallop",
+        "fried sea scallop", "crispy scallop"
+      ],
+      "basis": "unknown",
+      "contains": ["scallop"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
       "id": "mashed-potato",
       "kind": "ingredient",
       "name": "mashed potato",
