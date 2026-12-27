@@ -1,0 +1,50 @@
+{
+  "id": "breaded-fish",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "breaded fish fillets", "battered fish fillets", "beer battered fish fillets", "breaded fish",
+    "battered fish", "crispy fish fillets", "crunchy fish fillets", "breaded cod",
+    "beer battered cod", "breaded cod fillets", "battered cod", "breaded haddock",
+    "battered haddock", "breaded flounder", "breaded tilapia", "breaded pollock", "breaded whiting",
+    "fried fish", "breaded haddock fillets", "beer battered haddock", "breaded flounder fillets",
+    "breaded tilapia fillets", "crispy battered fish fillets", "crunchy breaded fish fillets",
+    "panko breaded fish fillets", "beer battered cod fillets", "breaded catfish",
+    "breaded pollock fillets", "beer battered fish", "breaded fish fillet", "battered fish fillet",
+    "breaded cod fillet", "crispy battered fish", "crunchy breaded fish", "breaded fish portions",
+    "battered fish portions", "breaded whiting fillets", "breaded catfish fillets",
+    "battered pollock", "beer battered pollock", "breaded sole", "breaded perch",
+    "fried fish fillets", "crispy fish", "breaded alaska pollock fillets", "battered cod fillets",
+    "beer battered haddock fillets", "battered haddock fillets"
+  ],
+  "labels": 46,
+  "makers": 20,
+  "classes": {
+    "milk": {
+      "labels": 23,
+      "makers": 8
+    },
+    "egg": {
+      "labels": 5,
+      "makers": 5
+    },
+    "fish": {
+      "labels": 46,
+      "makers": 20
+    },
+    "wheat": {
+      "labels": 45,
+      "makers": 19
+    },
+    "soy": {
+      "labels": 8,
+      "makers": 7
+    }
+  },
+  "records": [
+    2241739, 2244630, 2246004, 2246019, 2248671, 2284145, 2339461, 2374472, 2377707, 2381677,
+    2397128, 2397130, 2420462, 2460513, 2462224, 2464860, 2465145, 2474582, 2482489, 2485385,
+    2495811, 2496629, 2504547, 2506485, 2506786, 2543917, 2545894, 2549732, 2550113, 2566197,
+    2577370, 2577385, 2577386, 2578857, 2578866, 2601615, 2601623, 2601624, 2601626, 2601627,
+    2601628, 2601629, 2601635, 2621627, 2632612, 2634607
+  ]
+}

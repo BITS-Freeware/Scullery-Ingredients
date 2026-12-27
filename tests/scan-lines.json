@@ -162,7 +162,7 @@
     },
     {
       "line": "shrimp",
-      "reason": "No allergen is hidden. The labels that end in “shrimp” and declare milk, wheat, or soy are breaded, battered, popcorn, tempura, butterfly, stuffed, and scampi shrimp, shrimp sold with a cocktail sauce, and meals named for shrimp. A survey of 539 labels of plain shrimp from 124 makers shows wheat on 11, milk on 9, and soy on 6, and each of the 18 labels that declare more is a breaded, butterfly, jalapeno, or scampi kind, or a pack with a sauce. A cook’s shrimp is the plain shellfish. “Breaded shrimp” and “popcorn shrimp” read as shrimp and hide wheat, and STATUS.md lists them."
+      "reason": "No allergen is hidden. The labels that end in “shrimp” and declare milk, wheat, or soy are breaded, battered, popcorn, tempura, butterfly, stuffed, and scampi shrimp, shrimp sold with a cocktail sauce, and meals named for shrimp. A survey of 539 labels of plain shrimp from 124 makers shows wheat on 11, milk on 9, and soy on 6, and each of the 18 labels that declare more is a breaded, butterfly, jalapeno, or scampi kind, or a pack with a sauce. A cook’s shrimp is the plain shellfish. “Breaded shrimp” and “popcorn shrimp” read as breaded shrimp, which holds wheat."
     },
     {
       "line": "tilapia fillets",
@@ -174,7 +174,7 @@
     },
     {
       "line": "cod fillets",
-      "reason": "No allergen is hidden. Wheat is on 12 of 32 labels, each a breaded, battered, or crusted fillet; one is named “wild caught cod fillets” alone and lists a beer batter. A cook’s cod fillets is the raw fish. “Breaded cod fillets” and “beer battered cod” read as cod and hide wheat, and STATUS.md lists them."
+      "reason": "No allergen is hidden. Wheat is on 12 of 32 labels, each a breaded, battered, or crusted fillet; one is named “wild caught cod fillets” alone and lists a beer batter. A cook’s cod fillets is the raw fish. “Breaded cod fillets” and “beer battered cod” read as breaded fish, which holds wheat."
     },
     {
       "line": "smoked salmon",
@@ -198,7 +198,7 @@
     },
     {
       "line": "clams",
-      "reason": "No allergen is hidden. The labels that declare are stuffed clams and fried clams, and one can of smoked baby clams that declares soy. A survey of 16 labels of canned clams from 12 makers declares nothing. “Stuffed clams” and “fried clams” read as clam with a word left over, and STATUS.md lists them."
+      "reason": "No allergen is hidden. The labels that declare are stuffed clams and fried clams, and one can of smoked baby clams that declares soy. A survey of 16 labels of canned clams from 12 makers declares nothing. “Stuffed clams” and “fried clams” have entries of their own, which hold wheat."
     },
     {
       "line": "lobster ravioli",
@@ -214,11 +214,11 @@
     },
     {
       "line": "clam strips",
-      "reason": "Hides three. The line reads in full as clam and gives no warning. All 10 labels are breaded strips: wheat is on 10, milk on 8, and egg on 5. STATUS.md lists it among the next pull requests, which need the label."
+      "reason": "No allergen is hidden now. Clam strips have an entry of their own, which holds wheat and may hold milk, egg, and soy, as its survey of 5 labels from 4 makers shows."
     },
     {
       "line": "scallops",
-      "reason": "No allergen is hidden. The labels that declare are seasoned, stuffed, breaded, butter-sauced, and bacon-wrapped scallops. A survey of 46 labels of plain scallops from 30 makers shows milk and wheat on one label, a seasoned kind. A cook’s scallops are the plain shellfish. “Breaded scallops” reads as scallop and hides wheat, and STATUS.md lists it."
+      "reason": "No allergen is hidden. The labels that declare are seasoned, stuffed, breaded, butter-sauced, and bacon-wrapped scallops. A survey of 46 labels of plain scallops from 30 makers shows milk and wheat on one label, a seasoned kind. A cook’s scallops are the plain shellfish. “Breaded scallops” has an entry of its own, which may hold wheat."
     },
     {
       "line": "crabmeat",
@@ -262,7 +262,7 @@
     },
     {
       "line": "calamari",
-      "reason": "No allergen is hidden. The two labels that declare wheat are breaded calamari. “Breaded calamari” reads as squid with a word left over, and STATUS.md lists it."
+      "reason": "No allergen is hidden. The two labels that declare wheat are breaded calamari. “Breaded calamari” has an entry of its own, which may hold wheat."
     },
     {
       "line": "lobster",

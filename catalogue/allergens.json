@@ -10,12 +10,16 @@
     {
       "id": "milk",
       "name": "Milk",
-      "nodes": ["dairy", "milk-chocolate", "white-chocolate", "creamed-spinach", "jalapeno-popper"],
+      "nodes": [
+        "dairy", "milk-chocolate", "white-chocolate", "creamed-spinach", "jalapeno-popper",
+        "stuffed-clam"
+      ],
       "mayNodes": [
         "chocolate", "chocolate-chips", "margarine", "non-dairy-creamer", "cream-soup",
         "whipped-topping", "hot-dog", "bratwurst", "salami", "fish-stick", "mashed-potato",
         "onion-ring", "chicken-sausage", "andouille", "mortadella", "turkey-sausage", "deli-meat",
-        "pork-rind", "chicken-tender", "hot-link"
+        "pork-rind", "chicken-tender", "hot-link", "breaded-fish", "breaded-shrimp", "clam-strip",
+        "breaded-calamari", "breaded-scallop"
       ],
       "exactMayNodes": ["sausage"]
     },
@@ -24,7 +28,9 @@
       "name": "Egg",
       "nodes": ["eggs", "mayonnaise", "aioli"],
       "mayNodes": [
-        "pasta", "imitation-crab", "jalapeno-popper", "onion-ring", "chicken-tender", "seafood-mix"
+        "pasta", "imitation-crab", "jalapeno-popper", "onion-ring", "chicken-tender", "seafood-mix",
+        "breaded-fish", "breaded-shrimp", "clam-strip", "stuffed-clam", "breaded-calamari",
+        "breaded-scallop"
       ],
       "exactMayNodes": ["noodle", "horseradish"]
     },
@@ -72,13 +78,14 @@
         "semolina", "couscous", "bulgur", "farro", "seitan", "pasta", "bread", "breadcrumbs",
         "crouton", "graham-cracker", "pastry-dough", "pie-crust", "puff-pastry", "phyllo-dough",
         "pizza-dough", "udon", "ramen-noodle", "lo-mein", "wonton-wrapper", "egg-roll-wrapper",
-        "soy-sauce", "teriyaki-sauce"
+        "soy-sauce", "teriyaki-sauce", "breaded-fish", "breaded-shrimp", "clam-strip",
+        "stuffed-clam"
       ],
       "mayNodes": [
         "soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour",
         "chickpea-flour", "meatball", "imitation-crab", "fish-stick", "fried-onion",
         "creamed-spinach", "sweet-potato-fry", "jalapeno-popper", "onion-ring", "deli-meat",
-        "chicken-tender", "beef-jerky", "roe"
+        "chicken-tender", "beef-jerky", "roe", "breaded-calamari", "breaded-scallop"
       ],
       "exactMayNodes": ["flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend"]
     },
@@ -95,7 +102,8 @@
         "fish-stick", "mashed-potato", "fried-onion", "creamed-spinach", "jalapeno-popper",
         "kale-chip", "onion-ring", "bologna", "beef-salami", "chorizo", "turkey-sausage",
         "kielbasa", "deli-meat", "chicken-tender", "bacon-bit", "hot-link", "beef-jerky",
-        "beef-stick", "seafood-mix", "roe"
+        "beef-stick", "seafood-mix", "roe", "breaded-fish", "breaded-shrimp", "clam-strip",
+        "stuffed-clam", "breaded-calamari", "breaded-scallop"
       ],
       "exactMayNodes": ["plant-milk", "sausage"]
     },
@@ -103,7 +111,7 @@
       "id": "sesame",
       "name": "Sesame",
       "nodes": ["sesame-seed", "tahini", "sesame-oil"],
-      "mayNodes": ["bagel", "bun", "kale-chip"],
+      "mayNodes": ["bagel", "bun", "kale-chip", "stuffed-clam"],
       "exactMayNodes": []
     }
   ]

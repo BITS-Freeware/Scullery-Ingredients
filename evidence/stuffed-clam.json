@@ -1,0 +1,33 @@
+{
+  "id": "stuffed-clam",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "stuffed clams", "stuffed clam", "clams casino", "baked stuffed clams", "stuffed quahogs",
+    "baked clams", "stuffies", "new england stuffed clams", "stuffed quahog"
+  ],
+  "labels": 7,
+  "makers": 5,
+  "classes": {
+    "milk": {
+      "labels": 7,
+      "makers": 5
+    },
+    "egg": {
+      "labels": 3,
+      "makers": 2
+    },
+    "wheat": {
+      "labels": 7,
+      "makers": 5
+    },
+    "soy": {
+      "labels": 5,
+      "makers": 3
+    },
+    "sesame": {
+      "labels": 3,
+      "makers": 2
+    }
+  },
+  "records": [2289990, 2398316, 2403727, 2426851, 2456227, 2596495, 2615629]
+}
