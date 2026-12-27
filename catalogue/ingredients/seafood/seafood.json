@@ -44,11 +44,10 @@
       "kind": "ingredient",
       "name": "tuna",
       "parentId": "fish",
-      "aliases": ["ahi", "albacore", "yellowfin", "skipjack"],
+      "aliases": ["ahi", "albacore", "skipjack"],
       "basis": "whole",
       "aliasesSince": {
         "albacore": 3,
-        "yellowfin": 3,
         "skipjack": 3
       }
     },
@@ -60,7 +59,7 @@
       "aliases": [
         "ahi tuna steak", "yellowfin tuna steak", "fresh tuna", "fresh tuna steak",
         "sushi-grade tuna", "sashimi-grade tuna", "tuna loin", "sushi grade tuna",
-        "sashimi grade tuna"
+        "sashimi grade tuna", "albacore tuna steak", "yellowfin tuna loin"
       ],
       "basis": "whole",
       "since": 3
@@ -74,7 +73,8 @@
         "tinned tuna", "chunk light tuna", "solid white tuna", "chunk white tuna",
         "solid light tuna", "solid white albacore", "solid white albacore tuna",
         "chunk white albacore tuna", "canned albacore", "canned albacore tuna", "canned light tuna",
-        "canned white tuna", "light tuna", "white tuna", "chunk tuna", "pouch tuna", "tuna pouch"
+        "canned white tuna", "light tuna", "white tuna", "chunk tuna", "pouch tuna", "tuna pouch",
+        "tunafish", "canned tunafish"
       ],
       "basis": "surveyed",
       "contains": ["tuna"],

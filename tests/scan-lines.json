@@ -462,7 +462,7 @@
     },
     {
       "line": "chunk light tuna",
-      "reason": "No allergen is hidden. The 9 labels the scan counts have a flavor before the name, and the two that declare milk are ranch pouches; two more ranch and herb pouches declare it among the other labels of this name. “Ranch chunk light tuna” reads as ranch dressing and canned tuna and warns of milk. The plain can declares fish, and soy on some, and the entry warns of both."
+      "reason": "Hides two, in one flavored pouch. The labels the scan counts have a flavor before the name. Three ranch pouches declare milk, and “ranch chunk light tuna” reads as ranch dressing and canned tuna and warns of it. One herb and garlic pouch lists butter and wheat flour (record 2449812), and “herb & garlic chunk light tuna” reads as garlic and canned tuna and warns of neither. Flavored pouches are on the list for Phase 3 in STATUS.md. The plain can declares fish, and soy on some, and the entry warns of both."
     }
   ]
 }
