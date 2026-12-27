@@ -22,6 +22,7 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 - 2026-12-27: An entry under the group for meat that holds an allergen for certain passed a possible warning to gelatin, which contains meat. The change report’s “Allergens that grew” showed it, and the description missed it. Read that section of the report every time.
 - 2026-12-27: a made food can hide behind an older name as well as behind a word left over. “Chicken base” was a name of chicken stock and read in full with no warning, while 4 of 12 chicken base labels declare soy. When a food gets an entry, read its sibling names too: the same word after chicken, turkey, pork, and a vegetable.
 - 2026-12-27: a general entry for the made food catches the lines no list would. With an entry for gravy, “onion gravy” reads as onion and gravy and warns, and no entry for onion gravy is needed.
+- 2026-12-27: Run the change report against today’s `main` before saying that no allergen is lost. Breaded shrimp (135) and beef chili (124) lost nothing when they were written. The same day, the surveys ahead of the batches (137) gave breadcrumbs a possible sesame warning and chili oil possible peanuts and sesame, and then “panko shrimp” and “beef chili crisp” lost them. A pull request that waits for a label is checked again each time `main` moves.
 
 ## Settled
 
