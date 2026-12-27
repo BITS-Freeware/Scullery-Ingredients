@@ -96,7 +96,7 @@ Field names match the seed, so the app’s current reader takes the built file a
 | `id` | For a new entry: lowercase words joined by hyphens, from the US English name, singular. Seed IDs stay as they are. |
 | `kind` | `ingredient`, or `category` for a group. Only ingredients match a recipe line. |
 | `name`, `aliases` | US English name first, then what cooks write: regional names, spellings, and common romanized names. Leave out aliases that only add a preparation word, such as “minced garlic.” |
-| `parentId`, `alsoUnder` | One parent by the parent test, and further parents when the item is truly both (chicken sausage is a sausage and chicken) |
+| `parentId`, `alsoUnder` | One parent by the parent test, and further parents only when the item passes that test under each. Chicken sausage doesn’t: a recipe that asks for chicken isn’t satisfied by it, so it sits under sausage alone and contains chicken |
 | `basis` | `whole`, `defined`, `surveyed`, or `unknown`, on every ingredient |
 | `contains`, `mayContain` | IDs of other entries. Children inherit `contains` but not `mayContain`. A new entry under a parent that has `mayContain` restates each item as `contains` or `mayContain`. Only a full survey of the new entry rules an item out. No claim in `sources` does. |
 | `aisle` | One of Produce, Meat, Seafood, Dairy & Eggs, Bakery, Dry goods, Canned & Jarred, Spices & Baking, Beverages, or Frozen. The app’s “Other” is refused. Give it only where it differs from the parent’s. |
@@ -207,7 +207,9 @@ It warns, and a written reason in the pull request clears the warning, when:
 
 - a derived density falls outside 0.05 to 2.0 grams per milliliter, taking a cup as 236.5882365 ml;
 - a name’s plural folds to different words than the name, and the plural isn’t listed;
-- a term of a survey on file, read as a recipe line, warns of less than the survey shows. Cooks write what labels say, so the entry takes the term as a name, or the reason goes in `tests/survey-terms.json`. A listing there that clears nothing is an error.
+- a term of a survey on file, read as a recipe line, warns of less than the survey shows. Cooks write what labels say, so the entry takes the term as a name, or the reason goes in `tests/survey-terms.json`. A listing there that clears nothing is an error;
+- a name of a `surveyed` entry isn’t a term of its survey. The survey never looked for a label sold under that name, so the name goes into the terms and the survey is run again;
+- a `whole` entry has `whole` entries under it. One warning names them all, and the reviewer confirms that each is a kind or a cut of the parent with nothing added.
 
 **Folding.** The app compares names in lowercase, without accents, as whole words, with simple plurals removed. For a word of more than three letters: *ies* becomes *y*, *oes* becomes *o*, *ves* becomes *f*, *es* drops after *ch*, *sh*, *ss*, or *x*, and otherwise a final *s* drops unless the word ends in *ss* or *us*. The checker folds the same way, and a test compares the two on a file of accented and hyphenated names.
 
