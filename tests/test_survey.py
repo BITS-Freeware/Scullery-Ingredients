@@ -601,6 +601,35 @@ class SurveyTests(unittest.TestCase):
             "else: 1 such word",
             "    pancrepe 3 (decides), cultured 2, churned 1, culture 1"])
 
+    def test_the_word_style_is_listed_though_it_is_a_plain_descriptor(self):
+        plain = "Buttermilk."
+        with tempfile.TemporaryDirectory() as folder:
+            found = [label(300 + n, "Buttermilk", plain, maker=f"M{n % 6}") for n in range(10)]
+            found += [label(400 + n, "Country Style Buttermilk", plain, maker=f"M{n}")
+                      for n in range(2)]
+            data = write_data(folder, found)
+            record, counted = survey.survey(data, {"buttermilk": ["buttermilk"]})["buttermilk"]
+        self.assertEqual(record["labels"], 12)
+        self.assertEqual(survey.extra_words("Country Style Buttermilk", set(), ["buttermilk"]),
+                         ["country", "style"])
+        self.assertEqual(survey.extra_words("Country Style Churned Buttermilk", set(), ["buttermilk"]),
+                         None)
+        self.assertEqual(survey.let_through(record, counted), [
+            "  let through: 2 of 12 labels hold a word beyond the terms, 2 words in all; "
+            "read them for another food",
+            "    country 2, style 2"])
+
+    def test_one_word_let_through_is_counted_as_one_word(self):
+        plain = "Buttermilk."
+        with tempfile.TemporaryDirectory() as folder:
+            found = [label(300 + n, "Buttermilk", plain, maker=f"M{n % 6}") for n in range(10)]
+            found.append(label(400, "Churned Buttermilk", plain, maker="M1"))
+            data = write_data(folder, found)
+            record, counted = survey.survey(data, {"buttermilk": ["buttermilk"]})["buttermilk"]
+        self.assertEqual(survey.let_through(record, counted)[0],
+                         "  let through: 1 of 11 labels hold a word beyond the terms, "
+                         "1 word in all; read them for another food")
+
     def test_a_survey_of_plain_labels_lets_no_word_through(self):
         with tempfile.TemporaryDirectory() as folder:
             data = write_data(folder, [label(300 + n, "Soy Sauce", "Water, wheat, soybeans.",

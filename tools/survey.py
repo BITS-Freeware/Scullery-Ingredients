@@ -161,7 +161,8 @@ def is_the_food(description, brand_words, terms):
 def extra_words(description, brand_words, terms):
     """None when a label isn't for the food itself, as is_the_food() says.
     Otherwise the words it was let through with: the one word, if any,
-    beyond the terms that isn't a size, a brand, or a plain descriptor."""
+    that isn't a term, a size, a brand, or a plain descriptor, and the
+    word "style" when the description holds it."""
     if made_of_it(description, terms):
         return None
     found = words(description)
@@ -181,7 +182,9 @@ def extra_words(description, brand_words, terms):
             # they still rule a label out: a soup from a maker named for
             # its soups is a soup.
             if len(rest) <= 1 and not set(others) & ANOTHER_FOOD:
-                return rest
+                # "Style" is a plain descriptor, and it is shown all the
+                # same: a food "in the style of" another may be another.
+                return rest + (["style"] if "style" in others else [])
     return None
 
 
@@ -398,7 +401,10 @@ def let_through(record, counted):
     commonest first, and all of them, since a list of words for another
     food always misses one. "Hash" after "corned beef" is another food,
     and nothing but a reader can tell. A word is marked when the survey
-    shows something else without its labels, so its labels are read first."""
+    shows something else without its labels, so its labels are read first.
+    The mark only takes those labels away: it doesn't choose the aisles
+    again, and it may mean no more than a full survey that becomes a thin
+    one."""
     groups = collections.defaultdict(list)
     for label in counted:
         for word in label.get("extra", []):
@@ -420,7 +426,8 @@ def let_through(record, counted):
         parts.append(f"{word} {len(records)}{' (decides)' if decides else ''}")
     labels = len({number for records in groups.values() for number in records})
     lines = [f"  let through: {labels} of {record['labels']} labels hold a word beyond the terms, "
-             f"{len(groups)} words in all; read them for another food"]
+             f"{len(groups)} word{'s' if len(groups) != 1 else ''} in all; "
+             f"read them for another food"]
     if decide:
         lines.append(f"    without the labels of a word marked \"decides\", the survey shows "
                      f"something else: {decide} such word{'s' if decide != 1 else ''}")
