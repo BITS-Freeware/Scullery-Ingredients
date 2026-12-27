@@ -486,8 +486,8 @@
       "parentId": "prepared",
       "aliases": [
         "beef bouillon cube", "beef bouillon powder", "beef bouillon granules",
-        "beef flavor bouillon", "beef flavored bouillon", "beef flavor bouillon cube",
-        "beef flavored bouillon cube", "beef stock cube"
+        "beef bouillon tablet", "beef flavor bouillon", "beef flavored bouillon",
+        "beef flavor bouillon cube", "beef flavored bouillon cube", "beef stock cube"
       ],
       "basis": "surveyed",
       "contains": ["beef"],
