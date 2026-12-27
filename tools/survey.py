@@ -163,12 +163,20 @@ def labels_for(folder, foods, left=None):
     food itself."""
     needles = {identifier: [" ".join(words(term)) for term in terms]
                for identifier, terms in foods.items()}
+    # For the list of labels left out, a term also finds a description that
+    # holds it in the other number: "blackberry" finds "Blackberries".
+    folded = {identifier: [" " + " ".join(map(catalogue.singular, words(term))) + " "
+                           for term in terms if words(term)]
+              for identifier, terms in foods.items()} if left is not None else {}
     candidates = collections.defaultdict(list)
     descriptions = {}
     for row in read_rows(folder, "food.csv"):
-        flat = " ".join(words(row["description"]))
+        found = words(row["description"])
+        flat = " ".join(found)
+        singular = " " + " ".join(map(catalogue.singular, found)) + " " if folded else ""
         for identifier, terms in needles.items():
-            if any(term and term in flat for term in terms):
+            if (any(term and term in flat for term in terms)
+                    or any(term in singular for term in folded.get(identifier, []))):
                 candidates[row["fdc_id"]].append(identifier)
                 descriptions[row["fdc_id"]] = row["description"]
     found = {identifier: {} for identifier in foods}
