@@ -297,6 +297,7 @@ cooks	breakfast sausage	pork-sausage		none
 cooks	salami, sliced	salami		milk (may)						
 cooks	soppressata	salami		milk (may)						
 cooks	capicola	capicola		none						
+cooks	hot capocollo, thinly sliced	capicola		none						
 cooks	mortadella	mortadella		milk (may), tree-nuts (may)						
 cooks	pepperoni slices	pepperoni		none						
 cooks	turkey pepperoni	turkey-pepperoni		none						

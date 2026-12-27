@@ -125,7 +125,8 @@
       "parentId": "sausage",
       "aliases": ["chicken italian sausage", "chicken apple sausage"],
       "basis": "surveyed",
-      "contains": ["chicken"]
+      "contains": ["chicken"],
+      "mayContain": ["pork"]
     },
     {
       "id": "chicken-tender",
@@ -521,8 +522,12 @@
       "kind": "ingredient",
       "name": "capicola",
       "parentId": "pork",
-      "aliases": ["coppa"],
-      "basis": "surveyed"
+      "aliases": ["coppa", "capocollo", "capocolla"],
+      "basis": "surveyed",
+      "aliasesSince": {
+        "capocollo": 3,
+        "capocolla": 3
+      }
     },
     {
       "id": "mortadella",
@@ -560,7 +565,8 @@
       "parentId": "sausage",
       "aliases": ["turkey italian sausage", "turkey kielbasa"],
       "basis": "surveyed",
-      "contains": ["turkey"]
+      "contains": ["turkey"],
+      "mayContain": ["pork", "beef"]
     },
     {
       "id": "turkey-bacon",
