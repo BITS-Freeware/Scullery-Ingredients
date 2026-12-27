@@ -470,7 +470,11 @@ cooks	seafood medley	seafood-mix		crustacean-shellfish (contains), egg (may), fi
 cooks	masago	roe		crustacean-shellfish (may), fish (contains), soy (may), wheat (may)				crustacean-shellfish soy wheat		
 cooks	ikura	roe		crustacean-shellfish (may), fish (contains), soy (may), wheat (may)				crustacean-shellfish soy wheat		
 cooks	breaded cod fillets	breaded-fish		egg (may), fish (contains), milk (may), soy (may), wheat (contains)						
-cooks	beer battered cod	breaded-fish		egg (may), fish (contains), milk (may), soy (may), wheat (contains)						
+cooks	beer battered cod	beer-battered-fish		egg (may), fish (contains), milk (may), soy (may), wheat (contains)						
+cooks	beer-battered haddock fillets	beer-battered-fish		egg (may), fish (contains), milk (may), soy (may), wheat (contains)						
+cooks	beer battered whiting	beer-battered-fish		egg (may), fish (contains), milk (may), soy (may), wheat (contains)						
+cooks	beer battered shrimp	breaded-shrimp		crustacean-shellfish (contains), egg (may), milk (may), soy (may), wheat (contains)						
+cooks	beer battered clam strips	clam-strip		egg (may), milk (may), soy (may), wheat (contains)						
 cooks	breaded shrimp	breaded-shrimp		crustacean-shellfish (contains), egg (may), milk (may), soy (may), wheat (contains)						
 cooks	popcorn shrimp	breaded-shrimp		crustacean-shellfish (contains), egg (may), milk (may), soy (may), wheat (contains)						
 cooks	clam strips	clam-strip		egg (may), milk (may), soy (may), wheat (contains)						
