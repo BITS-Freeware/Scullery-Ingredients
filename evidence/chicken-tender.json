@@ -1,0 +1,38 @@
+{
+  "id": "chicken-tender",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "chicken tenders", "chicken strips", "chicken breast tenders", "chicken breast strips",
+    "breaded chicken tenders", "breaded chicken strips", "crispy chicken tenders",
+    "crispy chicken strips", "chicken fingers", "chicken tender", "breaded chicken breast tenders",
+    "breaded chicken breast strips"
+  ],
+  "labels": 53,
+  "makers": 27,
+  "classes": {
+    "milk": {
+      "labels": 9,
+      "makers": 7
+    },
+    "egg": {
+      "labels": 5,
+      "makers": 3
+    },
+    "wheat": {
+      "labels": 35,
+      "makers": 20
+    },
+    "soy": {
+      "labels": 7,
+      "makers": 7
+    }
+  },
+  "records": [
+    2268743, 2272403, 2288382, 2291317, 2323138, 2340102, 2370055, 2417394, 2448824, 2467294,
+    2496237, 2496261, 2497264, 2523058, 2524355, 2524783, 2524883, 2546428, 2548216, 2548237,
+    2571370, 2573290, 2594288, 2598871, 2600308, 2600322, 2604078, 2604861, 2604862, 2605047,
+    2615789, 2615790, 2616080, 2616533, 2616775, 2617904, 2617916, 2617918, 2623699, 2624623,
+    2629797, 2630058, 2630290, 2631258, 2634705, 2634954, 2637549, 2639668, 2655500, 2659543,
+    2667235, 2671411, 2675445
+  ]
+}
