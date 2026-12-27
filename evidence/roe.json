@@ -1,0 +1,17 @@
+{
+  "id": "roe",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "caviar", "salmon roe", "tobiko", "fish roe", "masago", "ikura", "lumpfish caviar",
+    "salmon caviar", "flying fish roe", "capelin roe", "trout roe", "whitefish caviar"
+  ],
+  "labels": 6,
+  "makers": 4,
+  "classes": {
+    "fish": {
+      "labels": 6,
+      "makers": 4
+    }
+  },
+  "records": [2280648, 2287148, 2438576, 2485641, 2551298, 2597250]
+}

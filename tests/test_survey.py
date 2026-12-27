@@ -310,12 +310,73 @@ class TheFoodItselfTests(unittest.TestCase):
         self.assertTrue(self.itself("Mushroom Soy Sauce"))
         self.assertFalse(self.itself("Mushroom Garlic Soy Sauce"))
 
+    def test_sauce_paste_and_seasoning_rule_a_label_out_unless_a_term_holds_them(self):
+        self.assertFalse(self.itself("Buffalo Wing Sauce", terms=("buffalo wing",)))
+        self.assertFalse(self.itself("Steak Seasonings", terms=("steak",)))
+        self.assertFalse(self.itself("Organic Tomato Paste", terms=("tomato",)))
+        self.assertTrue(self.itself("Organic Tomato Paste", terms=("tomato paste",)))
+        self.assertTrue(self.itself("Mushroom Soy Sauce"))
+        self.assertTrue(self.itself("Steak Seasoning", terms=("steak", "steak seasoning")))
+        self.assertFalse(self.itself("Buffalo Wing Hot Sauce", terms=("buffalo wing",)))
+        self.assertFalse(self.itself("Acme Steak Original Seasoning 7 oz", terms=("steak",)))
+
+    def test_a_sauce_joined_to_the_food_does_not_rule_it_out(self):
+        self.assertTrue(self.itself("Meatballs In Tomato Sauce", terms=("meatballs",)))
+        self.assertTrue(self.itself("Meatballs With Sauce", terms=("meatballs",)))
+        self.assertTrue(self.itself("Kimchi With Fish Sauce, Kimchi", terms=("kimchi",)))
+        self.assertTrue(self.itself("Tomato Sauce Meatballs", terms=("meatballs",)))
+        self.assertTrue(self.itself("Meatballs & Sauce", terms=("meatballs",)))
+        self.assertTrue(self.itself("Ravioli, Sauce Included", terms=("ravioli",)))
+
+    def test_a_name_said_twice_does_not_let_a_sauce_through(self):
+        self.assertFalse(self.itself("BUFFALO WING SAUCE, BUFFALO WING", terms=("buffalo wing",)))
+        self.assertFalse(self.itself("Steak Seasoning, Steak", terms=("steak",)))
+        self.assertFalse(self.itself("Sauce, Buffalo Wing", terms=("buffalo wing",)))
+        self.assertFalse(self.itself("Buffalo Wing Dipping Sauce", terms=("buffalo wing",)))
+        self.assertFalse(self.itself("Steak Rub Seasoning", terms=("steak",)))
+        self.assertFalse(self.itself("Hot Sauce, Garlic", terms=("garlic",)))
+        self.assertFalse(self.itself("Barbeque Sauce Original 18 oz, Honey", terms=("honey",)))
+        self.assertFalse(survey.made_of_it("Pasta Sauces, Marinara", ("marinara sauce", "marinara")))
+        self.assertTrue(self.itself("Meatballs w/ Sauce", terms=("meatballs",)))
+        self.assertTrue(self.itself("Chicken Wings, Buffalo Sauce", terms=("chicken wings",)))
+        self.assertFalse(self.itself("Buffalo Wing Hot Sauce",
+                                     terms=("buffalo wing", "hot buffalo wing")))
+        self.assertTrue(self.itself("Soy Sauce, Soy Sauce"))
+        self.assertTrue(self.itself("Seasoning, Taco", terms=("taco seasoning", "seasoning")))
+
     def test_a_word_for_another_food_or_a_stand_in_rules_a_label_out(self):
         self.assertFalse(self.itself("Soy Sauce Chips"))
         self.assertFalse(self.itself("Soy Sauce Flavored Almonds"))
         self.assertFalse(self.itself("Vegan Fish Sauce", terms=("fish sauce",)))
         self.assertFalse(self.itself("Gluten Free Soy Sauce"))
         self.assertFalse(self.itself("Za'atar Pistachios", terms=("za'atar",)))
+
+    def test_a_food_made_with_this_one_and_named_after_it_rules_a_label_out(self):
+        # "Buttermilk waffles" counted as buttermilk: 42 packs of waffles
+        # put wheat, egg, and soy on a survey of buttermilk.
+        self.assertFalse(self.itself("BUTTERMILK WAFFLES", terms=("buttermilk",)))
+        self.assertFalse(self.itself("BUTTERMILK BISCUITS", terms=("buttermilk",)))
+        self.assertFalse(self.itself("SUN-DRIED TOMATO SPREAD", terms=("sun-dried tomato",)))
+        self.assertFalse(self.itself("SMOKED SALMON CANDY", terms=("smoked salmon",)))
+        self.assertFalse(self.itself("DULCE DE LECHE LOLLIPOPS", terms=("dulce de leche",)))
+        self.assertFalse(self.itself("EGG YOLK NOUGAT", terms=("egg yolk",)))
+        self.assertFalse(self.itself("EGG REPLACER", terms=("egg",)))
+        self.assertFalse(self.itself("CHERRY TOPPING", terms=("cherry",)))
+        # A filling sold as a filling and a topping is still the filling.
+        self.assertTrue(self.itself("CHERRY PIE FILLING & TOPPING", terms=("cherry pie filling",)))
+        self.assertFalse(self.itself("DURUM SEMOLINA LASAGNE", terms=("durum semolina",)))
+        self.assertTrue(self.itself("CULTURED BUTTERMILK", terms=("buttermilk",)))
+        self.assertTrue(self.itself("HAZELNUT SPREAD", terms=("hazelnut spread",)))
+        self.assertTrue(self.itself("WHIPPED TOPPING", terms=("whipped topping",)))
+        self.assertFalse(self.itself("CORNED BEEF HASH", terms=("corned beef",)))
+        self.assertFalse(self.itself("SEMOLINA, RIGATONI", terms=("semolina",)))
+        self.assertFalse(self.itself("100% DURUM SEMOLINA SPAGHETTI", terms=("semolina", "durum semolina")))
+        self.assertFalse(self.itself("DURUM WHEAT SEMOLINA, FARFALLINI", terms=("durum wheat semolina",)))
+        self.assertFalse(self.itself("SUN-DRIED TOMATO BRUSCHETTA", terms=("sun-dried tomato",)))
+        self.assertFalse(self.itself("OLIVE TAPENADE", terms=("olive",)))
+        # The word reads only after a term, up to "&": a sauce sold as a
+        # sauce and a spread is still the sauce.
+        self.assertTrue(self.itself("HORSERADISH SAUCE & SPREAD", terms=("horseradish sauce",)))
 
     def test_another_food_named_in_the_plural_rules_a_label_out(self):
         # "Tortilla" was on the list and "tortillas" was not, so whole
@@ -466,6 +527,7 @@ class SurveyTests(unittest.TestCase):
         self.assertEqual(survey.left_out(left["soy-sauce"], ["soy sauce"]), [
             "  left out: 3 labels that hold a term, in 2 descriptions; "
             "they declare peanuts 1, wheat 2, soy 3, sesame 1",
+            "    of them, 1 are the food in another aisle; they declare peanuts 1, wheat 1, soy 1",
             "    2 soy sauce chips: wheat 1, soy 2, sesame 1",
             "    1 soy sauce (another aisle): peanuts 1, wheat 1, soy 1",
             "    their other words: chips 2"])
