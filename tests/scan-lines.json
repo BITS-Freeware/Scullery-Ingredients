@@ -186,7 +186,7 @@
     },
     {
       "line": "tuna",
-      "reason": "Hides one, in the can. The labels named “tuna” alone that declare egg, soy, or wheat are plant-based stand-ins, salads, sushi, and seasoned pouches. But a cook’s “1 can tuna” is canned tuna, and 37 of 270 labels of canned tuna, from 15 of 77 makers, declare soy. The line reads as tuna and gives no soy warning. STATUS.md lists it among the next pull requests, which need the label."
+      "reason": "No allergen is hidden. The labels named “tuna” alone that declare egg, wheat, or sesame are plant-based stand-ins, salads, sushi, a seared and sliced ahi, and seasoned pouches named for their flavor. A cook’s “1 can tuna” is canned tuna, which has an entry of its own, and a line that names tuna alone warns of possible soy, which 40 of 357 labels of canned tuna declare."
     },
     {
       "line": "flounder fillets",
@@ -459,6 +459,10 @@
     {
       "line": "whitefish salad",
       "reason": "Hides, as a dish or a snack. The line reads as fish, with “salad” left over. All 3 labels, from 2 makers, declare egg. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "chunk light tuna",
+      "reason": "Hides two, in one flavored pouch. The labels the scan counts have a flavor before the name. Three ranch pouches declare milk, and “ranch chunk light tuna” reads as ranch dressing and canned tuna and warns of it. One herb and garlic pouch lists butter and wheat flour (record 2449812), and “herb & garlic chunk light tuna” reads as garlic and canned tuna and warns of neither. Flavored pouches are on the list for Phase 3 in STATUS.md. The plain can declares fish, and soy on some, and the entry warns of both."
     }
   ]
 }

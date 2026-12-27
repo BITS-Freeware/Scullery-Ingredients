@@ -338,9 +338,9 @@ cooks	wild-caught sockeye salmon	salmon	wild-caught sockeye	fish (contains)	sock
 cooks	smoked salmon	smoked-salmon		fish (contains)						
 cooks	cod fillets	cod		fish (contains)						
 cooks	black cod	cod	black	fish (contains)	black					
-cooks	tuna steaks	tuna		fish (contains)						
-cooks	sushi-grade tuna	tuna	sushi-grade	fish (contains)						
-cooks	albacore tuna packed in water	tuna water	albacore	fish (contains)	albacore	soy				
+cooks	tuna steaks	tuna-steak		fish (contains)						
+cooks	sushi-grade tuna	tuna-steak		fish (contains)						
+cooks	albacore tuna packed in water	tuna water		fish (contains), soy (may)						
 cooks	halibut fillets	halibut		fish (contains)						
 cooks	tilapia fillets	tilapia		fish (contains)						
 cooks	rainbow trout, butterflied	trout	rainbow butterflied	fish (contains)	rainbow					
@@ -424,6 +424,14 @@ cooks	shrimp chips	shrimp	chip	crustacean-shellfish (contains)	chip	wheat
 cooks	seafood medley	seafood-mix		crustacean-shellfish (contains), egg (may), fish (may), soy (may)				egg soy		
 cooks	masago	roe		crustacean-shellfish (may), fish (contains), soy (may), wheat (may)				crustacean-shellfish soy wheat		
 cooks	ikura	roe		crustacean-shellfish (may), fish (contains), soy (may), wheat (may)				crustacean-shellfish soy wheat		
+cooks	1 can tuna, drained	tuna		fish (contains), soy (may)						
+cooks	2 cans chunk light tuna in water	canned-tuna water		fish (contains), soy (may)						
+cooks	canned tuna	canned-tuna		fish (contains), soy (may)						
+cooks	solid white albacore tuna	canned-tuna		fish (contains), soy (may)						
+cooks	1 can albacore, drained	tuna		fish (contains), soy (may)						
+cooks	fresh tuna	tuna-steak		fish (contains)						
+cooks	sushi-grade salmon	salmon	sushi-grade	fish (contains)						
+cooks	1 can tunafish, drained	canned-tuna		fish (contains), soy (may)						
 cooks	yellow onion, diced	yellow-onion		none						
 cooks	large onion, thinly sliced	onion		none						
 cooks	red onion, finely chopped	red-onion		none						
