@@ -10,14 +10,18 @@
     {
       "id": "milk",
       "name": "Milk",
-      "nodes": ["dairy", "milk-chocolate", "white-chocolate", "creamed-spinach", "jalapeno-popper"],
+      "nodes": [
+        "dairy", "milk-chocolate", "white-chocolate", "creamed-spinach", "jalapeno-popper",
+        "sausage-gravy"
+      ],
       "mayNodes": [
         "chocolate", "chocolate-chips", "margarine", "non-dairy-creamer", "cream-soup",
         "whipped-topping", "hot-dog", "bratwurst", "salami", "fish-stick", "mashed-potato",
         "onion-ring", "chicken-sausage", "andouille", "mortadella", "turkey-sausage", "deli-meat",
         "pork-rind", "chicken-tender", "hot-link", "dashi", "breadcrumbs", "cracker", "sourdough",
         "pita", "english-muffin", "flatbread", "whole-wheat-bread", "chicken-nugget",
-        "chicken-patty", "breaded-chicken", "buffalo-wing", "chicken-bouillon", "beef-bouillon"
+        "chicken-patty", "breaded-chicken", "buffalo-wing", "chicken-bouillon", "beef-bouillon",
+        "beef-base", "gravy", "chicken-base", "soup-base"
       ],
       "exactMayNodes": ["sausage", "bread", "stock"]
     },
@@ -38,7 +42,7 @@
       "nodes": ["fish", "fish-sauce", "fish-stock"],
       "mayNodes": [
         "worcestershire-sauce", "seafood-stock", "seafood-mix", "dashi", "curry-paste", "xo-sauce",
-        "oyster-sauce"
+        "oyster-sauce", "steak-sauce"
       ],
       "exactMayNodes": []
     },
@@ -86,7 +90,7 @@
         "chicken-tender", "beef-jerky", "roe", "oyster-sauce", "gochujang", "ponzu", "xo-sauce",
         "za-atar", "rice-wine", "dashi", "chicken-nugget", "chicken-patty", "breaded-chicken",
         "buffalo-wing", "turkey-jerky", "pork-jerky", "chicken-bouillon", "beef-bouillon",
-        "spring-roll-wrapper"
+        "spring-roll-wrapper", "beef-base", "gravy", "chicken-base", "soup-base"
       ],
       "exactMayNodes": [
         "flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend", "stock"
@@ -111,7 +115,8 @@
         "challah", "naan", "english-muffin", "ciabatta", "rye-bread", "flatbread", "bagel",
         "whole-wheat-bread", "croissant", "chicken-nugget", "chicken-patty", "breaded-chicken",
         "buffalo-wing", "boneless-wing", "turkey-ham", "beef-patty", "beef-crumble", "turkey-jerky",
-        "pork-jerky", "beef-sausage", "chicken-bouillon", "beef-bouillon", "spring-roll-wrapper"
+        "pork-jerky", "beef-sausage", "chicken-bouillon", "beef-bouillon", "spring-roll-wrapper",
+        "beef-base", "steak-seasoning", "gravy", "chicken-base", "soup-base", "steak-sauce"
       ],
       "exactMayNodes": ["plant-milk", "sausage", "tuna", "bread", "stock"]
     },

@@ -359,6 +359,20 @@ cooks	turkey jerky	turkey-jerky		soy (may), wheat (may)
 cooks	pork jerky	pork-jerky		sesame (may), soy (may), wheat (may)						
 cooks	deli turkey	deli-turkey		none						
 cooks	sliced deli turkey breast	deli-turkey		none						
+cooks	turkey gravy	turkey-gravy		milk (may), soy (may), wheat (may)						
+cooks	chicken gravy mix	chicken-gravy		milk (may), soy (may), wheat (may)						
+cooks	beef gravy	beef-gravy		milk (may), soy (may), wheat (may)						
+cooks	pork gravy	pork-gravy		milk (may), soy (may), wheat (may)						
+cooks	mushroom gravy	mushroom-gravy		milk (may), soy (may), wheat (may)						
+cooks	sausage gravy	sausage-gravy		milk (contains), soy (may), wheat (may)						
+cooks	beef base	beef-base		milk (may), soy (may), wheat (may)						
+cooks	steak seasoning	steak-seasoning		soy (may)						
+cooks	brown gravy mix	gravy		milk (may), soy (may), wheat (may)						
+cooks	onion gravy	onion gravy		milk (may), soy (may), wheat (may)						
+cooks	chicken base	chicken-base		milk (may), soy (may), wheat (may)						
+cooks	mushroom base	soup-base		milk (may), soy (may), wheat (may)						
+cooks	vegetable base	soup-base		milk (may), soy (may), wheat (may)						
+cooks	steak sauce	steak-sauce		fish (may), soy (may)						
 cooks	salmon fillets, skin on	salmon		fish (contains)						
 cooks	skinless salmon fillet	salmon		fish (contains)						
 cooks	wild-caught sockeye salmon	salmon	wild-caught sockeye	fish (contains)	sockeye					
@@ -1275,7 +1289,7 @@ cooks	Grape-Nuts cereal		grape-nut cereal	none	grape-nut cereal	wheat
 cooks	Rice Krispies	rice	krispy	none	krispy					
 cooks	Vegemite		vegemite	none	vegemite	wheat				
 cooks	Dr. Pepper	black-pepper	dr	none	dr					
-cooks	A.1. steak sauce	steak	sauce	none	sauce					
+cooks	A.1. steak sauce	steak-sauce		fish (may), soy (may)						
 cooks	St. Germain		st germain	none	st germain	spirit				
 cooks	sm. yellow onion, diced	yellow-onion		none						
 cooks	lg. eggs	egg		egg (contains)						

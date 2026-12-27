@@ -20,6 +20,8 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 - 2026-12-27: The survey tool counts a sauce as the food it is named for, since “sauce” is on its list of plain words: 44 of the 61 labels first counted for buffalo wings were wing sauces. The levels came out the same and the counts were wrong. Read the descriptions of the labels a survey counts, and not only those it leaves out, before writing its numbers down. The list of plain words is a question for the next checkpoint.
 - 2026-12-27: A survey leaves out labels in a store aisle that holds under 15 percent of them, and a food sold in two aisles loses real labels that way. Beef sausage’s soy was on 3 of 21 counted labels from one maker and on two more makers’ labels in another aisle. When a class is one label short, read the labels left out for their aisle before taking the warning off.
 - 2026-12-27: An entry under the group for meat that holds an allergen for certain passed a possible warning to gelatin, which contains meat. The change report’s “Allergens that grew” showed it, and the description missed it. Read that section of the report every time.
+- 2026-12-27: a made food can hide behind an older name as well as behind a word left over. “Chicken base” was a name of chicken stock and read in full with no warning, while 4 of 12 chicken base labels declare soy. When a food gets an entry, read its sibling names too: the same word after chicken, turkey, pork, and a vegetable.
+- 2026-12-27: a general entry for the made food catches the lines no list would. With an entry for gravy, “onion gravy” reads as onion and gravy and warns, and no entry for onion gravy is needed.
 
 ## Settled
 
