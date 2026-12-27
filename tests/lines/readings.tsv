@@ -106,7 +106,7 @@ cooks	milk chocolate, chopped	milk-chocolate		milk (contains), soy (may)
 cooks	white chocolate chips	white-chocolate		milk (contains), soy (may)						
 cooks	cocoa butter	cocoa-butter		none						
 cooks	cacao nibs		cacao nib	none	cacao nib					
-cooks	unflavored gelatin	gelatin		fish (may)				fish		
+cooks	unflavored gelatin	gelatin		fish (may), wheat (may)				fish wheat		
 cooks	agar-agar powder	agar	powder	none	powder					
 cooks	old-fashioned rolled oats	oats	old-fashioned	none						
 cooks	quick-cooking oats	oats	quick-cooking	none						
@@ -127,8 +127,8 @@ cooks	poppy seeds	poppy-seed		none
 cooks	marzipan		marzipan	none	marzipan	tree-nuts				
 cooks	almond paste	almond	paste	tree-nuts (contains)	paste					
 cooks	ladyfingers		ladyfinger	none	ladyfinger	wheat egg				
-cooks	mini marshmallows	marshmallow		fish (may)				fish		
-cooks	marshmallow creme	marshmallow	creme	fish (may)	creme	egg		fish		
+cooks	mini marshmallows	marshmallow		fish (may), wheat (may)				fish wheat		
+cooks	marshmallow creme	marshmallow	creme	fish (may), wheat (may)	creme	egg		fish wheat		
 cooks	dulce de leche	dulce-de-leche		milk (contains)						
 cooks	xanthan gum	xanthan-gum		none						
 cooks	gel food coloring		gel food coloring	none	gel food coloring					
@@ -330,6 +330,26 @@ cooks	pig’s feet		pig s feet	none	pig feet	pork
 cooks	blood sausage	sausage	blood	milk (may), soy (may)	blood	wheat pork		milk soy		
 cooks	Spam		spam	none	spam	pork meat				
 cooks	liverwurst		liverwurst	none	liverwurst	milk pork meat				
+cooks	chicken nuggets	chicken-nugget		egg (may), milk (may), soy (may), wheat (may)						
+cooks	cooked chicken nuggets	chicken-nugget		egg (may), milk (may), soy (may), wheat (may)						
+cooks	popcorn chicken	chicken-nugget		egg (may), milk (may), soy (may), wheat (may)						
+cooks	cooked chicken tenders, chopped	chicken-tender		egg (may), milk (may), soy (may), wheat (may)						
+cooks	frozen chicken patties	chicken-patty		milk (may), soy (may), wheat (may)						
+cooks	breaded chicken breast	breaded-chicken		milk (may), soy (may), wheat (may)						
+cooks	buffalo wings	buffalo-wing		egg (may), milk (may), soy (may), wheat (may)						
+cooks	boneless chicken wings	boneless-wing		soy (may), wheat (contains)						
+cooks	beef sausage, sliced	beef-sausage		none						
+cooks	beef links	beef-sausage		none						
+cooks	turkey links	turkey-sausage		milk (may), soy (may)						
+cooks	chicken links	chicken-sausage		milk (may)						
+cooks	pork links	pork-sausage		none						
+cooks	hot beef links	hot-link		milk (may), soy (may)						
+cooks	turkey ham, diced	turkey-ham		soy (may)						
+cooks	beef patties	beef-patty		soy (may)						
+cooks	hamburger patties	beef-patty		soy (may)						
+cooks	beef crumbles	beef-crumble		soy (may)						
+cooks	turkey jerky	turkey-jerky		soy (may), wheat (may)						
+cooks	pork jerky	pork-jerky		sesame (may), soy (may), wheat (may)						
 cooks	salmon fillets, skin on	salmon		fish (contains)						
 cooks	skinless salmon fillet	salmon		fish (contains)						
 cooks	wild-caught sockeye salmon	salmon	wild-caught sockeye	fish (contains)	sockeye					

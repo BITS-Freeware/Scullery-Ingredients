@@ -29,8 +29,20 @@
       "kind": "ingredient",
       "name": "hot link",
       "parentId": "sausage",
+      "aliases": ["hot beef link"],
       "basis": "surveyed",
       "mayContain": ["pork", "beef", "chicken", "turkey", "lamb"],
+      "since": 3
+    },
+    {
+      "id": "beef-sausage",
+      "kind": "ingredient",
+      "name": "beef sausage",
+      "parentId": "sausage",
+      "aliases": ["beef link", "beef smoked sausage", "smoked beef sausage"],
+      "basis": "surveyed",
+      "contains": ["beef"],
+      "mayContain": ["pork", "chicken", "turkey", "lamb"],
       "since": 3
     },
     {
@@ -76,7 +88,7 @@
       "kind": "ingredient",
       "name": "chicken",
       "parentId": "meat",
-      "aliases": ["rotisserie chicken", "cooked chicken", "chicken meat"],
+      "aliases": ["rotisserie chicken", "chicken meat"],
       "basis": "whole"
     },
     {
@@ -142,12 +154,16 @@
       "kind": "ingredient",
       "name": "chicken sausage",
       "parentId": "sausage",
-      "aliases": ["chicken italian sausage", "chicken apple sausage", "chicken breakfast sausage"],
+      "aliases": [
+        "chicken italian sausage", "chicken apple sausage", "chicken breakfast sausage",
+        "chicken link"
+      ],
       "basis": "surveyed",
       "contains": ["chicken"],
       "mayContain": ["pork", "beef"],
       "aliasesSince": {
-        "chicken breakfast sausage": 3
+        "chicken breakfast sausage": 3,
+        "chicken link": 3
       }
     },
     {
@@ -157,9 +173,66 @@
       "parentId": "meat",
       "aliases": [
         "chicken strip", "chicken finger", "chicken breast tender", "chicken breast strip",
-        "breaded chicken tender", "breaded chicken strip"
+        "breaded chicken tender", "breaded chicken strip", "breaded chicken breast tender",
+        "breaded chicken breast strip", "breaded chicken finger"
       ],
       "basis": "surveyed",
+      "contains": ["chicken"],
+      "since": 3
+    },
+    {
+      "id": "chicken-nugget",
+      "kind": "ingredient",
+      "name": "chicken nugget",
+      "parentId": "meat",
+      "aliases": [
+        "chicken breast nugget", "popcorn chicken", "chicken bite", "chicken breast bite",
+        "breaded chicken nugget", "breaded chicken breast nugget", "breaded chicken bite",
+        "breaded chicken breast bite"
+      ],
+      "basis": "surveyed",
+      "contains": ["chicken"],
+      "since": 3
+    },
+    {
+      "id": "chicken-patty",
+      "kind": "ingredient",
+      "name": "chicken patty",
+      "parentId": "meat",
+      "aliases": ["chicken breast patty", "chicken burger"],
+      "basis": "surveyed",
+      "contains": ["chicken"],
+      "since": 3
+    },
+    {
+      "id": "breaded-chicken",
+      "kind": "ingredient",
+      "name": "breaded chicken",
+      "parentId": "meat",
+      "aliases": [
+        "breaded chicken breast", "breaded chicken tenderloin", "breaded chicken breast tenderloin"
+      ],
+      "basis": "surveyed",
+      "contains": ["chicken"],
+      "since": 3
+    },
+    {
+      "id": "buffalo-wing",
+      "kind": "ingredient",
+      "name": "buffalo chicken wing",
+      "parentId": "meat",
+      "aliases": ["buffalo wing", "buffalo style chicken wing", "buffalo style wing", "hot wing"],
+      "basis": "surveyed",
+      "contains": ["chicken"],
+      "since": 3
+    },
+    {
+      "id": "boneless-wing",
+      "kind": "ingredient",
+      "name": "boneless chicken wing",
+      "parentId": "meat",
+      "aliases": ["boneless wing", "boneless buffalo wing"],
+      "basis": "unknown",
       "contains": ["chicken"],
       "since": 3
     },
@@ -303,12 +376,50 @@
       "since": 3
     },
     {
+      "id": "beef-patty",
+      "kind": "ingredient",
+      "name": "beef patty",
+      "parentId": "meat",
+      "aliases": ["hamburger patty", "beef burger", "ground beef patty"],
+      "basis": "surveyed",
+      "contains": ["beef"],
+      "since": 3
+    },
+    {
+      "id": "beef-crumble",
+      "kind": "ingredient",
+      "name": "beef crumble",
+      "parentId": "meat",
+      "aliases": ["ground beef crumble"],
+      "basis": "unknown",
+      "contains": ["beef"],
+      "since": 3
+    },
+    {
       "id": "beef-jerky",
       "kind": "ingredient",
       "name": "beef jerky",
       "parentId": "meat",
       "basis": "surveyed",
       "contains": ["beef"],
+      "since": 3
+    },
+    {
+      "id": "turkey-jerky",
+      "kind": "ingredient",
+      "name": "turkey jerky",
+      "parentId": "meat",
+      "basis": "surveyed",
+      "contains": ["turkey"],
+      "since": 3
+    },
+    {
+      "id": "pork-jerky",
+      "kind": "ingredient",
+      "name": "pork jerky",
+      "parentId": "meat",
+      "basis": "unknown",
+      "contains": ["pork"],
       "since": 3
     },
     {
@@ -507,9 +618,12 @@
       "kind": "ingredient",
       "name": "pork sausage",
       "parentId": "sausage",
-      "aliases": ["breakfast sausage"],
+      "aliases": ["breakfast sausage", "pork link"],
       "basis": "surveyed",
-      "contains": ["pork"]
+      "contains": ["pork"],
+      "aliasesSince": {
+        "pork link": 3
+      }
     },
     {
       "id": "italian-sausage",
@@ -637,14 +751,15 @@
       "parentId": "sausage",
       "aliases": [
         "turkey italian sausage", "turkey kielbasa", "turkey breakfast sausage",
-        "turkey polska kielbasa"
+        "turkey polska kielbasa", "turkey link"
       ],
       "basis": "surveyed",
       "contains": ["turkey"],
       "mayContain": ["pork", "beef"],
       "aliasesSince": {
         "turkey breakfast sausage": 3,
-        "turkey polska kielbasa": 3
+        "turkey polska kielbasa": 3,
+        "turkey link": 3
       }
     },
     {
@@ -654,6 +769,15 @@
       "parentId": "meat",
       "basis": "surveyed",
       "contains": ["turkey"]
+    },
+    {
+      "id": "turkey-ham",
+      "kind": "ingredient",
+      "name": "turkey ham",
+      "parentId": "meat",
+      "basis": "unknown",
+      "contains": ["turkey"],
+      "since": 3
     },
     {
       "id": "turkey-pepperoni",
