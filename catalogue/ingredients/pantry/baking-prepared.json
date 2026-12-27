@@ -252,6 +252,7 @@
       "kind": "ingredient",
       "name": "fish base",
       "parentId": "prepared",
+      "aliases": ["seafood base"],
       "basis": "unknown",
       "contains": ["fish"],
       "since": 3

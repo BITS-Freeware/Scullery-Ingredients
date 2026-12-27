@@ -358,7 +358,6 @@
       "kind": "ingredient",
       "name": "seasoning mix",
       "parentId": "spice",
-      "aliases": ["seasoning packet"],
       "basis": "surveyed",
       "since": 3
     }

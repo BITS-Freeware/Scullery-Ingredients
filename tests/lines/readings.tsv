@@ -750,7 +750,7 @@ cooks	herbes de Provence	herbes-de-provence		none
 cooks	ground sumac	sumac		none						
 cooks	saffron threads	saffron	thread	none	thread					
 cooks	Cajun seasoning	cajun-seasoning		none						
-cooks	taco seasoning	taco-seasoning		milk (may), wheat (may)						
+cooks	taco seasoning	taco-seasoning		milk (may), soy (may), wheat (may)						
 cooks	garlic salt	garlic-salt		none						
 cooks	celery salt	celery salt		none						
 cooks	lemon pepper seasoning	lemon black-pepper	seasoning	none	seasoning					
@@ -814,16 +814,16 @@ cooks	condensed cream of chicken soup	cream-of-chicken-soup	condensed	milk (cont
 cooks	creamed corn	creamed-corn		milk (may)						
 cooks	nutritional yeast	nutritional-yeast		none						
 cooks	liquid smoke		liquid smoke	none	liquid smoke					
-cooks	clam chowder	clam-chowder		fish (may), milk (may), soy (may), wheat (may)						
-cooks	corn chowder	corn chowder		fish (may), milk (may), soy (may), wheat (may)						
+cooks	clam chowder	clam-chowder		crustacean-shellfish (may), fish (may), milk (may), soy (may), wheat (may)						
+cooks	corn chowder	corn chowder		crustacean-shellfish (may), fish (may), milk (may), soy (may), wheat (may)						
 cooks	lobster bisque	lobster-bisque		crustacean-shellfish (contains), egg (may), fish (may), milk (contains), soy (may), wheat (may)						
 cooks	tomato bisque	tomato bisque		crustacean-shellfish (may), egg (may), fish (may), milk (contains), soy (may), wheat (may)						
 cooks	1 can cream of mushroom	cream-soup		milk (contains), soy (contains), wheat (may)						
 cooks	lobster base	lobster-base		crustacean-shellfish (contains), fish (may), milk (may), soy (may)						
-cooks	fish base	fish-base		fish (contains), milk (may)						
+cooks	fish base	fish-base		crustacean-shellfish (may), fish (contains), milk (may)						
 cooks	beef stew seasoning mix	stew-seasoning	mix	milk (may), soy (may), wheat (may)	mix					
 cooks	chili seasoning mix	chili-seasoning		wheat (may)						
-cooks	fajita seasoning mix	seasoning-mix	fajita	milk (may), soy (may), wheat (may)	fajita					
+cooks	fajita seasoning mix	seasoning-mix	fajita	milk (may), sesame (may), soy (may), wheat (may)	fajita					
 cooks	soy sauce	soy-sauce		soy (contains), wheat (contains)						
 cooks	low-sodium soy sauce	soy-sauce		soy (contains), wheat (contains)						
 cooks	light soy sauce	soy-sauce		soy (contains), wheat (contains)						
@@ -875,7 +875,7 @@ cooks	natto		natto	none	natto	soy
 cooks	udon noodles	udon	noodle	wheat (contains)	noodle					
 cooks	soba noodles	soba	noodle	wheat (may)	noodle					
 cooks	ramen noodles	ramen-noodle		egg (may), wheat (contains)						
-cooks	instant ramen, seasoning packet discarded	ramen-noodle seasoning-mix	discarded	egg (may), milk (may), soy (may), wheat (contains)				egg milk soy		
+cooks	instant ramen, seasoning packet discarded	ramen-noodle	seasoning discarded	egg (may), wheat (contains)	seasoning			egg		
 cooks	fresh lo mein noodles	lo-mein		egg (may), wheat (contains)						
 cooks	chow mein noodles	lo-mein		egg (may), wheat (contains)						
 cooks	rice vermicelli	rice-noodle		none						
