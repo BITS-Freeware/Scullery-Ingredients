@@ -22,7 +22,7 @@
       "parentId": "sausage",
       "aliases": ["frankfurter", "frank", "wiener"],
       "basis": "surveyed",
-      "mayContain": ["pork", "beef", "chicken", "turkey"]
+      "mayContain": ["pork", "beef", "chicken", "turkey", "lamb"]
     },
     {
       "id": "hot-link",
@@ -256,6 +256,7 @@
       ],
       "basis": "surveyed",
       "contains": ["beef"],
+      "mayContain": ["pork", "lamb"],
       "aliasesSince": {
         "beef frankfurter": 3,
         "beef wiener": 3,
