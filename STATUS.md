@@ -95,6 +95,7 @@ The maintainer chose on 2026-12-24 to let the gate pass where the two readers di
 - **Allowing `pull_request_target`.** Approved on 2026-12-24 and asked for, and not set yet. With it, `shrank` takes its workflow from `main`, and a pull request can’t edit the check that judges it. Once it is set, put the workflow that uses it back from commit 71b2c41, in a pull request of its own whose first run is watched. Until then, a pull request that edits `.github/workflows/shrank.yml` is caught only by review.
 - **Three approval labels were added on 2026-12-26,** for more names of the flour blend (pull request 88), onion rings (90), and mashed potatoes (91). Each was checked against its pull request’s `shrank` report before the merge, and each kept the same fingerprint after its conflict with the others was settled. What came with the approvals is under “Answers from the maintainer” below. Two more followed that day: three more names for the blend (95), and almond flour’s move with thirty more names for the blend (98, which took the place of 97).
 - **Checkpoint 05’s four questions** are answered (“Answers from the maintainer” below).
+- **Checkpoint 06’s four questions,** in [its report](docs/checkpoints/06-phase-1-label-tool.md#questions-for-the-maintainer): whether other work may go on while a fix for a hidden allergen waits only for the label; when a warning kept on belief may come off, with bratwurst’s and turkey pepperoni’s milk as the cases; whether the other sausages leave the plain meats; and when an entry has enough names. The report recommends an answer to each.
 - **A request to the app,** approved on 2026-12-26: read a hyphen as a space before “covered,” “coated,” “dipped,” “filled,” “stuffed,” “crusted,” “glazed,” and “topped,” so that “cheese-stuffed olives” reads as “cheese stuffed olives” does. A word that ends in “-free” stays whole. Entries can’t reach every coating or filling, and a change to the app can’t reach the versions already in use, so both are needed. Done for the app’s version 1.0, with “&” read as “and”, and version 2 of the reader program has both. The tools here read lines the same way.
 - **A second approval before the Phase 1 gate.** Sesame oil and walnut oil fail the parent test and still sit under oil. Moving them changes the approved table, so it comes as a pull request of its own, with plain oil saying that it may hold sesame and tree nuts, and it needs the approval label again.
 - **Two names counsel listed** (“Open questions” below).
@@ -231,10 +232,13 @@ The license, the contribution terms, and the wording about allergens came on 202
 | 03 | 2026-12-24 | [Phase 0, at the gate](docs/checkpoints/03-phase-0-gate.md) | Yes |
 | 04 | 2026-12-25 | [Phase 1, after the vegetables](docs/checkpoints/04-phase-1-batch-1.md) | Yes |
 | 05 | 2026-12-26 | [Phase 1, after flours and sweeteners](docs/checkpoints/05-phase-1-flours-and-sweeteners.md) | Yes |
+| 06 | 2026-12-27 | [Phase 1, after the label tool’s fault](docs/checkpoints/06-phase-1-label-tool.md) | Yes |
 
 Checkpoint 04 was held at once after the first batch of Phase 1, because the roadmap’s rule on a falling score can be read two ways. Its first proposed change, the fix for plain horseradish, is merged as pull request 56. The next is due after flours and sweeteners, the third batch.
 
 Checkpoint 05 was held on schedule after the third batch. It also found that an event after the second batch had called for one at once and was missed: that batch’s reviewer found “yogurt-covered raisins” warning of nothing, and the finding was recorded as an open question while the third batch went ahead. From here on, a line that warns of nothing where labels show an allergen stops the work for its fix, whoever finds it.
+
+Checkpoint 06 was held at once after the label tool was found to read “not from milk” as milk. It audited the tool against every label and all 61 surveys in place of the usual draw of 30 entries, which the next checkpoint owes. The tool is sound enough to go on with, and no survey rests on a misreading it found. It has four questions for the maintainer and seven proposed changes; changes 1 to 3 come before the fifth batch. The next is due after seafood.
 
 ## Seed entries reviewed
 
