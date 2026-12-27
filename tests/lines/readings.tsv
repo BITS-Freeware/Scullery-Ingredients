@@ -270,8 +270,10 @@ cooks	deli ham	ham		none
 cooks	prosciutto, thinly sliced	prosciutto		none						
 cooks	jamón serrano	serrano-ham		none						
 cooks	speck	speck		none						
-cooks	pork rinds, crushed	pork-rind		none						
-cooks	chicharrones		chicharrone	none	chicharrone	pork pork-rind				
+cooks	pork rinds, crushed	pork-rind		milk (may)						
+cooks	chicharrones	pork-rind		milk (may)						
+cooks	cracklins	pork-rind		milk (may)						
+cooks	cold cuts	deli-meat		milk (may), soy (may), wheat (may)						
 cooks	bacon fat	bacon-fat		none						
 cooks	sweet Italian sausage, casings removed	italian-sausage	casing removed	none	casing					
 cooks	hot Italian sausage	italian-sausage		none						
