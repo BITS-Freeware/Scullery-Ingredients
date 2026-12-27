@@ -1,0 +1,37 @@
+{
+  "id": "clam-chowder",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "clam chowder", "clam chowders", "new england clam chowder", "manhattan clam chowder",
+    "condensed clam chowder"
+  ],
+  "labels": 29,
+  "makers": 19,
+  "classes": {
+    "milk": {
+      "labels": 24,
+      "makers": 18
+    },
+    "fish": {
+      "labels": 19,
+      "makers": 13
+    },
+    "crustacean-shellfish": {
+      "labels": 1,
+      "makers": 1
+    },
+    "wheat": {
+      "labels": 20,
+      "makers": 14
+    },
+    "soy": {
+      "labels": 11,
+      "makers": 4
+    }
+  },
+  "records": [
+    2237632, 2317622, 2373588, 2385005, 2391945, 2424368, 2461031, 2461067, 2467756, 2469203,
+    2472927, 2473280, 2479685, 2486233, 2486584, 2507133, 2546270, 2550825, 2598959, 2626551,
+    2649215, 2650918, 2654485, 2661301, 2680626, 2693914, 2696096, 2721271, 2737917
+  ]
+}

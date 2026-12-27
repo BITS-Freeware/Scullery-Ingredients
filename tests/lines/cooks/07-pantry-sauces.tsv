@@ -55,7 +55,7 @@ herbes de Provence				herbes-de-provence
 ground sumac				sumac	
 saffron threads				saffron	
 Cajun seasoning				cajun-seasoning	
-taco seasoning		milk wheat		taco-seasoning	
+taco seasoning		milk soy wheat		taco-seasoning	
 garlic salt				garlic-salt	
 celery salt					
 lemon pepper seasoning					
@@ -114,8 +114,8 @@ full-fat coconut milk				coconut-milk	milk tree-nuts
 light coconut milk				coconut-milk	milk
 coconut cream				coconut-cream	milk cream
 cream of coconut					milk cream
-canned cream of mushroom soup	milk	wheat soy		cream-soup	
-condensed cream of chicken soup	milk	wheat soy	chicken	cream-of-chicken-soup	
+canned cream of mushroom soup	milk soy	wheat		cream-soup	
+condensed cream of chicken soup	milk soy	wheat	chicken	cream-of-chicken-soup	
 creamed corn		milk		creamed-corn	
 nutritional yeast				nutritional-yeast	
 liquid smoke					
@@ -125,3 +125,13 @@ liquid smoke
 2 beef bouillon cubes		milk soy wheat	beef	beef-bouillon	
 1 tsp chicken bouillon powder		milk soy wheat	chicken	chicken-bouillon	
 1 tbsp chicken flavor bouillon		milk soy wheat	chicken	chicken-bouillon	
+clam chowder		crustacean-shellfish fish milk soy wheat	clam	clam-chowder	
+corn chowder		crustacean-shellfish fish milk soy wheat	corn	corn chowder	
+lobster bisque	crustacean-shellfish milk	egg fish soy wheat	lobster	lobster-bisque	
+tomato bisque	milk	crustacean-shellfish egg fish soy wheat	tomato	tomato bisque	
+1 can cream of mushroom	milk soy	wheat		cream-soup	
+lobster base	crustacean-shellfish	fish milk soy	lobster	lobster-base	
+fish base	fish	crustacean-shellfish milk		fish-base	
+beef stew seasoning mix		milk soy wheat		stew-seasoning	
+chili seasoning mix		wheat		chili-seasoning	
+fajita seasoning mix		milk sesame soy wheat		seasoning-mix	

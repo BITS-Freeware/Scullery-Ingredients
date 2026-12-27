@@ -1,0 +1,26 @@
+{
+  "id": "lobster-base",
+  "dataDate": "2026-10-29",
+  "terms": ["lobster base", "lobster bases"],
+  "labels": 2,
+  "makers": 1,
+  "classes": {
+    "milk": {
+      "labels": 2,
+      "makers": 1
+    },
+    "fish": {
+      "labels": 1,
+      "makers": 1
+    },
+    "crustacean-shellfish": {
+      "labels": 2,
+      "makers": 1
+    },
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [2397097, 2397099]
+}

@@ -27,6 +27,7 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 - 2026-12-27: an entry with a certain allergen, placed under a food, gives the food a possible warning. A cinnamon roll that held milk for certain, placed under bread, made a line that names only bread warn of possible milk. A made food with a certain allergen goes under the group for prepared foods unless the parent holds that allergen too.
 - 2026-12-27: a general name such as “soup” is also an ordinary word. It met a substitution note that says “soups” and a line for soup bones. Before adding one, search the notes and the test lines for the word.
 - 2026-12-27: a survey’s terms decide its answer. “Cinnamon rolls” alone gave 20 labels with milk on 19, which reads as certain milk. With “cinnamon rolls with icing,” the cans of dough, it is 42 labels with milk on 29. Before a class is made certain, search the label data for the food’s name with the words that follow it.
+- 2026-12-27: a seed entry that warns of one class can hide another. Cream of mushroom soup warned of milk and possible wheat, and 92 of its 96 labels declare soy. A test line had expected the soy since Phase 0 and was scored as lacking something. Lines that lack something are leads to hidden allergens, and each batch should read them for its foods.
 
 ## Settled
 

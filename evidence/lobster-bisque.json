@@ -1,0 +1,29 @@
+{
+  "id": "lobster-bisque",
+  "dataDate": "2026-10-29",
+  "terms": ["lobster bisque", "lobster bisques"],
+  "labels": 11,
+  "makers": 8,
+  "classes": {
+    "milk": {
+      "labels": 11,
+      "makers": 8
+    },
+    "fish": {
+      "labels": 1,
+      "makers": 1
+    },
+    "crustacean-shellfish": {
+      "labels": 11,
+      "makers": 8
+    },
+    "wheat": {
+      "labels": 9,
+      "makers": 6
+    }
+  },
+  "records": [
+    2455702, 2461032, 2465135, 2466948, 2467759, 2486775, 2571006, 2654484, 2660237, 2676097,
+    2677902
+  ]
+}

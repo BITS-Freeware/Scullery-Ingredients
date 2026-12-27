@@ -12,7 +12,7 @@
       "name": "Milk",
       "nodes": [
         "dairy", "milk-chocolate", "white-chocolate", "creamed-spinach", "jalapeno-popper",
-        "sausage-gravy", "stuffed-clam"
+        "sausage-gravy", "stuffed-clam", "bisque"
       ],
       "mayNodes": [
         "chocolate", "chocolate-chips", "margarine", "non-dairy-creamer", "cream-soup",
@@ -23,7 +23,8 @@
         "chicken-patty", "breaded-chicken", "buffalo-wing", "chicken-bouillon", "beef-bouillon",
         "beef-base", "gravy", "chicken-base", "soup-base", "breaded-fish", "breaded-shrimp",
         "clam-strip", "breaded-calamari", "breaded-scallop", "chicken-marsala", "soup",
-        "bread-roll", "potato-roll", "cinnamon-roll"
+        "bread-roll", "potato-roll", "cinnamon-roll", "chowder", "lobster-base", "shrimp-base",
+        "crab-base", "fish-base", "stew-seasoning", "seasoning-mix", "taco-seasoning"
       ],
       "exactMayNodes": ["sausage", "bread", "stock"]
     },
@@ -36,7 +37,7 @@
         "breadcrumbs", "naan", "flatbread", "croissant", "chicken-nugget", "buffalo-wing",
         "breaded-chicken", "spring-roll-wrapper", "grana-padano", "breaded-fish", "breaded-shrimp",
         "clam-strip", "stuffed-clam", "breaded-calamari", "breaded-scallop", "chicken-parmesan",
-        "soup", "bread-roll", "cinnamon-roll"
+        "soup", "bread-roll", "cinnamon-roll", "bisque"
       ],
       "exactMayNodes": ["noodle", "horseradish", "bread"]
     },
@@ -46,7 +47,8 @@
       "nodes": ["fish", "fish-sauce", "fish-stock"],
       "mayNodes": [
         "worcestershire-sauce", "seafood-stock", "seafood-mix", "dashi", "curry-paste", "xo-sauce",
-        "oyster-sauce", "steak-sauce", "breaded-calamari"
+        "oyster-sauce", "steak-sauce", "breaded-calamari", "chowder", "lobster-base", "shrimp-base",
+        "crab-base", "bisque"
       ],
       "exactMayNodes": []
     },
@@ -54,7 +56,9 @@
       "id": "crustacean-shellfish",
       "name": "Crustacean shellfish",
       "nodes": ["crustacean", "shrimp-paste", "shrimp-stock", "xo-sauce", "seafood-mix"],
-      "mayNodes": ["seafood-stock", "curry-paste", "roe", "oyster-sauce"],
+      "mayNodes": [
+        "seafood-stock", "curry-paste", "roe", "oyster-sauce", "bisque", "chowder", "fish-base"
+      ],
       "exactMayNodes": []
     },
     {
@@ -96,7 +100,9 @@
         "za-atar", "rice-wine", "dashi", "chicken-nugget", "chicken-patty", "breaded-chicken",
         "buffalo-wing", "turkey-jerky", "pork-jerky", "chicken-bouillon", "beef-bouillon",
         "spring-roll-wrapper", "beef-base", "gravy", "chicken-base", "soup-base",
-        "breaded-calamari", "breaded-scallop", "chicken-marsala", "soup"
+        "breaded-calamari", "breaded-scallop", "chicken-marsala", "soup", "chowder", "bisque",
+        "cream-of-chicken-soup", "chili-seasoning", "stew-seasoning", "seasoning-mix",
+        "taco-seasoning", "shrimp-base"
       ],
       "exactMayNodes": [
         "flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend", "stock"
@@ -107,7 +113,8 @@
       "name": "Soy",
       "nodes": [
         "soybean", "soy-sauce", "soy-milk", "miso", "gochujang", "teriyaki-sauce", "hoisin-sauce",
-        "yogurt-covered-raisin", "chocolate-covered-raisin", "imitation-bacon-bit"
+        "yogurt-covered-raisin", "chocolate-covered-raisin", "imitation-bacon-bit", "cream-soup",
+        "cream-of-chicken-soup"
       ],
       "mayNodes": [
         "vegan-mayo", "plant-butter", "non-dairy-milk", "vegan-cheese", "margarine", "ponzu",
@@ -125,7 +132,8 @@
         "beef-base", "steak-seasoning", "gravy", "chicken-base", "soup-base", "steak-sauce",
         "breaded-fish", "breaded-shrimp", "clam-strip", "stuffed-clam", "breaded-calamari",
         "breaded-scallop", "chicken-parmesan", "chicken-marsala", "soup", "bread-roll",
-        "potato-roll", "cinnamon-roll"
+        "potato-roll", "cinnamon-roll", "chowder", "lobster-base", "shrimp-base", "crab-base",
+        "stew-seasoning", "seasoning-mix", "bisque", "taco-seasoning"
       ],
       "exactMayNodes": ["plant-milk", "sausage", "tuna", "bread", "stock"]
     },
@@ -136,7 +144,8 @@
       "mayNodes": [
         "bagel", "bun", "kale-chip", "hoisin-sauce", "gochujang", "chili-oil", "teriyaki-sauce",
         "breadcrumbs", "cracker", "za-atar", "baguette", "challah", "naan", "flatbread",
-        "whole-wheat-bread", "pork-jerky", "stuffed-clam", "bread-roll", "potato-roll"
+        "whole-wheat-bread", "pork-jerky", "stuffed-clam", "bread-roll", "potato-roll",
+        "seasoning-mix"
       ],
       "exactMayNodes": ["bread"]
     }

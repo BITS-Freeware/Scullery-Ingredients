@@ -481,26 +481,8 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "cream-of-chicken-soup",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "cream-of-chicken-soup",
-      "rule": "source-missing",
-      "about": "contains:dairy"
-    },
-    {
       "entry": "cream-of-tartar",
       "rule": "basis-missing"
-    },
-    {
-      "entry": "cream-soup",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "cream-soup",
-      "rule": "source-missing",
-      "about": "contains:dairy"
     },
     {
       "entry": "creamed-corn",
@@ -1576,10 +1558,6 @@
     },
     {
       "entry": "swiss-cheese",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "taco-seasoning",
       "rule": "basis-missing"
     },
     {
