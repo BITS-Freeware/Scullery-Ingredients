@@ -103,10 +103,10 @@
         "fish-stick", "mashed-potato", "fried-onion", "creamed-spinach", "jalapeno-popper",
         "kale-chip", "onion-ring", "bologna", "beef-salami", "chorizo", "turkey-sausage",
         "kielbasa", "deli-meat", "chicken-tender", "bacon-bit", "hot-link", "beef-jerky",
-        "beef-stick", "seafood-mix", "roe", "breaded-fish", "breaded-shrimp", "clam-strip",
-        "stuffed-clam", "breaded-calamari", "breaded-scallop"
+        "beef-stick", "seafood-mix", "roe", "canned-tuna", "breaded-fish", "breaded-shrimp",
+        "clam-strip", "stuffed-clam", "breaded-calamari", "breaded-scallop"
       ],
-      "exactMayNodes": ["plant-milk", "sausage"]
+      "exactMayNodes": ["plant-milk", "sausage", "tuna"]
     },
     {
       "id": "sesame",

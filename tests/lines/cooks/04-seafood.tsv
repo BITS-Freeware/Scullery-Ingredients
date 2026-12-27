@@ -101,3 +101,11 @@ breaded calamari		egg fish milk soy wheat		breaded-calamari
 breaded scallops		egg milk soy wheat		breaded-scallop	
 breaded prawns	crustacean-shellfish wheat	egg milk soy		breaded-shrimp	
 fried catfish	fish wheat	egg milk soy		breaded-fish	
+1 can tuna, drained	fish	soy		tuna	
+2 cans chunk light tuna in water	fish	soy		canned-tuna water	
+canned tuna	fish	soy		canned-tuna	
+solid white albacore tuna	fish	soy		canned-tuna	
+1 can albacore, drained	fish	soy		tuna	
+fresh tuna	fish			tuna-steak	
+sushi-grade salmon	fish			salmon	
+1 can tunafish, drained	fish	soy		canned-tuna	
