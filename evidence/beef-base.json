@@ -1,0 +1,25 @@
+{
+  "id": "beef-base",
+  "dataDate": "2026-10-29",
+  "terms": ["beef base", "beef soup base", "roasted beef base", "beef bases", "beef soup bases"],
+  "labels": 15,
+  "makers": 6,
+  "classes": {
+    "milk": {
+      "labels": 2,
+      "makers": 1
+    },
+    "wheat": {
+      "labels": 2,
+      "makers": 2
+    },
+    "soy": {
+      "labels": 6,
+      "makers": 4
+    }
+  },
+  "records": [
+    2314318, 2393038, 2410491, 2410793, 2422131, 2544240, 2562608, 2571752, 2571757, 2571762,
+    2571765, 2571767, 2571776, 2571779, 2626312
+  ]
+}

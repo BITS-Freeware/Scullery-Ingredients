@@ -93,7 +93,7 @@ A new group is the one to watch here: “the parent becomes a group” means a g
 }
 ```
 
-- **Basis:** one plant food, but it comes brined or cured, so it is a made food and `surveyed`. Its record in `evidence/` counts 360 labels from 112 makers, and none of the nine allergens reaches the threshold, so the entry lists no contents. A plant food with nothing added, such as an onion, is `whole` and needs no source. Giving an entry its basis fixes one of the seed’s listed faults, and the line for it comes off `tests/seed-faults.json` in the same pull request.
+- **Basis:** one plant food, but it comes brined or cured, so it is a made food and `surveyed`. Its record in `evidence/` counts 357 labels from 110 makers, and none of the nine allergens reaches the threshold, so the entry lists no contents. A plant food with nothing added, such as an onion, is `whole` and needs no source. Giving an entry its basis fixes one of the seed’s listed faults, and the line for it comes off `tests/seed-faults.json` in the same pull request.
 - **Names:** “olives” is listed because it folds to “olif”, which isn’t “olive”. Without the alias, the line “olives” goes unread. Most plurals need no alias: “onions” folds to “onion”.
 - **Every alias of the seed stays.** A removed name changes how lines read: without “black olive”, the line “black olive oil” reads as olive oil alone, and the change report lists what the old reading held.
 - **Aisle:** it differs from the parent’s, so it is given.

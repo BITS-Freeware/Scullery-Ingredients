@@ -333,6 +333,15 @@
       "kind": "ingredient",
       "name": "taco seasoning",
       "parentId": "spice"
+    },
+    {
+      "id": "steak-seasoning",
+      "kind": "ingredient",
+      "name": "steak seasoning",
+      "parentId": "spice",
+      "aliases": ["steak rub", "steak spice"],
+      "basis": "surveyed",
+      "since": 3
     }
   ]
 }

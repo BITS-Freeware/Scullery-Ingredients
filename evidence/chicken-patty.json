@@ -1,0 +1,34 @@
+{
+  "id": "chicken-patty",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "chicken patties", "chicken patty", "chicken breast patties", "chicken breast patty",
+    "chicken burgers", "chicken burger", "breaded chicken patties",
+    "breaded chicken breast patties"
+  ],
+  "labels": 26,
+  "makers": 12,
+  "classes": {
+    "milk": {
+      "labels": 3,
+      "makers": 3
+    },
+    "egg": {
+      "labels": 1,
+      "makers": 1
+    },
+    "wheat": {
+      "labels": 23,
+      "makers": 11
+    },
+    "soy": {
+      "labels": 8,
+      "makers": 7
+    }
+  },
+  "records": [
+    2473244, 2518526, 2518528, 2518535, 2533422, 2548206, 2548221, 2548224, 2548262, 2548331,
+    2600305, 2600312, 2600317, 2600378, 2610123, 2617164, 2624620, 2628134, 2630293, 2632474,
+    2636081, 2639673, 2650462, 2650675, 2656003, 2677024
+  ]
+}

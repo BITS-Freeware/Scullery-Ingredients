@@ -1,0 +1,28 @@
+{
+  "id": "sausage-gravy",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "sausage gravy", "sausage gravy mix", "country sausage gravy", "sausage gravies",
+    "sausage gravy mixes"
+  ],
+  "labels": 11,
+  "makers": 9,
+  "classes": {
+    "milk": {
+      "labels": 11,
+      "makers": 9
+    },
+    "wheat": {
+      "labels": 10,
+      "makers": 8
+    },
+    "soy": {
+      "labels": 5,
+      "makers": 4
+    }
+  },
+  "records": [
+    2421700, 2481871, 2519059, 2544101, 2558740, 2580043, 2630466, 2658538, 2715780, 2721195,
+    2722375
+  ]
+}

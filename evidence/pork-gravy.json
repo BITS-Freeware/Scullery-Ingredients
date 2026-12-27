@@ -1,0 +1,25 @@
+{
+  "id": "pork-gravy",
+  "dataDate": "2026-10-29",
+  "terms": ["pork gravy", "pork gravy mix", "pork gravy mixes"],
+  "labels": 14,
+  "makers": 13,
+  "classes": {
+    "milk": {
+      "labels": 8,
+      "makers": 8
+    },
+    "wheat": {
+      "labels": 13,
+      "makers": 12
+    },
+    "soy": {
+      "labels": 8,
+      "makers": 8
+    }
+  },
+  "records": [
+    2243189, 2249022, 2253066, 2288114, 2410462, 2423309, 2499491, 2534289, 2552747, 2596470,
+    2597324, 2614355, 2641094, 2655964
+  ]
+}

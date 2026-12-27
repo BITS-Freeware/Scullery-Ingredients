@@ -321,6 +321,17 @@
       "since": 3
     },
     {
+      "id": "boneless-wing",
+      "kind": "ingredient",
+      "name": "boneless chicken wing",
+      "parentId": "prepared",
+      "aliases": ["boneless wing", "boneless buffalo wing"],
+      "basis": "unknown",
+      "contains": ["chicken"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
       "id": "breaded-fish",
       "kind": "ingredient",
       "name": "breaded fish",
@@ -350,11 +361,11 @@
       "parentId": "prepared",
       "aliases": [
         "popcorn shrimp", "breaded popcorn shrimp", "butterfly shrimp", "breaded butterfly shrimp",
-        "fried shrimp", "tempura shrimp", "shrimp tempura", "panko shrimp", "panko breaded shrimp",
-        "crispy shrimp", "crunchy shrimp", "battered shrimp", "beer battered shrimp",
-        "beer-battered shrimp", "breaded jumbo shrimp", "jumbo breaded shrimp", "breaded prawn",
-        "fried prawn", "tempura prawn", "battered prawn", "butterfly prawn",
-        "breaded butterflied shrimp", "deep fried shrimp", "deep-fried shrimp", "fantail shrimp"
+        "fried shrimp", "tempura shrimp", "shrimp tempura", "crispy shrimp", "crunchy shrimp",
+        "battered shrimp", "beer battered shrimp", "beer-battered shrimp", "breaded jumbo shrimp",
+        "jumbo breaded shrimp", "breaded prawn", "fried prawn", "tempura prawn", "battered prawn",
+        "butterfly prawn", "breaded butterflied shrimp", "deep fried shrimp", "deep-fried shrimp",
+        "fantail shrimp"
       ],
       "basis": "surveyed",
       "contains": ["shrimp"],
@@ -517,6 +528,35 @@
       "since": 3
     },
     {
+      "id": "beef-base",
+      "kind": "ingredient",
+      "name": "beef base",
+      "parentId": "prepared",
+      "aliases": ["beef soup base"],
+      "basis": "surveyed",
+      "contains": ["beef"],
+      "since": 3
+    },
+    {
+      "id": "chicken-base",
+      "kind": "ingredient",
+      "name": "chicken base",
+      "parentId": "prepared",
+      "aliases": ["chicken soup base"],
+      "basis": "surveyed",
+      "contains": ["chicken"],
+      "since": 3
+    },
+    {
+      "id": "soup-base",
+      "kind": "ingredient",
+      "name": "soup base",
+      "parentId": "prepared",
+      "aliases": ["vegetable base", "mushroom base", "garlic base"],
+      "basis": "unknown",
+      "since": 3
+    },
+    {
       "id": "flour-blend",
       "kind": "ingredient",
       "name": "alternative flour blend",
@@ -529,15 +569,11 @@
         "keto baking flour", "gluten-free multipurpose flour", "gluten free multipurpose flour",
         "keto wheat flour blend", "gluten-free 1-to-1 baking flour",
         "gluten free 1-to-1 baking flour", "gluten free 1 to 1 baking flour",
-        "gluten-free measure for measure flour", "gluten free measure for measure flour",
         "gluten-free multi-purpose flour", "gluten free multi-purpose flour",
         "gluten-free multi purpose flour", "gluten free multi purpose flour", "flour blend",
         "grain-free baking flour", "grain free baking flour", "gluten-free 1-to-1 flour",
         "gluten free 1-to-1 flour", "gluten free 1 to 1 flour", "1-to-1 flour",
-        "1-to-1 baking flour", "1 to 1 baking flour", "measure for measure flour",
-        "measure-for-measure flour", "gluten-free measure-for-measure flour", "cup-for-cup flour",
-        "gluten-free cup-for-cup flour", "cup for cup flour", "gluten-free cup for cup flour",
-        "1 to 1 flour", "gluten free cup for cup flour", "gluten-free 1:1 flour",
+        "1-to-1 baking flour", "1 to 1 baking flour", "1 to 1 flour", "gluten-free 1:1 flour",
         "gluten-free 1:1 baking flour", "1-for-1 flour", "1-for-1 baking flour",
         "gluten-free 1-for-1 flour", "gluten free 1-for-1 flour", "gluten free 1 for 1 flour",
         "1:1 baking flour", "one-to-one flour", "one to one flour", "one-to-one baking flour",
@@ -561,6 +597,36 @@
       ],
       "basis": "surveyed",
       "mayContain": ["almond-flour", "milk"],
+      "since": 3
+    },
+    {
+      "id": "chicken-bouillon",
+      "kind": "ingredient",
+      "name": "chicken bouillon",
+      "parentId": "prepared",
+      "aliases": [
+        "chicken bouillon cube", "chicken bouillon powder", "chicken bouillon granules",
+        "chicken bouillon tablet", "chicken flavor bouillon", "chicken flavored bouillon",
+        "chicken flavor bouillon cube", "chicken flavored bouillon cube", "chicken stock cube"
+      ],
+      "basis": "surveyed",
+      "contains": ["chicken"],
+      "aisle": "Spices & Baking",
+      "since": 3
+    },
+    {
+      "id": "beef-bouillon",
+      "kind": "ingredient",
+      "name": "beef bouillon",
+      "parentId": "prepared",
+      "aliases": [
+        "beef bouillon cube", "beef bouillon powder", "beef bouillon granules",
+        "beef bouillon tablet", "beef flavor bouillon", "beef flavored bouillon",
+        "beef flavor bouillon cube", "beef flavored bouillon cube", "beef stock cube"
+      ],
+      "basis": "surveyed",
+      "contains": ["beef"],
+      "aisle": "Spices & Baking",
       "since": 3
     }
   ]
