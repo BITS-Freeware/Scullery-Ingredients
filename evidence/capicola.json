@@ -1,0 +1,16 @@
+{
+  "id": "capicola",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "capicola", "capocollo", "coppa", "hot capicola", "capicollo", "dry coppa", "sweet capocollo",
+    "hot capocollo", "capocolla", "capicolla", "hot coppa", "sweet coppa", "coppa italiana",
+    "uncured capicola", "uncured capocollo", "hot capicollo", "sweet capicola", "gabagool"
+  ],
+  "labels": 13,
+  "makers": 6,
+  "classes": {},
+  "records": [
+    2394464, 2419426, 2484233, 2525402, 2525403, 2615064, 2616632, 2641583, 2641584, 2641744,
+    2654195, 2654198, 2667469
+  ]
+}

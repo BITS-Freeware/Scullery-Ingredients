@@ -81,10 +81,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "bacon",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "bacon-fat",
       "rule": "basis-missing"
     },
@@ -321,19 +317,11 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "canadian-bacon",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "canned-tomatoes",
       "rule": "basis-missing"
     },
     {
       "entry": "caper",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "capicola",
       "rule": "basis-missing"
     },
     {
@@ -516,10 +504,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "corned-beef",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "cornmeal",
       "rule": "basis-missing"
     },
@@ -641,10 +625,6 @@
       "entry": "dashi",
       "rule": "source-missing",
       "about": "contains:bonito-flakes"
-    },
-    {
-      "entry": "deli-meat",
-      "rule": "basis-missing"
     },
     {
       "entry": "diced-tomatoes",
@@ -929,10 +909,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "guanciale",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "haddock",
       "rule": "basis-missing"
     },
@@ -946,10 +922,6 @@
     },
     {
       "entry": "halloumi",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "ham",
       "rule": "basis-missing"
     },
     {
@@ -1073,10 +1045,6 @@
       "entry": "lard",
       "rule": "source-missing",
       "about": "contains:pork"
-    },
-    {
-      "entry": "lardon",
-      "rule": "basis-missing"
     },
     {
       "entry": "lasagna-noodle",
@@ -1336,10 +1304,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "pancetta",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "paneer",
       "rule": "basis-missing"
     },
@@ -1498,19 +1462,11 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "pork-rind",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "pork-shoulder",
       "rule": "basis-missing"
     },
     {
       "entry": "pork-tenderloin",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "prosciutto",
       "rule": "basis-missing"
     },
     {
@@ -1618,10 +1574,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "roast-beef",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "roe",
       "rule": "basis-missing"
     },
@@ -1651,10 +1603,6 @@
     },
     {
       "entry": "salt",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "salt-pork",
       "rule": "basis-missing"
     },
     {
@@ -1711,10 +1659,6 @@
       "entry": "seitan",
       "rule": "source-missing",
       "about": "allergen:wheat"
-    },
-    {
-      "entry": "serrano-ham",
-      "rule": "basis-missing"
     },
     {
       "entry": "sesame-oil",
@@ -1832,10 +1776,6 @@
     },
     {
       "entry": "sparkling-wine",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "speck",
       "rule": "basis-missing"
     },
     {
@@ -1977,10 +1917,6 @@
     },
     {
       "entry": "turkey",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "turkey-bacon",
       "rule": "basis-missing"
     },
     {
