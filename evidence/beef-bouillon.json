@@ -1,0 +1,30 @@
+{
+  "id": "beef-bouillon",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "beef bouillon", "beef bouillon cubes", "beef flavor bouillon", "beef flavored bouillon",
+    "beef bouillon powder", "beef bouillon granules", "beef flavor bouillon cube",
+    "beef flavored bouillon cube", "beef stock cube"
+  ],
+  "labels": 22,
+  "makers": 17,
+  "classes": {
+    "milk": {
+      "labels": 1,
+      "makers": 1
+    },
+    "wheat": {
+      "labels": 3,
+      "makers": 2
+    },
+    "soy": {
+      "labels": 14,
+      "makers": 13
+    }
+  },
+  "records": [
+    2238655, 2243761, 2248705, 2251665, 2272349, 2272625, 2288578, 2294863, 2406539, 2419458,
+    2431397, 2447783, 2506664, 2538292, 2566517, 2584870, 2629129, 2637238, 2639358, 2656157,
+    2658083, 2658084
+  ]
+}

@@ -16,7 +16,8 @@
         "whipped-topping", "hot-dog", "bratwurst", "salami", "fish-stick", "mashed-potato",
         "onion-ring", "chicken-sausage", "andouille", "mortadella", "turkey-sausage", "deli-meat",
         "pork-rind", "chicken-tender", "hot-link", "dashi", "breadcrumbs", "cracker", "sourdough",
-        "pita", "english-muffin", "flatbread", "whole-wheat-bread"
+        "pita", "english-muffin", "flatbread", "whole-wheat-bread", "chicken-bouillon",
+        "beef-bouillon"
       ],
       "exactMayNodes": ["sausage", "bread", "stock"]
     },
@@ -26,7 +27,7 @@
       "nodes": ["eggs", "mayonnaise", "aioli"],
       "mayNodes": [
         "pasta", "imitation-crab", "jalapeno-popper", "onion-ring", "chicken-tender", "seafood-mix",
-        "breadcrumbs", "naan", "flatbread", "croissant"
+        "breadcrumbs", "naan", "flatbread", "croissant", "spring-roll-wrapper"
       ],
       "exactMayNodes": ["noodle", "horseradish", "bread"]
     },
@@ -82,7 +83,7 @@
         "chickpea-flour", "meatball", "imitation-crab", "fish-stick", "fried-onion",
         "creamed-spinach", "sweet-potato-fry", "jalapeno-popper", "onion-ring", "deli-meat",
         "chicken-tender", "beef-jerky", "roe", "oyster-sauce", "gochujang", "ponzu", "xo-sauce",
-        "za-atar", "rice-wine", "dashi"
+        "za-atar", "rice-wine", "dashi", "chicken-bouillon", "beef-bouillon", "spring-roll-wrapper"
       ],
       "exactMayNodes": [
         "flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend", "stock"
@@ -105,7 +106,8 @@
         "barbecue-sauce", "xo-sauce", "dashi", "seitan", "hazelnut-spread", "whipped-topping",
         "breadcrumbs", "cracker", "graham-cracker", "tortilla", "sourdough", "baguette", "brioche",
         "challah", "naan", "english-muffin", "ciabatta", "rye-bread", "flatbread", "bagel",
-        "whole-wheat-bread", "croissant"
+        "whole-wheat-bread", "croissant", "chicken-bouillon", "beef-bouillon",
+        "spring-roll-wrapper"
       ],
       "exactMayNodes": ["plant-milk", "sausage", "tuna", "bread", "stock"]
     },

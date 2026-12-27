@@ -1,0 +1,32 @@
+{
+  "id": "chicken-bouillon",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "chicken bouillon", "chicken bouillon cubes", "chicken bouillon cube",
+    "chicken flavor bouillon", "chicken flavored bouillon", "chicken bouillon powder",
+    "chicken bouillon granules", "chicken bouillon tablet", "chicken flavor bouillon cube",
+    "chicken flavored bouillon cube", "chicken stock cube"
+  ],
+  "labels": 34,
+  "makers": 18,
+  "classes": {
+    "milk": {
+      "labels": 2,
+      "makers": 2
+    },
+    "wheat": {
+      "labels": 5,
+      "makers": 3
+    },
+    "soy": {
+      "labels": 7,
+      "makers": 6
+    }
+  },
+  "records": [
+    2240238, 2246364, 2247849, 2248703, 2252819, 2384277, 2386474, 2386482, 2416737, 2421506,
+    2431396, 2447822, 2455259, 2505414, 2523081, 2545475, 2553584, 2562576, 2562588, 2563498,
+    2565000, 2566495, 2566510, 2566514, 2566515, 2566519, 2566521, 2566522, 2595282, 2595285,
+    2629132, 2637239, 2658085, 2670850
+  ]
+}

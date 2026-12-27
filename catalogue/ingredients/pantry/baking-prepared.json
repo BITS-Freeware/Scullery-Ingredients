@@ -463,6 +463,36 @@
       "basis": "surveyed",
       "mayContain": ["almond-flour", "milk"],
       "since": 3
+    },
+    {
+      "id": "chicken-bouillon",
+      "kind": "ingredient",
+      "name": "chicken bouillon",
+      "parentId": "prepared",
+      "aliases": [
+        "chicken bouillon cube", "chicken bouillon powder", "chicken bouillon granules",
+        "chicken bouillon tablet", "chicken flavor bouillon", "chicken flavored bouillon",
+        "chicken flavor bouillon cube", "chicken flavored bouillon cube", "chicken stock cube"
+      ],
+      "basis": "surveyed",
+      "contains": ["chicken"],
+      "aisle": "Spices & Baking",
+      "since": 3
+    },
+    {
+      "id": "beef-bouillon",
+      "kind": "ingredient",
+      "name": "beef bouillon",
+      "parentId": "prepared",
+      "aliases": [
+        "beef bouillon cube", "beef bouillon powder", "beef bouillon granules",
+        "beef flavor bouillon", "beef flavored bouillon", "beef flavor bouillon cube",
+        "beef flavored bouillon cube", "beef stock cube"
+      ],
+      "basis": "surveyed",
+      "contains": ["beef"],
+      "aisle": "Spices & Baking",
+      "since": 3
     }
   ]
 }
