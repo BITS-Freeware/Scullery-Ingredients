@@ -15,6 +15,11 @@ evidence/<id>.json or evidence/fdc-<number>.json: counts and record
 numbers, never a brand name. --json FILE writes the results elsewhere, and
 --samples FILE writes the labels' descriptions for the reviewer.
 
+Under each result stand its counts, with a note where one or two labels
+would change it, and the commonest descriptions that hold a term and were
+left out. The writer gives a reason for each kind left out, and reads the
+labels behind a result that is close (docs/ROADMAP.md, "How to work").
+
 Python 3 standard library only.
 """
 
@@ -35,6 +40,8 @@ REPOSITORY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CURRENT_SINCE = "2022-01-01"  # a label is current when changed or made available since then
 USUAL_SHARE = 0.15            # a store category is usual when it holds this share of the labels
 COUNTRY = "United States"
+LISTED = 8                    # how many descriptions that were left out are printed
+WITHIN = 2                    # a result is close when this many labels would change it
 
 # Words in a label's description that say nothing about what the food is.
 PLAIN = set("""organic original classic traditional authentic premium natural all real style homestyle
@@ -128,9 +135,10 @@ def read_rows(folder, name):
         yield from csv.DictReader(handle)
 
 
-def labels_for(folder, foods):
+def labels_for(folder, foods, left=None):
     """{food id: [label]} for each food in {id: [term]}: one current US
-    label per barcode, the newest."""
+    label per barcode, the newest. When left is a dict, it gets the labels
+    whose description holds a term and that aren't for the food itself."""
     needles = {identifier: [" ".join(words(term)) for term in terms]
                for identifier, terms in foods.items()}
     candidates = collections.defaultdict(list)
@@ -142,6 +150,7 @@ def labels_for(folder, foods):
                 candidates[row["fdc_id"]].append(identifier)
                 descriptions[row["fdc_id"]] = row["description"]
     found = {identifier: {} for identifier in foods}
+    others = {identifier: {} for identifier in foods}
     for row in read_rows(folder, "branded_food.csv"):
         if row["fdc_id"] not in candidates:
             continue
@@ -154,18 +163,22 @@ def labels_for(folder, foods):
         brand_words = set(words(row.get("brand_owner", "")) + words(row.get("brand_name", ""))
                           + words(row.get("subbrand_name", "")))
         for identifier in candidates[row["fdc_id"]]:
-            if not is_the_food(descriptions[row["fdc_id"]], brand_words, foods[identifier]):
-                continue
+            counts = is_the_food(descriptions[row["fdc_id"]], brand_words, foods[identifier])
+            into = found[identifier] if counts else others[identifier]
             # One barcode is written with and without leading zeros.
             key = row.get("gtin_upc", "").lstrip("0") or row["fdc_id"]
-            old = found[identifier].get(key)
+            old = into.get(key)
             if old is None or (date, int(row["fdc_id"])) > (old["date"], old["record"]):
-                found[identifier][key] = {
+                into[key] = {
                     "record": int(row["fdc_id"]), "date": date,
                     "maker": maker(row.get("brand_owner", "")) or maker(row.get("brand_name", "")),
                     "category": row.get("branded_food_category", ""),
                     "declares": declared(row["ingredients"]),
                     "description": descriptions[row["fdc_id"]]}
+    if left is not None:
+        for identifier, labels in others.items():
+            left[identifier] = [dict(label, why="another food") for key, label in labels.items()
+                                if key not in found[identifier]]
     return {identifier: list(labels.values()) for identifier, labels in found.items()}
 
 
@@ -195,15 +208,24 @@ def record_of(identifier, terms, labels, date):
     return record, counted
 
 
-def survey(folder, foods, date=None):
-    """{food id: (record, counted labels)}."""
+def survey(folder, foods, date=None, left=None):
+    """{food id: (record, counted labels)}. When left is a dict, it gets
+    {food id: [label left out]}: those for another food, and those for the
+    food in an aisle that holds too few of its labels to count."""
     date = data_date(folder, date)
     for identifier, terms in foods.items():
         if not terms or any(not words(term) for term in terms):
             raise Refused(f"{identifier} needs at least one term, and every term needs a word")
-    found = labels_for(folder, foods)
-    return {identifier: record_of(identifier, terms, found[identifier], date)
-            for identifier, terms in foods.items()}
+    found = labels_for(folder, foods, left)
+    results = {}
+    for identifier, terms in foods.items():
+        record, counted = record_of(identifier, terms, found[identifier], date)
+        results[identifier] = record, counted
+        if left is not None:
+            kept = set(record["records"])
+            left[identifier] += [dict(label, why="another aisle") for label in found[identifier]
+                                 if label["record"] not in kept]
+    return results
 
 
 def label(folder, number, date=None):
@@ -230,6 +252,94 @@ def summary(record):
         parts.append("nothing to declare" if kind == "full" else "stays unknown")
     return (f"{record['id']}: {record['labels']} labels from {record['makers']} makers, "
             f"{kind or 'no'} survey: " + "; ".join(parts))
+
+
+def tally(labels):
+    counts = collections.Counter(key for label in labels for key in label["declares"])
+    return ", ".join(f"{key} {counts[key]}" for key in CLASSES if counts[key]) or "nothing"
+
+
+def left_out(labels, terms=(), listed=LISTED):
+    """What a survey leaves out, as lines to print: the commonest
+    descriptions that hold a term and weren't counted, each with the
+    classes its labels declare, and the commonest words those descriptions
+    add. A class that shows here and not in the result is the sign of a
+    wording the terms miss."""
+    if not labels:
+        return ["  left out: no label that holds a term"]
+    kinds = collections.defaultdict(list)
+    for label in labels:
+        kinds[" ".join(words(label["description"]))].append(label)
+    lines = [f"  left out: {len(labels)} labels that hold a term, in {len(kinds)} descriptions; "
+             f"they declare {tally(labels)}"]
+    commonest = sorted(kinds.items(), key=lambda kind: (-len(kind[1]), kind[0]))
+    for description, group in commonest[:listed]:
+        aisle = all(label["why"] == "another aisle" for label in group)
+        aisle = " (another aisle)" if aisle else ""
+        lines.append(f"    {len(group)} {description}{aisle}: {tally(group)}")
+    named = {word for term in terms for word in words(term)}
+    added = collections.Counter(
+        word for label in labels for word in set(words(label["description"]))
+        if word not in named and word not in PLAIN and not word[0].isdigit())
+    if added:
+        commonest = sorted(added.items(), key=lambda one: (-one[1], one[0]))
+        lines.append("    their other words: " + ", ".join(
+            f"{word} {count}" for word, count in commonest[:listed]))
+    return lines
+
+
+SHOWS = {"contains": "contains", "may": "may contain", None: "not shown"}
+
+
+def level_of(labels, makers, count, held):
+    """What a survey of this size shows for a class that count labels from
+    held makers declare."""
+    classes = {"it": {"labels": count, "makers": held}} if count else {}
+    record = {"labels": labels, "makers": makers, "classes": classes}
+    return rules.survey_levels(record)[1].get("it")
+
+
+def close_calls(record, counted, within=WITHIN):
+    """A line for each class a counted label declares: its count, what the
+    survey shows for it, and, when one or two labels would change that,
+    which labels. A result that one label decides is read label by label
+    before it is relied on."""
+    lines = []
+    labels, makers = record["labels"], record["makers"]
+    for key in CLASSES:
+        if key not in record["classes"]:
+            continue
+        count, held = record["classes"][key]["labels"], record["classes"][key]["makers"]
+        now = level_of(labels, makers, count, held)
+        each = sorted(collections.Counter(
+            label["maker"] for label in counted if key in label["declares"]).values())
+        notes = []
+        for step in range(1, within + 1):
+            # Fewer labels with the class: the makers with the fewest go first.
+            sizes, gone = list(each), step
+            while gone and sizes:
+                take = min(gone, sizes[0])
+                sizes[0] -= take
+                gone -= take
+                if not sizes[0]:
+                    sizes.pop(0)
+            many = f"{step} more label{'s' if step > 1 else ''}"
+            few = f"{step} fewer label{'s' if step > 1 else ''}"
+            more = level_of(labels, makers, min(count + step, labels), min(held + step, makers))
+            fewer = level_of(labels, makers, sum(sizes), len(sizes))
+            smaller = level_of(labels - step, makers, count, held) if labels - count >= step else now
+            larger = level_of(labels + step, makers, count, held)
+            tries = [(f"with {many} declaring it", more), (f"with {few} declaring it", fewer),
+                     (f"with {few} not declaring it", smaller),
+                     (f"with {many} not declaring it", larger)]
+            notes = [f"{what}, {SHOWS[then]}" for what, then in tries if then != now]
+            if notes:
+                break
+        of = (f"{count} of {labels} labels, all from 1 maker" if held == 1 and count > 1
+              else f"{count} of {labels} labels from {held} maker{'s' if held != 1 else ''}")
+        close = "; close: " + "; ".join(notes) if notes else ""
+        lines.append(f"  {key}: {of}, {SHOWS[now]}{close}")
+    return lines
 
 
 def exceptions(record, counted):
@@ -295,11 +405,14 @@ def main():
             foods = {options.food[0]: options.food[1:]}
         else:
             parser.error("give an entry's ID and its terms, or --foods, --again, or --label")
-        found = survey(options.data, foods, options.date)
+        left = {}
+        found = survey(options.data, foods, options.date, left)
     except (Refused, ValueError, OSError) as error:
         sys.exit(f"survey: {error}")
     for identifier, (record, counted) in found.items():
         print(summary(record))
+        for line in close_calls(record, counted) + left_out(left[identifier], record["terms"]):
+            print(line)
         for key, number, description in exceptions(record, counted):
             print(f"  no {key}: record {number}, {description}")
         if options.write:
