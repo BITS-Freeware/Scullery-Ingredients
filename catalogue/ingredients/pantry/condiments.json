@@ -117,6 +117,83 @@
       "mayContain": ["dairy"]
     },
     {
+      "id": "gravy",
+      "kind": "ingredient",
+      "name": "gravy",
+      "parentId": "condiment",
+      "aliases": ["brown gravy", "gravy mix", "brown gravy mix"],
+      "basis": "surveyed",
+      "since": 3
+    },
+    {
+      "id": "turkey-gravy",
+      "kind": "ingredient",
+      "name": "turkey gravy",
+      "parentId": "gravy",
+      "aliases": ["turkey gravy mix"],
+      "basis": "surveyed",
+      "contains": ["turkey"],
+      "since": 3
+    },
+    {
+      "id": "chicken-gravy",
+      "kind": "ingredient",
+      "name": "chicken gravy",
+      "parentId": "gravy",
+      "aliases": ["chicken gravy mix"],
+      "basis": "surveyed",
+      "contains": ["chicken"],
+      "since": 3
+    },
+    {
+      "id": "beef-gravy",
+      "kind": "ingredient",
+      "name": "beef gravy",
+      "parentId": "gravy",
+      "aliases": ["beef gravy mix"],
+      "basis": "surveyed",
+      "contains": ["beef"],
+      "since": 3
+    },
+    {
+      "id": "pork-gravy",
+      "kind": "ingredient",
+      "name": "pork gravy",
+      "parentId": "gravy",
+      "aliases": ["pork gravy mix"],
+      "basis": "surveyed",
+      "contains": ["pork"],
+      "since": 3
+    },
+    {
+      "id": "mushroom-gravy",
+      "kind": "ingredient",
+      "name": "mushroom gravy",
+      "parentId": "gravy",
+      "aliases": ["mushroom gravy mix"],
+      "basis": "surveyed",
+      "contains": ["mushroom"],
+      "since": 3
+    },
+    {
+      "id": "sausage-gravy",
+      "kind": "ingredient",
+      "name": "sausage gravy",
+      "parentId": "gravy",
+      "aliases": ["sausage gravy mix", "country sausage gravy"],
+      "basis": "surveyed",
+      "contains": ["sausage"],
+      "since": 3
+    },
+    {
+      "id": "steak-sauce",
+      "kind": "ingredient",
+      "name": "steak sauce",
+      "parentId": "condiment",
+      "basis": "surveyed",
+      "since": 3
+    },
+    {
       "id": "fish-sauce",
       "kind": "ingredient",
       "name": "fish sauce",

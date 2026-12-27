@@ -138,7 +138,7 @@
     },
     {
       "line": "steak",
-      "reason": "No allergen is hidden. The labels are steak seasonings and sauces, steaks for sandwiches, and fish steaks. “Swordfish steaks” reads as swordfish and warns of fish."
+      "reason": "No allergen is hidden now. The labels are steak seasonings and sauces, steaks for sandwiches, and fish steaks. Steak seasoning and steak sauce each have an entry, which warns of what their labels show, and “swordfish steaks” reads as swordfish and warns of fish."
     },
     {
       "line": "steak strips",

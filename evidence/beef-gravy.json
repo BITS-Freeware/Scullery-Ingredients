@@ -1,0 +1,25 @@
+{
+  "id": "beef-gravy",
+  "dataDate": "2026-10-29",
+  "terms": ["beef gravy", "beef gravy mix", "brown beef gravy", "beef gravy mixes"],
+  "labels": 20,
+  "makers": 16,
+  "classes": {
+    "milk": {
+      "labels": 11,
+      "makers": 11
+    },
+    "wheat": {
+      "labels": 18,
+      "makers": 14
+    },
+    "soy": {
+      "labels": 18,
+      "makers": 15
+    }
+  },
+  "records": [
+    2249077, 2250512, 2323410, 2338863, 2369449, 2389937, 2397094, 2423362, 2447083, 2499498,
+    2577758, 2594366, 2596465, 2597329, 2620229, 2633031, 2635569, 2639376, 2654517, 2657306
+  ]
+}

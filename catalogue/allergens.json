@@ -10,12 +10,16 @@
     {
       "id": "milk",
       "name": "Milk",
-      "nodes": ["dairy", "milk-chocolate", "white-chocolate", "creamed-spinach", "jalapeno-popper"],
+      "nodes": [
+        "dairy", "milk-chocolate", "white-chocolate", "creamed-spinach", "jalapeno-popper",
+        "sausage-gravy"
+      ],
       "mayNodes": [
         "chocolate", "chocolate-chips", "margarine", "non-dairy-creamer", "cream-soup",
         "whipped-topping", "hot-dog", "bratwurst", "salami", "fish-stick", "mashed-potato",
         "onion-ring", "chicken-sausage", "andouille", "mortadella", "turkey-sausage", "deli-meat",
-        "pork-rind", "chicken-tender", "hot-link"
+        "pork-rind", "chicken-tender", "hot-link", "beef-base", "gravy", "chicken-base",
+        "soup-base"
       ],
       "exactMayNodes": ["sausage"]
     },
@@ -31,7 +35,8 @@
       "name": "Fish",
       "nodes": ["fish", "fish-sauce", "fish-stock"],
       "mayNodes": [
-        "worcestershire-sauce", "seafood-stock", "seafood-mix", "dashi", "curry-paste", "xo-sauce"
+        "worcestershire-sauce", "seafood-stock", "seafood-mix", "dashi", "curry-paste", "xo-sauce",
+        "steak-sauce"
       ],
       "exactMayNodes": []
     },
@@ -76,7 +81,7 @@
         "soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour",
         "chickpea-flour", "meatball", "imitation-crab", "fish-stick", "fried-onion",
         "creamed-spinach", "sweet-potato-fry", "jalapeno-popper", "onion-ring", "deli-meat",
-        "chicken-tender", "beef-jerky"
+        "chicken-tender", "beef-jerky", "beef-base", "gravy", "chicken-base", "soup-base"
       ],
       "exactMayNodes": ["flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend"]
     },
@@ -93,7 +98,8 @@
         "fish-stick", "mashed-potato", "fried-onion", "creamed-spinach", "jalapeno-popper",
         "kale-chip", "onion-ring", "bologna", "beef-salami", "chorizo", "turkey-sausage",
         "kielbasa", "deli-meat", "chicken-tender", "bacon-bit", "hot-link", "beef-jerky",
-        "beef-stick"
+        "beef-stick", "beef-base", "steak-seasoning", "gravy", "chicken-base", "soup-base",
+        "steak-sauce"
       ],
       "exactMayNodes": ["plant-milk", "sausage"]
     },

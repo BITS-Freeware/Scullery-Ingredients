@@ -13,6 +13,8 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 - 2026-12-27: The roadmap calls every ground food a made food, so ground lamb is `unknown` for want of labels, while ground beef, turkey, pork, and chicken each have a full survey with nothing to declare. Whether meat that is only ground needs a survey is a question for the next checkpoint.
 - 2026-12-27: The review of the sixth batch found two lines marked as hiding nothing that hide soy, “turkey ham” and “beef strips.” Each reason had named the labels’ kinds without reading every label that declares. Before a reason says a line hides nothing, read each label that declares a class, and look for one sold as the plain food.
 - 2026-12-27: “Chicken parmesan” reads in full as chicken and parmesan, and the roadmap says a line read in full is never set aside for Phase 3. The fix it asks for is an entry, and a dish is not an ingredient. Whether a dish that reads in full as two ingredients gets an entry, or another answer, is a question for the next checkpoint.
+- 2026-12-27: a made food can hide behind an older name as well as behind a word left over. “Chicken base” was a name of chicken stock and read in full with no warning, while 4 of 12 chicken base labels declare soy. When a food gets an entry, read its sibling names too: the same word after chicken, turkey, pork, and a vegetable.
+- 2026-12-27: a general entry for the made food catches the lines no list would. With an entry for gravy, “onion gravy” reads as onion and gravy and warns, and no entry for onion gravy is needed.
 
 ## Settled
 

@@ -14,7 +14,7 @@
       "kind": "ingredient",
       "name": "chicken stock",
       "parentId": "stock",
-      "aliases": ["chicken broth", "chicken bouillon", "chicken bouillon cube", "chicken base"],
+      "aliases": ["chicken broth", "chicken bouillon", "chicken bouillon cube"],
       "contains": ["chicken"]
     },
     {
