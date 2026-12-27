@@ -1,0 +1,36 @@
+{
+  "id": "beer-battered-fish",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "beer battered fish", "beer battered fish fillets", "beer battered cod",
+    "beer battered cod fillets", "beer battered haddock", "beer battered pollock",
+    "beer battered fish fillet", "beer battered haddock fillets", "beer battered pollock fillets"
+  ],
+  "labels": 10,
+  "makers": 10,
+  "classes": {
+    "milk": {
+      "labels": 3,
+      "makers": 3
+    },
+    "egg": {
+      "labels": 2,
+      "makers": 2
+    },
+    "fish": {
+      "labels": 10,
+      "makers": 10
+    },
+    "wheat": {
+      "labels": 10,
+      "makers": 10
+    },
+    "soy": {
+      "labels": 3,
+      "makers": 3
+    }
+  },
+  "records": [
+    2241739, 2397130, 2464860, 2474582, 2495811, 2506485, 2550113, 2601628, 2621627, 2634607
+  ]
+}

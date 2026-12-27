@@ -337,20 +337,34 @@
       "name": "breaded fish",
       "parentId": "prepared",
       "aliases": [
-        "battered fish", "beer battered fish", "beer-battered fish", "breaded fish fillet",
-        "battered fish fillet", "beer battered fish fillet", "beer-battered fish fillet",
-        "crispy fish fillet", "crunchy fish fillet", "fried fish", "fried fish fillet",
-        "breaded cod", "battered cod", "beer battered cod", "beer-battered cod",
-        "breaded cod fillet", "battered cod fillet", "beer battered cod fillet", "breaded haddock",
-        "battered haddock", "beer battered haddock", "beer-battered haddock",
+        "battered fish", "breaded fish fillet", "battered fish fillet", "crispy fish fillet",
+        "crunchy fish fillet", "fried fish", "fried fish fillet", "breaded cod", "battered cod",
+        "breaded cod fillet", "battered cod fillet", "breaded haddock", "battered haddock",
         "breaded haddock fillet", "breaded flounder", "breaded flounder fillet", "breaded tilapia",
         "breaded tilapia fillet", "breaded pollock", "breaded pollock fillet", "breaded whiting",
         "breaded catfish", "breaded sole", "breaded perch", "battered pollock",
-        "beer battered pollock", "beer-battered pollock", "breaded alaska pollock fillet",
-        "fried cod", "fried catfish", "fried haddock", "breaded halibut", "battered halibut"
+        "breaded alaska pollock fillet", "fried cod", "fried catfish", "fried haddock",
+        "breaded halibut", "battered halibut"
       ],
       "basis": "surveyed",
       "contains": ["fish"],
+      "mayContain": ["beer"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
+      "id": "beer-battered-fish",
+      "kind": "ingredient",
+      "name": "beer battered fish",
+      "parentId": "breaded-fish",
+      "aliases": [
+        "beer-battered fish", "beer battered fish fillet", "beer-battered fish fillet",
+        "beer battered cod", "beer-battered cod", "beer battered cod fillet",
+        "beer battered haddock", "beer-battered haddock", "beer battered pollock",
+        "beer-battered pollock"
+      ],
+      "basis": "surveyed",
+      "contains": ["beer"],
       "aisle": "Frozen",
       "since": 3
     },
@@ -369,6 +383,7 @@
       ],
       "basis": "surveyed",
       "contains": ["shrimp"],
+      "mayContain": ["beer"],
       "aisle": "Frozen",
       "since": 3
     },
@@ -383,6 +398,7 @@
       ],
       "basis": "unknown",
       "contains": ["clam"],
+      "mayContain": ["beer"],
       "aisle": "Frozen",
       "since": 3
     },
