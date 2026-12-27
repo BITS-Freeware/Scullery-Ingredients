@@ -2,41 +2,31 @@
   "id": "buffalo-wing",
   "dataDate": "2026-10-29",
   "terms": [
-    "buffalo chicken wings", "buffalo chicken wing", "buffalo wings", "buffalo wing",
-    "buffalo style chicken wings", "buffalo style chicken wing", "buffalo style wings",
-    "buffalo style wing", "hot wings", "hot wing"
+    "buffalo chicken wings", "buffalo chicken wing", "buffalo style chicken wings",
+    "buffalo style chicken wing"
   ],
-  "labels": 61,
-  "makers": 35,
+  "labels": 17,
+  "makers": 13,
   "classes": {
     "milk": {
-      "labels": 25,
-      "makers": 18
+      "labels": 5,
+      "makers": 4
     },
     "egg": {
-      "labels": 9,
-      "makers": 5
-    },
-    "fish": {
-      "labels": 3,
+      "labels": 1,
       "makers": 1
     },
     "wheat": {
-      "labels": 11,
+      "labels": 6,
       "makers": 5
     },
     "soy": {
-      "labels": 14,
-      "makers": 11
+      "labels": 6,
+      "makers": 4
     }
   },
   "records": [
-    2283814, 2310117, 2370168, 2377439, 2396476, 2400464, 2402227, 2405339, 2406489, 2406491,
-    2421533, 2421716, 2425812, 2432906, 2438833, 2454647, 2454721, 2471310, 2495419, 2500099,
-    2505035, 2509137, 2510404, 2538448, 2541448, 2545090, 2547584, 2548209, 2548327, 2551905,
-    2565315, 2571786, 2578540, 2600326, 2600347, 2603621, 2609858, 2615604, 2615605, 2617136,
-    2617209, 2617900, 2617927, 2617940, 2621731, 2624624, 2627018, 2628559, 2628710, 2630020,
-    2631958, 2631961, 2633844, 2635116, 2636009, 2636082, 2639303, 2639344, 2667949, 2670965,
-    2673870
+    2310117, 2454647, 2454721, 2471310, 2551905, 2571786, 2609858, 2615802, 2615803, 2615883,
+    2616559, 2617136, 2617209, 2624624, 2628710, 2633844, 2651792
   ]
 }

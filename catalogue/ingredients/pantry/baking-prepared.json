@@ -321,6 +321,17 @@
       "since": 3
     },
     {
+      "id": "boneless-wing",
+      "kind": "ingredient",
+      "name": "boneless chicken wing",
+      "parentId": "prepared",
+      "aliases": ["boneless wing", "boneless buffalo wing"],
+      "basis": "unknown",
+      "contains": ["chicken"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
       "id": "mashed-potato",
       "kind": "ingredient",
       "name": "mashed potato",

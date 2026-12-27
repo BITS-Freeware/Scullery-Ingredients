@@ -26,7 +26,7 @@
       "nodes": ["eggs", "mayonnaise", "aioli"],
       "mayNodes": [
         "pasta", "imitation-crab", "jalapeno-popper", "onion-ring", "chicken-tender",
-        "chicken-nugget", "buffalo-wing"
+        "chicken-nugget", "buffalo-wing", "breaded-chicken"
       ],
       "exactMayNodes": ["noodle", "horseradish"]
     },
@@ -99,7 +99,8 @@
         "kale-chip", "onion-ring", "bologna", "beef-salami", "chorizo", "turkey-sausage",
         "kielbasa", "deli-meat", "chicken-tender", "bacon-bit", "hot-link", "beef-jerky",
         "beef-stick", "chicken-nugget", "chicken-patty", "breaded-chicken", "buffalo-wing",
-        "boneless-wing", "turkey-ham", "beef-patty", "beef-crumble", "turkey-jerky", "pork-jerky"
+        "boneless-wing", "turkey-ham", "beef-patty", "beef-crumble", "turkey-jerky", "pork-jerky",
+        "beef-sausage"
       ],
       "exactMayNodes": ["plant-milk", "sausage"]
     },

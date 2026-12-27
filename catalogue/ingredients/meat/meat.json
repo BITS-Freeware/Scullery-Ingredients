@@ -210,7 +210,8 @@
       "name": "breaded chicken",
       "parentId": "meat",
       "aliases": [
-        "breaded chicken breast", "breaded chicken tenderloin", "breaded chicken breast tenderloin"
+        "breaded chicken breast", "breaded chicken tenderloin", "breaded chicken breast tenderloin",
+        "breaded boneless skinless chicken breast", "breaded boneless chicken breast"
       ],
       "basis": "surveyed",
       "contains": ["chicken"],
@@ -223,16 +224,6 @@
       "parentId": "meat",
       "aliases": ["buffalo wing", "buffalo style chicken wing", "buffalo style wing", "hot wing"],
       "basis": "surveyed",
-      "contains": ["chicken"],
-      "since": 3
-    },
-    {
-      "id": "boneless-wing",
-      "kind": "ingredient",
-      "name": "boneless chicken wing",
-      "parentId": "meat",
-      "aliases": ["boneless wing", "boneless buffalo wing"],
-      "basis": "unknown",
       "contains": ["chicken"],
       "since": 3
     },

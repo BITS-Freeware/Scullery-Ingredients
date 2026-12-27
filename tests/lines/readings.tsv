@@ -106,7 +106,7 @@ cooks	milk chocolate, chopped	milk-chocolate		milk (contains), soy (may)
 cooks	white chocolate chips	white-chocolate		milk (contains), soy (may)						
 cooks	cocoa butter	cocoa-butter		none						
 cooks	cacao nibs		cacao nib	none	cacao nib					
-cooks	unflavored gelatin	gelatin		fish (may), wheat (may)				fish wheat		
+cooks	unflavored gelatin	gelatin		fish (may)				fish		
 cooks	agar-agar powder	agar	powder	none	powder					
 cooks	old-fashioned rolled oats	oats	old-fashioned	none						
 cooks	quick-cooking oats	oats	quick-cooking	none						
@@ -127,8 +127,8 @@ cooks	poppy seeds	poppy-seed		none
 cooks	marzipan		marzipan	none	marzipan	tree-nuts				
 cooks	almond paste	almond	paste	tree-nuts (contains)	paste					
 cooks	ladyfingers		ladyfinger	none	ladyfinger	wheat egg				
-cooks	mini marshmallows	marshmallow		fish (may), wheat (may)				fish wheat		
-cooks	marshmallow creme	marshmallow	creme	fish (may), wheat (may)	creme	egg		fish wheat		
+cooks	mini marshmallows	marshmallow		fish (may)				fish		
+cooks	marshmallow creme	marshmallow	creme	fish (may)	creme	egg		fish		
 cooks	dulce de leche	dulce-de-leche		milk (contains)						
 cooks	xanthan gum	xanthan-gum		none						
 cooks	gel food coloring		gel food coloring	none	gel food coloring					
@@ -335,11 +335,13 @@ cooks	cooked chicken nuggets	chicken-nugget		egg (may), milk (may), soy (may), w
 cooks	popcorn chicken	chicken-nugget		egg (may), milk (may), soy (may), wheat (may)						
 cooks	cooked chicken tenders, chopped	chicken-tender		egg (may), milk (may), soy (may), wheat (may)						
 cooks	frozen chicken patties	chicken-patty		milk (may), soy (may), wheat (may)						
-cooks	breaded chicken breast	breaded-chicken		milk (may), soy (may), wheat (may)						
+cooks	breaded chicken breast	breaded-chicken		egg (may), milk (may), soy (may), wheat (may)						
+cooks	breaded boneless skinless chicken breasts	breaded-chicken		egg (may), milk (may), soy (may), wheat (may)						
+cooks	buffalo wing sauce	buffalo-sauce		milk (may)						
 cooks	buffalo wings	buffalo-wing		egg (may), milk (may), soy (may), wheat (may)						
 cooks	boneless chicken wings	boneless-wing		soy (may), wheat (contains)						
-cooks	beef sausage, sliced	beef-sausage		none						
-cooks	beef links	beef-sausage		none						
+cooks	beef sausage, sliced	beef-sausage		soy (may)						
+cooks	beef links	beef-sausage		soy (may)						
 cooks	turkey links	turkey-sausage		milk (may), soy (may)						
 cooks	chicken links	chicken-sausage		milk (may)						
 cooks	pork links	pork-sausage		none						
