@@ -1,0 +1,24 @@
+{
+  "id": "soup-base",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "soup base", "soup bases", "vegetable base", "vegetable bases", "seasoned vegetable base",
+    "mushroom base", "mushroom bases", "garlic base", "roasted garlic base"
+  ],
+  "labels": 11,
+  "makers": 3,
+  "classes": {
+    "milk": {
+      "labels": 2,
+      "makers": 1
+    },
+    "soy": {
+      "labels": 5,
+      "makers": 2
+    }
+  },
+  "records": [
+    2533338, 2571754, 2571755, 2571756, 2571758, 2571764, 2571768, 2571774, 2571778, 2571781,
+    2594955
+  ]
+}

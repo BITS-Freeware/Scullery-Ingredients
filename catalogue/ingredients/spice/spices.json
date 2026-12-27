@@ -336,6 +336,15 @@
       "basis": "surveyed"
     },
     {
+      "id": "steak-seasoning",
+      "kind": "ingredient",
+      "name": "steak seasoning",
+      "parentId": "spice",
+      "aliases": ["steak rub", "steak spice"],
+      "basis": "surveyed",
+      "since": 3
+    },
+    {
       "id": "chili-seasoning",
       "kind": "ingredient",
       "name": "chili seasoning",

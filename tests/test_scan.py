@@ -206,11 +206,47 @@ class ScanTests(unittest.TestCase):
                          + packs(940, "Beef Sticks", "Beef, soy protein.", 2))
         self.assertEqual(self.scan(one_in_twenty)[0]["beef sticks"]["lacks"], {"soy": (2, 2)})
 
-    def test_a_line_that_warns_or_leaves_a_word_over_is_not_listed(self):
+    def test_a_line_that_warns_is_not_listed(self):
+        found, looked = self.scan(packs(500, "Pepperoni Slices", "Pork, soy protein."))
+        self.assertEqual((found, looked), ({}, 1))
+
+    def test_a_line_that_leaves_a_word_over_is_listed_with_the_word(self):
         found, looked = self.scan(
-            packs(500, "Pepperoni Slices", "Pork, soy protein.")
-            + packs(510, "Chicken Nuggets", "Chicken, wheat flour."))
-        self.assertEqual((found, looked), ({}, 2))
+            packs(510, "Chicken Nuggets", "Chicken, wheat flour.")
+            + packs(520, "Beef Sticks", "Beef, soy protein."))
+        self.assertEqual(looked, 2)
+        self.assertEqual(found["chicken nuggets"]["left"], "nugget")
+        self.assertEqual(found["chicken nuggets"]["reads"], ["chicken"])
+        self.assertEqual(found["chicken nuggets"]["lacks"], {"wheat": (3, 3)})
+        self.assertEqual(found["beef sticks"]["left"], "")
+
+    def test_sauce_seasoning_and_paste_are_kept_as_the_word_after_a_name(self):
+        names = scan.names_of(ENTRIES)
+
+        def held(description):
+            return [written for _, written, _ in scan.phrases_in(description, names, names)]
+        self.assertEqual(held("Beef Seasoning"), ["beef seasoning"])
+        self.assertEqual(held("Chicken Sauce 12 oz"), ["chicken sauce"])
+        self.assertEqual(held("Original Pork Pastes"), ["pork pastes"])
+        self.assertEqual(held("Beef Spice Blend"), ["beef"])
+        self.assertEqual(held("Beef Spice Seasoning"), ["beef seasoning"])
+        self.assertEqual(held("Chicken With Sauce"), ["chicken"])
+        self.assertEqual(held("Chicken In Sauce 12 oz"), ["chicken"])
+        self.assertEqual(held("Beef Alfredo Sauce"), ["beef alfredo"])
+        self.assertEqual(held("Garlic Alfredo Sauce"), [])
+        # A run for one entry counts a label as a run for all of them does.
+        every = dict(names)
+        every[("beef", "sauce")] = ["beef-sauce"]
+        beef = {("beef",): names[("beef",)]}
+        self.assertEqual(scan.phrases_in("Beef Sauce", beef, every), [])
+        self.assertEqual([written for _, written, _ in scan.phrases_in("Beef Sauce", every, every)],
+                         ["beef sauce"])
+        self.assertEqual([written for _, written, _ in scan.phrases_in("Beef With Sauce", beef, every)],
+                         ["beef"])
+        found, _ = self.scan(packs(540, "Beef Seasoning", "Salt, soy protein."))
+        self.assertEqual(found["beef seasoning"]["left"], "seasoning")
+        self.assertEqual(found["beef seasoning"]["lacks"], {"soy": (3, 3)})
+        self.assertNotIn("beef", found)
 
     def test_only_a_current_us_label_counts_and_once_per_barcode(self):
         labels = (packs(600, "Beef Sticks", "Beef, soy protein.", 2)

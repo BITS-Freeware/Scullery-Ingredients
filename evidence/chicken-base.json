@@ -1,0 +1,28 @@
+{
+  "id": "chicken-base",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "chicken base", "chicken bases", "chicken soup base", "chicken soup bases",
+    "roasted chicken base"
+  ],
+  "labels": 12,
+  "makers": 5,
+  "classes": {
+    "milk": {
+      "labels": 2,
+      "makers": 2
+    },
+    "wheat": {
+      "labels": 2,
+      "makers": 2
+    },
+    "soy": {
+      "labels": 4,
+      "makers": 3
+    }
+  },
+  "records": [
+    2265423, 2273676, 2449045, 2503990, 2562581, 2571766, 2571777, 2599311, 2607826, 2642881,
+    2651572, 2651856
+  ]
+}
