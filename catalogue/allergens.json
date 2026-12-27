@@ -14,8 +14,8 @@
       "mayNodes": [
         "chocolate", "chocolate-chips", "margarine", "non-dairy-creamer", "cream-soup",
         "whipped-topping", "hot-dog", "bratwurst", "salami", "fish-stick", "mashed-potato",
-        "onion-ring", "chicken-sausage", "andouille", "mortadella", "turkey-sausage",
-        "turkey-pepperoni", "deli-meat", "pork-rind", "chicken-tender"
+        "onion-ring", "chicken-sausage", "andouille", "mortadella", "turkey-sausage", "deli-meat",
+        "pork-rind", "chicken-tender"
       ],
       "exactMayNodes": ["sausage"]
     },
