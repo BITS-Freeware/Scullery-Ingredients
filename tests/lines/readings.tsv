@@ -26,6 +26,11 @@ cooks	keto flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat
 cooks	grain-free baking flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	gluten-free 1-to-1 flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	cup for cup flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	cup4cup flour	flour-blend flour		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	cup4cup gluten-free flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	cup4cup	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	measure for measure flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	gluten-free measure-for-measure flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	1-for-1 flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	one-to-one baking flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	GF flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
