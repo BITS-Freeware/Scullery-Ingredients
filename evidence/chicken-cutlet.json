@@ -1,0 +1,26 @@
+{
+  "id": "chicken-cutlet",
+  "dataDate": "2026-10-29",
+  "terms": ["chicken cutlets", "chicken cutlet", "chicken breast cutlets", "chicken breast cutlet"],
+  "labels": 6,
+  "makers": 5,
+  "classes": {
+    "milk": {
+      "labels": 3,
+      "makers": 3
+    },
+    "egg": {
+      "labels": 1,
+      "makers": 1
+    },
+    "wheat": {
+      "labels": 4,
+      "makers": 4
+    },
+    "soy": {
+      "labels": 4,
+      "makers": 3
+    }
+  },
+  "records": [2284668, 2291403, 2383110, 2439107, 2598345, 2602175]
+}

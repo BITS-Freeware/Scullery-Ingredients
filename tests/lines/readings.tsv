@@ -330,6 +330,8 @@ cooks	pig’s feet		pig s feet	none	pig feet	pork
 cooks	blood sausage	sausage	blood	milk (may), soy (may)	blood	wheat pork		milk soy		
 cooks	Spam		spam	none	spam	pork meat				
 cooks	liverwurst		liverwurst	none	liverwurst	milk pork meat				
+cooks	chicken breast cutlets	chicken-cutlet		egg (may), milk (may), soy (may), wheat (may)						
+cooks	grilled beef strips	cooked-beef-strip		soy (may), wheat (may)						
 cooks	salmon fillets, skin on	salmon		fish (contains)						
 cooks	skinless salmon fillet	salmon		fish (contains)						
 cooks	wild-caught sockeye salmon	salmon	wild-caught sockeye	fish (contains)	sockeye					

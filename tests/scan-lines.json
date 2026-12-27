@@ -26,7 +26,7 @@
     },
     {
       "line": "beef strips",
-      "reason": "Hides one. The line reads as beef, since the app skips “strips,” and 10 of 19 labels declare soy and 4 declare wheat. Most are smoked snack strips and sauced kits for a stir-fry, and three are grilled or seasoned strips sold as an ingredient. STATUS.md lists it for a pull request that needs the label."
+      "reason": "No allergen is hidden. A cook’s line means raw beef cut into strips. Of the 19 labels, 10 declare soy and 4 declare wheat: smoked snack strips, sauced kits for a stir-fry, a meatless kind, and three grilled, seasoned, or fajita strips sold cooked. Those three wordings read as the entry for cooked beef strips, which may hold soy and wheat."
     },
     {
       "line": "brisket",

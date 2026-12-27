@@ -93,8 +93,7 @@
       "name": "chicken breast",
       "parentId": "chicken",
       "aliases": [
-        "boneless chicken breast", "boneless skinless chicken breast", "chicken cutlet",
-        "chicken tenderloin"
+        "boneless chicken breast", "boneless skinless chicken breast", "chicken tenderloin"
       ],
       "basis": "whole"
     },
@@ -160,6 +159,16 @@
         "breaded chicken tender", "breaded chicken strip"
       ],
       "basis": "surveyed",
+      "contains": ["chicken"],
+      "since": 3
+    },
+    {
+      "id": "chicken-cutlet",
+      "kind": "ingredient",
+      "name": "chicken cutlet",
+      "parentId": "meat",
+      "aliases": ["chicken breast cutlet"],
+      "basis": "unknown",
       "contains": ["chicken"],
       "since": 3
     },
@@ -299,6 +308,16 @@
       "parentId": "meat",
       "aliases": ["beef snack stick", "beef meat stick"],
       "basis": "surveyed",
+      "contains": ["beef"],
+      "since": 3
+    },
+    {
+      "id": "cooked-beef-strip",
+      "kind": "ingredient",
+      "name": "cooked beef strip",
+      "parentId": "meat",
+      "aliases": ["grilled beef strip", "seasoned beef strip", "fajita beef strip"],
+      "basis": "unknown",
       "contains": ["beef"],
       "since": 3
     },
