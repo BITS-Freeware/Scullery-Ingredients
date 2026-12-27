@@ -68,12 +68,12 @@
     {
       "entry": "bacon-bit",
       "term": "bacon pieces",
-      "reason": "On a label this is the jar of bits. As a recipe line it is most often bacon cut into pieces, so the line keeps reading as bacon, which holds pork for certain."
+      "reason": "On a label this is the jar of real bits, and none of the labels that declare soy carries the name. As a recipe line it is most often bacon cut into pieces, so the line keeps reading as bacon, which holds pork for certain."
     },
     {
       "entry": "bacon-bit",
       "term": "real bacon pieces",
-      "reason": "On a label this is the jar of bits. As a recipe line it is most often bacon cut into pieces, so the line keeps reading as bacon, which holds pork for certain."
+      "reason": "On a label this is the jar of real bits, and none of the labels that declare soy carries the name. As a recipe line it is most often bacon cut into pieces, so the line keeps reading as bacon, which holds pork for certain."
     }
   ]
 }
