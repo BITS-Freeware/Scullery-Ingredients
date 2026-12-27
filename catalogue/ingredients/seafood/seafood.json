@@ -44,8 +44,42 @@
       "kind": "ingredient",
       "name": "tuna",
       "parentId": "fish",
-      "aliases": ["tuna steak", "ahi", "canned tuna"],
-      "basis": "whole"
+      "aliases": ["ahi", "albacore", "yellowfin", "skipjack"],
+      "basis": "whole",
+      "aliasesSince": {
+        "albacore": 3,
+        "yellowfin": 3,
+        "skipjack": 3
+      }
+    },
+    {
+      "id": "tuna-steak",
+      "kind": "ingredient",
+      "name": "tuna steak",
+      "parentId": "tuna",
+      "aliases": [
+        "ahi tuna steak", "yellowfin tuna steak", "fresh tuna", "fresh tuna steak",
+        "sushi-grade tuna", "sashimi-grade tuna", "tuna loin", "sushi grade tuna",
+        "sashimi grade tuna"
+      ],
+      "basis": "whole",
+      "since": 3
+    },
+    {
+      "id": "canned-tuna",
+      "kind": "ingredient",
+      "name": "canned tuna",
+      "parentId": "seafood",
+      "aliases": [
+        "tinned tuna", "chunk light tuna", "solid white tuna", "chunk white tuna",
+        "solid light tuna", "solid white albacore", "solid white albacore tuna",
+        "chunk white albacore tuna", "canned albacore", "canned albacore tuna", "canned light tuna",
+        "canned white tuna", "light tuna", "white tuna", "chunk tuna", "pouch tuna", "tuna pouch"
+      ],
+      "basis": "surveyed",
+      "contains": ["tuna"],
+      "aisle": "Canned & Jarred",
+      "since": 3
     },
     {
       "id": "halibut",
