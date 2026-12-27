@@ -6,6 +6,10 @@ cake flour, sifted	wheat			cake-flour
 whole wheat flour	wheat			whole-wheat-flour	
 white whole wheat flour	wheat			whole-wheat-flour	
 self-rising flour	wheat			self-rising-flour	
+self rising flour	wheat			self-rising-flour	
+white flour	wheat			all-purpose-flour	
+wheat flour	wheat			all-purpose-flour	
+graham flour	wheat			whole-wheat-flour	
 pastry flour	wheat				
 00 flour	wheat				
 flour		wheat		flour	
@@ -27,6 +31,7 @@ one-to-one baking flour		tree-nuts milk		flour-blend
 GF flour		tree-nuts milk		flour-blend	
 low-carb flour		tree-nuts milk		flour-blend	
 gluten-free pizza flour		tree-nuts milk		flour-blend	
+wheat flour blend		tree-nuts milk		flour-blend	
 keto-friendly flour		tree-nuts milk		flour-blend	
 wheat-free flour		tree-nuts milk		flour-blend	
 grainless flour		tree-nuts milk		flour-blend	

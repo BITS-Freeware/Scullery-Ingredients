@@ -456,7 +456,9 @@
         "gluten-free pancake flour", "gluten free pancake flour", "almond-coconut flour",
         "coconut-almond flour", "nut-based flour", "gf pizza flour", "grain-free pizza flour",
         "grain free pizza flour", "wheat-free baking flour", "wheat free baking flour",
-        "ketogenic flour"
+        "ketogenic flour", "wheat flour blend", "white flour blend", "self rising flour blend",
+        "self raising flour blend", "graham flour blend", "whole wheat graham flour blend",
+        "entire wheat flour blend"
       ],
       "basis": "surveyed",
       "mayContain": ["almond-flour", "milk"],

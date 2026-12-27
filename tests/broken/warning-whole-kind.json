@@ -1,0 +1,20 @@
+{
+  "rule": "whole-kind",
+  "warning": true,
+  "entries": ["flour", "oat"],
+  "why": "A `whole` entry under a `whole` parent says no `contains`, so the rule for plain parts never sees it, and a made food filed that way would pass. The checker can’t tell a kind of oat from a food made of oats, so it lists the `whole` entries under each `whole` parent for the reviewer.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": ["entries"],
+      "append": {
+        "id": "oat-groat",
+        "kind": "ingredient",
+        "name": "oat groat",
+        "parentId": "oat",
+        "basis": "whole",
+        "since": 3
+      }
+    }
+  ]
+}
