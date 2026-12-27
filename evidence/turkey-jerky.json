@@ -1,0 +1,24 @@
+{
+  "id": "turkey-jerky",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "turkey jerkys", "turkey jerky", "teriyaki turkey jerky", "peppered turkey jerky",
+    "original turkey jerky"
+  ],
+  "labels": 18,
+  "makers": 10,
+  "classes": {
+    "wheat": {
+      "labels": 8,
+      "makers": 4
+    },
+    "soy": {
+      "labels": 15,
+      "makers": 8
+    }
+  },
+  "records": [
+    2315872, 2368388, 2375442, 2415145, 2468733, 2480492, 2485055, 2502631, 2507186, 2507188,
+    2625057, 2634573, 2637971, 2637976, 2655492, 2658609, 2675667, 2675688
+  ]
+}

@@ -26,6 +26,11 @@ cooks	keto flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat
 cooks	grain-free baking flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	gluten-free 1-to-1 flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	cup for cup flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	cup4cup flour	flour-blend flour		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	cup4cup gluten-free flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	cup4cup	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	measure for measure flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	gluten-free measure-for-measure flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	1-for-1 flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	one-to-one baking flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	GF flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
@@ -330,6 +335,28 @@ cooks	pig’s feet		pig s feet	none	pig feet	pork
 cooks	blood sausage	sausage	blood	milk (may), soy (may)	blood	wheat pork		milk soy		
 cooks	Spam		spam	none	spam	pork meat				
 cooks	liverwurst		liverwurst	none	liverwurst	milk pork meat				
+cooks	chicken nuggets	chicken-nugget		egg (may), milk (may), soy (may), wheat (may)						
+cooks	cooked chicken nuggets	chicken-nugget		egg (may), milk (may), soy (may), wheat (may)						
+cooks	popcorn chicken	chicken-nugget		egg (may), milk (may), soy (may), wheat (may)						
+cooks	cooked chicken tenders, chopped	chicken-tender		egg (may), milk (may), soy (may), wheat (may)						
+cooks	frozen chicken patties	chicken-patty		milk (may), soy (may), wheat (may)						
+cooks	breaded chicken breast	breaded-chicken		egg (may), milk (may), soy (may), wheat (may)						
+cooks	breaded boneless skinless chicken breasts	breaded-chicken		egg (may), milk (may), soy (may), wheat (may)						
+cooks	buffalo wing sauce	buffalo-sauce		milk (may)						
+cooks	buffalo wings	buffalo-wing		egg (may), milk (may), soy (may), wheat (may)						
+cooks	boneless chicken wings	boneless-wing		soy (may), wheat (contains)						
+cooks	beef sausage, sliced	beef-sausage		soy (may)						
+cooks	beef links	beef-sausage		soy (may)						
+cooks	turkey links	turkey-sausage		milk (may), soy (may)						
+cooks	chicken links	chicken-sausage		milk (may)						
+cooks	pork links	pork-sausage		none						
+cooks	hot beef links	hot-link		milk (may), soy (may)						
+cooks	turkey ham, diced	turkey-ham		soy (may)						
+cooks	beef patties	beef-patty		soy (may)						
+cooks	hamburger patties	beef-patty		soy (may)						
+cooks	beef crumbles	beef-crumble		soy (may)						
+cooks	turkey jerky	turkey-jerky		soy (may), wheat (may)						
+cooks	pork jerky	pork-jerky		sesame (may), soy (may), wheat (may)						
 cooks	deli turkey	deli-turkey		none						
 cooks	sliced deli turkey breast	deli-turkey		none						
 cooks	salmon fillets, skin on	salmon		fish (contains)						
