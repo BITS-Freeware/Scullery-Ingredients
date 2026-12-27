@@ -129,6 +129,7 @@
       "parentId": "condiment",
       "aliases": ["brown gravy", "gravy mix", "brown gravy mix"],
       "basis": "surveyed",
+      "mayContain": ["beef", "chicken", "pork"],
       "since": 3
     },
     {
@@ -139,6 +140,7 @@
       "aliases": ["turkey gravy mix"],
       "basis": "surveyed",
       "contains": ["turkey"],
+      "mayContain": ["chicken"],
       "since": 3
     },
     {
@@ -159,6 +161,7 @@
       "aliases": ["beef gravy mix"],
       "basis": "surveyed",
       "contains": ["beef"],
+      "mayContain": ["chicken"],
       "since": 3
     },
     {
@@ -169,6 +172,7 @@
       "aliases": ["pork gravy mix"],
       "basis": "surveyed",
       "contains": ["pork"],
+      "mayContain": ["beef", "chicken"],
       "since": 3
     },
     {
@@ -179,6 +183,7 @@
       "aliases": ["mushroom gravy mix"],
       "basis": "surveyed",
       "contains": ["mushroom"],
+      "mayContain": ["beef", "sherry"],
       "since": 3
     },
     {
@@ -189,6 +194,7 @@
       "aliases": ["sausage gravy mix", "country sausage gravy"],
       "basis": "surveyed",
       "contains": ["sausage"],
+      "mayContain": ["pork", "beef", "chicken"],
       "since": 3
     },
     {

@@ -91,6 +91,20 @@ shrimp chips	crustacean-shellfish	wheat
 seafood medley		crustacean-shellfish fish		seafood-mix	
 masago	fish			roe	
 ikura	fish			roe	
+breaded cod fillets	fish wheat	egg milk soy		breaded-fish	
+beer battered cod	fish wheat	egg milk soy	beer	breaded-fish beer-battered-fish	
+beer-battered haddock fillets	fish wheat	egg milk soy	beer	beer-battered-fish	
+beer battered whiting	fish wheat	egg milk soy	beer	beer-battered-fish	
+beer battered shrimp	crustacean-shellfish wheat	egg milk soy		breaded-shrimp	
+beer battered clam strips	wheat	egg milk soy		clam-strip	
+breaded shrimp	crustacean-shellfish wheat	egg milk soy		breaded-shrimp	
+popcorn shrimp	crustacean-shellfish wheat	egg milk soy		breaded-shrimp	
+clam strips	wheat	egg milk soy		clam-strip	
+stuffed clams	milk wheat	egg sesame soy		stuffed-clam	
+breaded calamari		egg fish milk soy wheat		breaded-calamari	
+breaded scallops		egg milk soy wheat		breaded-scallop	
+breaded prawns	crustacean-shellfish wheat	egg milk soy		breaded-shrimp	
+fried catfish	fish wheat	egg milk soy		breaded-fish	
 1 can tuna, drained	fish	soy		tuna	
 2 cans chunk light tuna in water	fish	soy		canned-tuna water	
 canned tuna	fish	soy		canned-tuna	

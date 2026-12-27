@@ -53,10 +53,6 @@
       "reason": "Hides one. The line reads as chicken, since the app skips “fillets,” and 5 of 7 labels declare wheat. The bag is breaded or sauced more often than not. STATUS.md lists it for a pull request that needs the label."
     },
     {
-      "line": "chicken marsala",
-      "reason": "Hides one, as a dish. The line reads in full as chicken and marsala, and 6 of 7 labels of the dish declare milk. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
-    },
-    {
       "line": "chicken meat",
       "reason": "No allergen is hidden. One label is plain chunk chicken meat. The rest are dishes that name white chicken meat among their parts."
     },
@@ -65,12 +61,8 @@
       "reason": "No allergen is hidden. The line reads as chicken and meatball, which warns of wheat, soy, milk, and egg. Sesame is on 2 of 29 labels, both teriyaki kinds, and it is a lead for meatball’s entry."
     },
     {
-      "line": "chicken parmesan",
-      "reason": "Hides one, as a dish. The line reads in full as chicken and parmesan, which warns of milk, and all 10 labels of the dish declare wheat. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
-    },
-    {
       "line": "chicken pasta",
-      "reason": "Hides one, as a dish. The line reads in full as chicken and pasta, and all 5 labels declare milk. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
+      "reason": "Hides one, as a dish. The line reads in full as chicken and pasta, and all 5 labels declare milk. They are skillet meals and bowls of several kinds, and no one food goes by the name, so it has no entry. Whether such a line needs more than this reason is a question for the maintainer, and STATUS.md lists it."
     },
     {
       "line": "chicken pieces",
@@ -78,7 +70,7 @@
     },
     {
       "line": "chicken rice",
-      "reason": "Hides one, as a dish. The line reads in full as chicken and rice, and all 5 labels declare soy. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
+      "reason": "Hides one, as a dish. The line reads in full as chicken and rice, and all 5 labels declare soy. They are soups, bowls, and skillet meals of several kinds, and no one food goes by the name, so it has no entry. Whether such a line needs more than this reason is a question for the maintainer, and STATUS.md lists it."
     },
     {
       "line": "chicken tenderloins",
@@ -154,7 +146,7 @@
     },
     {
       "line": "shrimp",
-      "reason": "No allergen is hidden. The labels that end in “shrimp” and declare milk, wheat, or soy are breaded, battered, popcorn, tempura, butterfly, stuffed, and scampi shrimp, shrimp sold with a cocktail sauce, and meals named for shrimp. A survey of 539 labels of plain shrimp from 124 makers shows wheat on 11, milk on 9, and soy on 6, and each of the 18 labels that declare more is a breaded, butterfly, jalapeno, or scampi kind, or a pack with a sauce. A cook’s shrimp is the plain shellfish. “Breaded shrimp” and “popcorn shrimp” read as shrimp and hide wheat, and STATUS.md lists them."
+      "reason": "No allergen is hidden. The labels that end in “shrimp” and declare milk, wheat, or soy are breaded, battered, popcorn, tempura, butterfly, stuffed, and scampi shrimp, shrimp sold with a cocktail sauce, and meals named for shrimp. A survey of 539 labels of plain shrimp from 124 makers shows wheat on 11, milk on 9, and soy on 6, and each of the 18 labels that declare more is a breaded, butterfly, jalapeno, or scampi kind, or a pack with a sauce. A cook’s shrimp is the plain shellfish. “Breaded shrimp” and “popcorn shrimp” read as breaded shrimp, which holds wheat."
     },
     {
       "line": "tilapia fillets",
@@ -166,7 +158,7 @@
     },
     {
       "line": "cod fillets",
-      "reason": "No allergen is hidden. Wheat is on 12 of 32 labels, each a breaded, battered, or crusted fillet; one is named “wild caught cod fillets” alone and lists a beer batter. A cook’s cod fillets is the raw fish. “Breaded cod fillets” and “beer battered cod” read as cod and hide wheat, and STATUS.md lists them."
+      "reason": "No allergen is hidden. Wheat is on 12 of 32 labels, each a breaded, battered, or crusted fillet; one is named “wild caught cod fillets” alone and lists a beer batter. A cook’s cod fillets is the raw fish. “Breaded cod fillets” and “beer battered cod” read as breaded fish, which holds wheat."
     },
     {
       "line": "smoked salmon",
@@ -190,7 +182,7 @@
     },
     {
       "line": "clams",
-      "reason": "No allergen is hidden. The labels that declare are stuffed clams and fried clams, and one can of smoked baby clams that declares soy. A survey of 16 labels of canned clams from 12 makers declares nothing. “Stuffed clams” and “fried clams” read as clam with a word left over, and STATUS.md lists them."
+      "reason": "No allergen is hidden. The labels that declare are stuffed clams and fried clams, and one can of smoked baby clams that declares soy. A survey of 16 labels of canned clams from 12 makers declares nothing. “Stuffed clams” and “fried clams” have entries of their own, which hold wheat."
     },
     {
       "line": "lobster ravioli",
@@ -206,11 +198,11 @@
     },
     {
       "line": "clam strips",
-      "reason": "Hides three. The line reads in full as clam and gives no warning. All 10 labels are breaded strips: wheat is on 10, milk on 8, and egg on 5. STATUS.md lists it among the next pull requests, which need the label."
+      "reason": "No allergen is hidden now. Clam strips have an entry of their own, which holds wheat and may hold milk, egg, and soy, as its survey of 8 labels from 5 makers shows."
     },
     {
       "line": "scallops",
-      "reason": "No allergen is hidden. The labels that declare are seasoned, stuffed, breaded, butter-sauced, and bacon-wrapped scallops. A survey of 46 labels of plain scallops from 30 makers shows milk and wheat on one label, a seasoned kind. A cook’s scallops are the plain shellfish. “Breaded scallops” reads as scallop and hides wheat, and STATUS.md lists it."
+      "reason": "No allergen is hidden. The labels that declare are seasoned, stuffed, breaded, butter-sauced, and bacon-wrapped scallops. A survey of 46 labels of plain scallops from 30 makers shows milk and wheat on one label, a seasoned kind. A cook’s scallops are the plain shellfish. “Breaded scallops” has an entry of its own, which may hold wheat."
     },
     {
       "line": "crabmeat",
@@ -254,7 +246,7 @@
     },
     {
       "line": "calamari",
-      "reason": "No allergen is hidden. The two labels that declare wheat are breaded calamari. “Breaded calamari” reads as squid with a word left over, and STATUS.md lists it."
+      "reason": "No allergen is hidden. The two labels that declare wheat are breaded calamari. “Breaded calamari” has an entry of its own, which may hold wheat."
     },
     {
       "line": "lobster",

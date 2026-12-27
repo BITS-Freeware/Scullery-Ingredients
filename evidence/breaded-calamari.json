@@ -1,0 +1,32 @@
+{
+  "id": "breaded-calamari",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "breaded calamari", "fried calamari", "crispy calamari", "breaded calamari rings",
+    "calamari fries", "breaded squid", "tempura calamari", "salt and pepper calamari",
+    "battered calamari", "breaded squid rings", "crunchy calamari", "oven ready breaded calamari",
+    "panko calamari", "wild panko calamari", "squid panko strips", "fried calamari rings",
+    "breaded calamari strips", "panko breaded calamari"
+  ],
+  "labels": 4,
+  "makers": 3,
+  "classes": {
+    "milk": {
+      "labels": 1,
+      "makers": 1
+    },
+    "fish": {
+      "labels": 1,
+      "makers": 1
+    },
+    "wheat": {
+      "labels": 4,
+      "makers": 3
+    },
+    "soy": {
+      "labels": 2,
+      "makers": 2
+    }
+  },
+  "records": [2368666, 2378082, 2437969, 2450199]
+}
