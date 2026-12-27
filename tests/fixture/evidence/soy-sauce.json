@@ -1,7 +1,7 @@
 {
   "id": "soy-sauce",
   "dataDate": "2026-10-29",
-  "terms": ["soy sauce"],
+  "terms": ["soy sauce", "shoyu sauce"],
   "labels": 20,
   "makers": 8,
   "classes": {
