@@ -95,7 +95,7 @@ The maintainer chose on 2026-12-24 to let the gate pass where the two readers di
 - **Allowing `pull_request_target`.** Approved on 2026-12-24 and asked for, and not set yet. With it, `shrank` takes its workflow from `main`, and a pull request can’t edit the check that judges it. Once it is set, put the workflow that uses it back from commit 71b2c41, in a pull request of its own whose first run is watched. Until then, a pull request that edits `.github/workflows/shrank.yml` is caught only by review.
 - **Three approval labels were added on 2026-12-26,** for more names of the flour blend (pull request 88), onion rings (90), and mashed potatoes (91). Each was checked against its pull request’s `shrank` report before the merge, and each kept the same fingerprint after its conflict with the others was settled. What came with the approvals is under “Answers from the maintainer” below. Two more followed that day: three more names for the blend (95), and almond flour’s move with thirty more names for the blend (98, which took the place of 97).
 - **Checkpoint 05’s four questions** are answered (“Answers from the maintainer” below).
-- **Checkpoint 06’s four questions,** in [its report](docs/checkpoints/06-phase-1-label-tool.md#questions-for-the-maintainer): whether other work may go on while a fix for a hidden allergen waits only for the label; when a warning kept on belief may come off, with bratwurst’s and turkey pepperoni’s milk as the cases; whether the other sausages leave the plain meats; and when an entry has enough names. The report recommends an answer to each.
+- **Checkpoint 06’s four questions** are answered (“Answers from the maintainer” below). Two of the answers lead to pull requests that need the label: taking the possible milk warning off turkey pepperoni, and moving the other sausages out from under the plain meats, which is a new approval.
 - **A request to the app,** approved on 2026-12-26: read a hyphen as a space before “covered,” “coated,” “dipped,” “filled,” “stuffed,” “crusted,” “glazed,” and “topped,” so that “cheese-stuffed olives” reads as “cheese stuffed olives” does. A word that ends in “-free” stays whole. Entries can’t reach every coating or filling, and a change to the app can’t reach the versions already in use, so both are needed. Done for the app’s version 1.0, with “&” read as “and”, and version 2 of the reader program has both. The tools here read lines the same way.
 - **A second approval before the Phase 1 gate.** Sesame oil and walnut oil fail the parent test and still sit under oil. Moving them changes the approved table, so it comes as a pull request of its own, with plain oil saying that it may hold sesame and tree nuts, and it needs the approval label again.
 - **Two names counsel listed** (“Open questions” below).
@@ -168,6 +168,17 @@ On 2026-12-26 the maintainer accepted all four of the report’s recommendations
 4. **Four names leave their entries,** in one pull request with the label: “broccolini” and “craisin” go to the trade-name list once a label record is checked for each, Vidalia onion gets its own entry under yellow onion, and “unsweetened coconut” comes out.
 
 The third and fourth are changes to the catalogue, and they wait, as all such work does, until the last fix for a hidden allergen (pull request 77) is merged.
+
+**Checkpoint 06**
+
+On 2026-12-27 the maintainer accepted all four of the report’s recommendations, in the words “Use all four”. Each change the answers call for goes in as its own pull request.
+
+1. **Work while a fix waits.** When the fix for a hidden allergen is written, reviewed, and green, the checkpoint has said how the entry got through, and the fix waits only for the label, other work goes on, on entries and names the fix doesn’t touch. No release is made until the fix is merged. The roadmap’s rule on what waits says so now.
+2. **Warnings kept on belief.** Such a warning stays while any counted label truly declares the class, and may come off, with the label, once a full survey shows none. So bratwurst keeps its possible milk warning, and turkey pepperoni’s comes off in a pull request of its own that needs the label.
+3. **Sausages under plain meats.** Chicken sausage, turkey sausage, and pork sausage go under `sausage` alone, and beef hot dog under `hot-dog` alone, each containing its meat. The roadmap’s example is corrected with the move. The approved Phase 1 table doesn’t list these moves, so they come as a new approval: a pull request of their own with the label.
+4. **Enough names.** An entry has enough names when every wording that two makers use on labels reads right and a round of 50 new lines finds none that loses a warning. The reviewer closes the set, lines left over are listed here, and one that loses a warning always goes to the maintainer.
+
+The answer was to the four recommendations. It is not the label on any pull request.
 
 **The flour blends, and fried onions with stuffed olives**
 
