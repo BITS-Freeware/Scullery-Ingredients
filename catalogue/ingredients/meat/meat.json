@@ -82,7 +82,7 @@
       "parentId": "chicken",
       "aliases": [
         "boneless chicken breast", "boneless skinless chicken breast", "chicken cutlet",
-        "chicken tender", "chicken tenderloin"
+        "chicken tenderloin"
       ]
     },
     {
@@ -122,10 +122,23 @@
       "id": "chicken-sausage",
       "kind": "ingredient",
       "name": "chicken sausage",
-      "parentId": "chicken",
+      "parentId": "sausage",
       "aliases": ["chicken italian sausage", "chicken apple sausage"],
-      "alsoUnder": ["sausage"],
-      "basis": "surveyed"
+      "basis": "surveyed",
+      "contains": ["chicken"]
+    },
+    {
+      "id": "chicken-tender",
+      "kind": "ingredient",
+      "name": "chicken tender",
+      "parentId": "meat",
+      "aliases": [
+        "chicken strip", "chicken finger", "chicken breast tender", "chicken breast strip",
+        "breaded chicken tender", "breaded chicken strip"
+      ],
+      "basis": "surveyed",
+      "contains": ["chicken"],
+      "since": 3
     },
     {
       "id": "duck",
@@ -223,10 +236,10 @@
       "id": "beef-hot-dog",
       "kind": "ingredient",
       "name": "beef hot dog",
-      "parentId": "beef",
+      "parentId": "hot-dog",
       "aliases": ["beef frank", "all-beef hot dog"],
-      "alsoUnder": ["hot-dog"],
-      "basis": "surveyed"
+      "basis": "surveyed",
+      "contains": ["beef"]
     },
     {
       "id": "beef-salami",
@@ -423,10 +436,10 @@
       "id": "pork-sausage",
       "kind": "ingredient",
       "name": "pork sausage",
-      "parentId": "pork",
+      "parentId": "sausage",
       "aliases": ["breakfast sausage"],
-      "alsoUnder": ["sausage"],
-      "basis": "surveyed"
+      "basis": "surveyed",
+      "contains": ["pork"]
     },
     {
       "id": "italian-sausage",
@@ -544,10 +557,10 @@
       "id": "turkey-sausage",
       "kind": "ingredient",
       "name": "turkey sausage",
-      "parentId": "turkey",
+      "parentId": "sausage",
       "aliases": ["turkey italian sausage", "turkey kielbasa"],
-      "alsoUnder": ["sausage"],
-      "basis": "surveyed"
+      "basis": "surveyed",
+      "contains": ["turkey"]
     },
     {
       "id": "turkey-bacon",

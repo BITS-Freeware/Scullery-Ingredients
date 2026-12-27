@@ -36,7 +36,7 @@ An alias can’t be the entry’s own ID: the app refuses it. So an entry whose 
 
 - **The parent test.** Put B under A only when a recipe that asks for A is satisfied by B. Chicken thighs pass under chicken. Almond flour fails under flour.
 - **When it fails,** the parent is a group, and the entry says what it contains.
-- **A second parent** goes in `alsoUnder` when the item is truly both.
+- **A second parent** goes in `alsoUnder` when the item is truly both, which means it passes the parent test under each. Chicken sausage doesn’t: a recipe that asks for chicken isn’t satisfied by it, so it sits under sausage alone and contains chicken.
 - **A parent’s `contains` reaches its children.** Its `mayContain` doesn’t. A new entry under a parent that says `mayContain` restates each item as `contains` or `mayContain`.
 - **A plain parent warns only of what its class entries hold.** The app gives plain “bread” no egg warning though brioche, under it, contains egg. When a child holds an allergen that its parent doesn’t warn of, say `mayContain` on the parent. The checker warns of a parent that lacks one (`parent-lacks`). Each new child of that parent then restates the item.
 - **`aisle`** is given only where it differs from the parent’s.
@@ -234,23 +234,23 @@ The seed has it under `flour`:
 - **Who decides:** the maintainer. Rule 3 lets a move that fails the parent test go ahead on the approval and the reason, without a source, when it loses only the old parent itself. Here plain flour loses a warning too, and rule 3 covers that as well: no source is needed, because almond flour was the warning’s only cause and keeps the allergen itself. The approval and the reason are still needed, and `shrank` waits for the label.
 - **Where the facts come from:** the roadmap’s own example of the parent test.
 
-### 7. Two parents, and a parent that says “may”: chicken sausage
+### 7. One parent, and a parent that says “may”: chicken sausage
 
 ```json
 {
   "id": "chicken-sausage",
   "kind": "ingredient",
   "name": "chicken sausage",
-  "parentId": "chicken",
+  "parentId": "sausage",
   "aliases": ["chicken italian sausage", "chicken apple sausage"],
-  "alsoUnder": ["sausage"],
+  "contains": ["chicken"],
   "mayContain": ["pork", "beef", "turkey", "lamb"],
   "since": 1
 }
 ```
 
-- **Parents:** it is truly both, so it has a second parent. Someone who leaves out chicken and someone who leaves out sausage both need it found.
-- **Restating:** `sausage` says it may contain pork, beef, chicken, turkey, and lamb. A child doesn’t inherit that. Chicken is certain through the first parent. Each of the others is restated as `mayContain`, because no source rules it out, and a casing is often pork.
+- **Parent:** sausage alone. A recipe that asks for sausage is satisfied by it, and one that asks for chicken isn’t, so chicken is something it contains and not a second parent. Someone who leaves out chicken still finds it, through `contains`.
+- **Restating:** `sausage` says it may contain pork, beef, chicken, turkey, and lamb. A child doesn’t inherit that. Chicken is certain, so it is a `contains`. Each of the others is restated as `mayContain`, because no source rules it out, and a casing is often pork.
 - **Basis:** none is shown, because none is settled. A sausage is a made food, so it is never `whole`. It becomes `defined` or `surveyed` when a standard or a survey is on file, and until then it keeps its line on the list of the seed’s faults. It isn’t marked `unknown` while a standard or a survey can settle it: the app couldn’t check a line that names it.
 - **Where the facts come from:** the seed’s `sausage` entry and the roadmap’s rule on `mayContain`. The casing is a belief, which is all a `mayContain` needs.
 

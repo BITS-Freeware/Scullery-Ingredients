@@ -218,7 +218,8 @@ cooks	rotisserie chicken, shredded	chicken		none
 cooks	cooked chicken, diced	chicken		none						
 cooks	ground chicken	ground-chicken		none						
 cooks	chicken livers, trimmed	chicken-liver		none						
-cooks	chicken tenders	chicken-breast		none						
+cooks	chicken tenders	chicken-tender		egg (may), milk (may), soy (may), wheat (may)						
+cooks	chicken strips	chicken-tender		egg (may), milk (may), soy (may), wheat (may)						
 cooks	Cornish game hens		cornish game hen	none	cornish game hen	chicken meat				
 cooks	chicken sausage, sliced	chicken-sausage		milk (may)						
 cooks	ground turkey	ground-turkey		none						
