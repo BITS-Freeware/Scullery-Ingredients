@@ -132,6 +132,25 @@ class ScanTests(unittest.TestCase):
                              + packs(390, "Turkey Bacon Bits", "Turkey, wheat flour."))
         self.assertEqual(sorted(found), ["turkey bacon", "turkey bacon bits"])
         self.assertEqual(found["turkey bacon bits"]["entries"], ["turkey-bacon"])
+        # That holds when only bacon is asked for: the labels are still
+        # turkey bacon's, so they bring up no line at all.
+        found, _ = self.scan(packs(380, "Uncured Turkey Bacon", "Turkey, soy protein.")
+                             + packs(390, "Turkey Bacon Bits", "Turkey, wheat flour."),
+                             wanted={"bacon"})
+        self.assertEqual(sorted(found), [])
+
+    def test_a_one_word_name_counts_whatever_comes_before_it(self):
+        labels = packs(400, "Pork Bacon", "Pork, soy protein.")
+        self.assertEqual(sorted(self.scan(labels)[0]), ["bacon", "pork bacon"])
+        self.assertEqual(sorted(self.scan(labels, wanted={"bacon"})[0]), ["bacon"])
+
+    def test_a_joined_name_gives_way_to_a_shorter_one_that_is_not(self):
+        names = scan.names_of(ENTRIES)
+        found = scan.phrases_in("Hickory & Turkey Bacon", names, names)
+        self.assertEqual([" ".join(phrase) for phrase, _, _ in found], ["bacon"])
+        found = scan.phrases_in("Hickory & Turkey Bacon Bits", names, names)
+        self.assertEqual([" ".join(phrase) for phrase, _, _ in found], ["bacon bit"])
+        self.assertEqual(scan.phrases_in("Turkey Bacon & Cheese", names, names), [])
 
     def test_what_may_stand_before_a_name(self):
         names = scan.names_of(ENTRIES)

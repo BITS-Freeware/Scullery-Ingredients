@@ -118,8 +118,9 @@ def phrases_in(description, wanted, every):
     written, whether it is crowded)]. A phrase is a wanted name at the end
     of the part before the first comma, or a wanted name and one more word
     there when the two together aren't a name of any entry. Where two names
-    end at the same word, the longer one is the label's, and a name with a
-    word after it comes before a shorter name that takes that word in. A size, a
+    end at the same word, the longer one is the label's. A name of two or
+    more words gives way to a name with a word after it that takes in more
+    words; a one-word name always counts. A size, a
     number, or a plain descriptor at the end is passed over first, so
     "chicken strips original 12 oz" ends with "chicken strips". What may
     stand before a phrase is in joined() and crowded()."""
@@ -135,21 +136,25 @@ def phrases_in(description, wanted, every):
     found = []
     longest = max((len(name) for name in every), default=0)
 
-    def longest_name(words):
-        """The longest name of any entry that ends these words. A label
-        that ends in "chicken sausage" is sold as that, not as sausage."""
+    def longest_name(after):
+        """The longest name of any entry that ends the words, `after`
+        words from the end, and isn't joined to another food. A label that
+        ends in "chicken sausage" is sold as that, not as sausage, and
+        "boneless & skinless chicken thighs" is still chicken thighs."""
+        words = folded[:len(folded) - after]
         for length in range(min(longest, len(words)), 0, -1):
-            if tuple(words[-length:]) in every:
+            if (tuple(words[-length:]) in every
+                    and not joined(tokens, at[-length - after])):
                 return tuple(words[-length:])
         return None
-    name, before = longest_name(folded), longest_name(folded[:-1])
+    name, before = longest_name(0), longest_name(1)
     if before and tuple(folded[-len(before) - 1:]) not in every:
-        if name and len(before) + 1 > len(name):
+        if name and len(name) > 1 and len(before) + 1 > len(name):
             name = None         # "turkey bacon bits" is turkey bacon, not bacon bits
-        if before in wanted and not joined(tokens, at[-len(before) - 1]):
+        if before in wanted:
             found.append((tuple(folded[-len(before) - 1:]),
                           " ".join(written[-len(before) - 1:]), False))
-    if name in wanted and not joined(tokens, at[-len(name)]):
+    if name in wanted:
         found.append((name, " ".join(written[-len(name):]), crowded(tokens, at[-len(name)])))
     return found
 
