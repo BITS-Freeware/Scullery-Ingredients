@@ -71,7 +71,31 @@
       "kind": "ingredient",
       "name": "chili oil",
       "parentId": "oil",
-      "aliases": ["chili crisp", "chile oil"]
+      "aliases": [
+        "chili crisp", "chile oil", "red chili oil", "green chili oil", "thai chili oil",
+        "bird's eye chili oil", "bird s eye chili oil", "hot chili oil", "fresh chili oil",
+        "dried chili oil", "red chili crisp", "green chili crisp", "thai chili crisp",
+        "bird's eye chili crisp", "bird s eye chili crisp", "hot chili crisp", "fresh chili crisp",
+        "dried chili crisp"
+      ],
+      "aliasesSince": {
+        "red chili oil": 3,
+        "green chili oil": 3,
+        "thai chili oil": 3,
+        "bird's eye chili oil": 3,
+        "bird s eye chili oil": 3,
+        "hot chili oil": 3,
+        "fresh chili oil": 3,
+        "dried chili oil": 3,
+        "red chili crisp": 3,
+        "green chili crisp": 3,
+        "thai chili crisp": 3,
+        "bird's eye chili crisp": 3,
+        "bird s eye chili crisp": 3,
+        "hot chili crisp": 3,
+        "fresh chili crisp": 3,
+        "dried chili crisp": 3
+      }
     },
     {
       "id": "lard",
