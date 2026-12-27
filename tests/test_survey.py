@@ -334,6 +334,11 @@ class TheFoodItselfTests(unittest.TestCase):
         self.assertFalse(self.itself("Sauce, Buffalo Wing", terms=("buffalo wing",)))
         self.assertFalse(self.itself("Buffalo Wing Dipping Sauce", terms=("buffalo wing",)))
         self.assertFalse(self.itself("Steak Rub Seasoning", terms=("steak",)))
+        self.assertFalse(self.itself("Hot Sauce, Garlic", terms=("garlic",)))
+        self.assertFalse(self.itself("Barbeque Sauce Original 18 oz, Honey", terms=("honey",)))
+        self.assertFalse(survey.made_of_it("Pasta Sauces, Marinara", ("marinara sauce", "marinara")))
+        self.assertTrue(self.itself("Meatballs w/ Sauce", terms=("meatballs",)))
+        self.assertTrue(self.itself("Chicken Wings, Buffalo Sauce", terms=("chicken wings",)))
         self.assertFalse(self.itself("Buffalo Wing Hot Sauce",
                                      terms=("buffalo wing", "hot buffalo wing")))
         self.assertTrue(self.itself("Soy Sauce, Soy Sauce"))

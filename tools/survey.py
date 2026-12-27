@@ -82,10 +82,11 @@ NOT_A_MAKER = {"inc", "llc", "co", "company", "corp", "corporation", "ltd", "the
 # reach, so "meatballs in tomato sauce", "meatballs & sauce", and "kimchi
 # with fish sauce" are still the food. One such place anywhere rules the
 # label out, since a description often says the name twice: "buffalo wing
-# sauce, buffalo wing".
+# sauce, buffalo wing". A description that names a sauce and no term before
+# its first comma is ruled out too: "hot sauce, garlic" is no garlic.
 MADE_OF_IT = {"sauce", "paste", "seasoning"}
 MADE_OF_IT |= {plural(word) for word in MADE_OF_IT}
-JOINS = {"with", "in", "and", "of", "a", "an", "the"}
+JOINS = {"with", "w", "in", "on", "over", "for", "and", "or", "plus", "of", "a", "an", "the"}
 
 
 class Refused(Exception):
@@ -100,12 +101,24 @@ def maker(name):
     return " ".join([word for word in words(name) if word not in NOT_A_MAKER][:3])
 
 
-def made_of_it(description, brand_words, terms):
+def made_of_it(description, terms):
     """Whether a label is a sauce, a paste, or a seasoning named after the
-    food: one of those words follows a term, or opens the description as
-    in "sauce, buffalo wing", and no term holds the word."""
-    found = words(description.replace(",", " and ").replace("&", " and "))
+    food: one of those words follows a term, or the part before the first
+    comma names such a thing and no term, as in "sauce, buffalo wing" or
+    "hot sauce, garlic". A term that holds the word keeps its labels."""
     named = {word for term in terms for word in words(term)}
+    first = words(description.split(",")[0])
+    while first and first[-1] not in MADE_OF_IT and (first[-1] in PLAIN or first[-1][0].isdigit()):
+        first.pop()
+    if (first and first[-1] in MADE_OF_IT and first[-1] not in named
+            and catalogue.singular(first[-1]) not in named
+            and not any(first[at:at + len(wanted)] == wanted for term in terms
+                        for wanted in [words(term)] for at in range(len(first)))):
+        return True
+    found = description
+    for mark in (",", "&", "+", "/"):
+        found = found.replace(mark, " and ")
+    found = words(found)
     if found and found[0] in MADE_OF_IT and found[0] not in named:
         return True
     for term in terms:
@@ -131,7 +144,7 @@ def is_the_food(description, brand_words, terms):
     sauce" lets "dark" stand anywhere in a soy sauce's description.
     "Sauce", "paste", and "seasoning" are plain words that rule a label
     out when one follows a term, as made_of_it() says."""
-    if made_of_it(description, brand_words, terms):
+    if made_of_it(description, terms):
         return False
     found = words(description)
     found = [word for at, word in enumerate(found)
