@@ -96,7 +96,7 @@ Field names match the seed, so the app’s current reader takes the built file a
 | `id` | For a new entry: lowercase words joined by hyphens, from the US English name, singular. Seed IDs stay as they are. |
 | `kind` | `ingredient`, or `category` for a group. Only ingredients match a recipe line. |
 | `name`, `aliases` | US English name first, then what cooks write: regional names, spellings, and common romanized names. Leave out aliases that only add a preparation word, such as “minced garlic.” |
-| `parentId`, `alsoUnder` | One parent by the parent test, and further parents when the item is truly both (chicken sausage is a sausage and chicken) |
+| `parentId`, `alsoUnder` | One parent by the parent test, and further parents only when the item passes that test under each. Chicken sausage doesn’t: a recipe that asks for chicken isn’t satisfied by it, so it sits under sausage alone and contains chicken |
 | `basis` | `whole`, `defined`, `surveyed`, or `unknown`, on every ingredient |
 | `contains`, `mayContain` | IDs of other entries. Children inherit `contains` but not `mayContain`. A new entry under a parent that has `mayContain` restates each item as `contains` or `mayContain`. Only a full survey of the new entry rules an item out. No claim in `sources` does. |
 | `aisle` | One of Produce, Meat, Seafood, Dairy & Eggs, Bakery, Dry goods, Canned & Jarred, Spices & Baking, Beverages, or Frozen. The app’s “Other” is refused. Give it only where it differs from the parent’s. |
