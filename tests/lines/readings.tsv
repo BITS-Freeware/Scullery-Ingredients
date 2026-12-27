@@ -219,7 +219,7 @@ cooks	boneless, skinless chicken thighs, trimmed	chicken-thigh		none
 cooks	chicken wings, tips removed	chicken-wing	tip removed	none						
 cooks	chicken drumsticks	chicken-drumstick		none						
 cooks	whole chicken (about 4 pounds)	whole-chicken		none						
-cooks	rotisserie chicken, shredded	chicken		none						
+cooks	rotisserie chicken, shredded	rotisserie-chicken		none						
 cooks	cooked chicken, diced	chicken		none						
 cooks	ground chicken	ground-chicken		none						
 cooks	chicken livers, trimmed	chicken-liver		none						
@@ -317,7 +317,7 @@ cooks	merguez	merguez		none
 cooks	goat meat, bone-in	goat		none						
 cooks	rabbit, cut into pieces	rabbit		none						
 cooks	venison loin	venison	loin	none	loin					
-cooks	ground bison	bison		none						
+cooks	ground bison	ground-bison		none						
 cooks	meatballs	meatball		egg (may), milk (may), soy (may), wheat (may)						
 cooks	ground meat	ground-meat		none						
 cooks	schmaltz	schmaltz		none						
@@ -330,6 +330,8 @@ cooks	pig’s feet		pig s feet	none	pig feet	pork
 cooks	blood sausage	sausage	blood	milk (may), soy (may)	blood	wheat pork		milk soy		
 cooks	Spam		spam	none	spam	pork meat				
 cooks	liverwurst		liverwurst	none	liverwurst	milk pork meat				
+cooks	deli turkey	deli-turkey		none						
+cooks	sliced deli turkey breast	deli-turkey		none						
 cooks	salmon fillets, skin on	salmon		fish (contains)						
 cooks	skinless salmon fillet	salmon		fish (contains)						
 cooks	wild-caught sockeye salmon	salmon	wild-caught sockeye	fish (contains)	sockeye					

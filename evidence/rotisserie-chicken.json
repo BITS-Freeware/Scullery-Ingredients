@@ -1,0 +1,15 @@
+{
+  "id": "rotisserie-chicken",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "rotisserie chicken", "rotisserie seasoned chicken", "rotisserie style chicken",
+    "rotisserie chicken breast", "whole rotisserie chicken"
+  ],
+  "labels": 18,
+  "makers": 12,
+  "classes": {},
+  "records": [
+    2298552, 2340498, 2402596, 2426947, 2426950, 2429845, 2485026, 2489278, 2489445, 2499699,
+    2615762, 2615763, 2620937, 2622084, 2641732, 2656901, 2660913, 2676659
+  ]
+}

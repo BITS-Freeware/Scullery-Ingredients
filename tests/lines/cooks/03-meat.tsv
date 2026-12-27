@@ -4,7 +4,7 @@ boneless, skinless chicken thighs, trimmed			chicken meat	chicken-thigh
 chicken wings, tips removed			chicken	chicken-wing	
 chicken drumsticks			chicken	chicken-drumstick	
 whole chicken (about 4 pounds)			chicken	whole-chicken	
-rotisserie chicken, shredded			chicken	chicken	
+rotisserie chicken, shredded			chicken	rotisserie-chicken	
 cooked chicken, diced			chicken	chicken	
 ground chicken			chicken	ground-chicken	
 chicken livers, trimmed			chicken	chicken-liver	
@@ -102,7 +102,7 @@ merguez			lamb	merguez
 goat meat, bone-in			goat meat	goat	
 rabbit, cut into pieces			rabbit	rabbit	
 venison loin			venison	venison	
-ground bison			bison	bison	
+ground bison			bison	ground-bison	
 meatballs		wheat egg milk soy	meat	meatball	
 ground meat			meat	ground-meat	
 schmaltz			chicken	schmaltz	
@@ -115,3 +115,5 @@ pig’s feet			pork
 blood sausage		wheat	pork meat		
 Spam			pork meat		
 liverwurst		milk	pork meat		
+deli turkey			turkey	deli-turkey	
+sliced deli turkey breast			turkey	deli-turkey	
