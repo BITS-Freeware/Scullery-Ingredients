@@ -34,6 +34,16 @@
       "entry": "bacon-bit",
       "term": "real bacon pieces",
       "reason": "On a label this is the jar of real bits, and none of the labels that declare soy carries the name. As a recipe line it is most often bacon cut into pieces, so the line keeps reading as bacon, which holds pork for certain."
+    },
+    {
+      "entry": "imitation-crab",
+      "term": "crab flavored seafood",
+      "reason": "Hides four. The line reads as crab, with “flavored seafood” left over, and warns of crustacean shellfish alone, while the labels declare fish, egg, soy, and wheat. As a name of imitation crab it would lower the shellfish warning from certain to possible, so it comes in a pull request of its own, which needs the label."
+    },
+    {
+      "entry": "imitation-crab",
+      "term": "imitation crabmeat",
+      "reason": "Hides five. The app reads the line as nothing and gives no warning, while the labels declare fish, egg, crustacean shellfish, soy, and wheat. The tools read it as crab, so as a name of imitation crab it would lower the shellfish warning from certain to possible in the change report. It comes in a pull request of its own, which needs the label."
     }
   ]
 }

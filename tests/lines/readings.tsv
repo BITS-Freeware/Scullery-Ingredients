@@ -406,7 +406,7 @@ cooks	squid ink	squid	ink	none	ink
 cooks	conch		conch	none	conch	mollusk				
 cooks	abalone		abalone	none	abalone	mollusk				
 cooks	sea urchin (uni)		sea urchin uni	none	sea urchin uni					
-cooks	frozen seafood mix, thawed	seafood-mix		crustacean-shellfish (may), fish (may)						
+cooks	frozen seafood mix, thawed	seafood-mix		crustacean-shellfish (contains), egg (may), fish (may), soy (may)				egg soy		
 cooks	fish stock	fish-stock		fish (contains)						
 cooks	seafood stock	seafood-stock		crustacean-shellfish (may), fish (may)						
 cooks	shrimp stock	shrimp-stock		crustacean-shellfish (contains)						
@@ -421,6 +421,9 @@ cooks	taramasalata		taramasalata	none	taramasalata	fish wheat
 cooks	kippers		kipper	none	kipper	fish herring				
 cooks	fish balls	fish	ball	fish (contains)	ball	wheat egg soy				
 cooks	shrimp chips	shrimp	chip	crustacean-shellfish (contains)	chip	wheat				
+cooks	seafood medley	seafood-mix		crustacean-shellfish (contains), egg (may), fish (may), soy (may)				egg soy		
+cooks	masago	roe		fish (contains)						
+cooks	ikura	roe		fish (contains)						
 cooks	yellow onion, diced	yellow-onion		none						
 cooks	large onion, thinly sliced	onion		none						
 cooks	red onion, finely chopped	red-onion		none						

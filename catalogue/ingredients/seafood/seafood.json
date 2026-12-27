@@ -11,133 +11,158 @@
       "kind": "ingredient",
       "name": "fish",
       "parentId": "seafood",
-      "aliases": ["white fish", "whitefish", "fish fillet", "firm white fish"]
+      "aliases": ["white fish", "whitefish", "fish fillet", "firm white fish"],
+      "basis": "whole"
     },
     {
       "id": "salmon",
       "kind": "ingredient",
       "name": "salmon",
       "parentId": "fish",
-      "aliases": ["salmon fillet", "salmon steak", "wild salmon"]
+      "aliases": ["salmon fillet", "salmon steak", "wild salmon"],
+      "basis": "whole"
     },
     {
       "id": "smoked-salmon",
       "kind": "ingredient",
       "name": "smoked salmon",
-      "parentId": "salmon",
-      "aliases": ["lox", "gravlax"]
+      "parentId": "seafood",
+      "aliases": ["lox", "gravlax"],
+      "basis": "surveyed",
+      "contains": ["salmon"]
     },
     {
       "id": "cod",
       "kind": "ingredient",
       "name": "cod",
       "parentId": "fish",
-      "aliases": ["salt cod", "bacalao"]
+      "aliases": ["salt cod", "bacalao"],
+      "basis": "whole"
     },
     {
       "id": "tuna",
       "kind": "ingredient",
       "name": "tuna",
       "parentId": "fish",
-      "aliases": ["tuna steak", "ahi", "canned tuna"]
+      "aliases": ["tuna steak", "ahi", "canned tuna"],
+      "basis": "whole"
     },
     {
       "id": "halibut",
       "kind": "ingredient",
       "name": "halibut",
-      "parentId": "fish"
+      "parentId": "fish",
+      "basis": "whole"
     },
     {
       "id": "tilapia",
       "kind": "ingredient",
       "name": "tilapia",
-      "parentId": "fish"
+      "parentId": "fish",
+      "basis": "whole"
     },
     {
       "id": "trout",
       "kind": "ingredient",
       "name": "trout",
       "parentId": "fish",
-      "aliases": ["smoked trout"]
+      "aliases": ["smoked trout"],
+      "basis": "whole"
     },
     {
       "id": "mackerel",
       "kind": "ingredient",
       "name": "mackerel",
-      "parentId": "fish"
+      "parentId": "fish",
+      "basis": "whole"
     },
     {
       "id": "sardine",
       "kind": "ingredient",
       "name": "sardine",
-      "parentId": "fish"
+      "parentId": "fish",
+      "basis": "whole"
     },
     {
       "id": "anchovy",
       "kind": "ingredient",
       "name": "anchovy",
       "parentId": "fish",
-      "aliases": ["anchovy fillet", "anchovy paste"]
+      "aliases": ["anchovy fillet", "anchovy paste"],
+      "basis": "whole"
     },
     {
       "id": "haddock",
       "kind": "ingredient",
       "name": "haddock",
-      "parentId": "fish"
+      "parentId": "fish",
+      "basis": "whole"
     },
     {
       "id": "sea-bass",
       "kind": "ingredient",
       "name": "sea bass",
       "parentId": "fish",
-      "aliases": ["branzino", "striped bass"]
+      "aliases": ["branzino", "striped bass"],
+      "basis": "whole"
     },
     {
       "id": "snapper",
       "kind": "ingredient",
       "name": "snapper",
       "parentId": "fish",
-      "aliases": ["red snapper"]
+      "aliases": ["red snapper"],
+      "basis": "whole"
     },
     {
       "id": "catfish",
       "kind": "ingredient",
       "name": "catfish",
-      "parentId": "fish"
+      "parentId": "fish",
+      "basis": "whole"
     },
     {
       "id": "swordfish",
       "kind": "ingredient",
       "name": "swordfish",
-      "parentId": "fish"
+      "parentId": "fish",
+      "basis": "whole"
     },
     {
       "id": "mahi-mahi",
       "kind": "ingredient",
       "name": "mahi-mahi",
       "parentId": "fish",
-      "aliases": ["mahi mahi"]
+      "aliases": ["mahi mahi"],
+      "basis": "whole"
     },
     {
       "id": "flounder",
       "kind": "ingredient",
       "name": "flounder",
       "parentId": "fish",
-      "aliases": ["sole"]
+      "aliases": ["sole"],
+      "basis": "whole"
     },
     {
       "id": "herring",
       "kind": "ingredient",
       "name": "herring",
       "parentId": "fish",
-      "aliases": ["pickled herring"]
+      "aliases": ["pickled herring"],
+      "basis": "whole"
     },
     {
       "id": "roe",
       "kind": "ingredient",
       "name": "roe",
       "parentId": "fish",
-      "aliases": ["fish roe", "salmon roe", "caviar", "tobiko"]
+      "aliases": ["fish roe", "salmon roe", "caviar", "tobiko", "masago", "ikura"],
+      "basis": "unknown",
+      "aliasesSince": {
+        "masago": 3,
+        "ikura": 3
+      }
     },
     {
       "id": "bonito-flakes",
@@ -145,14 +170,17 @@
       "name": "bonito flakes",
       "parentId": "fish",
       "aliases": ["katsuobushi", "bonito flake"],
+      "basis": "unknown",
       "aisle": "Dry goods"
     },
     {
       "id": "imitation-crab",
       "kind": "ingredient",
       "name": "imitation crab",
-      "parentId": "fish",
+      "parentId": "seafood",
       "aliases": ["surimi", "crab stick", "krab"],
+      "basis": "surveyed",
+      "contains": ["fish"],
       "mayContain": ["crab"]
     },
     {
@@ -160,8 +188,13 @@
       "kind": "ingredient",
       "name": "mixed seafood",
       "parentId": "seafood",
-      "aliases": ["seafood mix"],
-      "mayContain": ["fish", "shellfish"]
+      "aliases": ["seafood mix", "seafood medley", "seafood blend"],
+      "basis": "unknown",
+      "mayContain": ["fish", "shellfish"],
+      "aliasesSince": {
+        "seafood medley": 3,
+        "seafood blend": 3
+      }
     },
     {
       "id": "shellfish",
@@ -180,13 +213,16 @@
       "kind": "ingredient",
       "name": "shrimp",
       "parentId": "crustacean",
-      "aliases": ["prawn", "jumbo shrimp", "tiger prawn"]
+      "aliases": ["prawn", "jumbo shrimp", "tiger prawn"],
+      "basis": "whole"
     },
     {
       "id": "dried-shrimp",
       "kind": "ingredient",
       "name": "dried shrimp",
-      "parentId": "shrimp"
+      "parentId": "crustacean",
+      "basis": "whole",
+      "contains": ["shrimp"]
     },
     {
       "id": "crab",
@@ -196,21 +232,24 @@
       "aliases": [
         "crabmeat", "crab meat", "lump crab", "lump crabmeat", "dungeness crab", "king crab",
         "blue crab"
-      ]
+      ],
+      "basis": "whole"
     },
     {
       "id": "lobster",
       "kind": "ingredient",
       "name": "lobster",
       "parentId": "crustacean",
-      "aliases": ["lobster tail"]
+      "aliases": ["lobster tail"],
+      "basis": "whole"
     },
     {
       "id": "crawfish",
       "kind": "ingredient",
       "name": "crawfish",
       "parentId": "crustacean",
-      "aliases": ["crayfish", "crawdad"]
+      "aliases": ["crayfish", "crawdad"],
+      "basis": "whole"
     },
     {
       "id": "mollusk",
@@ -223,39 +262,45 @@
       "kind": "ingredient",
       "name": "clam",
       "parentId": "mollusk",
-      "aliases": ["littleneck clam", "canned clam"]
+      "aliases": ["littleneck clam", "canned clam"],
+      "basis": "whole"
     },
     {
       "id": "mussel",
       "kind": "ingredient",
       "name": "mussel",
-      "parentId": "mollusk"
+      "parentId": "mollusk",
+      "basis": "whole"
     },
     {
       "id": "oyster",
       "kind": "ingredient",
       "name": "oyster",
-      "parentId": "mollusk"
+      "parentId": "mollusk",
+      "basis": "whole"
     },
     {
       "id": "scallop",
       "kind": "ingredient",
       "name": "scallop",
       "parentId": "mollusk",
-      "aliases": ["sea scallop", "bay scallop"]
+      "aliases": ["sea scallop", "bay scallop"],
+      "basis": "whole"
     },
     {
       "id": "squid",
       "kind": "ingredient",
       "name": "squid",
       "parentId": "mollusk",
-      "aliases": ["calamari"]
+      "aliases": ["calamari"],
+      "basis": "whole"
     },
     {
       "id": "octopus",
       "kind": "ingredient",
       "name": "octopus",
-      "parentId": "mollusk"
+      "parentId": "mollusk",
+      "basis": "whole"
     }
   ]
 }
