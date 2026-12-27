@@ -1,0 +1,298 @@
+#!/usr/bin/env python3
+"""Scans the label data for foods sold under an entry's name, alone or with
+one more word after it, that the app reads in full and warns of less than
+the labels show.
+
+    python3 tools/scan.py --data FOLDER --program DIR
+                          [--file meat/meat.json ...] [--entry ID ...]
+                          [--least 3] [--json FILE]
+
+A cook writes what a label says. The app skips words for a shape or a cut,
+such as "strips", "skins", and "bits", so "chicken strips" reads in full as
+chicken and warns of nothing, though most packs sold under that name are
+breaded. A line read in full looks checked. No check on a pull request can
+see this, since the label data isn't in the repository, so the writer runs
+the scan before a batch and gives each line it lists an entry, a name, or a
+reason.
+
+For each name of each entry asked for, the scan takes the labels whose
+description, up to its first comma, ends with the name or with the name
+and one more word. A flavor may stand before a name with a word after it,
+as in "hot & spicy fried pork skins", and one word that says something may
+stand before a name alone. A label whose words join the name to another
+food isn't counted: "cheese food with bacon bits", or "chicken & rice". A phrase with
+at least `--least` labels is read by the app's reader. The scan lists it when the app reads
+every word and gives no warning of a class that at least one label in
+twenty declares, from at least two makers.
+
+It is a search for leads, not a survey: it uses no store category, it
+lets flavored packs in, and a phrase can be a dish as well as an
+ingredient. A listed line that needs no
+entry gets a reason in tests/scan-lines.json, {"lines": [{"line": ...,
+"reason": ...}]}, and is printed apart from the rest. Run with no --file
+and no --entry, the scan also names each listed line it no longer finds.
+"""
+
+import argparse
+import collections
+import json
+import os
+import re
+import sys
+import tempfile
+
+import build
+import catalogue
+import reader
+import survey
+from labels import declared
+
+REPOSITORY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REASONS = "tests/scan-lines.json"
+LEAST = 3                     # labels a phrase needs before it is read
+SHARE = 0.05                  # of a phrase's labels that declare a class
+MAKERS = 2                    # makers among them
+# The words of a description as tools/survey.py splits them, and the marks
+# that join two foods.
+TOKEN = re.compile(r"[a-z0-9]+(?:'[a-z]+)?|[&+/]")
+MARKS = {"&", "+", "/"}
+JOINS = MARKS | {"and", "or", "n", "plus"}
+BESIDE = {"with", "w", "in", "on", "over", "for"}
+BEFORE = 1                    # words that say something, before a name alone
+
+
+class Refused(Exception):
+    """The data or the list of reasons can't be read."""
+
+
+def fold(text):
+    """The words of a name or a description as the app compares them:
+    lowercase, no accents, a hyphen as a space, simple plurals removed."""
+    return tuple(catalogue.singular(word) for word in survey.words(text))
+
+
+def names_of(entries):
+    """{folded name: [entry ID]} for every name of every ingredient."""
+    found = collections.defaultdict(list)
+    for entry in entries:
+        if entry.get("kind") != "ingredient" or entry.get("status") == "retired":
+            continue
+        for name in catalogue.names(entry):
+            if fold(name) and entry["id"] not in found[fold(name)]:
+                found[fold(name)].append(entry["id"])
+    return dict(found)
+
+
+def joined(tokens, start, alone):
+    """Whether the words from `start` on are another food's addition, two
+    foods, or the end of a longer name. A joining word stands right before
+    them or among them, or a word that sets one food beside another stands
+    anywhere before them: "cheese food with bacon bits" isn't sold as bacon
+    bits, and "chicken & rice" isn't chicken rice. A name alone takes one
+    word before it that says something, and no more: "thin crust pizza
+    pepperoni" isn't pepperoni. A name with a word after it takes any, since
+    the flavor comes first: "hot & spicy fried pork skins" is pork skins."""
+    if (any(token in JOINS for token in tokens[max(start - 1, 0):])
+            or any(token in BESIDE for token in tokens[:start])):
+        return True
+    others = [token for token in tokens[:start] if token not in MARKS | JOINS
+              and token not in survey.PLAIN and not token[0].isdigit()]
+    return alone and len(others) > BEFORE
+
+
+def phrases_in(description, wanted, every):
+    """The phrases a label is sold under: [(folded phrase, the words as
+    written)]. A phrase is a wanted name at the end of the part before the
+    first comma, or a wanted name and one more word there, when the two
+    together aren't a name of any entry and the word isn't a size, a number,
+    or a plain descriptor. What may stand before it is in joined()."""
+    tokens = TOKEN.findall(catalogue.fold(description.split(",")[0]).replace("\u2019", "'"))
+    at = [number for number, token in enumerate(tokens) if token not in MARKS]
+    written = [tokens[number] for number in at]
+    folded = [catalogue.singular(word) for word in written]
+    found = []
+    longest = max((len(name) for name in wanted), default=0)
+    for length in range(1, min(longest, len(folded)) + 1):
+        if tuple(folded[-length:]) in wanted and not joined(tokens, at[-length], True):
+            found.append((tuple(folded[-length:]), " ".join(written[-length:])))
+        if len(folded) <= length:
+            continue
+        name, last = tuple(folded[-length - 1:-1]), written[-1]
+        whole = tuple(folded[-length - 1:])
+        if (name in wanted and whole not in every and last not in survey.PLAIN
+                and catalogue.singular(last) not in survey.PLAIN and not last[0].isdigit()
+                and not joined(tokens, at[-length - 1], False)):
+            found.append((whole, " ".join(written[-length - 1:])))
+    return found
+
+
+def labels_of(folder, wanted, every):
+    """{folded phrase: [label]}: one current US label per barcode, the
+    newest, as tools/survey.py takes them, for each phrase the label is
+    sold under. Each label carries the words it was found under."""
+    candidates = {}
+    for row in survey.read_rows(folder, "food.csv"):
+        held = phrases_in(row["description"], wanted, every)
+        if held:
+            candidates[row["fdc_id"]] = (row["description"], held)
+    found = collections.defaultdict(dict)
+    for row in survey.read_rows(folder, "branded_food.csv"):
+        if row["fdc_id"] not in candidates:
+            continue
+        # The same tests of a label as survey.labels_for makes.
+        if (row.get("market_country") != survey.COUNTRY or row.get("discontinued_date")
+                or not row.get("ingredients", "").strip()):
+            continue
+        date = max(row.get("modified_date", ""), row.get("available_date", ""))
+        if date < survey.CURRENT_SINCE:
+            continue
+        description, held = candidates[row["fdc_id"]]
+        for phrase, written in held:
+            key = row.get("gtin_upc", "").lstrip("0") or row["fdc_id"]
+            old = found[phrase].get(key)
+            if old is None or (date, int(row["fdc_id"])) > (old["date"], old["record"]):
+                found[phrase][key] = {
+                    "record": int(row["fdc_id"]), "date": date, "written": written,
+                    "maker": (survey.maker(row.get("brand_owner", ""))
+                              or survey.maker(row.get("brand_name", ""))),
+                    "declares": declared(row["ingredients"]), "description": description}
+    return {phrase: list(labels.values()) for phrase, labels in found.items()}
+
+
+def shown(labels, share=SHARE, makers=MAKERS):
+    """{class: (labels, makers)} for each class that enough of the labels
+    declare, from enough makers."""
+    counts, by = collections.Counter(), collections.defaultdict(set)
+    for label in labels:
+        for key in label["declares"]:
+            counts[key] += 1
+            by[key].add(label["maker"])
+    return {key: (counts[key], len(by[key])) for key in survey.CLASSES
+            if counts[key] and counts[key] >= share * len(labels) and len(by[key]) >= makers}
+
+
+def reasons(root):
+    """{folded line: reason} from tests/scan-lines.json. No file is no
+    reasons."""
+    path = os.path.join(root, REASONS)
+    if not os.path.exists(path):
+        return {}
+    try:
+        listed = catalogue.read_json(path)["lines"]
+        found = {}
+        for item in listed:
+            line, reason = item["line"], item["reason"]
+            if (set(item) != {"line", "reason"} or not isinstance(line, str) or not fold(line)
+                    or not isinstance(reason, str) or not reason.strip()
+                    or fold(line) in found):
+                raise ValueError(f"{item!r} isn't one line, once, with its reason")
+            found[fold(line)] = reason
+        return found
+    except (KeyError, TypeError, ValueError, OSError) as error:
+        raise Refused(f"{REASONS} can't be read: {error}") from error
+
+
+def scan(folder, entries, wanted_ids, read, least=LEAST):
+    """The lines that are read in full and warn of less than their labels
+    show, most labels first: [{line, entries, reads, labels, makers,
+    lacks: {class: (labels, makers)}}], and how many phrases were read.
+    `wanted_ids` is the entries to look at, or None for all. `read` takes a
+    list of lines and gives, for each, (IDs read, words left over, {class:
+    level})."""
+    every = names_of(entries)
+    wanted = {name: ids for name, ids in every.items()
+              if wanted_ids is None or set(ids) & set(wanted_ids)}
+    found = {phrase: labels for phrase, labels in labels_of(folder, wanted, every).items()
+             if len(labels) >= least}
+    phrases = sorted(found)
+    lines = []
+    for phrase in phrases:
+        ways = collections.Counter(label["written"] for label in found[phrase])
+        lines.append(sorted(ways, key=lambda way: (-ways[way], way))[0])
+    listed = []
+    for phrase, line, (identifiers, left, held) in zip(phrases, lines, read(lines)):
+        if left or not identifiers:
+            continue
+        lacks = {key: count for key, count in shown(found[phrase]).items() if key not in held}
+        if lacks:
+            name = max((name for name in wanted if phrase[:len(name)] == name), key=len)
+            listed.append({
+                "line": line, "phrase": " ".join(phrase), "entries": wanted[name],
+                "reads": identifiers, "labels": len(found[phrase]),
+                "makers": len({label["maker"] for label in found[phrase]}), "lacks": lacks})
+    listed.sort(key=lambda item: (-item["labels"], item["line"]))
+    return listed, len(phrases)
+
+
+def app_reader(root, program):
+    """A `read` for scan() that asks the app's reader program."""
+    files, _ = build.build(root)
+
+    def read(lines):
+        if not lines:
+            return []
+        with tempfile.TemporaryDirectory() as folder:
+            got, found, _ = reader.run(program, files, [(line, [], {}) for line in lines], folder)
+        answers = []
+        for number in range(len(lines)):
+            key = reader.recipe(number, "")["id"]
+            identifiers, left = got.get(key, ([], ""))
+            answers.append((identifiers, left, found.get(key, {})))
+        return answers
+    return read
+
+
+def sentence(item):
+    lacks = ", ".join(f"{key} on {count} from {makers} makers"
+                      for key, (count, makers) in item["lacks"].items())
+    return (f"{item['line']}: read as {' and '.join(item['reads'])}; {item['labels']} labels "
+            f"from {item['makers']} makers; no warning of {lacks}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--root", default=REPOSITORY)
+    parser.add_argument("--data", required=True, help="a folder with one Branded Foods download")
+    parser.add_argument("--program", required=True,
+                        help="the folder that holds the app's reader program")
+    parser.add_argument("--file", action="append", default=[], metavar="FILE",
+                        help="look at the entries of this file under catalogue/ingredients/")
+    parser.add_argument("--entry", action="append", default=[], metavar="ID",
+                        help="look at this entry")
+    parser.add_argument("--least", type=int, default=LEAST,
+                        help="the labels a phrase needs before it is read")
+    parser.add_argument("--json", metavar="FILE", help="write the lines here")
+    options = parser.parse_args()
+    try:
+        cat = catalogue.Catalogue(options.root)
+        wanted = set(options.entry)
+        for name in options.file:
+            path = os.path.join(options.root, catalogue.INGREDIENTS, name)
+            wanted |= {entry["id"] for entry in catalogue.read_json(path)["entries"]}
+        unknown = sorted(wanted - set(cat.by_id))
+        if unknown:
+            raise Refused(f"no such entry: {', '.join(unknown)}")
+        excused = reasons(options.root)
+        read = app_reader(options.root, reader.find_program(options.program))
+        listed, looked = scan(options.data, cat.entries, wanted or None, read, options.least)
+    except (Refused, survey.Refused, reader.Refused, KeyError, ValueError, OSError) as error:
+        sys.exit(f"scan: {error}")
+    open_lines = [item for item in listed if fold(item["line"]) not in excused]
+    for item in open_lines:
+        print(sentence(item))
+    with_reason = [item for item in listed if fold(item["line"]) in excused]
+    if with_reason:
+        print("with a reason on file:")
+        for item in with_reason:
+            print(f"  {sentence(item)}. Reason: {excused[fold(item['line'])]}")
+    if not wanted:
+        for line in sorted(set(excused) - {fold(item["line"]) for item in listed}):
+            print(f"listed in {REASONS} and no longer found: {' '.join(line)}; take it out")
+    print(f"phrases read: {looked}; read in full and warning of less than their labels: "
+          f"{len(open_lines)}, and {len(with_reason)} more with a reason on file")
+    if options.json:
+        catalogue.write_json(options.json, {"lines": listed})
+
+
+if __name__ == "__main__":
+    main()

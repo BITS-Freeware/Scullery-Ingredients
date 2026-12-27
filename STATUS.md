@@ -333,6 +333,16 @@ What batch 1 found:
 - **Chipotle in adobo is a new entry.** It was a name of chipotle. The can is a made food, `surveyed`: 10 labels from 7 makers, a full survey with nothing to declare. The tenth label is named “diced chipotle peppers”, and its list is the same kind of can. Three labels list soybean oil, which the survey tool doesn’t count as soy for any entry. “Chipotle sauce” still reads as plain chipotle and may be worth an entry in Phase 3: one cooking sauce’s label lists soy sauce with wheat.
 - One spelling warning stays: “bird’s eye chile” has no spaced alias. The line reads as chile without it, and the alias would narrow other lines. “Cream-style horseradish” has none either, because the spaced name would take the word “cream” from the line, and with it the certain milk warning.
 
+## What the scan lists
+
+`tools/scan.py` was first run on 2026-12-27, over the entries in `meat.json` and the download of 2026-10-29. It read 390 phrases and listed 68 that the app reads in full and that warn of less than their labels show. None has a reason on file yet, and `tests/scan-lines.json` doesn’t exist yet.
+
+- **The five names that hid an allergen** are all there, since their fixes wait for the label: pork skins, bacon bits, beef sticks, chicken tenders, and chicken strips.
+- **Leads for the sixth batch:** chicken breast strips, chicken breast fillets, chicken fillets, chicken pieces, chicken wings, steak strips, beef strips, beef steak strips, pork strips, sausage sticks, and turkey links.
+- **Dishes,** which will get a reason: chicken parmesan, chicken marsala, beef ravioli, beef chili, and others like them.
+- **Plain names of entries,** such as sausage, chicken, bacon, ham, and pepperoni. A label with one more word before the name is often a flavored or made food, and each of these is read against its entry’s survey before it gets a reason.
+- **The reasons in `tests/survey-terms.json`** were written before the rule that a reason says whether its line hides an allergen. They are brought in line once pull request 109 has taken 17 of them out.
+
 ## Table moves that wait for a source
 
 Three wait: salami, mortadella, and pepperoni move under the group for meat with `contains: ["pork"]`, and that needs a source. The cooked-sausage standard read for this batch (9 CFR 319.180, as a training handout of the inspection service quotes it) names no kind of meat, and the service’s policy book, which defines these sausages, couldn’t be opened. Until a source is opened each stays under pork, where its lines still hold pork. Chipotle moved once the maintainer answered checkpoint 04’s second question.

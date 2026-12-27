@@ -24,6 +24,7 @@ python3 tests/fuzz_report.py           try random name edits against the change 
 | `tools/reader.py` | Runs every name and every test line through the app’s own reader, compares the answers, and scores the lines |
 | `tools/lines.py` | Reads the test lines, holds their rules, and judges how a line was read |
 | `tools/survey.py` | Counts what the labels for a food declare, from a Branded Foods download, and writes the record in `evidence/` |
+| `tools/scan.py` | Searches the same download for foods sold under an entry’s name, alone or with one more word, that the app reads in full and warns of less than the labels show |
 | `tools/labels.py` | Reads one label’s ingredient list for the allergen classes it declares |
 | `.github/workflows/` | The checks that run on a pull request: `validate`, `shrank`, `reader`, and `serial comma` |
 | `tools/migrate_seed.py` | Moved `seed/` into `catalogue/` once, changing nothing. It is kept as the record. |
@@ -186,6 +187,20 @@ The first form surveys one food and prints a line such as `soy-sauce: 76 labels 
 Three readings err on the side of a warning and are common enough to know about: wheatgrass reads as wheat, a butter, cheese, or cream “flavor” reads as milk, and “may contain” followed by anything but allergens is read as a list of ingredients.
 
 **What the reader doesn’t know.** A food that holds an allergen without a word for it: pasta, bread crumbs, Worcestershire sauce, or soy sauce named as an ingredient with nothing after it in brackets. Soy sauce reads as soy and not as wheat, and Worcestershire sauce as nothing. Hydrolyzed vegetable protein, whose plant isn’t named. A fish, a nut, or a cheese whose name isn’t on its lists. A misspelling. Each of these reads as less, which is why the reviewer reads the labels a survey rests on, and why a thin survey can never clear a food.
+
+**The scan.** A survey answers for the terms it was given. `tools/scan.py` looks for the wordings nobody thought to ask about:
+
+```
+python3 tools/scan.py --data FOLDER --program DIR --file meat/meat.json
+python3 tools/scan.py --data FOLDER --program DIR --entry chicken --entry pork
+python3 tools/scan.py --data FOLDER --program DIR
+```
+
+`--program` is the folder that holds the app’s reader program, which `tools/reader.py` downloads. For each name of each entry asked for, the scan takes the labels whose description, up to its first comma, ends with the name or with the name and one more word. It reads each such phrase that has at least three labels with the app’s reader, and lists it when the app reads every word and gives no warning of a class that at least one label in twenty declares, from at least two makers. A line reads `chicken strips: read as chicken; 60 labels from 26 makers; no warning of wheat on 40 from 18 makers`. Over the entries in `meat.json` it takes about a minute.
+
+Three things decide which labels count. A name with a word after it takes any words before it, since a flavor comes first: “hot & spicy fried pork skins” is pork skins. A name alone takes one word before it that says something, so “thin crust pizza pepperoni” isn’t pepperoni. A label whose words join the name to another food doesn’t count: “cheese food with bacon bits,” or “chicken & rice.”
+
+The scan is a search for leads and no survey. It uses no store category, so it lists dishes beside ingredients, and its counts prove nothing by themselves. A listed line that needs no entry and no name gets a reason in `tests/scan-lines.json`, as `{"lines": [{"line": "chicken parmesan", "reason": "…"}]}`, and is then printed apart from the rest. Run over every entry, the scan also names each listed line that it no longer finds. No check on a pull request runs the scan, because the label data isn’t in the repository. `tests/test_scan.py` writes a small download and holds the five names that hid an allergen in Phase 1: pork skins, bacon bits, beef sticks, chicken tenders, and chicken strips.
 
 **The pilot’s foods.** `tests/survey/pilot-foods.json` holds the 25 foods of the pilot with their terms, and `tests/survey/pilot-results.json` what the tool counts for each on the download of 2026-10-29. These records aren’t in `evidence/`, because an entry’s record there must agree with the entry, and the entries haven’t been reviewed yet. [STATUS.md](../STATUS.md) lists the foods whose results differ from the pilot’s.
 
