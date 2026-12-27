@@ -168,6 +168,8 @@ cooks	sharp cheddar, shredded	cheddar		milk (contains)
 cooks	extra-sharp cheddar cheese, grated	cheddar	extra-sharp	milk (contains)						
 cooks	Parmesan, finely grated	parmesan		milk (contains)						
 cooks	Parmesan rind	parmesan	rind	milk (contains)	rind					
+cooks	1/2 cup grated grana padano	grana-padano		egg (may), milk (contains)						
+cooks	Grana Padano cheese, grated	grana-padano cheese		egg (may), milk (contains)						
 cooks	Pecorino Romano, grated	pecorino		milk (contains)						
 cooks	low-moisture mozzarella, shredded	mozzarella		milk (contains)						
 cooks	buffalo mozzarella	mozzarella	buffalo	milk (contains)	buffalo					
@@ -357,6 +359,8 @@ cooks	hamburger patties	beef-patty		soy (may)
 cooks	beef crumbles	beef-crumble		soy (may)						
 cooks	turkey jerky	turkey-jerky		soy (may), wheat (may)						
 cooks	pork jerky	pork-jerky		sesame (may), soy (may), wheat (may)						
+cooks	frozen chicken parmesan	chicken-parmesan		egg (may), milk (contains), soy (may), wheat (contains)						
+cooks	chicken marsala	chicken-marsala		milk (may), soy (may), wheat (may)						
 cooks	deli turkey	deli-turkey		none						
 cooks	sliced deli turkey breast	deli-turkey		none						
 cooks	turkey gravy	turkey-gravy		milk (may), soy (may), wheat (may)						
@@ -465,6 +469,20 @@ cooks	shrimp chips	shrimp	chip	crustacean-shellfish (contains)	chip	wheat
 cooks	seafood medley	seafood-mix		crustacean-shellfish (contains), egg (may), fish (may), soy (may)				egg soy		
 cooks	masago	roe		crustacean-shellfish (may), fish (contains), soy (may), wheat (may)				crustacean-shellfish soy wheat		
 cooks	ikura	roe		crustacean-shellfish (may), fish (contains), soy (may), wheat (may)				crustacean-shellfish soy wheat		
+cooks	breaded cod fillets	breaded-fish		egg (may), fish (contains), milk (may), soy (may), wheat (contains)						
+cooks	beer battered cod	beer-battered-fish		egg (may), fish (contains), milk (may), soy (may), wheat (contains)						
+cooks	beer-battered haddock fillets	beer-battered-fish		egg (may), fish (contains), milk (may), soy (may), wheat (contains)						
+cooks	beer battered whiting	beer-battered-fish		egg (may), fish (contains), milk (may), soy (may), wheat (contains)						
+cooks	beer battered shrimp	breaded-shrimp		crustacean-shellfish (contains), egg (may), milk (may), soy (may), wheat (contains)						
+cooks	beer battered clam strips	clam-strip		egg (may), milk (may), soy (may), wheat (contains)						
+cooks	breaded shrimp	breaded-shrimp		crustacean-shellfish (contains), egg (may), milk (may), soy (may), wheat (contains)						
+cooks	popcorn shrimp	breaded-shrimp		crustacean-shellfish (contains), egg (may), milk (may), soy (may), wheat (contains)						
+cooks	clam strips	clam-strip		egg (may), milk (may), soy (may), wheat (contains)						
+cooks	stuffed clams	stuffed-clam		egg (may), milk (contains), sesame (may), soy (may), wheat (contains)						
+cooks	breaded calamari	breaded-calamari		egg (may), fish (may), milk (may), soy (may), wheat (may)						
+cooks	breaded scallops	breaded-scallop		egg (may), milk (may), soy (may), wheat (may)						
+cooks	breaded prawns	breaded-shrimp		crustacean-shellfish (contains), egg (may), milk (may), soy (may), wheat (contains)						
+cooks	fried catfish	breaded-fish		egg (may), fish (contains), milk (may), soy (may), wheat (contains)						
 cooks	1 can tuna, drained	tuna		fish (contains), soy (may)						
 cooks	2 cans chunk light tuna in water	canned-tuna water		fish (contains), soy (may)						
 cooks	canned tuna	canned-tuna		fish (contains), soy (may)						

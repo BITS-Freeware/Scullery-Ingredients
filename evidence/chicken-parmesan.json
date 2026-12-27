@@ -1,0 +1,26 @@
+{
+  "id": "chicken-parmesan",
+  "dataDate": "2026-10-29",
+  "terms": ["chicken parmesan", "chicken parmigiana", "chicken parm"],
+  "labels": 8,
+  "makers": 7,
+  "classes": {
+    "milk": {
+      "labels": 8,
+      "makers": 7
+    },
+    "egg": {
+      "labels": 4,
+      "makers": 3
+    },
+    "wheat": {
+      "labels": 8,
+      "makers": 7
+    },
+    "soy": {
+      "labels": 4,
+      "makers": 4
+    }
+  },
+  "records": [2329222, 2397582, 2472241, 2476881, 2560499, 2595829, 2631551, 2659336]
+}

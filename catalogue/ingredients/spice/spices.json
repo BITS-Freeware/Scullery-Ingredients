@@ -360,6 +360,7 @@
       "parentId": "spice",
       "aliases": ["beef stew seasoning"],
       "basis": "unknown",
+      "mayContain": ["beef"],
       "since": 3
     },
     {
