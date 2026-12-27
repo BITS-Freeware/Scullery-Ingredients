@@ -234,6 +234,15 @@ class ScanTests(unittest.TestCase):
         self.assertEqual(held("Chicken In Sauce 12 oz"), ["chicken"])
         self.assertEqual(held("Beef Alfredo Sauce"), ["beef alfredo"])
         self.assertEqual(held("Garlic Alfredo Sauce"), [])
+        # A run for one entry counts a label as a run for all of them does.
+        every = dict(names)
+        every[("beef", "sauce")] = ["beef-sauce"]
+        beef = {("beef",): names[("beef",)]}
+        self.assertEqual(scan.phrases_in("Beef Sauce", beef, every), [])
+        self.assertEqual([written for _, written, _ in scan.phrases_in("Beef Sauce", every, every)],
+                         ["beef sauce"])
+        self.assertEqual([written for _, written, _ in scan.phrases_in("Beef With Sauce", beef, every)],
+                         ["beef"])
         found, _ = self.scan(packs(540, "Beef Seasoning", "Salt, soy protein."))
         self.assertEqual(found["beef seasoning"]["left"], "seasoning")
         self.assertEqual(found["beef seasoning"]["lacks"], {"soy": (3, 3)})

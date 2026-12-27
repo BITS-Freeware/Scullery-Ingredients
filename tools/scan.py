@@ -145,14 +145,20 @@ def phrases_in(description, wanted, every):
 
     "Sauce", "seasoning", and "paste" at the end are kept as the word after
     a name, with any plain words between passed over, so "steak spice
-    seasoning" is "steak seasoning". When that gives no phrase, the word
-    is passed over as any plain word is, so "shrimp with sauce" is still
-    shrimp and no label goes uncounted for the word."""
+    seasoning" is "steak seasoning". When that gives no phrase for any
+    name, the word is passed over as any plain word is, so "shrimp with
+    sauce" is still shrimp and no label goes uncounted for the word."""
     tokens = TOKEN.findall(catalogue.fold(description.split(",")[0]).replace("\u2019", "'"))
-    return _phrases(tokens, wanted, every, True) or _phrases(tokens, wanted, every, False)
+    # Whether the word gives a phrase is decided over every name, so that
+    # a run for one entry counts a label as a run for all of them does:
+    # "tomato sauce" isn't tomato, whether or not tomato sauce was asked for.
+    found = _phrases(tokens, every, True) or _phrases(tokens, every, False)
+    return [(phrase, written, crowd) for phrase, written, crowd, name in found
+            if name in wanted]
 
 
-def _phrases(tokens, wanted, every, keep):
+def _phrases(tokens, every, keep):
+    """The phrases of phrases_in() for every name, each with its name."""
     at = [number for number, token in enumerate(tokens) if token not in MARKS]
     while at and plain(tokens[at[-1]], keep):
         at.pop()
@@ -184,11 +190,11 @@ def _phrases(tokens, wanted, every, keep):
     if before and tuple(folded[-len(before) - 1:]) not in every:
         if name and len(name) > 1 and len(before) + 1 > len(name):
             name = None         # "turkey bacon bits" is turkey bacon, not bacon bits
-        if before in wanted:
-            found.append((tuple(folded[-len(before) - 1:]),
-                          " ".join(written[-len(before) - 1:]), False))
-    if name in wanted:
-        found.append((name, " ".join(written[-len(name):]), crowded(tokens, at[-len(name)])))
+        found.append((tuple(folded[-len(before) - 1:]),
+                      " ".join(written[-len(before) - 1:]), False, before))
+    if name:
+        found.append((name, " ".join(written[-len(name):]), crowded(tokens, at[-len(name)]),
+                      name))
     return found
 
 
