@@ -13,6 +13,7 @@ from test_survey import label, write_data
 ENTRIES = [
     {"id": "pork", "kind": "ingredient", "name": "pork"},
     {"id": "bacon", "kind": "ingredient", "name": "bacon", "aliases": ["bacon bit"]},
+    {"id": "turkey-bacon", "kind": "ingredient", "name": "turkey bacon"},
     {"id": "beef", "kind": "ingredient", "name": "beef"},
     {"id": "chicken", "kind": "ingredient", "name": "chicken"},
     {"id": "chicken-breast", "kind": "ingredient", "name": "chicken breast",
@@ -59,7 +60,8 @@ class ScanTests(unittest.TestCase):
     def scan(self, labels, wanted=None, least=scan.LEAST):
         with tempfile.TemporaryDirectory() as folder:
             listed, looked = scan.scan(write_data(folder, labels), ENTRIES, wanted, read, least)
-        return {item["line"]: item for item in listed}, looked
+        return {item["line"] + (f" ({item['crowded']})" if item["crowded"] else ""): item
+                for item in listed}, looked
 
     def test_the_five_names_that_hid_an_allergen_are_listed(self):
         found, _ = self.scan(
@@ -96,17 +98,40 @@ class ScanTests(unittest.TestCase):
         labels that show what the line lacks."""
         crowd = packs(230, "Uncooked Breaded Chicken Tenders", "Chicken, wheat flour.")
         found, _ = self.scan(crowd)
-        self.assertEqual(found["chicken tenders"]["crowded"], True)
-        self.assertEqual(found["chicken tenders"]["labels"], 3)
-        plain_packs = packs(250, "Chicken Tenders", "Chicken, salt.", 4)
-        found, _ = self.scan(crowd + plain_packs)
-        self.assertEqual(found["chicken tenders"]["crowded"], True)
-        self.assertEqual(found["chicken tenders"]["labels"], 7)
-        found, _ = self.scan(crowd + packs(260, "Crispy Chicken Tenders", "Chicken, wheat."))
-        self.assertEqual(found["chicken tenders"]["crowded"], False)
-        self.assertEqual(found["chicken tenders"]["labels"], 3)
+        self.assertEqual(sorted(found), ["chicken tenders (apart)"])
+        self.assertEqual(found["chicken tenders (apart)"]["labels"], 3)
+        # Forty plain packs would hide the three by sheer number, were
+        # the two kinds counted together.
+        found, _ = self.scan(crowd + packs(250, "Chicken Tenders", "Chicken, salt.", 60))
+        self.assertEqual(sorted(found), ["chicken tenders (apart)"])
+        self.assertEqual(found["chicken tenders (apart)"]["lacks"], {"wheat": (3, 3)})
+        # A class the plain packs show is listed once, with their counts,
+        # and the crowded packs add only what is new.
+        found, _ = self.scan(crowd + packs(320, "Crispy Chicken Tenders", "Chicken, wheat.")
+                             + packs(330, "Hot Honey Crunch Chicken Tenders", "Chicken, soy."))
+        self.assertEqual(sorted(found), ["chicken tenders", "chicken tenders (apart)"])
+        self.assertEqual(found["chicken tenders"]["lacks"], {"wheat": (3, 3)})
+        self.assertEqual(found["chicken tenders (apart)"]["lacks"], {"soy": (3, 3)})
+        # Too few of each kind, and enough together.
+        found, _ = self.scan(packs(340, "Chicken Tenders", "Chicken, wheat.", 2)
+                             + packs(350, "Uncooked Breaded Chicken Tenders", "Chicken, wheat.", 2))
+        self.assertEqual(sorted(found), ["chicken tenders (together)"])
+        self.assertEqual(found["chicken tenders (together)"]["labels"], 4)
         found, _ = self.scan(packs(270, "Hot & Spicy Fried Pork Skins", "Pork, whey."))
-        self.assertEqual(found["pork skins"]["crowded"], False)
+        self.assertEqual(sorted(found), ["pork skins"])
+
+    def test_a_label_counts_under_the_longest_name_it_ends_with(self):
+        found, looked = self.scan(
+            packs(360, "Boneless Chicken Breast", "Chicken, soy protein.")
+            + packs(370, "Chicken Breast Strips", "Chicken, wheat flour."))
+        self.assertEqual(sorted(found), ["chicken breast", "chicken breast strips"])
+        self.assertEqual(looked, 2)
+        self.assertEqual(found["chicken breast strips"]["entries"], ["chicken-breast"])
+        # Bacon is a name too, and these labels aren't sold as it.
+        found, _ = self.scan(packs(380, "Uncured Turkey Bacon", "Turkey, soy protein.")
+                             + packs(390, "Turkey Bacon Bits", "Turkey, wheat flour."))
+        self.assertEqual(sorted(found), ["turkey bacon", "turkey bacon bits"])
+        self.assertEqual(found["turkey bacon bits"]["entries"], ["turkey-bacon"])
 
     def test_what_may_stand_before_a_name(self):
         names = scan.names_of(ENTRIES)
@@ -117,6 +142,8 @@ class ScanTests(unittest.TestCase):
         self.assertEqual(held("UNCURED PEPPERONI, SLICED"), [("pepperoni", False)])
         self.assertEqual(held("Original Sliced Pepperoni"), [("pepperoni", False)])
         self.assertEqual(held("Supreme Deluxe Pepperoni"), [("pepperoni", True)])
+        self.assertEqual(held("Zesty 12 Pepperoni"), [("pepperoni", False)])
+        self.assertEqual(held("Zesty or Original Pepperoni"), [("pepperoni", False)])
         self.assertEqual(held("Hot & Spicy Fried Pork Skins"), [("pork skins", False)])
         self.assertEqual(held("Pork Skins"), [("pork skins", False)])
         self.assertEqual(held("Pork & Skins"), [])
@@ -131,6 +158,7 @@ class ScanTests(unittest.TestCase):
             return [written for _, written, _ in scan.phrases_in(description, names, names)]
         self.assertEqual(held("Beef 12"), ["beef"])
         self.assertEqual(held("Bacon Original"), ["bacon"])
+        self.assertEqual(held("Bacon Classics"), ["bacon"])
         self.assertEqual(held("Chicken Strips Original 12 oz"), ["chicken strips"])
         self.assertEqual(held("Original 12"), [])
         self.assertEqual(held("Fried Pork Skins Barbecue"), [])
@@ -155,6 +183,9 @@ class ScanTests(unittest.TestCase):
         self.assertEqual(self.scan(rare), ({}, 1))
         common = rare + packs(480, "Beef Sticks", "Beef, soy sauce.", 1)
         self.assertEqual(self.scan(common)[0]["beef sticks"]["lacks"], {"soy": (3, 3)})
+        one_in_twenty = (packs(900, "Beef Sticks", "Beef, salt.", 38)
+                         + packs(940, "Beef Sticks", "Beef, soy protein.", 2))
+        self.assertEqual(self.scan(one_in_twenty)[0]["beef sticks"]["lacks"], {"soy": (2, 2)})
 
     def test_a_line_that_warns_or_leaves_a_word_over_is_not_listed(self):
         found, looked = self.scan(
@@ -170,6 +201,15 @@ class ScanTests(unittest.TestCase):
                   + packs(640, "Beef Sticks", "Beef, soy protein.", 1, barcode="600")
                   + packs(650, "Beef Sticks", " ", 1))
         self.assertEqual(self.scan(labels), ({}, 0))
+
+    def test_a_label_is_current_by_either_date(self):
+        labels = packs(800, "Beef Sticks", "Beef, soy protein.")
+        for _, branded in labels:
+            branded["available_date"] = "2019-01-01"
+        self.assertEqual(sorted(self.scan(labels)[0]), ["beef sticks"])
+        for _, branded in labels:
+            branded["modified_date"], branded["available_date"] = "2019-01-01", "2024-05-01"
+        self.assertEqual(sorted(self.scan(labels)[0]), ["beef sticks"])
 
     def test_the_newest_label_of_a_barcode_is_the_one_read(self):
         old = packs(700, "Beef Sticks", "Beef, soy protein.", date="2023-01-01")

@@ -338,13 +338,13 @@ What batch 1 found:
 
 ## What the scan lists
 
-`tools/scan.py` was first run on 2026-12-27, over the entries in `meat.json` and the download of 2026-10-29. It read 445 phrases and listed 72 that the app reads in full and that warn of less than their labels show, and 18 more that only labels with more words before the name bring up. None has a reason on file yet, and `tests/scan-lines.json` doesn’t exist yet.
+`tools/scan.py` was last run on 2026-12-27, over the entries in `meat.json` and the download of 2026-10-29. It read 425 phrases and listed 65 that the app reads in full and that warn of less than their labels show. It listed 33 more for what the labels with more words before the name add: 20 phrases that aren’t among the 65, and 13 that are, for a class the other labels don’t show. None has a reason on file yet, and `tests/scan-lines.json` doesn’t exist yet.
 
-- **The five names that hid an allergen** are all there, since their fixes wait for the label: pork skins, bacon bits, beef sticks, chicken tenders, and chicken strips.
-- **Leads for the sixth batch:** chicken breast strips, chicken breast fillets, chicken fillets, chicken pieces, chicken wings, steak strips, beef strips, beef steak strips, pork strips, sausage sticks, and turkey links. In the second group are chicken tenderloins, which read as chicken breast though 35 of 39 labels declare wheat, chicken thighs, pork chops, pork ribs, and short ribs.
+- **The five names that hid an allergen.** Four are fixed on main and gone from the list: pork skins, bacon bits, chicken tenders, and chicken strips. Beef sticks are still there, since their fix waits for the label.
+- **Leads for the sixth batch:** chicken breast fillets, chicken fillets, chicken pieces, chicken wings, steak strips, beef strips, beef steak strips, pork strips, sausage sticks, pepperoni slices, a pepperoni stick, and turkey links. Pork cracklins read as pork and pork rind, and 2 of their 21 labels declare soy. In the second group are chicken tenderloins, which read as chicken breast though most of their labels declare wheat, chicken thighs, pork chops, pork ribs, short ribs, and sausage links.
 - **Dishes,** which will get a reason: chicken parmesan, chicken marsala, beef ravioli, beef chili, and others like them.
-- **Plain names of entries,** such as sausage, chicken, bacon, ham, and pepperoni. A label with one more word before the name is often a flavored or made food, and each of these is read against its entry’s survey before it gets a reason.
-- **The reasons in `tests/survey-terms.json`** were written before the rule that a reason says whether its line hides an allergen. They are brought in line once pull request 109 has taken 17 of them out.
+- **Plain names of entries,** such as sausage, chicken, bacon, ham, pepperoni, bologna, bratwurst, turkey sausage, and chicken sausage. A label with one more word before the name is often a flavored or made food, and each of these is read against its entry’s survey before it gets a reason. The scan uses no store category, so a breakfast sandwich that ends in “turkey sausage” counts here and not in the survey.
+- **The reasons in `tests/survey-terms.json`** were written before the rule that a reason says whether its line hides an allergen. They are brought in line next.
 
 ## Table moves that wait for a source
 
