@@ -92,7 +92,7 @@
         "chocolate", "bun", "turkey-bacon", "meatball", "imitation-crab", "beef-hot-dog",
         "fish-stick", "mashed-potato", "fried-onion", "creamed-spinach", "jalapeno-popper",
         "kale-chip", "onion-ring", "bologna", "beef-salami", "chorizo", "turkey-sausage",
-        "kielbasa", "deli-meat", "chicken-tender"
+        "kielbasa", "deli-meat", "chicken-tender", "bacon-bit"
       ],
       "exactMayNodes": ["plant-milk", "sausage"]
     },

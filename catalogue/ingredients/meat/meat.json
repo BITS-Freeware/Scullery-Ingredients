@@ -350,10 +350,7 @@
       "kind": "ingredient",
       "name": "bacon",
       "parentId": "meat",
-      "aliases": [
-        "bacon strip", "streaky bacon", "slab bacon", "thick-cut bacon", "smoked bacon",
-        "bacon bit"
-      ],
+      "aliases": ["bacon strip", "streaky bacon", "slab bacon", "thick-cut bacon", "smoked bacon"],
       "basis": "surveyed",
       "contains": ["pork"],
       "sources": [
@@ -372,6 +369,20 @@
       "parentId": "bacon",
       "aliases": ["bacon lardon"],
       "basis": "unknown"
+    },
+    {
+      "id": "bacon-bit",
+      "kind": "ingredient",
+      "name": "bacon bit",
+      "parentId": "meat",
+      "aliases": [
+        "real bacon bit", "bacon flavored bit", "bacon crumble", "bacon flavor bit",
+        "bacon-flavored bit", "imitation bacon bit", "imitation bacon flavored bit",
+        "imitation bacon-flavored bit"
+      ],
+      "basis": "surveyed",
+      "mayContain": ["pork"],
+      "since": 3
     },
     {
       "id": "canadian-bacon",
@@ -409,12 +420,16 @@
       "kind": "ingredient",
       "name": "pork rind",
       "parentId": "meat",
-      "aliases": ["chicharrón", "crackling", "chicharrones", "cracklin"],
+      "aliases": [
+        "chicharrón", "crackling", "chicharrones", "cracklin", "pork skin", "fried pork skin"
+      ],
       "basis": "surveyed",
       "contains": ["pork"],
       "aliasesSince": {
         "chicharrones": 3,
-        "cracklin": 3
+        "cracklin": 3,
+        "pork skin": 3,
+        "fried pork skin": 3
       }
     },
     {
