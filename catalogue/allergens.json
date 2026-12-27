@@ -23,7 +23,9 @@
       "id": "egg",
       "name": "Egg",
       "nodes": ["eggs", "mayonnaise", "aioli"],
-      "mayNodes": ["pasta", "imitation-crab", "jalapeno-popper", "onion-ring", "chicken-tender"],
+      "mayNodes": [
+        "pasta", "imitation-crab", "jalapeno-popper", "onion-ring", "chicken-tender", "seafood-mix"
+      ],
       "exactMayNodes": ["noodle", "horseradish"]
     },
     {
@@ -38,8 +40,8 @@
     {
       "id": "crustacean-shellfish",
       "name": "Crustacean shellfish",
-      "nodes": ["crustacean", "shrimp-paste", "shrimp-stock", "xo-sauce"],
-      "mayNodes": ["seafood-stock", "seafood-mix", "curry-paste"],
+      "nodes": ["crustacean", "shrimp-paste", "shrimp-stock", "xo-sauce", "seafood-mix"],
+      "mayNodes": ["seafood-stock", "curry-paste", "roe"],
       "exactMayNodes": []
     },
     {
@@ -76,7 +78,7 @@
         "soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour",
         "chickpea-flour", "meatball", "imitation-crab", "fish-stick", "fried-onion",
         "creamed-spinach", "sweet-potato-fry", "jalapeno-popper", "onion-ring", "deli-meat",
-        "chicken-tender", "beef-jerky"
+        "chicken-tender", "beef-jerky", "roe"
       ],
       "exactMayNodes": ["flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend"]
     },
@@ -93,7 +95,7 @@
         "fish-stick", "mashed-potato", "fried-onion", "creamed-spinach", "jalapeno-popper",
         "kale-chip", "onion-ring", "bologna", "beef-salami", "chorizo", "turkey-sausage",
         "kielbasa", "deli-meat", "chicken-tender", "bacon-bit", "hot-link", "beef-jerky",
-        "beef-stick"
+        "beef-stick", "seafood-mix", "roe"
       ],
       "exactMayNodes": ["plant-milk", "sausage"]
     },
