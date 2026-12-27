@@ -132,10 +132,13 @@
       "kind": "ingredient",
       "name": "chicken sausage",
       "parentId": "sausage",
-      "aliases": ["chicken italian sausage", "chicken apple sausage"],
+      "aliases": ["chicken italian sausage", "chicken apple sausage", "chicken breakfast sausage"],
       "basis": "surveyed",
       "contains": ["chicken"],
-      "mayContain": ["pork", "beef"]
+      "mayContain": ["pork", "beef"],
+      "aliasesSince": {
+        "chicken breakfast sausage": 3
+      }
     },
     {
       "id": "chicken-tender",
@@ -247,9 +250,19 @@
       "kind": "ingredient",
       "name": "beef hot dog",
       "parentId": "hot-dog",
-      "aliases": ["beef frank", "all-beef hot dog"],
+      "aliases": [
+        "beef frank", "all-beef hot dog", "beef frankfurter", "beef wiener", "all-beef frank",
+        "all-beef frankfurter", "all-beef wiener"
+      ],
       "basis": "surveyed",
-      "contains": ["beef"]
+      "contains": ["beef"],
+      "aliasesSince": {
+        "beef frankfurter": 3,
+        "beef wiener": 3,
+        "all-beef frank": 3,
+        "all-beef frankfurter": 3,
+        "all-beef wiener": 3
+      }
     },
     {
       "id": "beef-salami",
@@ -258,6 +271,25 @@
       "parentId": "meat",
       "basis": "surveyed",
       "contains": ["beef"]
+    },
+    {
+      "id": "beef-stick",
+      "kind": "ingredient",
+      "name": "beef stick",
+      "parentId": "meat",
+      "aliases": ["beef snack stick", "beef meat stick"],
+      "basis": "surveyed",
+      "contains": ["beef"],
+      "since": 3
+    },
+    {
+      "id": "beef-jerky",
+      "kind": "ingredient",
+      "name": "beef jerky",
+      "parentId": "meat",
+      "basis": "surveyed",
+      "contains": ["beef"],
+      "since": 3
     },
     {
       "id": "pork",
@@ -573,10 +605,17 @@
       "kind": "ingredient",
       "name": "turkey sausage",
       "parentId": "sausage",
-      "aliases": ["turkey italian sausage", "turkey kielbasa"],
+      "aliases": [
+        "turkey italian sausage", "turkey kielbasa", "turkey breakfast sausage",
+        "turkey polska kielbasa"
+      ],
       "basis": "surveyed",
       "contains": ["turkey"],
-      "mayContain": ["pork", "beef"]
+      "mayContain": ["pork", "beef"],
+      "aliasesSince": {
+        "turkey breakfast sausage": 3,
+        "turkey polska kielbasa": 3
+      }
     },
     {
       "id": "turkey-bacon",
