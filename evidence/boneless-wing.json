@@ -1,0 +1,23 @@
+{
+  "id": "boneless-wing",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "boneless chicken wings", "boneless chicken wing", "boneless wings", "boneless wing",
+    "boneless buffalo wings", "boneless buffalo wing", "breaded boneless wings",
+    "boneless wings breast chunks", "fully cooked breaded boneless wings",
+    "boneless wings chicken breast chunks", "uncooked boneless wings"
+  ],
+  "labels": 5,
+  "makers": 4,
+  "classes": {
+    "wheat": {
+      "labels": 5,
+      "makers": 4
+    },
+    "soy": {
+      "labels": 2,
+      "makers": 2
+    }
+  },
+  "records": [2518568, 2554708, 2697488, 2738430, 2739819]
+}

@@ -115,8 +115,43 @@ pig’s feet			pork
 blood sausage		wheat	pork meat		
 Spam			pork meat		
 liverwurst		milk	pork meat		
+chicken nuggets		wheat milk egg soy	chicken	chicken-nugget	
+cooked chicken nuggets		wheat milk egg soy	chicken	chicken-nugget	
+popcorn chicken		wheat milk egg soy	chicken	chicken-nugget	
+cooked chicken tenders, chopped		wheat milk egg soy	chicken	chicken-tender	
+frozen chicken patties		wheat milk soy	chicken	chicken-patty	
+breaded chicken breast		wheat milk soy egg	chicken	breaded-chicken	
+breaded boneless skinless chicken breasts		wheat milk soy egg	chicken	breaded-chicken	
+buffalo wing sauce		milk		buffalo-sauce	
+buffalo wings		wheat milk egg soy	chicken	buffalo-wing	
+boneless chicken wings	wheat	soy	chicken	boneless-wing	
+beef sausage, sliced		soy	beef	beef-sausage	
+beef links		soy	beef	beef-sausage	
+turkey links		milk soy	turkey	turkey-sausage	
+chicken links		milk	chicken	chicken-sausage	
+pork links			pork	pork-sausage	
+hot beef links		milk soy	meat	hot-link	
+turkey ham, diced		soy	turkey	turkey-ham	
+beef patties		soy	beef	beef-patty	
+hamburger patties		soy	beef	beef-patty	
+beef crumbles		soy	beef	beef-crumble	
+turkey jerky		soy wheat	turkey	turkey-jerky	
+pork jerky		soy wheat sesame	pork	pork-jerky	
 frozen chicken parmesan	milk wheat	egg soy	chicken parmesan	chicken-parmesan	
-chicken marsala		milk wheat soy egg	chicken marsala	chicken-marsala	
-beef chili		milk soy wheat	beef chile	beef-chili	
+chicken marsala		milk wheat soy	chicken marsala	chicken-marsala	
 deli turkey			turkey	deli-turkey	
 sliced deli turkey breast			turkey	deli-turkey	
+turkey gravy		milk soy wheat	turkey	turkey-gravy	
+chicken gravy mix		milk soy wheat	chicken	chicken-gravy	
+beef gravy		milk soy wheat	beef	beef-gravy	
+pork gravy		milk soy wheat	pork	pork-gravy	
+mushroom gravy		milk soy wheat	mushroom	mushroom-gravy	
+sausage gravy	milk	soy wheat	sausage	sausage-gravy	
+beef base		milk soy wheat	beef	beef-base	
+steak seasoning		soy		steak-seasoning	
+brown gravy mix		milk soy wheat		gravy	
+onion gravy		milk soy wheat	onion	onion gravy	
+chicken base		milk soy wheat	chicken	chicken-base	
+mushroom base		milk soy wheat		soup-base	
+vegetable base		milk soy wheat		soup-base	
+steak sauce		fish soy		steak-sauce	

@@ -310,8 +310,16 @@
       "id": "rice-paper",
       "kind": "ingredient",
       "name": "rice paper",
+      "parentId": "noodle"
+    },
+    {
+      "id": "spring-roll-wrapper",
+      "kind": "ingredient",
+      "name": "spring roll wrapper",
       "parentId": "noodle",
-      "aliases": ["spring roll wrapper"]
+      "aliases": ["spring roll skin", "lumpia wrapper"],
+      "basis": "unknown",
+      "since": 3
     }
   ]
 }
