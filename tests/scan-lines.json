@@ -90,7 +90,7 @@
     },
     {
       "line": "chicken wings",
-      "reason": "No allergen is hidden. The labels that declare milk, wheat, or soy are buffalo style, honey barbecue, and other sauced or breaded wings, and one label sold as plain chicken wings lists wheat flour. A cook’s chicken wings are the raw cut. Buffalo wings are listed in STATUS.md for an entry."
+      "reason": "No allergen is hidden. The labels that declare milk, wheat, or soy are buffalo style, honey barbecue, and other sauced or breaded wings, and one label sold as plain chicken wings lists wheat flour. A cook’s chicken wings are the raw cut. Buffalo wings have an entry of their own."
     },
     {
       "line": "ground beef",
@@ -138,7 +138,7 @@
     },
     {
       "line": "steak",
-      "reason": "No allergen is hidden. The labels are steak seasonings and sauces, steaks for sandwiches, and fish steaks. “Swordfish steaks” reads as swordfish and warns of fish."
+      "reason": "No allergen is hidden now. The labels are steak seasonings and sauces, steaks for sandwiches, and fish steaks. Steak seasoning and steak sauce each have an entry, which warns of what their labels show, and “swordfish steaks” reads as swordfish and warns of fish."
     },
     {
       "line": "steak strips",
@@ -151,14 +151,6 @@
     {
       "line": "turkey breast",
       "reason": "No allergen is hidden. Most labels are deli turkey breast. Most of the 15 that declare milk are sandwiches, salads, and seasoned kinds such as Cajun style, and three, from two makers, are plain deli turkey breast made with nonfat dry milk. A cook’s turkey breast is the raw cut. Deli turkey gets an entry of its own after this batch, and its survey must draw those three labels."
-    },
-    {
-      "line": "turkey ham",
-      "reason": "Hides one. The line reads in full as turkey and ham, and 2 of 7 labels, from 2 makers, declare soy. One of the two is a sandwich, and the other is a plain turkey ham made with soy protein. Turkey ham is a cured food with no entry, and STATUS.md lists it for one among the next pull requests."
-    },
-    {
-      "line": "turkey links",
-      "reason": "Hides one. The line reads as turkey, since the app skips “links,” and 2 of 3 labels declare soy. They are turkey sausage. STATUS.md lists it with the other names that end in “links.”"
     },
     {
       "line": "shrimp",
@@ -178,7 +170,7 @@
     },
     {
       "line": "smoked salmon",
-      "reason": "No allergen is hidden. The three labels that declare milk or wheat are a snack kit with cream cheese and toasts, a spread with cream cheese, and a macaroni and cheese. A survey of 64 labels of smoked salmon from 31 makers shows fish and nothing else on more than one label."
+      "reason": "No allergen is hidden. The three labels that declare milk or wheat are a snack kit with cream cheese and toasts, a spread with cream cheese, and a macaroni and cheese. A survey of 62 labels of smoked salmon from 30 makers shows fish and nothing else on more than one label."
     },
     {
       "line": "oyster crackers",

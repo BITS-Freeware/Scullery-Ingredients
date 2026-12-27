@@ -321,6 +321,17 @@
       "since": 3
     },
     {
+      "id": "boneless-wing",
+      "kind": "ingredient",
+      "name": "boneless chicken wing",
+      "parentId": "prepared",
+      "aliases": ["boneless wing", "boneless buffalo wing"],
+      "basis": "unknown",
+      "contains": ["chicken"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
       "id": "mashed-potato",
       "kind": "ingredient",
       "name": "mashed potato",
@@ -418,6 +429,35 @@
       "since": 3
     },
     {
+      "id": "beef-base",
+      "kind": "ingredient",
+      "name": "beef base",
+      "parentId": "prepared",
+      "aliases": ["beef soup base"],
+      "basis": "surveyed",
+      "contains": ["beef"],
+      "since": 3
+    },
+    {
+      "id": "chicken-base",
+      "kind": "ingredient",
+      "name": "chicken base",
+      "parentId": "prepared",
+      "aliases": ["chicken soup base"],
+      "basis": "surveyed",
+      "contains": ["chicken"],
+      "since": 3
+    },
+    {
+      "id": "soup-base",
+      "kind": "ingredient",
+      "name": "soup base",
+      "parentId": "prepared",
+      "aliases": ["vegetable base", "mushroom base", "garlic base"],
+      "basis": "unknown",
+      "since": 3
+    },
+    {
       "id": "flour-blend",
       "kind": "ingredient",
       "name": "alternative flour blend",
@@ -458,6 +498,36 @@
       ],
       "basis": "surveyed",
       "mayContain": ["almond-flour", "milk"],
+      "since": 3
+    },
+    {
+      "id": "chicken-bouillon",
+      "kind": "ingredient",
+      "name": "chicken bouillon",
+      "parentId": "prepared",
+      "aliases": [
+        "chicken bouillon cube", "chicken bouillon powder", "chicken bouillon granules",
+        "chicken bouillon tablet", "chicken flavor bouillon", "chicken flavored bouillon",
+        "chicken flavor bouillon cube", "chicken flavored bouillon cube", "chicken stock cube"
+      ],
+      "basis": "surveyed",
+      "contains": ["chicken"],
+      "aisle": "Spices & Baking",
+      "since": 3
+    },
+    {
+      "id": "beef-bouillon",
+      "kind": "ingredient",
+      "name": "beef bouillon",
+      "parentId": "prepared",
+      "aliases": [
+        "beef bouillon cube", "beef bouillon powder", "beef bouillon granules",
+        "beef bouillon tablet", "beef flavor bouillon", "beef flavored bouillon",
+        "beef flavor bouillon cube", "beef flavored bouillon cube", "beef stock cube"
+      ],
+      "basis": "surveyed",
+      "contains": ["beef"],
+      "aisle": "Spices & Baking",
       "since": 3
     }
   ]
