@@ -325,6 +325,17 @@ class TheFoodItselfTests(unittest.TestCase):
         self.assertTrue(self.itself("Meatballs With Sauce", terms=("meatballs",)))
         self.assertTrue(self.itself("Kimchi With Fish Sauce, Kimchi", terms=("kimchi",)))
         self.assertTrue(self.itself("Tomato Sauce Meatballs", terms=("meatballs",)))
+        self.assertTrue(self.itself("Meatballs & Sauce", terms=("meatballs",)))
+        self.assertTrue(self.itself("Ravioli, Sauce Included", terms=("ravioli",)))
+
+    def test_a_name_said_twice_does_not_let_a_sauce_through(self):
+        self.assertFalse(self.itself("BUFFALO WING SAUCE, BUFFALO WING", terms=("buffalo wing",)))
+        self.assertFalse(self.itself("Steak Seasoning, Steak", terms=("steak",)))
+        self.assertFalse(self.itself("Sauce, Buffalo Wing", terms=("buffalo wing",)))
+        self.assertFalse(self.itself("Buffalo Wing Hot Sauce",
+                                     terms=("buffalo wing", "hot buffalo wing")))
+        self.assertTrue(self.itself("Soy Sauce, Soy Sauce"))
+        self.assertTrue(self.itself("Seasoning, Taco", terms=("taco seasoning", "seasoning")))
 
     def test_a_word_for_another_food_or_a_stand_in_rules_a_label_out(self):
         self.assertFalse(self.itself("Soy Sauce Chips"))

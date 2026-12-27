@@ -73,16 +73,19 @@ def plural(word):
 # as well as "tortilla".
 ANOTHER_FOOD |= {plural(word) for word in ANOTHER_FOOD}
 # "Sugar free" says nothing of what the food is made of in the nine classes.
+FREE_OF_NOTHING = {"sugar", "fat", "sodium", "salt", "gmo", "cholesterol", "msg", "preservative"}
+NOT_A_MAKER = {"inc", "llc", "co", "company", "corp", "corporation", "ltd", "the", "usa", "us"}
 # Plain words that make another food of the term they follow, unless a term
 # holds them: a "buffalo wing sauce" is no buffalo wing, and a "steak
-# seasoning" is no steak. Only plain words may stand between, as in "buffalo
-# wing hot sauce". A word that joins two foods ends the reach, so "meatballs
-# in tomato sauce" and "kimchi with fish sauce" are still the food.
+# seasoning" is no steak. Only plain words, a brand's words, numbers, and
+# words of a term may stand between, as in "buffalo wing hot sauce". A word
+# that joins two foods, a comma, or "&" ends the reach, so "meatballs in
+# tomato sauce", "meatballs & sauce", and "kimchi with fish sauce" are still
+# the food. One such place anywhere rules the label out, since a description
+# often says the name twice: "buffalo wing sauce, buffalo wing".
 MADE_OF_IT = {"sauce", "paste", "seasoning"}
 MADE_OF_IT |= {plural(word) for word in MADE_OF_IT}
 JOINS = {"with", "in", "and", "of", "a", "an", "the"}
-FREE_OF_NOTHING = {"sugar", "fat", "sodium", "salt", "gmo", "cholesterol", "msg", "preservative"}
-NOT_A_MAKER = {"inc", "llc", "co", "company", "corp", "corporation", "ltd", "the", "usa", "us"}
 
 
 class Refused(Exception):
@@ -97,6 +100,30 @@ def maker(name):
     return " ".join([word for word in words(name) if word not in NOT_A_MAKER][:3])
 
 
+def made_of_it(description, brand_words, terms):
+    """Whether a label is a sauce, a paste, or a seasoning named after the
+    food: one of those words follows a term, or opens the description as
+    in "sauce, buffalo wing", and no term holds the word."""
+    found = words(description.replace(",", " and ").replace("&", " and "))
+    named = {word for term in terms for word in words(term)}
+    if found and found[0] in MADE_OF_IT and found[0] not in named:
+        return True
+    for term in terms:
+        wanted = words(term)
+        for start in range(len(found) - len(wanted) + 1):
+            if found[start:start + len(wanted)] != wanted:
+                continue
+            for word in found[start + len(wanted):]:
+                if word in MADE_OF_IT:
+                    if word not in named:
+                        return True
+                    break
+                if word in JOINS or not (word in PLAIN or word in named or word in brand_words
+                                         or word[0].isdigit()):
+                    break
+    return False
+
+
 def is_the_food(description, brand_words, terms):
     """Whether a label is for the food itself: its description holds one
     of the terms and at most one other word that isn't a size, a brand, a
@@ -104,8 +131,9 @@ def is_the_food(description, brand_words, terms):
     or a stand-in unless a term holds that word. So the term "dark soy
     sauce" lets "dark" stand anywhere in a soy sauce's description.
     "Sauce", "paste", and "seasoning" are plain words that rule a label
-    out when one follows the term, with only plain words between, unless
-    a term holds it."""
+    out when one follows a term, as made_of_it() says."""
+    if made_of_it(description, brand_words, terms):
+        return False
     found = words(description)
     found = [word for at, word in enumerate(found)
              if not (word == "free" and at and found[at - 1] in FREE_OF_NOTHING)]
@@ -122,14 +150,7 @@ def is_the_food(description, brand_words, terms):
             # A brand's words don't count toward the one word allowed, and
             # they still rule a label out: a soup from a maker named for
             # its soups is a soup.
-            made = False
-            for word in found[start + len(wanted):]:
-                if word in MADE_OF_IT and word not in named:
-                    made = True
-                if (word in JOINS or word in MADE_OF_IT or word in named
-                        or not (word in PLAIN or word in brand_words or word[0].isdigit())):
-                    break
-            if len(rest) <= 1 and not made and not set(others) & ANOTHER_FOOD:
+            if len(rest) <= 1 and not set(others) & ANOTHER_FOOD:
                 return True
     return False
 
