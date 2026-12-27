@@ -76,8 +76,16 @@
       "kind": "ingredient",
       "name": "chicken",
       "parentId": "meat",
-      "aliases": ["rotisserie chicken", "cooked chicken", "chicken meat"],
+      "aliases": ["cooked chicken", "chicken meat"],
       "basis": "whole"
+    },
+    {
+      "id": "rotisserie-chicken",
+      "kind": "ingredient",
+      "name": "rotisserie chicken",
+      "parentId": "chicken",
+      "basis": "surveyed",
+      "since": 3
     },
     {
       "id": "chicken-thigh",
@@ -640,8 +648,17 @@
       "kind": "ingredient",
       "name": "turkey",
       "parentId": "meat",
-      "aliases": ["turkey breast", "roast turkey", "deli turkey"],
+      "aliases": ["turkey breast", "roast turkey"],
       "basis": "whole"
+    },
+    {
+      "id": "deli-turkey",
+      "kind": "ingredient",
+      "name": "deli turkey",
+      "parentId": "turkey",
+      "aliases": ["deli turkey breast"],
+      "basis": "surveyed",
+      "since": 3
     },
     {
       "id": "ground-turkey",
@@ -739,8 +756,15 @@
       "kind": "ingredient",
       "name": "bison",
       "parentId": "meat",
-      "aliases": ["ground bison"],
       "basis": "whole"
+    },
+    {
+      "id": "ground-bison",
+      "kind": "ingredient",
+      "name": "ground bison",
+      "parentId": "bison",
+      "basis": "unknown",
+      "since": 3
     }
   ]
 }
