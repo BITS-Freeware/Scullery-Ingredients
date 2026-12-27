@@ -5,6 +5,7 @@ names, aisles, swaps, trade names, and what must never appear
 Python 3 standard library only.
 """
 
+import collections
 import datetime
 import os
 import re
@@ -60,6 +61,7 @@ NO_PLURAL = {"agave", "asparagus", "brie", "couscous", "fraiche", "leche", "merg
 ESTABLISHED = ("whole", "defined", "surveyed")
 # Survey terms known to read as less than their survey shows, with reasons.
 TERMS = "tests/survey-terms.json"
+SHOWN = 5                     # how many names a warning lists before it counts the rest
 CUP_ML = 236.5882365
 VOLUME = {"cup": 1, "tbsp": 16, "tsp": 48}
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
@@ -458,6 +460,56 @@ def check_survey_terms(ctx):
                         "the listing out", term)
 
 
+def check_survey_names(ctx):
+    """Each name of a surveyed entry is a term of its survey. A survey
+    shows what the labels under its terms hold and nothing of a name it
+    never looked for: "bacon bits" was a name of bacon and no term of its
+    survey, and the jars declare soy. One warning for each entry lists the
+    names, for the writer to add as terms and run the survey again."""
+    def key(text):
+        return tuple(catalogue.words(text.replace("-", " ")))
+    for identifier, record in sorted(ctx.cat.evidence.items()):
+        entry = ctx.cat.by_id.get(identifier)
+        if (is_label_record(identifier) or entry is None
+                or entry.get("basis") != "surveyed"):
+            continue
+        terms = {key(term) for term in record.get("terms", []) if isinstance(term, str)}
+        missing = [name for name in catalogue.names(entry) if key(name) not in terms]
+        if missing:
+            more = f", and {len(missing) - SHOWN} more" if len(missing) > SHOWN else ""
+            ctx.report.warn("survey-name", identifier,
+                            f"{len(missing)} of its names "
+                            + ("isn't a term" if len(missing) == 1 else "aren't terms")
+                            + " of its survey "
+                            f"({', '.join(repr(name) for name in missing[:SHOWN])}{more}): "
+                            "the survey never looked for labels sold under a name that "
+                            "isn't a term, so it can't show what such a name holds; add "
+                            "each to the terms and run the survey again")
+
+
+def check_whole_kinds(ctx):
+    """A `whole` entry under a `whole` parent says no `contains`, so the
+    rule for plain parts never sees it: an egg noodle under egg would pass.
+    One warning for each such parent lists its `whole` children, for the
+    reviewer to read."""
+    kinds = collections.defaultdict(list)
+    for entry in ctx.cat.entries:
+        if entry.get("kind") != "ingredient" or entry.get("basis") != "whole":
+            continue
+        for parent in catalogue.parents(entry):
+            above = ctx.cat.by_id.get(parent)
+            if (above is not None and above.get("kind") == "ingredient"
+                    and above.get("basis") == "whole"):
+                kinds[parent].append(entry["id"])
+    for parent, children in sorted(kinds.items()):
+        ctx.report.warn("whole-kind", parent,
+                        f"`whole`, with {len(children)} `whole` "
+                        f"{'entry' if len(children) == 1 else 'entries'} under it "
+                        f"({', '.join(children)}): confirm that each is a kind or a cut "
+                        "of it with nothing added. A food made from it is a made food, "
+                        "however it is filed")
+
+
 def check_sources(ctx):
     for entry in ctx.cat.entries:
         identifier = entry["id"]
@@ -744,6 +796,8 @@ def check_all(cat, report, started=None):
     check_basis(ctx)
     check_evidence(ctx)
     check_survey_terms(ctx)
+    check_survey_names(ctx)
+    check_whole_kinds(ctx)
     check_sources(ctx)
     check_may_restated(ctx, set(started))
     check_names(ctx)

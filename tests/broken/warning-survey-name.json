@@ -1,0 +1,13 @@
+{
+  "rule": "survey-name",
+  "warning": true,
+  "entries": ["soy-sauce"],
+  "why": "A survey shows what the labels under its terms hold. “Shoyu sauce” is a name of soy sauce, and with no such term the survey never looked for a label sold under it. “Bacon bits” was a name of bacon and no term of its survey, and the jars declare soy.",
+  "edits": [
+    {
+      "file": "evidence/soy-sauce.json",
+      "at": ["terms"],
+      "set": ["soy sauce"]
+    }
+  ]
+}

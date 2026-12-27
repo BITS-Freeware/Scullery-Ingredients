@@ -111,7 +111,8 @@ class CheckTests(unittest.TestCase):
     def test_the_fixture_passes(self):
         report, allowed = check.check(helpers.FIXTURE)
         self.assertEqual(report.failures, [])
-        self.assertEqual(report.warnings, [])
+        self.assertEqual([warning[:2] for warning in report.warnings],
+                         [("whole-kind", "flour")])
         self.assertEqual(allowed, [])
 
     def test_every_broken_example_is_refused(self):
@@ -162,7 +163,7 @@ class CheckTests(unittest.TestCase):
                      helpers.FIXTURE], capture_output=True, text=True, check=False)
             same = run()
             self.assertEqual(same.returncode, 0, same.stdout)
-            self.assertIn("0 warnings (0 new, shown above)", same.stdout)
+            self.assertIn("1 warnings (0 new, shown above)", same.stdout)
             helpers.apply(root, {"file": "seed/ingredient-taxonomy.json", "after": "\n"})
             edited = run()
             self.assertEqual(edited.returncode, 1)
@@ -212,6 +213,23 @@ class CheckTests(unittest.TestCase):
             report, _ = check.check(root)
             self.assertEqual(report.failures, [])
             self.assertEqual([w for w in report.warnings if w[0] == "survey-term"], [])
+
+    def test_a_name_is_a_term_in_the_plural_or_with_a_hyphen(self):
+        """A term is what a label says, so it is often the plural of the
+        name, and a hyphen in either is a space."""
+        terms = {"file": "evidence/soy-sauce.json", "at": ["terms"],
+                 "set": ["soy sauces", "shoyu-sauce"]}
+        with tempfile.TemporaryDirectory() as folder:
+            root = helpers.copy_fixture(folder)
+            helpers.apply(root, terms)
+            report, _ = check.check(root)
+            self.assertEqual([w for w in report.warnings if w[0] == "survey-name"], [])
+            helpers.apply(root, dict(terms, set=["soy sauces"]))
+            report, _ = check.check(root)
+            self.assertEqual([w[:2] for w in report.warnings if w[0] == "survey-name"],
+                             [("survey-name", "soy-sauce")])
+            self.assertIn("1 of its names isn't a term of its survey ('shoyu sauce')",
+                          report.warnings[-1][2] + report.warnings[0][2])
 
     def test_every_allowed_example_passes(self):
         """Ordinary edits a rule might wrongly refuse. A check that cries

@@ -207,7 +207,9 @@ It warns, and a written reason in the pull request clears the warning, when:
 
 - a derived density falls outside 0.05 to 2.0 grams per milliliter, taking a cup as 236.5882365 ml;
 - a name’s plural folds to different words than the name, and the plural isn’t listed;
-- a term of a survey on file, read as a recipe line, warns of less than the survey shows. Cooks write what labels say, so the entry takes the term as a name, or the reason goes in `tests/survey-terms.json`. A listing there that clears nothing is an error.
+- a term of a survey on file, read as a recipe line, warns of less than the survey shows. Cooks write what labels say, so the entry takes the term as a name, or the reason goes in `tests/survey-terms.json`. A listing there that clears nothing is an error;
+- a name of a `surveyed` entry isn’t a term of its survey. The survey never looked for a label sold under that name, so the name goes into the terms and the survey is run again;
+- a `whole` entry has `whole` entries under it. One warning names them all, and the reviewer confirms that each is a kind or a cut of the parent with nothing added.
 
 **Folding.** The app compares names in lowercase, without accents, as whole words, with simple plurals removed. For a word of more than three letters: *ies* becomes *y*, *oes* becomes *o*, *ves* becomes *f*, *es* drops after *ch*, *sh*, *ss*, or *x*, and otherwise a final *s* drops unless the word ends in *ss* or *us*. The checker folds the same way, and a test compares the two on a file of accented and hyphenated names.
 
