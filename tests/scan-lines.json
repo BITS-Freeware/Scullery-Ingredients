@@ -10,7 +10,7 @@
     },
     {
       "line": "beef chili",
-      "reason": "Hides one, as a dish. The line reads as beef and chile, and 3 of 5 labels of the canned dish declare soy. The dish is on the list for Phase 3."
+      "reason": "Hides one, as a dish. The line reads in full as beef and chile, and 3 of 5 labels of the dish declare soy. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
     },
     {
       "line": "beef ravioli",
@@ -26,7 +26,7 @@
     },
     {
       "line": "beef strips",
-      "reason": "No allergen is hidden. A cook’s line means raw beef cut into strips. The labels are smoked snack strips and sauced kits for a stir-fry."
+      "reason": "Hides one. The line reads as beef, since the app skips “strips,” and 10 of 19 labels declare soy and 4 declare wheat. Most are smoked snack strips and sauced kits for a stir-fry, and three are grilled or seasoned strips sold as an ingredient. STATUS.md lists it for a pull request that needs the label."
     },
     {
       "line": "brisket",
@@ -54,7 +54,7 @@
     },
     {
       "line": "chicken marsala",
-      "reason": "Hides one, as a dish. The line reads as chicken and marsala, and 6 of 7 labels of the dish declare milk. The dish is on the list for Phase 3."
+      "reason": "Hides one, as a dish. The line reads in full as chicken and marsala, and 6 of 7 labels of the dish declare milk. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
     },
     {
       "line": "chicken meat",
@@ -66,11 +66,11 @@
     },
     {
       "line": "chicken parmesan",
-      "reason": "Hides one, as a dish. The line reads as chicken and parmesan, which warns of milk, and all 10 labels of the dish declare wheat. The dish is on the list for Phase 3."
+      "reason": "Hides one, as a dish. The line reads in full as chicken and parmesan, which warns of milk, and all 10 labels of the dish declare wheat. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
     },
     {
       "line": "chicken pasta",
-      "reason": "Hides one, as a dish. The line reads as chicken and pasta, and all 5 labels declare milk. The dish is on the list for Phase 3."
+      "reason": "Hides one, as a dish. The line reads in full as chicken and pasta, and all 5 labels declare milk. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
     },
     {
       "line": "chicken pieces",
@@ -78,7 +78,7 @@
     },
     {
       "line": "chicken rice",
-      "reason": "Hides one, as a dish. The line reads as chicken and rice, and all 5 labels declare soy. The dish is on the list for Phase 3."
+      "reason": "Hides one, as a dish. The line reads in full as chicken and rice, and all 5 labels declare soy. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
     },
     {
       "line": "chicken tenderloins",
@@ -90,11 +90,11 @@
     },
     {
       "line": "chicken wings",
-      "reason": "No allergen is hidden. The labels that declare milk, wheat, or soy are buffalo style, honey barbecue, and other sauced or breaded wings. A cook’s chicken wings are the raw cut. Buffalo wings are listed in STATUS.md for an entry."
+      "reason": "No allergen is hidden. The labels that declare milk, wheat, or soy are buffalo style, honey barbecue, and other sauced or breaded wings, and one label sold as plain chicken wings lists wheat flour. A cook’s chicken wings are the raw cut. Buffalo wings are listed in STATUS.md for an entry."
     },
     {
       "line": "ground beef",
-      "reason": "No allergen is hidden. The 6 labels that declare wheat are burritos and other dishes whose description starts with ground beef. The survey of ground beef has 152 labels and nothing to declare."
+      "reason": "No allergen is hidden. The 6 labels that declare wheat are burritos and other dishes whose description starts with ground beef, and the 4 that declare soy are two dishes, a Korean barbecue kind, and a plant-based kind. The survey of ground beef has 152 labels and nothing to declare."
     },
     {
       "line": "lamb",
@@ -150,11 +150,11 @@
     },
     {
       "line": "turkey breast",
-      "reason": "No allergen is hidden. Most labels are deli turkey breast. The 15 that declare milk are sandwiches, salads, and seasoned kinds such as Cajun style. Deli turkey gets an entry of its own with its survey, after this batch."
+      "reason": "No allergen is hidden. Most labels are deli turkey breast. Most of the 15 that declare milk are sandwiches, salads, and seasoned kinds such as Cajun style, and three, from two makers, are plain deli turkey breast made with nonfat dry milk. A cook’s turkey breast is the raw cut. Deli turkey gets an entry of its own after this batch, and its survey must draw those three labels."
     },
     {
       "line": "turkey ham",
-      "reason": "No allergen is hidden. The line reads as turkey and ham. Soy is on 2 of 7 labels, and one of the two is a sandwich. Turkey ham is a cured food with no entry, and STATUS.md lists it for one."
+      "reason": "Hides one. The line reads in full as turkey and ham, and 2 of 7 labels, from 2 makers, declare soy. One of the two is a sandwich, and the other is a plain turkey ham made with soy protein. Turkey ham is a cured food with no entry, and STATUS.md lists it for one among the next pull requests."
     },
     {
       "line": "turkey links",

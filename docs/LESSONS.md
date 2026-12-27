@@ -11,6 +11,8 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 - 2026-12-27: A plain cut’s own labels declare nothing, and the foods sold under its name declare a great deal: nuggets, patties, breaded cutlets, and sauced wings all read as plain chicken. In a batch of `whole` entries the work is in the names beside them. Survey each made food’s own names, and read each with the app’s reader, before calling the batch done.
 - 2026-12-27: A new entry for a name of a parent, in the same pull request as a move of another entry out of that parent, made the change report count loosenings on lines it makes up from the new names. Make a table move and new entries under the same parent in separate pull requests.
 - 2026-12-27: The roadmap calls every ground food a made food, so ground lamb is `unknown` for want of labels, while ground beef, turkey, pork, and chicken each have a full survey with nothing to declare. Whether meat that is only ground needs a survey is a question for the next checkpoint.
+- 2026-12-27: The review of the sixth batch found two lines marked as hiding nothing that hide soy, “turkey ham” and “beef strips.” Each reason had named the labels’ kinds without reading every label that declares. Before a reason says a line hides nothing, read each label that declares a class, and look for one sold as the plain food.
+- 2026-12-27: “Chicken parmesan” reads in full as chicken and parmesan, and the roadmap says a line read in full is never set aside for Phase 3. The fix it asks for is an entry, and a dish is not an ingredient. Whether a dish that reads in full as two ingredients gets an entry, or another answer, is a question for the next checkpoint.
 
 ## Settled
 
