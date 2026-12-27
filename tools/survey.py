@@ -155,8 +155,15 @@ def is_the_food(description, brand_words, terms):
     sauce" lets "dark" stand anywhere in a soy sauce's description.
     "Sauce", "paste", and "seasoning" are plain words that rule a label
     out when one follows a term, as made_of_it() says."""
+    return extra_words(description, brand_words, terms) is not None
+
+
+def extra_words(description, brand_words, terms):
+    """None when a label isn't for the food itself, as is_the_food() says.
+    Otherwise the words it was let through with: the one word, if any,
+    beyond the terms that isn't a size, a brand, or a plain descriptor."""
     if made_of_it(description, terms):
-        return False
+        return None
     found = words(description)
     found = [word for at, word in enumerate(found)
              if not (word == "free" and at and found[at - 1] in FREE_OF_NOTHING)]
@@ -174,8 +181,8 @@ def is_the_food(description, brand_words, terms):
             # they still rule a label out: a soup from a maker named for
             # its soups is a soup.
             if len(rest) <= 1 and not set(others) & ANOTHER_FOOD:
-                return True
-    return False
+                return rest
+    return None
 
 
 def data_date(folder, given=None):
@@ -255,8 +262,8 @@ def labels_for(folder, foods, left=None):
         brand_words = set(words(row.get("brand_owner", "")) + words(row.get("brand_name", ""))
                           + words(row.get("subbrand_name", "")))
         for identifier in candidates[row["fdc_id"]]:
-            counts = is_the_food(descriptions[row["fdc_id"]], brand_words, foods[identifier])
-            into = found[identifier] if counts else others[identifier]
+            extra = extra_words(descriptions[row["fdc_id"]], brand_words, foods[identifier])
+            into = found[identifier] if extra is not None else others[identifier]
             # One barcode is written with and without leading zeros.
             key = row.get("gtin_upc", "").lstrip("0") or row["fdc_id"]
             old = into.get(key)
@@ -266,7 +273,7 @@ def labels_for(folder, foods, left=None):
                     "maker": maker(row.get("brand_owner", "")) or maker(row.get("brand_name", "")),
                     "category": row.get("branded_food_category", ""),
                     "declares": declared(row["ingredients"]),
-                    "description": descriptions[row["fdc_id"]]}
+                    "description": descriptions[row["fdc_id"]], "extra": extra or []}
     if left is not None:
         for identifier, labels in others.items():
             left[identifier] = [dict(label, why="another food") for key, label in labels.items()
@@ -382,6 +389,42 @@ def left_out(labels, terms=(), listed=LISTED):
         commonest = sorted(added.items(), key=lambda one: (-one[1], one[0]))
         lines.append("    their other words: " + ", ".join(
             f"{word} {count}" for word, count in commonest[:listed]))
+    return lines
+
+
+def let_through(record, counted):
+    """The words beyond the terms that counted labels were let through
+    with, as lines to print: each word with its number of labels, the
+    commonest first, and all of them, since a list of words for another
+    food always misses one. "Hash" after "corned beef" is another food,
+    and nothing but a reader can tell. A word is marked when the survey
+    shows something else without its labels, so its labels are read first."""
+    groups = collections.defaultdict(list)
+    for label in counted:
+        for word in label.get("extra", []):
+            groups[catalogue.singular(word)].append(label["record"])
+    if not groups:
+        return ["  let through: no counted label holds a word beyond the terms"]
+    shown = rules.survey_levels(record)
+    parts, decide = [], 0
+    for word, records in sorted(groups.items(), key=lambda group: (-len(group[1]), group[0])):
+        rest = [label for label in counted if label["record"] not in set(records)]
+        makers = {label["maker"] for label in rest}
+        classes = {key: {"labels": sum(key in label["declares"] for label in rest),
+                         "makers": len({label["maker"] for label in rest
+                                        if key in label["declares"]})} for key in CLASSES}
+        without = {"labels": len(rest), "makers": len(makers),
+                   "classes": {key: count for key, count in classes.items() if count["labels"]}}
+        decides = rules.survey_levels(without) != shown
+        decide += decides
+        parts.append(f"{word} {len(records)}{' (decides)' if decides else ''}")
+    labels = len({number for records in groups.values() for number in records})
+    lines = [f"  let through: {labels} of {record['labels']} labels hold a word beyond the terms, "
+             f"{len(groups)} words in all; read them for another food"]
+    if decide:
+        lines.append(f"    without the labels of a word marked \"decides\", the survey shows "
+                     f"something else: {decide} such word{'s' if decide != 1 else ''}")
+    lines.append("    " + ", ".join(parts))
     return lines
 
 
@@ -508,7 +551,8 @@ def main():
         sys.exit(f"survey: {error}")
     for identifier, (record, counted) in found.items():
         print(summary(record))
-        for line in close_calls(record, counted) + left_out(left[identifier], record["terms"]):
+        for line in (close_calls(record, counted) + let_through(record, counted)
+                     + left_out(left[identifier], record["terms"])):
             print(line)
         for key, number, description in exceptions(record, counted):
             print(f"  no {key}: record {number}, {description}")

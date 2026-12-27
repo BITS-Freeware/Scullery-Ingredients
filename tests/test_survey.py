@@ -581,6 +581,34 @@ class SurveyTests(unittest.TestCase):
             "with 1 fewer label declaring it, may contain; with 1 more label not declaring it, "
             "may contain"])
 
+    def test_the_words_a_survey_let_through_are_listed_and_a_deciding_one_is_marked(self):
+        plain = "Buttermilk."
+        waffle = "Flour, buttermilk, eggs. Contains: wheat, milk, egg."
+        with tempfile.TemporaryDirectory() as folder:
+            found = [label(300 + n, "Buttermilk", plain, maker=f"M{n % 6}") for n in range(16)]
+            found += [label(400 + n, "Buttermilk Pancrepes", waffle, maker=f"W{n}")
+                      for n in range(3)]
+            found += [label(500 + n, "Cultured Buttermilk", plain, maker="M1") for n in range(2)]
+            found.append(label(600, "Buttermilk Cultures", plain, maker="M2"))
+            found.append(label(601, "Churned Buttermilk", plain, maker="M3"))
+            data = write_data(folder, found)
+            record, counted = survey.survey(data, {"buttermilk": ["buttermilk"]})["buttermilk"]
+        self.assertEqual(record["labels"], 23)
+        self.assertEqual(survey.let_through(record, counted), [
+            "  let through: 7 of 23 labels hold a word beyond the terms, 4 words in all; "
+            "read them for another food",
+            '    without the labels of a word marked "decides", the survey shows something '
+            "else: 1 such word",
+            "    pancrepe 3 (decides), cultured 2, churned 1, culture 1"])
+
+    def test_a_survey_of_plain_labels_lets_no_word_through(self):
+        with tempfile.TemporaryDirectory() as folder:
+            data = write_data(folder, [label(300 + n, "Soy Sauce", "Water, wheat, soybeans.",
+                                             maker=f"M{n}") for n in range(4)])
+            record, counted = survey.survey(data, {"soy-sauce": ["soy sauce"]})["soy-sauce"]
+        self.assertEqual(survey.let_through(record, counted), [
+            "  let through: no counted label holds a word beyond the terms"])
+
     def test_a_result_far_from_a_threshold_is_not_marked_and_one_maker_is_named(self):
         with tempfile.TemporaryDirectory() as folder:
             many = [label(300 + n, "Soy Sauce", "Water, wheat, soybeans.", maker=f"M{n % 7}")
