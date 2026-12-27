@@ -296,6 +296,8 @@ Checkpoint 10 was held at once on 2026-12-27, before the eighth batch was writte
 
 That first change is made. The survey tool now takes a label for another food when a word such as “waffle,” “hash,” “spread,” “bruschetta,” or “candy” follows the food’s name, or when it names a pasta shape. Seven surveys on file were run again and count fewer labels: semolina (14 labels to 7, now a thin survey, still all with wheat, and two of the 7 are pasta that names no shape), corned beef (30 to 21), sun-dried tomato (27 to 21), roasted red pepper (59 to 55), olive (360 to 357), smoked salmon (64 to 62), and meatball (106 to 105). No entry’s warnings change. The list still misses foods named in other ways, such as prosciutto rolled with cheese, spinach with kale, and stuffed olives, so the tool must also show the words it lets through, which is the checkpoint’s second change.
 
+That second change is made too. Under each survey the tool now prints every word that a counted label was let through with and that isn’t a term, a size, a brand, or a plain descriptor, with the number of its labels, and it marks a word when the survey shows something else without that word’s labels. The writer and the reviewer read that list for another food before a number is written. No survey on file changes.
+
 ## Seed entries reviewed
 
 An entry is reviewed once the parent test is applied, its `basis` is set, and its names, contents, allergens, and aisle are checked, by a writer and then by a reviewer who didn’t write the change.
