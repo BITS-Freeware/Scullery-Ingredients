@@ -223,7 +223,8 @@ cooks	rotisserie chicken, shredded	chicken		none
 cooks	cooked chicken, diced	chicken		none						
 cooks	ground chicken	ground-chicken		none						
 cooks	chicken livers, trimmed	chicken-liver		none						
-cooks	chicken tenders	chicken-breast		none						
+cooks	chicken tenders	chicken-tender		egg (may), milk (may), soy (may), wheat (may)						
+cooks	chicken strips	chicken-tender		egg (may), milk (may), soy (may), wheat (may)						
 cooks	Cornish game hens		cornish game hen	none	cornish game hen	chicken meat				
 cooks	chicken sausage, sliced	chicken-sausage		milk (may)						
 cooks	ground turkey	ground-turkey		none						
@@ -278,6 +279,9 @@ cooks	speck	speck		none
 cooks	pork rinds, crushed	pork-rind		milk (may)						
 cooks	chicharrones	pork-rind		milk (may)						
 cooks	cracklins	pork-rind		milk (may)						
+cooks	fried pork skins	pork-rind		milk (may)						
+cooks	bacon bits	bacon-bit		soy (may)						
+cooks	imitation bacon bits	bacon-bit		soy (may)						
 cooks	cold cuts	deli-meat		milk (may), soy (may), wheat (may)						
 cooks	bacon fat	bacon-fat		none						
 cooks	sweet Italian sausage, casings removed	italian-sausage	casing removed	none	casing					
@@ -295,7 +299,7 @@ cooks	soppressata	salami		milk (may)
 cooks	capicola	capicola		none						
 cooks	mortadella	mortadella		milk (may), tree-nuts (may)						
 cooks	pepperoni slices	pepperoni		none						
-cooks	turkey pepperoni	turkey-pepperoni		milk (may)						
+cooks	turkey pepperoni	turkey-pepperoni		none						
 cooks	bologna	bologna		soy (may)						
 cooks	ground lamb	ground-lamb		none						
 cooks	boneless leg of lamb	lamb		none						
