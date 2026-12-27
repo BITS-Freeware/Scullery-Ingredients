@@ -383,7 +383,7 @@ A checkpoint proposes and never decides. The maintainer decides, in the maintain
 
 - **At a gate:** the next phase waits until the report is merged and the maintainer has answered each question that phase rests on. A merge by anyone else is never an answer.
 - **Inside a phase:** once the report is open, work goes on, except on anything a proposed change would touch.
-- **After a hidden allergen:** the fix comes first. No other work is written until the fix is written, reviewed, and green. When the fix then waits only for the maintainer’s label, other work goes on, on entries and names the fix doesn’t touch, and no release is made until the fix is merged. The checkpoint still says how the entry got through.
+- **After a hidden allergen:** the fix comes first. No other work is written until the fix is written, reviewed, and green. When the checkpoint has said how the entry got through and the fix waits only for the maintainer’s label, other work goes on, on entries and names the fix doesn’t touch, and no release is made until the fix is merged.
 
 ### Between checkpoints
 
