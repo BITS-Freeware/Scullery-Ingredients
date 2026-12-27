@@ -61,7 +61,6 @@ NO_PLURAL = {"agave", "asparagus", "brie", "couscous", "fraiche", "leche", "merg
 ESTABLISHED = ("whole", "defined", "surveyed")
 # Survey terms known to read as less than their survey shows, with reasons.
 TERMS = "tests/survey-terms.json"
-SHOWN = 5                     # how many names a warning lists before it counts the rest
 CUP_ML = 236.5882365
 VOLUME = {"cup": 1, "tbsp": 16, "tsp": 48}
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
@@ -468,20 +467,29 @@ def check_survey_names(ctx):
     names, for the writer to add as terms and run the survey again."""
     def key(text):
         return tuple(catalogue.words(text.replace("-", " ")))
+
+    def forms(name):
+        """The name as folded, and its plurals as folded: "olives" folds to
+        a word that "olive" doesn't, and a label says "olives"."""
+        words = name.replace("-", " ").split()
+        return {key(name)} | {key(" ".join(words[:-1] + [plural]))
+                              for plural in catalogue.plural_guesses(words[-1])}
     for identifier, record in sorted(ctx.cat.evidence.items()):
         entry = ctx.cat.by_id.get(identifier)
         if (is_label_record(identifier) or entry is None
                 or entry.get("basis") != "surveyed"):
             continue
         terms = {key(term) for term in record.get("terms", []) if isinstance(term, str)}
-        missing = [name for name in catalogue.names(entry) if key(name) not in terms]
+        missing = [name for name in catalogue.names(entry)
+                   if name.strip() and not forms(name) & terms]
         if missing:
-            more = f", and {len(missing) - SHOWN} more" if len(missing) > SHOWN else ""
+            # Every name is in the message, since a warning is new on a
+            # pull request only when its words differ from those on main.
             ctx.report.warn("survey-name", identifier,
                             f"{len(missing)} of its names "
                             + ("isn't a term" if len(missing) == 1 else "aren't terms")
                             + " of its survey "
-                            f"({', '.join(repr(name) for name in missing[:SHOWN])}{more}): "
+                            f"({', '.join(repr(name) for name in missing)}): "
                             "the survey never looked for labels sold under a name that "
                             "isn't a term, so it can't show what such a name holds; add "
                             "each to the terms and run the survey again")

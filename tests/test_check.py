@@ -231,6 +231,28 @@ class CheckTests(unittest.TestCase):
             self.assertIn("1 of its names isn't a term of its survey ('shoyu sauce')",
                           report.warnings[-1][2] + report.warnings[0][2])
 
+    def test_a_plural_that_folds_to_another_word_is_still_the_name(self):
+        """ "Olives" folds to "olif", and the name is "olive". A label
+        says "olives", so that term covers the name."""
+        staples = "catalogue/ingredients/pantry/staples.json"
+        with tempfile.TemporaryDirectory() as folder:
+            root = helpers.copy_fixture(folder)
+            helpers.apply(root, {"file": staples, "at": ["entries", {"id": "soy-sauce"}, "aliases"],
+                                 "set": ["shoyu sauce", "soy olive", "soy potato"]})
+            helpers.apply(root, {"file": staples,
+                                 "at": ["entries", {"id": "soy-sauce"}, "aliasesSince"],
+                                 "set": {"soy olive": 3, "soy potato": 3}})
+            helpers.apply(root, {"file": "evidence/soy-sauce.json", "at": ["terms"],
+                                 "set": ["soy sauce", "shoyu sauce", "soy olives", "soy potatoes"]})
+            report, _ = check.check(root)
+            self.assertEqual([w for w in report.warnings if w[0] == "survey-name"], [])
+            helpers.apply(root, {"file": "evidence/soy-sauce.json", "at": ["terms"],
+                                 "set": ["soy sauce", "shoyu sauce"]})
+            report, _ = check.check(root)
+            self.assertEqual([w[2].split(":")[0] for w in report.warnings if w[0] == "survey-name"],
+                             ["2 of its names aren't terms of its survey "
+                              "('soy olive', 'soy potato')"])
+
     def test_every_allowed_example_passes(self):
         """Ordinary edits a rule might wrongly refuse. A check that cries
         wolf gets switched off."""
