@@ -60,6 +60,7 @@
       "name": "ground meat",
       "parentId": "meat",
       "aliases": ["minced meat", "mince"],
+      "basis": "unknown",
       "mayContain": ["beef", "pork", "lamb", "turkey", "chicken"]
     },
     {
@@ -75,14 +76,16 @@
       "kind": "ingredient",
       "name": "chicken",
       "parentId": "meat",
-      "aliases": ["rotisserie chicken", "cooked chicken", "chicken meat"]
+      "aliases": ["rotisserie chicken", "cooked chicken", "chicken meat"],
+      "basis": "whole"
     },
     {
       "id": "chicken-thigh",
       "kind": "ingredient",
       "name": "chicken thigh",
       "parentId": "chicken",
-      "aliases": ["boneless chicken thigh", "boneless skinless chicken thigh"]
+      "aliases": ["boneless chicken thigh", "boneless skinless chicken thigh"],
+      "basis": "whole"
     },
     {
       "id": "chicken-breast",
@@ -92,40 +95,47 @@
       "aliases": [
         "boneless chicken breast", "boneless skinless chicken breast", "chicken cutlet",
         "chicken tenderloin"
-      ]
+      ],
+      "basis": "whole"
     },
     {
       "id": "chicken-wing",
       "kind": "ingredient",
       "name": "chicken wing",
-      "parentId": "chicken"
+      "parentId": "chicken",
+      "basis": "whole"
     },
     {
       "id": "chicken-drumstick",
       "kind": "ingredient",
       "name": "chicken drumstick",
       "parentId": "chicken",
-      "aliases": ["chicken leg"]
+      "aliases": ["chicken leg"],
+      "basis": "whole"
     },
     {
       "id": "whole-chicken",
       "kind": "ingredient",
       "name": "whole chicken",
       "parentId": "chicken",
-      "aliases": ["roasting chicken"]
+      "aliases": ["roasting chicken"],
+      "basis": "whole"
     },
     {
       "id": "ground-chicken",
       "kind": "ingredient",
       "name": "ground chicken",
       "parentId": "chicken",
-      "aliases": ["minced chicken"]
+      "aliases": ["minced chicken"],
+      "basis": "surveyed"
     },
     {
       "id": "chicken-liver",
       "kind": "ingredient",
       "name": "chicken liver",
-      "parentId": "chicken"
+      "parentId": "meat",
+      "basis": "whole",
+      "contains": ["chicken"]
     },
     {
       "id": "chicken-sausage",
@@ -158,14 +168,16 @@
       "kind": "ingredient",
       "name": "duck",
       "parentId": "meat",
-      "aliases": ["duck breast", "duck leg"]
+      "aliases": ["duck breast", "duck leg"],
+      "basis": "whole"
     },
     {
       "id": "beef",
       "kind": "ingredient",
       "name": "beef",
       "parentId": "meat",
-      "aliases": ["beef cut"]
+      "aliases": ["beef cut"],
+      "basis": "whole"
     },
     {
       "id": "ground-beef",
@@ -175,7 +187,8 @@
       "aliases": [
         "minced beef", "beef mince", "lean ground beef", "ground chuck", "ground sirloin",
         "hamburger meat"
-      ]
+      ],
+      "basis": "surveyed"
     },
     {
       "id": "steak",
@@ -186,28 +199,32 @@
         "beef steak", "sirloin", "ribeye", "rib-eye", "flank steak", "skirt steak", "strip steak",
         "new york strip", "filet mignon", "hanger steak", "flat iron steak", "tri-tip",
         "sirloin steak"
-      ]
+      ],
+      "basis": "whole"
     },
     {
       "id": "beef-chuck",
       "kind": "ingredient",
       "name": "beef chuck",
       "parentId": "beef",
-      "aliases": ["chuck roast", "stew beef", "stewing beef", "beef stew meat", "chuck"]
+      "aliases": ["chuck roast", "stew beef", "stewing beef", "beef stew meat", "chuck"],
+      "basis": "whole"
     },
     {
       "id": "short-rib",
       "kind": "ingredient",
       "name": "short rib",
       "parentId": "beef",
-      "aliases": ["beef short rib"]
+      "aliases": ["beef short rib"],
+      "basis": "whole"
     },
     {
       "id": "brisket",
       "kind": "ingredient",
       "name": "brisket",
       "parentId": "beef",
-      "aliases": ["beef brisket"]
+      "aliases": ["beef brisket"],
+      "basis": "whole"
     },
     {
       "id": "roast-beef",
@@ -236,14 +253,16 @@
       "id": "oxtail",
       "kind": "ingredient",
       "name": "oxtail",
-      "parentId": "beef"
+      "parentId": "beef",
+      "basis": "whole"
     },
     {
       "id": "veal",
       "kind": "ingredient",
       "name": "veal",
       "parentId": "beef",
-      "aliases": ["veal cutlet", "veal shank"]
+      "aliases": ["veal cutlet", "veal shank"],
+      "basis": "whole"
     },
     {
       "id": "beef-hot-dog",
@@ -297,54 +316,62 @@
       "kind": "ingredient",
       "name": "pork",
       "parentId": "meat",
-      "aliases": ["pork meat"]
+      "aliases": ["pork meat"],
+      "basis": "whole"
     },
     {
       "id": "pork-shoulder",
       "kind": "ingredient",
       "name": "pork shoulder",
       "parentId": "pork",
-      "aliases": ["pork butt", "boston butt"]
+      "aliases": ["pork butt", "boston butt"],
+      "basis": "whole"
     },
     {
       "id": "pork-chop",
       "kind": "ingredient",
       "name": "pork chop",
       "parentId": "pork",
-      "aliases": ["pork loin chop"]
+      "aliases": ["pork loin chop"],
+      "basis": "whole"
     },
     {
       "id": "pork-loin",
       "kind": "ingredient",
       "name": "pork loin",
-      "parentId": "pork"
+      "parentId": "pork",
+      "basis": "whole"
     },
     {
       "id": "pork-tenderloin",
       "kind": "ingredient",
       "name": "pork tenderloin",
-      "parentId": "pork"
+      "parentId": "pork",
+      "basis": "whole"
     },
     {
       "id": "pork-belly",
       "kind": "ingredient",
       "name": "pork belly",
       "parentId": "pork",
-      "aliases": ["side pork"]
+      "aliases": ["side pork"],
+      "basis": "whole"
     },
     {
       "id": "ground-pork",
       "kind": "ingredient",
       "name": "ground pork",
       "parentId": "pork",
-      "aliases": ["minced pork"]
+      "aliases": ["minced pork"],
+      "basis": "surveyed"
     },
     {
       "id": "pork-rib",
       "kind": "ingredient",
       "name": "pork rib",
       "parentId": "pork",
-      "aliases": ["baby back rib", "spare rib", "sparerib"]
+      "aliases": ["baby back rib", "spare rib", "sparerib"],
+      "basis": "whole"
     },
     {
       "id": "ham",
@@ -592,14 +619,16 @@
       "kind": "ingredient",
       "name": "turkey",
       "parentId": "meat",
-      "aliases": ["turkey breast", "roast turkey", "deli turkey"]
+      "aliases": ["turkey breast", "roast turkey", "deli turkey"],
+      "basis": "whole"
     },
     {
       "id": "ground-turkey",
       "kind": "ingredient",
       "name": "ground turkey",
       "parentId": "turkey",
-      "aliases": ["minced turkey"]
+      "aliases": ["minced turkey"],
+      "basis": "surveyed"
     },
     {
       "id": "turkey-sausage",
@@ -641,14 +670,16 @@
       "parentId": "meat",
       "aliases": [
         "lamb shoulder", "leg of lamb", "lamb chop", "rack of lamb", "lamb shank", "mutton"
-      ]
+      ],
+      "basis": "whole"
     },
     {
       "id": "ground-lamb",
       "kind": "ingredient",
       "name": "ground lamb",
       "parentId": "lamb",
-      "aliases": ["minced lamb"]
+      "aliases": ["minced lamb"],
+      "basis": "unknown"
     },
     {
       "id": "merguez",
@@ -665,26 +696,30 @@
       "kind": "ingredient",
       "name": "goat",
       "parentId": "meat",
-      "aliases": ["goat meat"]
+      "aliases": ["goat meat"],
+      "basis": "whole"
     },
     {
       "id": "rabbit",
       "kind": "ingredient",
       "name": "rabbit",
-      "parentId": "meat"
+      "parentId": "meat",
+      "basis": "whole"
     },
     {
       "id": "venison",
       "kind": "ingredient",
       "name": "venison",
-      "parentId": "meat"
+      "parentId": "meat",
+      "basis": "whole"
     },
     {
       "id": "bison",
       "kind": "ingredient",
       "name": "bison",
       "parentId": "meat",
-      "aliases": ["ground bison"]
+      "aliases": ["ground bison"],
+      "basis": "whole"
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "id": "ground-chicken",
+  "dataDate": "2026-10-29",
+  "terms": ["ground chicken", "minced chicken", "lean ground chicken", "ground chicken breast"],
+  "labels": 15,
+  "makers": 9,
+  "classes": {},
+  "records": [
+    2278603, 2278952, 2327069, 2338870, 2365628, 2387837, 2387881, 2393231, 2393483, 2400198,
+    2417777, 2448583, 2506973, 2656755, 2667232
+  ]
+}

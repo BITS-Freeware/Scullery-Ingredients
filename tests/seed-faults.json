@@ -121,14 +121,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "beef",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "beef-chuck",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "beef-stock",
       "rule": "basis-missing"
     },
@@ -138,10 +130,6 @@
     },
     {
       "entry": "beer",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "bison",
       "rule": "basis-missing"
     },
     {
@@ -216,10 +204,6 @@
       "entry": "brioche",
       "rule": "source-missing",
       "about": "contains:egg"
-    },
-    {
-      "entry": "brisket",
-      "rule": "basis-missing"
     },
     {
       "entry": "brown-rice",
@@ -383,22 +367,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "chicken",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "chicken-breast",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "chicken-drumstick",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "chicken-liver",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "chicken-stock",
       "rule": "basis-missing"
     },
@@ -406,14 +374,6 @@
       "entry": "chicken-stock>stock",
       "rule": "swap-note",
       "about": "vegetable-stock"
-    },
-    {
-      "entry": "chicken-thigh",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "chicken-wing",
-      "rule": "basis-missing"
     },
     {
       "entry": "chickpea",
@@ -675,10 +635,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "duck",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "duck-fat",
       "rule": "basis-missing"
     },
@@ -838,10 +794,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "goat",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "goat-cheese",
       "rule": "basis-missing"
     },
@@ -877,31 +829,7 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "ground-beef",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "ground-chicken",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "ground-ginger",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "ground-lamb",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "ground-meat",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "ground-pork",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "ground-turkey",
       "rule": "basis-missing"
     },
     {
@@ -1031,10 +959,6 @@
     },
     {
       "entry": "labneh",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "lamb",
       "rule": "basis-missing"
     },
     {
@@ -1292,10 +1216,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "oxtail",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "oyster",
       "rule": "basis-missing"
     },
@@ -1442,34 +1362,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "pork",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "pork-belly",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "pork-chop",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "pork-loin",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "pork-rib",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "pork-shoulder",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "pork-tenderloin",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "provolone",
       "rule": "basis-missing"
     },
@@ -1492,10 +1384,6 @@
     },
     {
       "entry": "quinoa",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "rabbit",
       "rule": "basis-missing"
     },
     {
@@ -1677,10 +1565,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "short-rib",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "shortening",
       "rule": "basis-missing"
     },
@@ -1788,10 +1672,6 @@
     },
     {
       "entry": "star-anise",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "steak",
       "rule": "basis-missing"
     },
     {
@@ -1916,10 +1796,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "turkey",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "turkey-stock",
       "rule": "basis-missing"
     },
@@ -1949,10 +1825,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "veal",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "vegan-cheese",
       "rule": "basis-missing"
     },
@@ -1966,10 +1838,6 @@
     },
     {
       "entry": "vegetable-stock",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "venison",
       "rule": "basis-missing"
     },
     {
@@ -2050,10 +1918,6 @@
     },
     {
       "entry": "white-wine-vinegar",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "whole-chicken",
       "rule": "basis-missing"
     },
     {
