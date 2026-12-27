@@ -53,10 +53,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "anchovy",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "angel-hair",
       "rule": "basis-missing"
     },
@@ -150,10 +146,6 @@
     },
     {
       "entry": "bone-broth",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "bonito-flakes",
       "rule": "basis-missing"
     },
     {
@@ -330,10 +322,6 @@
       "about": "allergen:tree-nuts"
     },
     {
-      "entry": "catfish",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "cayenne",
       "rule": "basis-missing"
     },
@@ -408,10 +396,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "clam",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "clam-juice",
       "rule": "basis-missing"
     },
@@ -441,10 +425,6 @@
     },
     {
       "entry": "coconut-oil",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "cod",
       "rule": "basis-missing"
     },
     {
@@ -489,15 +469,7 @@
       "about": "allergen:wheat"
     },
     {
-      "entry": "crab",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "cracker",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "crawfish",
       "rule": "basis-missing"
     },
     {
@@ -619,10 +591,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "dried-shrimp",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "dried-tarragon",
       "rule": "basis-missing"
     },
@@ -713,10 +681,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "fish",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "fish-sauce",
       "rule": "basis-missing"
     },
@@ -734,10 +698,6 @@
     },
     {
       "entry": "flaxseed",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "flounder",
       "rule": "basis-missing"
     },
     {
@@ -837,15 +797,7 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "haddock",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "half-and-half",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "halibut",
       "rule": "basis-missing"
     },
     {
@@ -896,10 +848,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "herring",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "hoisin-sauce",
       "rule": "basis-missing"
     },
@@ -923,10 +871,6 @@
     },
     {
       "entry": "ice-cream",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "imitation-crab",
       "rule": "basis-missing"
     },
     {
@@ -1012,23 +956,11 @@
       "about": "allergen:wheat"
     },
     {
-      "entry": "lobster",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "macadamia-nut",
       "rule": "basis-missing"
     },
     {
       "entry": "macaroni",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "mackerel",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "mahi-mahi",
       "rule": "basis-missing"
     },
     {
@@ -1138,10 +1070,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "mussel",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "mustard",
       "rule": "basis-missing"
     },
@@ -1188,10 +1116,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "octopus",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "oil",
       "rule": "basis-missing"
     },
@@ -1213,10 +1137,6 @@
     },
     {
       "entry": "orzo",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "oyster",
       "rule": "basis-missing"
     },
     {
@@ -1462,10 +1382,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "roe",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "rum",
       "rule": "basis-missing"
     },
@@ -1479,10 +1395,6 @@
     },
     {
       "entry": "sake",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "salmon",
       "rule": "basis-missing"
     },
     {
@@ -1502,14 +1414,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "sardine",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "scallop",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "schmaltz",
       "rule": "basis-missing"
     },
@@ -1519,10 +1423,6 @@
       "about": "contains:chicken"
     },
     {
-      "entry": "sea-bass",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "sea-salt",
       "rule": "basis-missing"
     },
@@ -1530,10 +1430,6 @@
       "entry": "sea-salt",
       "rule": "brand-name",
       "about": "maldon salt"
-    },
-    {
-      "entry": "seafood-mix",
-      "rule": "basis-missing"
     },
     {
       "entry": "seafood-stock",
@@ -1574,10 +1470,6 @@
       "about": "crisco"
     },
     {
-      "entry": "shrimp",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "shrimp-paste",
       "rule": "basis-missing"
     },
@@ -1601,14 +1493,6 @@
     },
     {
       "entry": "smoked-paprika",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "smoked-salmon",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "snapper",
       "rule": "basis-missing"
     },
     {
@@ -1667,10 +1551,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "squid",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "star-anise",
       "rule": "basis-missing"
     },
@@ -1696,10 +1576,6 @@
     },
     {
       "entry": "swiss-cheese",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "swordfish",
       "rule": "basis-missing"
     },
     {
@@ -1760,10 +1636,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "tilapia",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "tofu",
       "rule": "basis-missing"
     },
@@ -1785,14 +1657,6 @@
     },
     {
       "entry": "tortilla-chip",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "trout",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "tuna",
       "rule": "basis-missing"
     },
     {

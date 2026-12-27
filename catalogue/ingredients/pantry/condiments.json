@@ -114,7 +114,13 @@
       "kind": "ingredient",
       "name": "buffalo sauce",
       "parentId": "condiment",
-      "mayContain": ["dairy"]
+      "aliases": ["buffalo wing sauce", "hot wing sauce", "wing sauce"],
+      "mayContain": ["dairy"],
+      "aliasesSince": {
+        "buffalo wing sauce": 3,
+        "hot wing sauce": 3,
+        "wing sauce": 3
+      }
     },
     {
       "id": "gravy",
@@ -206,7 +212,12 @@
       "kind": "ingredient",
       "name": "oyster sauce",
       "parentId": "condiment",
-      "contains": ["oyster"]
+      "aliases": ["oyster flavored sauce", "oyster flavoured sauce"],
+      "contains": ["oyster"],
+      "aliasesSince": {
+        "oyster flavored sauce": 3,
+        "oyster flavoured sauce": 3
+      }
     },
     {
       "id": "hoisin-sauce",

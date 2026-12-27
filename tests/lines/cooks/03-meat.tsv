@@ -115,6 +115,28 @@ pig’s feet			pork
 blood sausage		wheat	pork meat		
 Spam			pork meat		
 liverwurst		milk	pork meat		
+chicken nuggets		wheat milk egg soy	chicken	chicken-nugget	
+cooked chicken nuggets		wheat milk egg soy	chicken	chicken-nugget	
+popcorn chicken		wheat milk egg soy	chicken	chicken-nugget	
+cooked chicken tenders, chopped		wheat milk egg soy	chicken	chicken-tender	
+frozen chicken patties		wheat milk soy	chicken	chicken-patty	
+breaded chicken breast		wheat milk soy egg	chicken	breaded-chicken	
+breaded boneless skinless chicken breasts		wheat milk soy egg	chicken	breaded-chicken	
+buffalo wing sauce		milk		buffalo-sauce	
+buffalo wings		wheat milk egg soy	chicken	buffalo-wing	
+boneless chicken wings	wheat	soy	chicken	boneless-wing	
+beef sausage, sliced		soy	beef	beef-sausage	
+beef links		soy	beef	beef-sausage	
+turkey links		milk soy	turkey	turkey-sausage	
+chicken links		milk	chicken	chicken-sausage	
+pork links			pork	pork-sausage	
+hot beef links		milk soy	meat	hot-link	
+turkey ham, diced		soy	turkey	turkey-ham	
+beef patties		soy	beef	beef-patty	
+hamburger patties		soy	beef	beef-patty	
+beef crumbles		soy	beef	beef-crumble	
+turkey jerky		soy wheat	turkey	turkey-jerky	
+pork jerky		soy wheat sesame	pork	pork-jerky	
 deli turkey			turkey	deli-turkey	
 sliced deli turkey breast			turkey	deli-turkey	
 turkey gravy		milk soy wheat	turkey	turkey-gravy	

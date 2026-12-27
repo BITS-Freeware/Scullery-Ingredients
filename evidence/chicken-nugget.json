@@ -1,0 +1,41 @@
+{
+  "id": "chicken-nugget",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "chicken nuggets", "chicken nugget", "chicken breast nuggets", "chicken breast nugget",
+    "popcorn chicken", "chicken bites", "chicken bite", "chicken breast bites",
+    "chicken breast bite", "breaded chicken nuggets", "breaded chicken nugget",
+    "breaded chicken breast nuggets", "breaded chicken breast nugget", "breaded chicken bites",
+    "breaded chicken bite", "breaded chicken breast bites", "breaded chicken breast bite",
+    "breaded popcorn chicken"
+  ],
+  "labels": 69,
+  "makers": 31,
+  "classes": {
+    "milk": {
+      "labels": 16,
+      "makers": 12
+    },
+    "egg": {
+      "labels": 6,
+      "makers": 5
+    },
+    "wheat": {
+      "labels": 57,
+      "makers": 27
+    },
+    "soy": {
+      "labels": 23,
+      "makers": 13
+    }
+  },
+  "records": [
+    2217803, 2256071, 2277004, 2283894, 2285829, 2315160, 2325746, 2338131, 2339500, 2373545,
+    2381469, 2388860, 2409292, 2417714, 2473245, 2479971, 2525175, 2540710, 2545856, 2546778,
+    2548207, 2548300, 2569461, 2573284, 2580230, 2599136, 2599596, 2600306, 2600319, 2600331,
+    2604860, 2605045, 2605064, 2607142, 2615791, 2616074, 2616081, 2616083, 2616084, 2616640,
+    2616774, 2616776, 2617156, 2617888, 2617917, 2617935, 2624619, 2626132, 2627763, 2630291,
+    2630292, 2630724, 2633913, 2634548, 2635167, 2638602, 2639671, 2639672, 2641575, 2660117,
+    2664970, 2666563, 2667233, 2674535, 2674973, 2675375, 2676531, 2677023, 2678809
+  ]
+}
