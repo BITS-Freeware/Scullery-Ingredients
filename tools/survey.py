@@ -73,6 +73,14 @@ def plural(word):
 # as well as "tortilla".
 ANOTHER_FOOD |= {plural(word) for word in ANOTHER_FOOD}
 # "Sugar free" says nothing of what the food is made of in the nine classes.
+# Plain words that make another food of the term they follow, unless a term
+# holds them: a "buffalo wing sauce" is no buffalo wing, and a "steak
+# seasoning" is no steak. Only plain words may stand between, as in "buffalo
+# wing hot sauce". A word that joins two foods ends the reach, so "meatballs
+# in tomato sauce" and "kimchi with fish sauce" are still the food.
+MADE_OF_IT = {"sauce", "paste", "seasoning"}
+MADE_OF_IT |= {plural(word) for word in MADE_OF_IT}
+JOINS = {"with", "in", "and", "of", "a", "an", "the"}
 FREE_OF_NOTHING = {"sugar", "fat", "sodium", "salt", "gmo", "cholesterol", "msg", "preservative"}
 NOT_A_MAKER = {"inc", "llc", "co", "company", "corp", "corporation", "ltd", "the", "usa", "us"}
 
@@ -94,7 +102,10 @@ def is_the_food(description, brand_words, terms):
     of the terms and at most one other word that isn't a size, a brand, a
     plain descriptor, or a word of some term, and no word for another food
     or a stand-in unless a term holds that word. So the term "dark soy
-    sauce" lets "dark" stand anywhere in a soy sauce's description."""
+    sauce" lets "dark" stand anywhere in a soy sauce's description.
+    "Sauce", "paste", and "seasoning" are plain words that rule a label
+    out when one follows the term, with only plain words between, unless
+    a term holds it."""
     found = words(description)
     found = [word for at, word in enumerate(found)
              if not (word == "free" and at and found[at - 1] in FREE_OF_NOTHING)]
@@ -111,7 +122,14 @@ def is_the_food(description, brand_words, terms):
             # A brand's words don't count toward the one word allowed, and
             # they still rule a label out: a soup from a maker named for
             # its soups is a soup.
-            if len(rest) <= 1 and not set(others) & ANOTHER_FOOD:
+            made = False
+            for word in found[start + len(wanted):]:
+                if word in MADE_OF_IT and word not in named:
+                    made = True
+                if (word in JOINS or word in MADE_OF_IT or word in named
+                        or not (word in PLAIN or word in brand_words or word[0].isdigit())):
+                    break
+            if len(rest) <= 1 and not made and not set(others) & ANOTHER_FOOD:
                 return True
     return False
 
@@ -303,6 +321,10 @@ def left_out(labels, terms=(), listed=LISTED):
         kinds[" ".join(words(label["description"]))].append(label)
     lines = [f"  left out: {len(labels)} labels that hold a term, in {len(kinds)} descriptions; "
              f"they declare {tally(labels)}"]
+    aisle = [label for label in labels if label["why"] == "another aisle"]
+    if aisle:
+        lines.append(f"    of them, {len(aisle)} are the food in another aisle; "
+                     f"they declare {tally(aisle)}")
     commonest = sorted(kinds.items(), key=lambda kind: (-len(kind[1]), kind[0]))
     for description, group in commonest[:listed]:
         aisle = all(label["why"] == "another aisle" for label in group)

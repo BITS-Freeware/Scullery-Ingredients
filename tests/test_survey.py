@@ -310,6 +310,22 @@ class TheFoodItselfTests(unittest.TestCase):
         self.assertTrue(self.itself("Mushroom Soy Sauce"))
         self.assertFalse(self.itself("Mushroom Garlic Soy Sauce"))
 
+    def test_sauce_paste_and_seasoning_rule_a_label_out_unless_a_term_holds_them(self):
+        self.assertFalse(self.itself("Buffalo Wing Sauce", terms=("buffalo wing",)))
+        self.assertFalse(self.itself("Steak Seasonings", terms=("steak",)))
+        self.assertFalse(self.itself("Organic Tomato Paste", terms=("tomato",)))
+        self.assertTrue(self.itself("Organic Tomato Paste", terms=("tomato paste",)))
+        self.assertTrue(self.itself("Mushroom Soy Sauce"))
+        self.assertTrue(self.itself("Steak Seasoning", terms=("steak", "steak seasoning")))
+        self.assertFalse(self.itself("Buffalo Wing Hot Sauce", terms=("buffalo wing",)))
+        self.assertFalse(self.itself("Acme Steak Original Seasoning 7 oz", terms=("steak",)))
+
+    def test_a_sauce_joined_to_the_food_does_not_rule_it_out(self):
+        self.assertTrue(self.itself("Meatballs In Tomato Sauce", terms=("meatballs",)))
+        self.assertTrue(self.itself("Meatballs With Sauce", terms=("meatballs",)))
+        self.assertTrue(self.itself("Kimchi With Fish Sauce, Kimchi", terms=("kimchi",)))
+        self.assertTrue(self.itself("Tomato Sauce Meatballs", terms=("meatballs",)))
+
     def test_a_word_for_another_food_or_a_stand_in_rules_a_label_out(self):
         self.assertFalse(self.itself("Soy Sauce Chips"))
         self.assertFalse(self.itself("Soy Sauce Flavored Almonds"))
@@ -466,6 +482,7 @@ class SurveyTests(unittest.TestCase):
         self.assertEqual(survey.left_out(left["soy-sauce"], ["soy sauce"]), [
             "  left out: 3 labels that hold a term, in 2 descriptions; "
             "they declare peanuts 1, wheat 2, soy 3, sesame 1",
+            "    of them, 1 are the food in another aisle; they declare peanuts 1, wheat 1, soy 1",
             "    2 soy sauce chips: wheat 1, soy 2, sesame 1",
             "    1 soy sauce (another aisle): peanuts 1, wheat 1, soy 1",
             "    their other words: chips 2"])
