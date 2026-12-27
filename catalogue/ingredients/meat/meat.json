@@ -126,7 +126,7 @@
       "aliases": ["chicken italian sausage", "chicken apple sausage"],
       "basis": "surveyed",
       "contains": ["chicken"],
-      "mayContain": ["pork"]
+      "mayContain": ["pork", "beef"]
     },
     {
       "id": "chicken-tender",
@@ -522,11 +522,12 @@
       "kind": "ingredient",
       "name": "capicola",
       "parentId": "pork",
-      "aliases": ["coppa", "capocollo", "capocolla"],
+      "aliases": ["coppa", "capocollo", "capocolla", "capacolla"],
       "basis": "surveyed",
       "aliasesSince": {
         "capocollo": 3,
-        "capocolla": 3
+        "capocolla": 3,
+        "capacolla": 3
       }
     },
     {

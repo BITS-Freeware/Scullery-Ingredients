@@ -244,13 +244,13 @@ The seed has it under `flour`:
   "parentId": "sausage",
   "aliases": ["chicken italian sausage", "chicken apple sausage"],
   "contains": ["chicken"],
-  "mayContain": ["pork"],
+  "mayContain": ["pork", "beef"],
   "since": 1
 }
 ```
 
 - **Parent:** sausage alone. A recipe that asks for sausage is satisfied by it, and one that asks for chicken isn’t, so chicken is something it contains and not a second parent. Someone who leaves out chicken still finds it, through `contains`.
-- **Restating:** `sausage` says it may contain pork, beef, chicken, turkey, and lamb. A child doesn’t inherit that. Chicken is certain, so it is a `contains`. Each of the others is restated as `mayContain` unless a full survey of the entry rules it out. This entry’s survey is full, with 50 labels from 30 makers, and 18 of them list a pork casing, from 14 makers, so pork is restated. Two labels from two makers list a beef casing, two from one maker a lamb casing, and none lists turkey, so those three aren’t. Before the survey, all four were restated, because no source ruled one out.
+- **Restating:** `sausage` says it may contain pork, beef, chicken, turkey, and lamb. A child doesn’t inherit that. Chicken is certain, so it is a `contains`. Each of the others is restated as `mayContain` unless a full survey of the entry rules it out. This entry’s survey is full, with 50 labels from 30 makers. Of them, 24 list a pork or hog casing, from 17 makers, so pork is restated. Two list a beef collagen casing, from two makers, which is under one label in twenty. But two more, from the same two makers, list a collagen casing and name no animal, so the survey doesn’t rule beef out, and beef is restated. Two labels from one maker list a lamb casing and none lists turkey, so those two aren’t. Without a full survey, all four would be restated, because no source rules one out.
 - **Basis:** none is shown, because none is settled. A sausage is a made food, so it is never `whole`. It becomes `defined` or `surveyed` when a standard or a survey is on file, and until then it keeps its line on the list of the seed’s faults. It isn’t marked `unknown` while a standard or a survey can settle it: the app couldn’t check a line that names it.
 - **Where the facts come from:** the seed’s `sausage` entry, the roadmap’s rule on `mayContain`, and the labels counted in `evidence/chicken-sausage.json`, read on 2026-12-27.
 
