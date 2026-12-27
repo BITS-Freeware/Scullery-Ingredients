@@ -352,7 +352,7 @@ class TheFoodItselfTests(unittest.TestCase):
         self.assertFalse(self.itself("Za'atar Pistachios", terms=("za'atar",)))
 
     def test_a_food_made_with_this_one_and_named_after_it_rules_a_label_out(self):
-        # "Buttermilk waffles" counted as buttermilk: 41 packs of waffles
+        # "Buttermilk waffles" counted as buttermilk: 42 packs of waffles
         # put wheat, egg, and soy on a survey of buttermilk.
         self.assertFalse(self.itself("BUTTERMILK WAFFLES", terms=("buttermilk",)))
         self.assertFalse(self.itself("BUTTERMILK BISCUITS", terms=("buttermilk",)))
@@ -361,7 +361,10 @@ class TheFoodItselfTests(unittest.TestCase):
         self.assertFalse(self.itself("DULCE DE LECHE LOLLIPOPS", terms=("dulce de leche",)))
         self.assertFalse(self.itself("EGG YOLK NOUGAT", terms=("egg yolk",)))
         self.assertFalse(self.itself("EGG REPLACER", terms=("egg",)))
-        self.assertFalse(self.itself("BRIE CHEESE & TOPPING", terms=("brie cheese",)))
+        self.assertFalse(self.itself("CHERRY TOPPING", terms=("cherry",)))
+        # A filling sold as a filling and a topping is still the filling.
+        self.assertTrue(self.itself("CHERRY PIE FILLING & TOPPING", terms=("cherry pie filling",)))
+        self.assertFalse(self.itself("DURUM SEMOLINA LASAGNE", terms=("durum semolina",)))
         self.assertTrue(self.itself("CULTURED BUTTERMILK", terms=("buttermilk",)))
         self.assertTrue(self.itself("HAZELNUT SPREAD", terms=("hazelnut spread",)))
         self.assertTrue(self.itself("WHIPPED TOPPING", terms=("whipped topping",)))

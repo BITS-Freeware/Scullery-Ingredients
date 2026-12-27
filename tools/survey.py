@@ -58,10 +58,11 @@ mayo mayonnaise aioli butter cheese chicken beef pork turkey tofu salmon tuna sh
 cookie cookies cake pie crust bread bun buns tortilla pasta almonds cashews peanuts pistachios
 almond cashew peanut pistachio hummus pesto ketchup mustard vinaigrette ranch vegan vegetarian
 plant based eggless gluten dairy keto creamy bbq barbecue imitation alternative substitute free
-mock broth stock gravy alfredo mix tahini salsa yogurt topping spaghetti penne rigatoni
+mock broth stock gravy alfredo mix tahini salsa yogurt spaghetti penne rigatoni
 fusilli rotini macaroni linguine fettuccine farfalle orecchiette lasagna ziti orzo chiocciole
 capellini tagliatelle pappardelle bucatini ditalini gemelli cavatappi conchiglie conchiglioni
-farfallini cavatelli casarecce radiatori campanelle paccheri tubetti rotelle pastina""".split())
+farfallini cavatelli casarecce radiatori campanelle paccheri tubetti rotelle pastina lasagne
+linguini vermicelli elbow""".split())
 
 
 def plural(word):
@@ -91,9 +92,10 @@ MADE_OF_IT = {"sauce", "paste", "seasoning"}
 # A food made with the term and named after it: "buttermilk waffles" are no
 # buttermilk, and "corned beef hash" is no corned beef. These words read as
 # "sauce" does, only after a term, so "horseradish sauce & spread" is still
-# the sauce.
+# the sauce, and "cherry pie filling & topping" is still the filling. A
+# food that is itself sold as a candy or a spread needs that word in a term.
 MADE_OF_IT |= set("""waffle biscuit muffin spread nougat lollipop candy replacer cone hash bruschetta
-tapenade terrine casserole frosting mochi""".split())
+tapenade terrine casserole frosting mochi topping""".split())
 MADE_OF_IT |= {plural(word) for word in MADE_OF_IT}
 JOINS = {"with", "w", "in", "on", "over", "for", "and", "or", "plus", "of", "a", "an", "the"}
 
