@@ -1,0 +1,26 @@
+{
+  "id": "pork-jerky",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "pork jerkys", "pork jerky", "teriyaki pork jerky", "korean barbecue pork jerky",
+    "barbecue pork jerky", "bbq pork jerky", "seasoned pork jerky", "grilled pork jerky",
+    "sriracha pork jerky", "five spice pork jerky"
+  ],
+  "labels": 6,
+  "makers": 6,
+  "classes": {
+    "wheat": {
+      "labels": 2,
+      "makers": 2
+    },
+    "soy": {
+      "labels": 5,
+      "makers": 5
+    },
+    "sesame": {
+      "labels": 2,
+      "makers": 2
+    }
+  },
+  "records": [2286548, 2465065, 2479768, 2509841, 2545660, 2617105]
+}

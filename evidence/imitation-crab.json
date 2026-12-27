@@ -1,0 +1,37 @@
+{
+  "id": "imitation-crab",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "imitation crab", "imitation crabmeat", "imitation crab meat", "surimi", "crab sticks",
+    "imitation crab sticks", "crab flavored seafood", "krab", "imitation crab flakes",
+    "imitation crab legs", "surimi seafood", "crab flavored surimi"
+  ],
+  "labels": 14,
+  "makers": 9,
+  "classes": {
+    "egg": {
+      "labels": 13,
+      "makers": 8
+    },
+    "fish": {
+      "labels": 14,
+      "makers": 9
+    },
+    "crustacean-shellfish": {
+      "labels": 12,
+      "makers": 9
+    },
+    "wheat": {
+      "labels": 7,
+      "makers": 5
+    },
+    "soy": {
+      "labels": 9,
+      "makers": 7
+    }
+  },
+  "records": [
+    2277710, 2285574, 2376756, 2436601, 2437189, 2461690, 2470062, 2488235, 2489355, 2578004,
+    2623885, 2626467, 2653328, 2668767
+  ]
+}

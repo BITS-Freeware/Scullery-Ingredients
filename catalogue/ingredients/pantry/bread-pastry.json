@@ -80,7 +80,6 @@
       "kind": "ingredient",
       "name": "potato roll",
       "parentId": "bread",
-      "aliases": ["potato bread"],
       "basis": "surveyed",
       "contains": ["potato"],
       "since": 3

@@ -1,0 +1,32 @@
+{
+  "id": "buffalo-wing",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "buffalo chicken wings", "buffalo chicken wing", "buffalo style chicken wings",
+    "buffalo style chicken wing"
+  ],
+  "labels": 13,
+  "makers": 10,
+  "classes": {
+    "milk": {
+      "labels": 3,
+      "makers": 2
+    },
+    "egg": {
+      "labels": 1,
+      "makers": 1
+    },
+    "wheat": {
+      "labels": 6,
+      "makers": 5
+    },
+    "soy": {
+      "labels": 5,
+      "makers": 3
+    }
+  },
+  "records": [
+    2310117, 2551905, 2609858, 2615802, 2615803, 2615883, 2616559, 2617136, 2617209, 2624624,
+    2628710, 2633844, 2651792
+  ]
+}

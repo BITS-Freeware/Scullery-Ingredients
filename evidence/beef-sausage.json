@@ -1,0 +1,22 @@
+{
+  "id": "beef-sausage",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "beef sausages", "beef sausage", "beef links", "beef link", "beef smoked sausages",
+    "beef smoked sausage", "smoked beef sausages", "smoked beef sausage", "beef sausage links",
+    "beef link sausage", "all beef sausage", "beef smoked sausage links", "all beef smoked sausage"
+  ],
+  "labels": 21,
+  "makers": 13,
+  "classes": {
+    "soy": {
+      "labels": 3,
+      "makers": 1
+    }
+  },
+  "records": [
+    2213215, 2275403, 2295172, 2338686, 2340323, 2485446, 2487505, 2534568, 2545236, 2578256,
+    2588480, 2595164, 2614830, 2622059, 2622060, 2622091, 2622368, 2629848, 2632210, 2635607,
+    2675343
+  ]
+}

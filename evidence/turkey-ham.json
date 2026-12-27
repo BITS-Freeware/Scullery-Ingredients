@@ -1,0 +1,17 @@
+{
+  "id": "turkey-ham",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "turkey hams", "turkey ham", "smoked turkey ham", "turkey ham slices", "cured turkey ham",
+    "sliced turkey ham", "turkey ham cured turkey thigh meat"
+  ],
+  "labels": 6,
+  "makers": 6,
+  "classes": {
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [2269822, 2284721, 2384209, 2629801, 2665533, 2668423]
+}

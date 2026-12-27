@@ -90,7 +90,7 @@
     },
     {
       "line": "chicken wings",
-      "reason": "No allergen is hidden. The labels that declare milk, wheat, or soy are buffalo style, honey barbecue, and other sauced or breaded wings, and one label sold as plain chicken wings lists wheat flour. A cook’s chicken wings are the raw cut. Buffalo wings are listed in STATUS.md for an entry."
+      "reason": "No allergen is hidden. The labels that declare milk, wheat, or soy are buffalo style, honey barbecue, and other sauced or breaded wings, and one label sold as plain chicken wings lists wheat flour. A cook’s chicken wings are the raw cut. Buffalo wings have an entry of their own."
     },
     {
       "line": "ground beef",
@@ -138,7 +138,7 @@
     },
     {
       "line": "steak",
-      "reason": "No allergen is hidden. The labels are steak seasonings and sauces, steaks for sandwiches, and fish steaks. “Swordfish steaks” reads as swordfish and warns of fish."
+      "reason": "No allergen is hidden now. The labels are steak seasonings and sauces, steaks for sandwiches, and fish steaks. Steak seasoning and steak sauce each have an entry, which warns of what their labels show, and “swordfish steaks” reads as swordfish and warns of fish."
     },
     {
       "line": "steak strips",
@@ -153,12 +153,308 @@
       "reason": "No allergen is hidden. Most labels are deli turkey breast. Most of the 15 that declare milk are sandwiches, salads, and seasoned kinds such as Cajun style, and three, from two makers, are plain deli turkey breast made with nonfat dry milk. A cook’s turkey breast is the raw cut. Deli turkey gets an entry of its own after this batch, and its survey must draw those three labels."
     },
     {
-      "line": "turkey ham",
-      "reason": "Hides one. The line reads in full as turkey and ham, and 2 of 7 labels, from 2 makers, declare soy. One of the two is a sandwich, and the other is a plain turkey ham made with soy protein. Turkey ham is a cured food with no entry, and STATUS.md lists it for one among the next pull requests."
+      "line": "shrimp",
+      "reason": "No allergen is hidden. The labels that end in “shrimp” and declare milk, wheat, or soy are breaded, battered, popcorn, tempura, butterfly, stuffed, and scampi shrimp, shrimp sold with a cocktail sauce, and meals named for shrimp. A survey of 539 labels of plain shrimp from 124 makers shows wheat on 11, milk on 9, and soy on 6, and each of the 18 labels that declare more is a breaded, butterfly, jalapeno, or scampi kind, or a pack with a sauce. A cook’s shrimp is the plain shellfish. “Breaded shrimp” and “popcorn shrimp” read as shrimp and hide wheat, and STATUS.md lists them."
     },
     {
-      "line": "turkey links",
-      "reason": "Hides one. The line reads as turkey, since the app skips “links,” and 2 of 3 labels declare soy. They are turkey sausage. STATUS.md lists it with the other names that end in “links.”"
+      "line": "tilapia fillets",
+      "reason": "No allergen is hidden. The six labels that declare milk, wheat, or soy are breaded, crusted, or seasoned fillets. A cook’s tilapia fillets is the raw fish."
+    },
+    {
+      "line": "salmon",
+      "reason": "No allergen is hidden. The labels that declare are sushi, poke, grilled salmon with a sauce or rice, a dip of imitation salmon, a meal with shrimp and scallops, a salmon whose list names wheat flour, and salmon topped with cheese. The labels with more words before the name that declare are seasoned, crusted, breaded, and butter-topped salmon. A cook’s salmon is the raw fish."
+    },
+    {
+      "line": "cod fillets",
+      "reason": "No allergen is hidden. Wheat is on 12 of 32 labels, each a breaded, battered, or crusted fillet; one is named “wild caught cod fillets” alone and lists a beer batter. A cook’s cod fillets is the raw fish. “Breaded cod fillets” and “beer battered cod” read as cod and hide wheat, and STATUS.md lists them."
+    },
+    {
+      "line": "smoked salmon",
+      "reason": "No allergen is hidden. The three labels that declare milk or wheat are a snack kit with cream cheese and toasts, a spread with cream cheese, and a macaroni and cheese. A survey of 62 labels of smoked salmon from 30 makers shows fish and nothing else on more than one label."
+    },
+    {
+      "line": "oyster crackers",
+      "reason": "Hides one. The line reads as oyster and cracker, though the cracker holds no oyster, and 4 of 26 labels from 3 makers declare milk. STATUS.md lists it among the next pull requests, which need the label."
+    },
+    {
+      "line": "tuna",
+      "reason": "No allergen is hidden. The labels named “tuna” alone that declare egg, wheat, or sesame are plant-based stand-ins, salads, sushi, a seared and sliced ahi, and seasoned pouches named for their flavor. A cook’s “1 can tuna” is canned tuna, which has an entry of its own, and a line that names tuna alone warns of possible soy, which 40 of 357 labels of canned tuna declare."
+    },
+    {
+      "line": "flounder fillets",
+      "reason": "No allergen is hidden. The five labels that declare wheat are breaded or battered fillets. A cook’s flounder fillets is the raw fish."
+    },
+    {
+      "line": "fish",
+      "reason": "No allergen is hidden. Eleven of the 16 labels are gefilte fish, which declares egg and often wheat. “Gefilte fish” reads as fish with a word left over and is on the list for Phase 3 in STATUS.md. A cook’s fish is the raw fish."
+    },
+    {
+      "line": "clams",
+      "reason": "No allergen is hidden. The labels that declare are stuffed clams and fried clams, and one can of smoked baby clams that declares soy. A survey of 16 labels of canned clams from 12 makers declares nothing. “Stuffed clams” and “fried clams” read as clam with a word left over, and STATUS.md lists them."
+    },
+    {
+      "line": "lobster ravioli",
+      "reason": "Hides two, as a dish. The line reads in full as lobster and ravioli. Of 12 labels, 4 from 3 makers declare fish and 3 from 2 declare soy. Whether a dish that reads in full gets an entry waits for the maintainer’s answer to checkpoint 08’s second question."
+    },
+    {
+      "line": "tilapia",
+      "reason": "No allergen is hidden. The labels that declare are grilled tilapia with a sauce and seasoned, crusted, battered, breaded, and stuffed tilapia. A cook’s tilapia is the raw fish."
+    },
+    {
+      "line": "herring fillets",
+      "reason": "No allergen is hidden. The two labels that declare milk are herring fillets in a horseradish sauce and in a mushroom sauce, and each names its sauce."
+    },
+    {
+      "line": "clam strips",
+      "reason": "Hides three. The line reads in full as clam and gives no warning. All 10 labels are breaded strips: wheat is on 10, milk on 8, and egg on 5. STATUS.md lists it among the next pull requests, which need the label."
+    },
+    {
+      "line": "scallops",
+      "reason": "No allergen is hidden. The labels that declare are seasoned, stuffed, breaded, butter-sauced, and bacon-wrapped scallops. A survey of 46 labels of plain scallops from 30 makers shows milk and wheat on one label, a seasoned kind. A cook’s scallops are the plain shellfish. “Breaded scallops” reads as scallop and hides wheat, and STATUS.md lists it."
+    },
+    {
+      "line": "crabmeat",
+      "reason": "No allergen is hidden. A survey of 57 labels of crab meat from 27 makers shows crustacean shellfish alone. The three labels that declare more are two of imitation crabmeat and a sushi roll. “Imitation crabmeat” reads as nothing and is listed in `tests/survey-terms.json`."
+    },
+    {
+      "line": "cod",
+      "reason": "No allergen is hidden. The labels that declare are breaded cod, battered, crusted, stuffed, glazed, and buttered cod, and three snacks whose maker’s name ends in “Cod.” A cook’s cod is the raw fish."
+    },
+    {
+      "line": "ahi tuna",
+      "reason": "No allergen is hidden. The two labels that declare sesame are a seared and sliced tuna and a wasabi-seasoned tuna. A cook’s ahi tuna is the raw fish."
+    },
+    {
+      "line": "fish fillets",
+      "reason": "Hides, pending an answer. Labels sold as “fish fillets” alone are breaded or battered: 5 of 5 declare wheat and 2 milk, and 8 of the 60 with more words before the name declare soy as well. A cook’s fish fillets are the raw fish. Whether the plain name warns waits for the maintainer’s answer to checkpoint 08’s first question, as chicken cutlets do."
+    },
+    {
+      "line": "salmon fillets",
+      "reason": "No allergen is hidden. The three labels that declare wheat and soy are glazed, stuffed, and teriyaki fillets. A cook’s salmon fillets is the raw fish."
+    },
+    {
+      "line": "oysters",
+      "reason": "No allergen is hidden. The labels that declare are oyster crackers, breaded oysters, roasted oysters, smoked oysters in garlic butter, and a chocolate. Oyster crackers have a reason of their own. “Breaded oysters” reads as oyster and hides wheat, and STATUS.md lists it."
+    },
+    {
+      "line": "squid",
+      "reason": "No allergen is hidden. The three labels that declare crustacean shellfish are mixes of squid, mussels, and shrimp. Two labels with more words before the name are coated squid that declare wheat, and one of them soy; “breaded calamari” stands for them in STATUS.md."
+    },
+    {
+      "line": "crab",
+      "reason": "No allergen is hidden. The two labels that declare egg and fish are imitation crab: a flake-style pack and a dip."
+    },
+    {
+      "line": "mussels",
+      "reason": "No allergen is hidden. The six labels that declare milk are mussels in a butter, tomato, or wine sauce, and each names its sauce. A seventh, among the labels with more words in the name, is described as mussels alone and lists cream, wine, and butter (record 2430203); it is a sauced pack too. A cook’s mussels are the plain shellfish."
+    },
+    {
+      "line": "haddock",
+      "reason": "No allergen is hidden. The labels that declare milk or wheat are breaded, seasoned, and sauced haddock. A cook’s haddock is the raw fish."
+    },
+    {
+      "line": "calamari",
+      "reason": "No allergen is hidden. The two labels that declare wheat are breaded calamari. “Breaded calamari” reads as squid with a word left over, and STATUS.md lists it."
+    },
+    {
+      "line": "lobster",
+      "reason": "No allergen is hidden. The two labels that declare egg and fish are imitation lobster. “Imitation lobster” reads as nothing, so the app reports it as a line it couldn’t read."
+    },
+    {
+      "line": "flounder",
+      "reason": "No allergen is hidden. The three labels that declare wheat are crusted and breaded flounder. A cook’s flounder is the raw fish."
+    },
+    {
+      "line": "bay scallops",
+      "reason": "No allergen is hidden. The two labels that declare milk are scallops in a butter sauce, and each names it."
+    },
+    {
+      "line": "whitefish",
+      "reason": "No allergen is hidden. The labels that declare egg or wheat are two jars named “all whitefish” and “pike and whitefish” and a smoked whitefish salad. A cook’s whitefish is the raw fish."
+    },
+    {
+      "line": "halibut",
+      "reason": "No allergen is hidden. The two labels that declare milk and wheat are battered halibut. A cook’s halibut is the raw fish."
+    },
+    {
+      "line": "mahi mahi",
+      "reason": "No allergen is hidden. The two labels that declare soy are mahi mahi in a soy glaze and in a teriyaki sauce, and each names it."
+    },
+    {
+      "line": "salmon portions",
+      "reason": "No allergen is hidden. The three labels that declare milk are portions in garlic butter and portions stuffed with spinach and feta. A cook’s salmon portions is the raw fish."
+    },
+    {
+      "line": "imitation crab meat",
+      "reason": "No allergen is hidden. The entry warns of fish, egg, crustacean shellfish, soy, and wheat. The two labels that declare milk are seasoned blends of imitation crab meat, which are salads."
+    },
+    {
+      "line": "clam chowder",
+      "reason": "Hides four. The line reads as clam, with “chowder” left over, and gives no warning. Of 40 labels, 31 declare milk, 26 wheat, 23 fish, and 13 soy. Pull request 128 gives chowder and clam chowder entries, and it needs the label."
+    },
+    {
+      "line": "lobster bisque",
+      "reason": "Hides three. The line reads as lobster, with “bisque” left over. All 16 labels declare milk, 13 wheat, and 3 fish. Pull request 128 gives bisque and lobster bisque entries, and it needs the label."
+    },
+    {
+      "line": "salmon burgers",
+      "reason": "Hides four. The line reads as salmon, with “burger” left over. Of 39 labels, 18 declare egg, 14 milk, 14 wheat, and 6 soy. A cook buys the patties as an ingredient. STATUS.md lists it among the next pull requests, which need the label."
+    },
+    {
+      "line": "tuna salad",
+      "reason": "Hides four. The line reads as tuna, with “salad” left over. Of 31 labels, 28 declare egg, 17 wheat, 7 soy, and 2 milk. A cook buys it as a filling. STATUS.md lists it among the next pull requests, which need the label."
+    },
+    {
+      "line": "clam sauce",
+      "reason": "Hides three. The line reads as clam, with “sauce” left over, and gives no warning. Of 16 labels, 3 each declare milk and wheat, and 2 declare soy. A cook buys the jar as an ingredient. STATUS.md lists it among the next pull requests, which need the label."
+    },
+    {
+      "line": "fish breading",
+      "reason": "Hides one, and misreads. The line reads as fish, with “breading” left over, though the mix holds no fish, and all 6 labels declare wheat. STATUS.md lists it among the next pull requests, which need the label."
+    },
+    {
+      "line": "fish fry",
+      "reason": "Hides one, and misreads. The line reads as fish, with “fry” left over. Of the 6 labels, 5 are coating mixes that hold no fish, and 4 of the 5 declare wheat; the fifth is cornmeal alone. The sixth label is a breaded fish for children, which declares wheat too. Two of the mixes, from one maker, list a “soluble crab spice” whose own ingredients name no crab, and they declare no shellfish. STATUS.md lists the line among the next pull requests, which need the label."
+    },
+    {
+      "line": "oyster flavored",
+      "reason": "Hides two. The labels are oyster flavored sauce. The line reads as oyster, with “flavored” left over, and gives no warning, while 4 of 6 labels declare wheat and 3 soy. STATUS.md lists it among the next pull requests, which need the label."
+    },
+    {
+      "line": "lobster meat",
+      "reason": "No allergen is hidden. The three labels that declare egg and fish are imitation lobster meat, and “imitation lobster meat” reads as nothing. Plain lobster meat declares crustacean shellfish alone."
+    },
+    {
+      "line": "shrimp sauce",
+      "reason": "Hides one, as a sauce. The line reads as shrimp, with “sauce” left over, and 2 of 4 labels declare egg; both are a sauce made to go with shrimp. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "crab cakes",
+      "reason": "Hides, as a dish or a snack. The line reads as crab, with “cake” left over. Of 40 labels, 37 each declare egg and wheat, 21 fish, and 18 milk. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "shrimp scampi",
+      "reason": "Hides, as a dish or a snack. The line reads as shrimp, with “scampi” left over. All 14 labels declare milk, and 5 declare wheat. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "crab dip",
+      "reason": "Hides, as a dish or a snack. The line reads as crab, with “dip” left over. All 13 labels declare milk, and 11 each declare egg and fish. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "crab soup",
+      "reason": "Hides, as a dish or a snack. The line reads as crab, with “soup” left over. Of 10 labels, 9 declare milk, 4 fish, and 3 wheat. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "shrimp burger",
+      "reason": "Hides, as a dish or a snack. The line reads as shrimp, with “burger” left over. Of 7 labels, 6 each declare milk and egg, and 5 wheat. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "shrimp dip",
+      "reason": "Hides, as a dish or a snack. The line reads as shrimp, with “dip” left over. All 7 labels declare milk, and 5 declare egg. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "crab bites",
+      "reason": "Hides, as a dish or a snack. The line reads as crab, with “bite” left over. All 6 labels declare egg and wheat, and 5 declare milk. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "crab rangoon",
+      "reason": "Hides, as a dish or a snack. The line reads as crab, with “rangoon” left over. All 6 labels declare milk, fish, and wheat. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "fish tenders",
+      "reason": "Hides, as a dish or a snack. The line reads as fish, with “tender” left over. All 6 labels declare wheat, and 3 declare milk. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "krab salad",
+      "reason": "Hides, as a dish or a snack. The line reads as imitation crab, with “salad” left over. Of 6 labels, 4 declare milk, which the entry doesn’t warn of. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "salmon jerky",
+      "reason": "Hides, as a dish or a snack. The line reads as salmon, with “jerky” left over. Of 6 labels, 2 declare soy. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "crab spread",
+      "reason": "Hides, as a dish or a snack. The line reads as crab, with “spread” left over. All 5 labels declare milk and egg, and 4 declare fish. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "fish cakes",
+      "reason": "Hides, as a dish or a snack. The line reads as fish, with “cake” left over. Of 5 labels, 3 each declare egg and wheat, and 2 each milk and soy. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "fish nuggets",
+      "reason": "Hides, as a dish or a snack. The line reads as fish, with “nugget” left over. All 5 labels declare wheat, and 3 declare soy. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "lobster cakes",
+      "reason": "Hides, as a dish or a snack. The line reads as lobster, with “cake” left over. All 5 labels declare milk and wheat, 4 egg, and 3 fish. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "salmon spread",
+      "reason": "Hides, as a dish or a snack. The line reads as salmon, with “spread” left over. Of 5 labels, 4 declare milk and 3 egg. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "shrimp chips",
+      "reason": "Hides, as a dish or a snack. The line reads as shrimp, with “chip” left over. Of 5 labels, 2 each declare wheat and soy. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "tuna roll",
+      "reason": "Hides, as a dish or a snack. The line reads as tuna, with “roll” left over. Of 5 labels, 4 each declare wheat, soy, and sesame. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "krab dip",
+      "reason": "Hides, as a dish or a snack. The line reads as imitation crab, with “dip” left over. Of 4 labels, 3 declare milk, which the entry doesn’t warn of. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "lobster spread",
+      "reason": "Hides, as a dish or a snack. The line reads as lobster, with “spread” left over. All 4 labels declare fish, and 3 each declare milk and egg. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "smoked salmon dip",
+      "reason": "Hides, as a dish or a snack. The line reads as smoked salmon, with “dip” left over. Of 4 labels, 3 each declare milk and egg, and 2 soy. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "smoked salmon spread",
+      "reason": "Hides, as a dish or a snack. The line reads as smoked salmon, with “spread” left over. Of 4 labels, 3 each declare milk and egg. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "crab roll",
+      "reason": "Hides, as a dish or a snack. The line reads as crab, with “roll” left over. All 3 labels declare egg, wheat, and sesame. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "fish taco",
+      "reason": "Hides, as a dish or a snack. The line reads as fish, with “taco” left over. Of 3 labels, 2 declare egg; one of them is a sauce for fish tacos. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "salmon pacifica",
+      "reason": "Hides, as a dish or a snack. The line reads as salmon, with “pacifica” left over. All 3 labels, from 2 makers, are a stuffed salmon that declares milk, egg, crustacean shellfish, wheat, and soy. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "shrimp alfredo",
+      "reason": "Hides, as a dish or a snack. The line reads as shrimp, with “alfredo” left over. All 3 labels declare milk and wheat. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "shrimp cakes",
+      "reason": "Hides, as a dish or a snack. The line reads as shrimp, with “cake” left over. All 3 labels declare milk, egg, and wheat. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "shrimp roll",
+      "reason": "Hides, as a dish or a snack. The line reads as shrimp, with “roll” left over. Of 3 labels, 2 each declare wheat and sesame. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "tuna deluxe",
+      "reason": "Hides, as a dish or a snack. The line reads as tuna, with “deluxe” left over. All 3 labels, from 2 makers, declare egg. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "tuna poke",
+      "reason": "Hides, as a dish or a snack. The line reads as tuna, with “poke” left over. All 3 labels declare wheat, soy, and sesame. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "whitefish salad",
+      "reason": "Hides, as a dish or a snack. The line reads as fish, with “salad” left over. All 3 labels, from 2 makers, declare egg. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "line": "chunk light tuna",
+      "reason": "Hides two, in one flavored pouch. The labels the scan counts have a flavor before the name. Three ranch pouches declare milk, and “ranch chunk light tuna” reads as ranch dressing and canned tuna and warns of it. One herb and garlic pouch lists butter and wheat flour (record 2449812), and “herb & garlic chunk light tuna” reads as garlic and canned tuna and warns of neither. Flavored pouches are on the list for Phase 3 in STATUS.md. The plain can declares fish, and soy on some, and the entry warns of both."
     }
   ]
 }
