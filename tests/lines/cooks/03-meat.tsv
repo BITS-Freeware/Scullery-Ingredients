@@ -71,7 +71,7 @@ chicharrones		milk	pork	pork-rind
 cracklins		milk	pork	pork-rind	
 fried pork skins		milk	pork	pork-rind	
 bacon bits		soy	meat	bacon-bit	
-imitation bacon bits		soy	meat	bacon-bit	
+imitation bacon bits	soy			imitation-bacon-bit	
 cold cuts		milk soy wheat	meat	deli-meat	
 bacon fat			pork	bacon-fat	
 sweet Italian sausage, casings removed			pork meat	italian-sausage	
@@ -117,3 +117,11 @@ Spam			pork meat
 liverwurst		milk	pork meat		
 deli turkey			turkey	deli-turkey	
 sliced deli turkey breast			turkey	deli-turkey	
+tomato soup		egg milk soy wheat	tomato	tomato soup	
+mushroom soup		egg milk soy wheat	mushroom	mushroom soup	
+chicken noodle soup	wheat	egg milk soy	chicken	chicken-noodle-soup	
+onion soup mix		egg milk soy wheat	onion	onion soup	
+potato rolls	wheat	milk sesame soy	potato	potato-roll	
+hot dog rolls	wheat	egg milk sesame soy		bread-roll	
+dinner rolls	wheat	egg milk sesame soy		bread-roll	
+cinnamon rolls	milk wheat	egg soy	cinnamon	cinnamon-roll	

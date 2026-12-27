@@ -24,16 +24,6 @@
       "entry": "jalapeno-popper",
       "term": "bacon wrapped jalapenos",
       "reason": "The line reads as bacon and jalapeño and warns of nothing, though every label shows milk. It names a dish that shares the word, and the line leaves a word over, so it is on the list for Phase 3 in `STATUS.md`. A name for it here would take bacon out of the line."
-    },
-    {
-      "entry": "bacon-bit",
-      "term": "bacon pieces",
-      "reason": "On a label this is the jar of real bits, and none of the labels that declare soy carries the name. As a recipe line it is most often bacon cut into pieces, so the line keeps reading as bacon, which holds pork for certain."
-    },
-    {
-      "entry": "bacon-bit",
-      "term": "real bacon pieces",
-      "reason": "On a label this is the jar of real bits, and none of the labels that declare soy carries the name. As a recipe line it is most often bacon cut into pieces, so the line keeps reading as bacon, which holds pork for certain."
     }
   ]
 }

@@ -286,7 +286,7 @@ cooks	chicharrones	pork-rind		milk (may)
 cooks	cracklins	pork-rind		milk (may)						
 cooks	fried pork skins	pork-rind		milk (may)						
 cooks	bacon bits	bacon-bit		soy (may)						
-cooks	imitation bacon bits	bacon-bit		soy (may)						
+cooks	imitation bacon bits	imitation-bacon-bit		soy (contains)						
 cooks	cold cuts	deli-meat		milk (may), soy (may), wheat (may)						
 cooks	bacon fat	bacon-fat		none						
 cooks	sweet Italian sausage, casings removed	italian-sausage	casing removed	none	casing					
@@ -332,6 +332,14 @@ cooks	Spam		spam	none	spam	pork meat
 cooks	liverwurst		liverwurst	none	liverwurst	milk pork meat				
 cooks	deli turkey	deli-turkey		none						
 cooks	sliced deli turkey breast	deli-turkey		none						
+cooks	tomato soup	tomato soup		egg (may), milk (may), soy (may), wheat (may)						
+cooks	mushroom soup	mushroom soup		egg (may), milk (may), soy (may), wheat (may)						
+cooks	chicken noodle soup	chicken-noodle-soup		egg (may), milk (may), soy (may), wheat (contains)						
+cooks	onion soup mix	onion soup		egg (may), milk (may), soy (may), wheat (may)						
+cooks	potato rolls	potato-roll		milk (may), sesame (may), soy (may), wheat (contains)						
+cooks	hot dog rolls	bread-roll		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
+cooks	dinner rolls	bread-roll		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
+cooks	cinnamon rolls	cinnamon-roll		egg (may), milk (contains), soy (may), wheat (contains)						
 cooks	salmon fillets, skin on	salmon		fish (contains)						
 cooks	skinless salmon fillet	salmon		fish (contains)						
 cooks	wild-caught sockeye salmon	salmon	wild-caught sockeye	fish (contains)	sockeye					
