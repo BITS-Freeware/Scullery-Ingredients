@@ -25,6 +25,7 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 - 2026-12-27: The tool can count another food as the food. Two packs of prosciutto with cheese counted as prosciutto, and a meatless “luncheon meat-style” loaf counted as luncheon meat, each by the one extra word a description is allowed. Read the label behind every class a survey shows, and say so when one is another food.
 - 2026-12-27: The list of labels left out takes a term anywhere in a description, so the term “ham” brings hamburger buns and graham crackers, and “speck” brings speckled eggs. The list should hold only descriptions that have the term as whole words.
 - 2026-12-27: The check on survey terms found three names that read as nothing, “chicharrones,” “cracklins,” and “lunchmeat,” and one that reads as its general parent, “pork skins.” A plural the app folds wrongly is a name to list.
+- 2026-12-27: The app skips “links” as it skips “skins,” “strips,” and “sticks.” “Hot links” read as nothing, and a meat followed by “links” reads as the plain meat. A term that the survey doesn’t count, “hot beef links,” still drew the check on survey terms, which is how the second kind was seen.
 
 ## Settled
 

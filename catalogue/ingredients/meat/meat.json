@@ -25,6 +25,15 @@
       "mayContain": ["pork", "beef", "chicken", "turkey"]
     },
     {
+      "id": "hot-link",
+      "kind": "ingredient",
+      "name": "hot link",
+      "parentId": "sausage",
+      "basis": "surveyed",
+      "mayContain": ["pork", "beef", "chicken", "turkey", "lamb"],
+      "since": 3
+    },
+    {
       "id": "bologna",
       "kind": "ingredient",
       "name": "bologna",

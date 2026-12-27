@@ -289,6 +289,8 @@ cooks	hot Italian sausage	italian-sausage		none
 cooks	fresh Mexican chorizo	chorizo		soy (may)						
 cooks	andouille sausage	andouille		milk (may)						
 cooks	kielbasa	kielbasa		soy (may)						
+cooks	hot links	hot-link		milk (may), soy (may)						
+cooks	beef hot links, sliced	beef hot-link		milk (may), soy (may)						
 cooks	bratwurst	bratwurst		milk (may)						
 cooks	4 brats	bratwurst		milk (may)						
 cooks	’nduja	nduja		none						

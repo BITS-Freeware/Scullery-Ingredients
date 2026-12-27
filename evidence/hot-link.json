@@ -1,0 +1,31 @@
+{
+  "id": "hot-link",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "hot links", "hot link", "hot link sausage", "hot links sausage", "hot link sausages",
+    "beef hot links", "pork hot links", "chicken hot links", "louisiana hot links",
+    "louisiana brand hot links", "smoked hot links", "red hot links", "texas hot links",
+    "hot links smoked sausage", "smoked sausage hot links", "beef hot link", "pork hot link",
+    "chicken hot link", "beef hot link sausage", "hot link smoked sausage", "louisiana hot link",
+    "louisiana style hot links", "louisiana hot link sausage", "red hot link",
+    "beef hot links sausage", "pork and beef hot links", "hot link smoked sausages",
+    "original hot links", "spicy hot links", "cajun hot links", "cajun style hot links",
+    "hickory smoked hot links", "turkey hot links", "spicy turkey hot links"
+  ],
+  "labels": 15,
+  "makers": 12,
+  "classes": {
+    "milk": {
+      "labels": 6,
+      "makers": 4
+    },
+    "soy": {
+      "labels": 4,
+      "makers": 3
+    }
+  },
+  "records": [
+    2215453, 2288954, 2416273, 2418903, 2422435, 2422436, 2422437, 2422439, 2455983, 2456009,
+    2463988, 2502516, 2529986, 2616859, 2618360
+  ]
+}
