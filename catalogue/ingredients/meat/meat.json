@@ -91,7 +91,7 @@
       "parentId": "chicken",
       "aliases": [
         "boneless chicken breast", "boneless skinless chicken breast", "chicken cutlet",
-        "chicken tender", "chicken tenderloin"
+        "chicken tenderloin"
       ]
     },
     {
@@ -131,10 +131,23 @@
       "id": "chicken-sausage",
       "kind": "ingredient",
       "name": "chicken sausage",
-      "parentId": "chicken",
+      "parentId": "sausage",
       "aliases": ["chicken italian sausage", "chicken apple sausage"],
-      "alsoUnder": ["sausage"],
-      "basis": "surveyed"
+      "basis": "surveyed",
+      "contains": ["chicken"]
+    },
+    {
+      "id": "chicken-tender",
+      "kind": "ingredient",
+      "name": "chicken tender",
+      "parentId": "meat",
+      "aliases": [
+        "chicken strip", "chicken finger", "chicken breast tender", "chicken breast strip",
+        "breaded chicken tender", "breaded chicken strip"
+      ],
+      "basis": "surveyed",
+      "contains": ["chicken"],
+      "since": 3
     },
     {
       "id": "duck",
@@ -232,10 +245,10 @@
       "id": "beef-hot-dog",
       "kind": "ingredient",
       "name": "beef hot dog",
-      "parentId": "beef",
+      "parentId": "hot-dog",
       "aliases": ["beef frank", "all-beef hot dog"],
-      "alsoUnder": ["hot-dog"],
-      "basis": "surveyed"
+      "basis": "surveyed",
+      "contains": ["beef"]
     },
     {
       "id": "beef-salami",
@@ -346,10 +359,7 @@
       "kind": "ingredient",
       "name": "bacon",
       "parentId": "meat",
-      "aliases": [
-        "bacon strip", "streaky bacon", "slab bacon", "thick-cut bacon", "smoked bacon",
-        "bacon bit"
-      ],
+      "aliases": ["bacon strip", "streaky bacon", "slab bacon", "thick-cut bacon", "smoked bacon"],
       "basis": "surveyed",
       "contains": ["pork"],
       "sources": [
@@ -368,6 +378,20 @@
       "parentId": "bacon",
       "aliases": ["bacon lardon"],
       "basis": "unknown"
+    },
+    {
+      "id": "bacon-bit",
+      "kind": "ingredient",
+      "name": "bacon bit",
+      "parentId": "meat",
+      "aliases": [
+        "real bacon bit", "bacon flavored bit", "bacon crumble", "bacon flavor bit",
+        "bacon-flavored bit", "imitation bacon bit", "imitation bacon flavored bit",
+        "imitation bacon-flavored bit"
+      ],
+      "basis": "surveyed",
+      "mayContain": ["pork"],
+      "since": 3
     },
     {
       "id": "canadian-bacon",
@@ -405,22 +429,26 @@
       "kind": "ingredient",
       "name": "pork rind",
       "parentId": "meat",
-      "aliases": ["chicharrón", "crackling", "chicharrones", "cracklin"],
+      "aliases": [
+        "chicharrón", "crackling", "chicharrones", "cracklin", "pork skin", "fried pork skin"
+      ],
       "basis": "surveyed",
       "contains": ["pork"],
       "aliasesSince": {
         "chicharrones": 3,
-        "cracklin": 3
+        "cracklin": 3,
+        "pork skin": 3,
+        "fried pork skin": 3
       }
     },
     {
       "id": "pork-sausage",
       "kind": "ingredient",
       "name": "pork sausage",
-      "parentId": "pork",
+      "parentId": "sausage",
       "aliases": ["breakfast sausage"],
-      "alsoUnder": ["sausage"],
-      "basis": "surveyed"
+      "basis": "surveyed",
+      "contains": ["pork"]
     },
     {
       "id": "italian-sausage",
@@ -538,10 +566,10 @@
       "id": "turkey-sausage",
       "kind": "ingredient",
       "name": "turkey sausage",
-      "parentId": "turkey",
+      "parentId": "sausage",
       "aliases": ["turkey italian sausage", "turkey kielbasa"],
-      "alsoUnder": ["sausage"],
-      "basis": "surveyed"
+      "basis": "surveyed",
+      "contains": ["turkey"]
     },
     {
       "id": "turkey-bacon",
