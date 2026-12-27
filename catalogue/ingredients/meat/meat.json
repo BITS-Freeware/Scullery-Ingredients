@@ -167,7 +167,9 @@
       "kind": "ingredient",
       "name": "chicken cutlet",
       "parentId": "meat",
-      "aliases": ["chicken breast cutlet"],
+      "aliases": [
+        "chicken breast cutlet", "breaded chicken cutlet", "breaded chicken breast cutlet"
+      ],
       "basis": "unknown",
       "contains": ["chicken"],
       "since": 3
