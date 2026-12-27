@@ -1,0 +1,21 @@
+{
+  "id": "deli-meat",
+  "dataDate": "2026-10-29",
+  "terms": ["deli meat", "lunch meat", "luncheon meat", "cold cuts", "lunchmeat"],
+  "labels": 13,
+  "makers": 10,
+  "classes": {
+    "wheat": {
+      "labels": 2,
+      "makers": 2
+    },
+    "soy": {
+      "labels": 2,
+      "makers": 2
+    }
+  },
+  "records": [
+    2246094, 2373010, 2450140, 2456332, 2499762, 2500329, 2504729, 2525220, 2534090, 2651845,
+    2656229, 2669274, 2673276
+  ]
+}

@@ -38,8 +38,12 @@
       "kind": "ingredient",
       "name": "deli meat",
       "parentId": "meat",
-      "aliases": ["cold cuts", "lunch meat", "luncheon meat"],
-      "mayContain": ["pork", "beef", "chicken", "turkey"]
+      "aliases": ["cold cuts", "lunch meat", "luncheon meat", "lunchmeat"],
+      "basis": "surveyed",
+      "mayContain": ["pork", "beef", "chicken", "turkey"],
+      "aliasesSince": {
+        "lunchmeat": 3
+      }
     },
     {
       "id": "ground-meat",
@@ -183,13 +187,24 @@
       "id": "roast-beef",
       "kind": "ingredient",
       "name": "roast beef",
-      "parentId": "beef"
+      "parentId": "beef",
+      "basis": "surveyed"
     },
     {
       "id": "corned-beef",
       "kind": "ingredient",
       "name": "corned beef",
-      "parentId": "beef"
+      "parentId": "meat",
+      "basis": "surveyed",
+      "contains": ["beef"],
+      "sources": [
+        {
+          "claim": "contains:beef",
+          "url": "https://www.ecfr.gov/current/title-9/chapter-III/subchapter-A/part-319",
+          "title": "9 CFR 319.100, Corned beef",
+          "read": "2026-12-27"
+        }
+      ]
     },
     {
       "id": "oxtail",
@@ -279,9 +294,19 @@
       "id": "ham",
       "kind": "ingredient",
       "name": "ham",
-      "parentId": "pork",
+      "parentId": "meat",
       "aliases": [
         "cooked ham", "deli ham", "smoked ham", "ham steak", "ham hock", "black forest ham"
+      ],
+      "basis": "surveyed",
+      "contains": ["pork"],
+      "sources": [
+        {
+          "claim": "contains:pork",
+          "url": "https://www.ecfr.gov/current/title-9/chapter-III/subchapter-A/part-319",
+          "title": "9 CFR 319.104, Cured pork products",
+          "read": "2026-12-27"
+        }
       ]
     },
     {
@@ -289,29 +314,42 @@
       "kind": "ingredient",
       "name": "prosciutto",
       "parentId": "ham",
-      "aliases": ["prosciutto di parma", "parma ham", "prosciutto crudo"]
+      "aliases": ["prosciutto di parma", "parma ham", "prosciutto crudo"],
+      "basis": "surveyed"
     },
     {
       "id": "serrano-ham",
       "kind": "ingredient",
       "name": "serrano ham",
       "parentId": "ham",
-      "aliases": ["jamón serrano", "jamón ibérico", "iberico ham"]
+      "aliases": ["jamón serrano", "jamón ibérico", "iberico ham"],
+      "basis": "unknown"
     },
     {
       "id": "speck",
       "kind": "ingredient",
       "name": "speck",
-      "parentId": "ham"
+      "parentId": "ham",
+      "basis": "unknown"
     },
     {
       "id": "bacon",
       "kind": "ingredient",
       "name": "bacon",
-      "parentId": "pork",
+      "parentId": "meat",
       "aliases": [
         "bacon strip", "streaky bacon", "slab bacon", "thick-cut bacon", "smoked bacon",
         "bacon bit"
+      ],
+      "basis": "surveyed",
+      "contains": ["pork"],
+      "sources": [
+        {
+          "claim": "contains:pork",
+          "url": "https://www.ecfr.gov/current/title-9/chapter-III/subchapter-A/part-319",
+          "title": "9 CFR 319.107, Bacon",
+          "read": "2026-12-27"
+        }
       ]
     },
     {
@@ -319,40 +357,52 @@
       "kind": "ingredient",
       "name": "lardon",
       "parentId": "bacon",
-      "aliases": ["bacon lardon"]
+      "aliases": ["bacon lardon"],
+      "basis": "unknown"
     },
     {
       "id": "canadian-bacon",
       "kind": "ingredient",
       "name": "canadian bacon",
       "parentId": "pork",
-      "aliases": ["back bacon", "peameal bacon"]
+      "aliases": ["back bacon", "peameal bacon"],
+      "basis": "unknown"
     },
     {
       "id": "pancetta",
       "kind": "ingredient",
       "name": "pancetta",
-      "parentId": "pork"
+      "parentId": "pork",
+      "basis": "surveyed"
     },
     {
       "id": "guanciale",
       "kind": "ingredient",
       "name": "guanciale",
-      "parentId": "pork"
+      "parentId": "pork",
+      "basis": "unknown"
     },
     {
       "id": "salt-pork",
       "kind": "ingredient",
       "name": "salt pork",
-      "parentId": "pork",
-      "aliases": ["fatback"]
+      "parentId": "meat",
+      "aliases": ["fatback"],
+      "basis": "unknown",
+      "contains": ["pork"]
     },
     {
       "id": "pork-rind",
       "kind": "ingredient",
       "name": "pork rind",
-      "parentId": "pork",
-      "aliases": ["chicharrón", "crackling"]
+      "parentId": "meat",
+      "aliases": ["chicharrón", "crackling", "chicharrones", "cracklin"],
+      "basis": "surveyed",
+      "contains": ["pork"],
+      "aliasesSince": {
+        "chicharrones": 3,
+        "cracklin": 3
+      }
     },
     {
       "id": "pork-sausage",
@@ -443,7 +493,8 @@
       "kind": "ingredient",
       "name": "capicola",
       "parentId": "pork",
-      "aliases": ["coppa"]
+      "aliases": ["coppa"],
+      "basis": "surveyed"
     },
     {
       "id": "mortadella",
@@ -487,7 +538,9 @@
       "id": "turkey-bacon",
       "kind": "ingredient",
       "name": "turkey bacon",
-      "parentId": "turkey"
+      "parentId": "meat",
+      "basis": "surveyed",
+      "contains": ["turkey"]
     },
     {
       "id": "turkey-pepperoni",

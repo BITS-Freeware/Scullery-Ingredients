@@ -1,0 +1,12 @@
+{
+  "id": "serrano-ham",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "serrano ham", "jamon serrano", "iberico ham", "jamon iberico", "dry cured serrano ham",
+    "sliced serrano ham", "jamon serrano dry cured ham"
+  ],
+  "labels": 5,
+  "makers": 5,
+  "classes": {},
+  "records": [2286635, 2326373, 2383177, 2428870, 2669421]
+}

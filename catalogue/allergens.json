@@ -15,7 +15,7 @@
         "chocolate", "chocolate-chips", "margarine", "non-dairy-creamer", "cream-soup",
         "whipped-topping", "hot-dog", "bratwurst", "salami", "fish-stick", "mashed-potato",
         "onion-ring", "chicken-sausage", "andouille", "mortadella", "turkey-sausage",
-        "turkey-pepperoni"
+        "turkey-pepperoni", "deli-meat", "pork-rind"
       ],
       "exactMayNodes": ["sausage"]
     },
@@ -75,7 +75,7 @@
       "mayNodes": [
         "soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour",
         "chickpea-flour", "meatball", "imitation-crab", "fish-stick", "fried-onion",
-        "creamed-spinach", "sweet-potato-fry", "jalapeno-popper", "onion-ring"
+        "creamed-spinach", "sweet-potato-fry", "jalapeno-popper", "onion-ring", "deli-meat"
       ],
       "exactMayNodes": ["flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend"]
     },
@@ -91,7 +91,7 @@
         "chocolate", "bun", "turkey-bacon", "meatball", "imitation-crab", "beef-hot-dog",
         "fish-stick", "mashed-potato", "fried-onion", "creamed-spinach", "jalapeno-popper",
         "kale-chip", "onion-ring", "bologna", "beef-salami", "chorizo", "turkey-sausage",
-        "kielbasa"
+        "kielbasa", "deli-meat"
       ],
       "exactMayNodes": ["plant-milk", "sausage"]
     },
