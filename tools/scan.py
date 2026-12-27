@@ -72,6 +72,8 @@ BESIDE = {"with", "w", "in", "on", "over", "for"}
 BEFORE = 1                    # words that say something, before a name alone
 # Plain words to a survey that make another food of the name before them.
 KEPT = {"sauce", "seasoning", "paste"}
+# Words that join a food to its sauce: "shrimp with sauce" is no shrimp sauce.
+BETWEEN = JOINS | BESIDE | {"of", "the", "a", "an"}
 
 
 class Refused(Exception):
@@ -116,8 +118,14 @@ def crowded(tokens, start):
     return len(others) > BEFORE
 
 
-def plain(word):
-    if word in KEPT or catalogue.singular(word) in KEPT:
+def kept(word):
+    return word in KEPT or catalogue.singular(word) in KEPT
+
+
+def plain(word, keep=False):
+    """Whether a word at the end of a label's name says nothing. With
+    `keep`, "sauce", "seasoning", and "paste" say something."""
+    if keep and kept(word):
         return False
     return (word in survey.PLAIN or catalogue.singular(word) in survey.PLAIN
             or word[0].isdigit())
@@ -133,13 +141,28 @@ def phrases_in(description, wanted, every):
     words; a one-word name always counts. A size, a
     number, or a plain descriptor at the end is passed over first, so
     "chicken strips original 12 oz" ends with "chicken strips". What may
-    stand before a phrase is in joined() and crowded()."""
+    stand before a phrase is in joined() and crowded().
+
+    "Sauce", "seasoning", and "paste" at the end are kept as the word after
+    a name, with any plain words between passed over, so "steak spice
+    seasoning" is "steak seasoning". When that gives no phrase, the word
+    is passed over as any plain word is, so "shrimp with sauce" is still
+    shrimp and no label goes uncounted for the word."""
     tokens = TOKEN.findall(catalogue.fold(description.split(",")[0]).replace("\u2019", "'"))
+    return _phrases(tokens, wanted, every, True) or _phrases(tokens, wanted, every, False)
+
+
+def _phrases(tokens, wanted, every, keep):
     at = [number for number, token in enumerate(tokens) if token not in MARKS]
-    while at and plain(tokens[at[-1]]):
+    while at and plain(tokens[at[-1]], keep):
         at.pop()
     if not at:
         return []
+    if keep and kept(tokens[at[-1]]):
+        last = at.pop()
+        while at and plain(tokens[at[-1]]) and tokens[at[-1]] not in BETWEEN:
+            at.pop()
+        at.append(last)
     tokens = tokens[:at[-1] + 1]
     written = [tokens[number] for number in at]
     folded = [catalogue.singular(word) for word in written]
