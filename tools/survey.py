@@ -137,8 +137,10 @@ def read_rows(folder, name):
 
 def holds_a_term(description, terms):
     """Whether a description holds a term as whole words, the last of them
-    in the singular or the plural. So "ham" isn't held by a hamburger bun
-    or a graham cracker, and "hot link" is held by "hot links"."""
+    in the singular or the plural, as this tool forms a plural or as the
+    app folds one. So "ham" isn't held by a hamburger bun or a graham
+    cracker, "hot link" is held by "hot links", and "mashed potato" by
+    "mashed potatoes"."""
     found = words(description)
     for term in terms:
         wanted = words(term)
@@ -148,7 +150,8 @@ def holds_a_term(description, terms):
             last = found[start + len(wanted) - 1]
             if (found[start:start + len(wanted) - 1] == wanted[:-1]
                     and (last == wanted[-1] or plural(last) == wanted[-1]
-                         or last == plural(wanted[-1]))):
+                         or last == plural(wanted[-1])
+                         or catalogue.singular(last) == catalogue.singular(wanted[-1]))):
                 return True
     return False
 
