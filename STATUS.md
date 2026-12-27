@@ -382,14 +382,15 @@ Checkpoint 08 found foods that read as a plain food with a word left over and ga
 | `sausage-gravy` | 11 from 9 | milk 11, wheat 10, soy 5 | contains sausage and milk. May hold soy and wheat |
 | `beef-base` | 15 from 6 | soy 6, wheat 2, milk 2 | contains beef. May hold milk, soy, and wheat |
 | `chicken-base` | 12 from 5 | soy 4, milk 2, wheat 2 | contains chicken. May hold milk, soy, and wheat. “Chicken base” was a name of chicken stock, which gives no warning |
-| `soup-base` | 11 from 3, a thin survey | soy 5, milk 2 | `unknown`. May hold milk, soy, and wheat. “Vegetable base,” “mushroom base,” and “garlic base” are its names |
+| `soup-base` | 11 from 3, a thin survey | soy 5, milk 2 | `unknown`. May hold milk, soy, and wheat. “Vegetable base,” “mushroom base,” and “garlic base” are its names. Two of the three makers’ names share a brand, so the labels may come from two companies |
 | `steak-seasoning` | 38 from 30 | soy 5 from 4 makers, milk 1, wheat 1 | may hold soy. “Steak rub” and “steak spice” are its names |
 | `steak-sauce` | 20 from 18 | soy 1 | may hold fish and soy. Eight more labels sit in other aisles and are left out of the count: 2 of them declare fish, 2 soy, and 1 wheat. With them, soy is on 3 of 28 labels from 3 makers and fish on 2 from 2 makers |
 
 - **The general gravy entry** makes a line such as “onion gravy” or “country gravy mix” read as gravy and warn. Before it, “gravy” read as nothing.
 - **The labels were read.** For each survey, the descriptions of the counted labels that declare a class were read, and so were the labels left out for their aisle. One label left out declares a class its entry gives no warning of: a steak sauce with mushrooms declares wheat, and one label of 28 is under the line.
 - **Wheat on the soup base** rests on belief: none of its 11 labels declares wheat, and 2 of the 12 chicken base labels and 2 of the 15 beef base labels do.
-- **Not changed.** “Turkey base” and “pork base” read as the meat, and each has one label, which declares nothing. “Ham base” has no label. Seasonings and rubs named after chicken, pork, beef, and brisket have 32 labels, and none declares a class. “Chicken marinade” has 2 labels from one maker, and neither declares a class.
+- **Not changed.** “Turkey base” and “pork base” read as the meat, and each has one label, which declares nothing. “Ham base” has no label. Labels named chicken, pork, beef, or brisket seasoning or rub number 32, and none declares a class. “Chicken marinade” has 2 labels from one maker, and neither declares a class.
+- **Still hidden, found by the separate review,** and all on `main` before this change. “Lobster base” and “shrimp base” read as the shellfish and warn of shellfish alone, and “fish base” warns of fish alone: of 6 labels for a base of lobster, shrimp, crab, clam, or fish, from two makers, 5 declare milk, 3 fish, and 2 soy. “Beef stew seasoning mix” reads as beef and warns of nothing: of 7 labels from 7 makers, 5 declare wheat, 3 milk, and 3 soy. These are fixed next, in a pull request of their own.
 - **Leads for the condiments.** A marinade with no meat in its name has 32 labels from 26 makers: 15 declare soy, 9 wheat, and 2 sesame. “Marinade” reads as nothing today.
 
 ## What the scan lists
