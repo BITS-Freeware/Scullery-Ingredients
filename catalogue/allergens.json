@@ -32,7 +32,7 @@
       "mayNodes": [
         "pasta", "imitation-crab", "jalapeno-popper", "onion-ring", "chicken-tender", "seafood-mix",
         "breadcrumbs", "naan", "flatbread", "croissant", "chicken-nugget", "buffalo-wing",
-        "breaded-chicken", "spring-roll-wrapper"
+        "breaded-chicken", "spring-roll-wrapper", "grana-padano"
       ],
       "exactMayNodes": ["noodle", "horseradish", "bread"]
     },
