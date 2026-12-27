@@ -1,0 +1,164 @@
+{
+  "lines": [
+    {
+      "line": "beef",
+      "reason": "No allergen is hidden. The labels that end in “beef” after one more word are dishes and seasoned kinds, such as Mongolian style beef and burritos. A cook’s beef is the raw meat."
+    },
+    {
+      "line": "beef brisket",
+      "reason": "No allergen is hidden. The labels are smoked, sauced, or seasoned briskets, and 3 of 6 declare soy. A cook’s brisket is the raw cut."
+    },
+    {
+      "line": "beef chili",
+      "reason": "Hides one, as a dish. The line reads in full as beef and chile, and 3 of 5 labels of the dish declare soy. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
+    },
+    {
+      "line": "beef ravioli",
+      "reason": "Hides one, and it is ravioli’s. The line reads as beef and ravioli, and 22 of 26 labels declare soy. Ravioli is reviewed with the pasta, and STATUS.md lists the line until then."
+    },
+    {
+      "line": "beef steak",
+      "reason": "No allergen is hidden. The labels are marinated, teriyaki, and breaded steaks sold frozen, and steaks for sandwiches. A cook’s beef steak is the raw cut. Country fried steak is on the list for Phase 3."
+    },
+    {
+      "line": "beef steak strips",
+      "reason": "No allergen is hidden. A cook’s line means raw steak cut into strips. The labels are smoked snack strips, a kind of jerky, and 9 of 20 declare soy. The snack isn’t an ingredient."
+    },
+    {
+      "line": "beef strips",
+      "reason": "Hides one. The line reads as beef, since the app skips “strips,” and 10 of 19 labels declare soy and 4 declare wheat. Most are smoked snack strips and sauced kits for a stir-fry, and three are grilled or seasoned strips sold as an ingredient. STATUS.md lists it for a pull request that needs the label."
+    },
+    {
+      "line": "brisket",
+      "reason": "No allergen is hidden. The labels with more words are smoked and seasoned briskets, sauces, and rubs."
+    },
+    {
+      "line": "chicken",
+      "reason": "No allergen is hidden. The labels with one word before the name are made foods, popcorn chicken and breaded chicken among them, and those with more words are dishes. A cook’s chicken is the raw bird. The made foods that read as chicken with a word left over are listed in STATUS.md for entries of their own."
+    },
+    {
+      "line": "chicken breast",
+      "reason": "No allergen is hidden. The labels are seasoned, roasted, and deli kinds, such as buffalo style chicken breast, and dishes. A cook’s chicken breast is the raw cut."
+    },
+    {
+      "line": "chicken breast fillets",
+      "reason": "Hides one. The line reads as chicken breast, since the app skips “fillets,” and 8 of 13 labels declare wheat. The bag is breaded more often than not, as chicken tenders are. STATUS.md lists it for a pull request that needs the label."
+    },
+    {
+      "line": "chicken chorizo",
+      "reason": "No allergen is hidden. The line reads as chicken and chorizo, which warns of soy. The 2 labels that declare milk and egg are a breakfast pocket and a burrito."
+    },
+    {
+      "line": "chicken fillets",
+      "reason": "Hides one. The line reads as chicken, since the app skips “fillets,” and 5 of 7 labels declare wheat. The bag is breaded or sauced more often than not. STATUS.md lists it for a pull request that needs the label."
+    },
+    {
+      "line": "chicken marsala",
+      "reason": "Hides one, as a dish. The line reads in full as chicken and marsala, and 6 of 7 labels of the dish declare milk. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
+    },
+    {
+      "line": "chicken meat",
+      "reason": "No allergen is hidden. One label is plain chunk chicken meat. The rest are dishes that name white chicken meat among their parts."
+    },
+    {
+      "line": "chicken meatballs",
+      "reason": "No allergen is hidden. The line reads as chicken and meatball, which warns of wheat, soy, milk, and egg. Sesame is on 2 of 29 labels, both teriyaki kinds, and it is a lead for meatball’s entry."
+    },
+    {
+      "line": "chicken parmesan",
+      "reason": "Hides one, as a dish. The line reads in full as chicken and parmesan, which warns of milk, and all 10 labels of the dish declare wheat. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
+    },
+    {
+      "line": "chicken pasta",
+      "reason": "Hides one, as a dish. The line reads in full as chicken and pasta, and all 5 labels declare milk. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
+    },
+    {
+      "line": "chicken pieces",
+      "reason": "No allergen is hidden. Five of the 7 labels are plant-based pieces made of soy, and two are battered or breaded. A cook’s chicken pieces are the cut-up bird."
+    },
+    {
+      "line": "chicken rice",
+      "reason": "Hides one, as a dish. The line reads in full as chicken and rice, and all 5 labels declare soy. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
+    },
+    {
+      "line": "chicken tenderloins",
+      "reason": "No allergen is hidden. The 9 labels sold as chicken tenderloins or chicken breast tenderloins with nothing more declare nothing. Nearly all of the labels that declare wheat say “breaded” in their name. “Breaded chicken tenderloins” reads as chicken breast with a word left over, and STATUS.md lists it for an entry."
+    },
+    {
+      "line": "chicken thighs",
+      "reason": "No allergen is hidden. The labels that declare wheat, soy, or sesame are breaded or Korean style thighs. The plain ones declare nothing."
+    },
+    {
+      "line": "chicken wings",
+      "reason": "No allergen is hidden. The labels that declare milk, wheat, or soy are buffalo style, honey barbecue, and other sauced or breaded wings, and one label sold as plain chicken wings lists wheat flour. A cook’s chicken wings are the raw cut. Buffalo wings are listed in STATUS.md for an entry."
+    },
+    {
+      "line": "ground beef",
+      "reason": "No allergen is hidden. The 6 labels that declare wheat are burritos and other dishes whose description starts with ground beef, and the 4 that declare soy are two dishes, a Korean barbecue kind, and a plant-based kind. The survey of ground beef has 152 labels and nothing to declare."
+    },
+    {
+      "line": "lamb",
+      "reason": "No allergen is hidden. Two of the labels are chocolate lambs, and one is a flatbread."
+    },
+    {
+      "line": "pork",
+      "reason": "No allergen is hidden. The labels are pizza toppings, pulled pork, and seasonings. A cook’s pork is the raw meat. Pulled pork is on the list for Phase 3."
+    },
+    {
+      "line": "pork chops",
+      "reason": "No allergen is hidden. The 2 labels that declare milk are chops in an Italian marinade and chops stuffed with bacon and cheddar."
+    },
+    {
+      "line": "pork cracklins",
+      "reason": "No allergen is hidden. The line reads as pork and pork rind. Soy is on 2 of 21 labels, and pork rind’s survey of 264 labels has soy on 9, which is under its threshold."
+    },
+    {
+      "line": "pork ribs",
+      "reason": "No allergen is hidden. The labels that declare wheat or soy are ribs in sauce. A cook’s ribs are the raw cut."
+    },
+    {
+      "line": "pork strips",
+      "reason": "No allergen is hidden. A cook’s line means raw pork cut into strips. The 6 labels are sauced kits for a stir-fry and seasoned snack strips."
+    },
+    {
+      "line": "rabbit",
+      "reason": "No allergen is hidden. Six of the 8 labels are chocolate rabbits and one is a cookies and cream candy."
+    },
+    {
+      "line": "rotisserie chicken",
+      "reason": "No allergen is hidden. The 12 labels with at most one word before the name declare nothing. Milk is on 2 of the 21 with more words, a buttery garlic kind and one maker’s own."
+    },
+    {
+      "line": "short ribs",
+      "reason": "No allergen is hidden. The labels that declare something are braised short ribs in sauce, a ravioli, and Korean barbecue. A cook’s short ribs are the raw cut."
+    },
+    {
+      "line": "sirloin steak",
+      "reason": "No allergen is hidden. The 3 labels that declare milk are a garlic butter steak, a burgundy pepper steak, and a breaded steak."
+    },
+    {
+      "line": "steak",
+      "reason": "No allergen is hidden. The labels are steak seasonings and sauces, steaks for sandwiches, and fish steaks. “Swordfish steaks” reads as swordfish and warns of fish."
+    },
+    {
+      "line": "steak strips",
+      "reason": "No allergen is hidden. A cook’s line means raw steak cut into strips. The labels are smoked snack strips, a kind of jerky, and 8 of 13 declare soy. The snack isn’t an ingredient."
+    },
+    {
+      "line": "turkey",
+      "reason": "No allergen is hidden. The labels are sandwiches, snack packs, and deli kinds. A cook’s turkey is the raw bird."
+    },
+    {
+      "line": "turkey breast",
+      "reason": "No allergen is hidden. Most labels are deli turkey breast. Most of the 15 that declare milk are sandwiches, salads, and seasoned kinds such as Cajun style, and three, from two makers, are plain deli turkey breast made with nonfat dry milk. A cook’s turkey breast is the raw cut. Deli turkey gets an entry of its own after this batch, and its survey must draw those three labels."
+    },
+    {
+      "line": "turkey ham",
+      "reason": "Hides one. The line reads in full as turkey and ham, and 2 of 7 labels, from 2 makers, declare soy. One of the two is a sandwich, and the other is a plain turkey ham made with soy protein. Turkey ham is a cured food with no entry, and STATUS.md lists it for one among the next pull requests."
+    },
+    {
+      "line": "turkey links",
+      "reason": "Hides one. The line reads as turkey, since the app skips “links,” and 2 of 3 labels declare soy. They are turkey sausage. STATUS.md lists it with the other names that end in “links.”"
+    }
+  ]
+}
