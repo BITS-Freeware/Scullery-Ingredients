@@ -213,14 +213,17 @@
       "name": "beef hot dog",
       "parentId": "beef",
       "aliases": [
-        "beef frank", "all-beef hot dog", "beef frankfurter", "beef wiener", "all-beef frank"
+        "beef frank", "all-beef hot dog", "beef frankfurter", "beef wiener", "all-beef frank",
+        "all-beef frankfurter", "all-beef wiener"
       ],
       "alsoUnder": ["hot-dog"],
       "basis": "surveyed",
       "aliasesSince": {
         "beef frankfurter": 3,
         "beef wiener": 3,
-        "all-beef frank": 3
+        "all-beef frank": 3,
+        "all-beef frankfurter": 3,
+        "all-beef wiener": 3
       }
     },
     {
@@ -236,7 +239,7 @@
       "kind": "ingredient",
       "name": "beef stick",
       "parentId": "meat",
-      "aliases": ["beef snack stick"],
+      "aliases": ["beef snack stick", "beef meat stick"],
       "basis": "surveyed",
       "contains": ["beef"],
       "since": 3

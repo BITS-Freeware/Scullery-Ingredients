@@ -248,7 +248,7 @@ cooks	veal cutlets	veal		none
 cooks	beef marrow bones	beef	marrow bone	none	marrow bone					
 cooks	beef tallow	beef-tallow		none						
 cooks	beef jerky	beef-jerky		soy (may), wheat (may)						
-cooks	beef sticks	beef-stick		none						
+cooks	beef sticks	beef-stick		soy (may)						
 cooks	pastrami		pastrami	none	pastrami	beef meat				
 cooks	beef hot dogs	beef-hot-dog		milk (may), soy (may)						
 cooks	beef frankfurters	beef-hot-dog		milk (may), soy (may)						

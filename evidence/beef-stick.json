@@ -4,24 +4,45 @@
   "terms": [
     "beef stick", "beef sticks", "original beef stick", "original beef sticks", "beef snack stick",
     "beef snack sticks", "smoked beef sticks", "beef snack sticks original", "mild beef sticks",
-    "hickory smoked beef sticks", "grass-fed beef sticks", "grass fed beef sticks"
+    "hickory smoked beef sticks", "grass-fed beef sticks", "grass fed beef sticks",
+    "teriyaki beef stick", "teriyaki beef sticks", "teriyaki beef snack stick",
+    "teriyaki beef snack sticks", "jalapeno beef stick", "jalapeno beef sticks",
+    "jalapeno beef snack stick", "jalapeno beef snack sticks", "honey beef stick",
+    "honey beef sticks", "honey beef snack stick", "honey beef snack sticks", "peppered beef stick",
+    "peppered beef sticks", "peppered beef snack stick", "peppered beef snack sticks",
+    "angus beef stick", "angus beef sticks", "angus beef snack stick", "angus beef snack sticks",
+    "100% beef stick", "100% beef sticks", "100% beef snack stick", "100% beef snack sticks",
+    "spicy beef stick", "spicy beef sticks", "spicy beef snack stick", "spicy beef snack sticks",
+    "hot beef stick", "hot beef sticks", "hot beef snack stick", "hot beef snack sticks",
+    "mild beef stick", "mild beef snack stick", "mild beef snack sticks", "smoked beef stick",
+    "smoked beef snack stick", "smoked beef snack sticks", "hickory smoked beef stick",
+    "hickory smoked beef snack stick", "hickory smoked beef snack sticks", "sweet beef stick",
+    "sweet beef sticks", "sweet beef snack stick", "sweet beef snack sticks",
+    "beef sticks teriyaki", "beef stick teriyaki", "beef sticks jalapeno", "beef stick original",
+    "beef sticks original", "grass-fed beef stick", "grass fed beef stick", "beef meat sticks",
+    "beef meat stick", "all beef sticks", "all beef stick"
   ],
-  "labels": 32,
-  "makers": 25,
+  "labels": 45,
+  "makers": 30,
   "classes": {
     "milk": {
       "labels": 1,
       "makers": 1
     },
+    "wheat": {
+      "labels": 2,
+      "makers": 2
+    },
     "soy": {
-      "labels": 1,
-      "makers": 1
+      "labels": 4,
+      "makers": 4
     }
   },
   "records": [
-    2273582, 2305122, 2314120, 2365336, 2368968, 2374590, 2374745, 2378493, 2386648, 2387768,
-    2387769, 2415096, 2415752, 2421275, 2440061, 2451126, 2511051, 2523525, 2523707, 2535502,
-    2542493, 2547652, 2554731, 2607313, 2614628, 2618151, 2629769, 2652237, 2653462, 2661408,
-    2664285, 2664594
+    2218136, 2273582, 2293375, 2305122, 2314120, 2365336, 2368968, 2374590, 2374745, 2378493,
+    2386648, 2387768, 2387769, 2414090, 2414095, 2415096, 2415752, 2415753, 2418291, 2421275,
+    2421296, 2440061, 2451126, 2511051, 2523525, 2523707, 2535502, 2539232, 2542493, 2547652,
+    2551146, 2554652, 2554731, 2607313, 2614628, 2618151, 2629769, 2631173, 2642084, 2652237,
+    2653462, 2661408, 2664285, 2664594, 2667559
   ]
 }
