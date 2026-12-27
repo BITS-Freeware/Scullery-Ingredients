@@ -115,7 +115,8 @@
       "nodes": ["sesame-seed", "tahini", "sesame-oil"],
       "mayNodes": [
         "bagel", "bun", "kale-chip", "hoisin-sauce", "gochujang", "chili-oil", "teriyaki-sauce",
-        "breadcrumbs", "cracker", "za-atar", "baguette", "challah", "naan", "whole-wheat-bread"
+        "breadcrumbs", "cracker", "za-atar", "baguette", "challah", "naan", "flatbread",
+        "whole-wheat-bread"
       ],
       "exactMayNodes": ["bread"]
     }

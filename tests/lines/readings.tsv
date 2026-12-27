@@ -690,7 +690,7 @@ cooks	ciabatta rolls	ciabatta	roll	soy (may), wheat (contains)	roll			soy
 cooks	focaccia	focaccia		wheat (contains)						
 cooks	rye bread	rye-bread		soy (may), wheat (contains)				soy		
 cooks	whole wheat bread	whole-wheat-bread		milk (may), sesame (may), soy (may), wheat (contains)				sesame		
-cooks	flatbread	flatbread		egg (may), milk (may), soy (may), wheat (contains)				egg milk soy		
+cooks	flatbread	flatbread		egg (may), milk (may), sesame (may), soy (may), wheat (contains)				egg milk sesame soy		
 cooks	plain bagels	bagel		sesame (may), soy (may), wheat (contains)		milk egg				
 cooks	everything bagel	bagel	everything	sesame (may), soy (may), wheat (contains)	everything	sesame		soy		
 cooks	croissants	croissant		egg (may), milk (contains), soy (may), wheat (contains)				soy		
@@ -827,6 +827,7 @@ cooks	nutritional yeast	nutritional-yeast		none
 cooks	liquid smoke		liquid smoke	none	liquid smoke					
 cooks	1 bouillon cube	stock		crustacean-shellfish (may), fish (may), milk (may), soy (may), wheat (may)						
 cooks	1 stock cube, crumbled	stock		crustacean-shellfish (may), fish (may), milk (may), soy (may), wheat (may)						
+cooks	2 tbsp oyster flavored sauce	oyster-sauce		crustacean-shellfish (may), fish (may), soy (may), wheat (may)						
 cooks	soy sauce	soy-sauce		soy (contains), wheat (contains)						
 cooks	low-sodium soy sauce	soy-sauce		soy (contains), wheat (contains)						
 cooks	light soy sauce	soy-sauce		soy (contains), wheat (contains)						
