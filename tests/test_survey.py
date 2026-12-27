@@ -332,6 +332,8 @@ class TheFoodItselfTests(unittest.TestCase):
         self.assertFalse(self.itself("BUFFALO WING SAUCE, BUFFALO WING", terms=("buffalo wing",)))
         self.assertFalse(self.itself("Steak Seasoning, Steak", terms=("steak",)))
         self.assertFalse(self.itself("Sauce, Buffalo Wing", terms=("buffalo wing",)))
+        self.assertFalse(self.itself("Buffalo Wing Dipping Sauce", terms=("buffalo wing",)))
+        self.assertFalse(self.itself("Steak Rub Seasoning", terms=("steak",)))
         self.assertFalse(self.itself("Buffalo Wing Hot Sauce",
                                      terms=("buffalo wing", "hot buffalo wing")))
         self.assertTrue(self.itself("Soy Sauce, Soy Sauce"))

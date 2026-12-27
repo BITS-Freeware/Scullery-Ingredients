@@ -77,12 +77,12 @@ FREE_OF_NOTHING = {"sugar", "fat", "sodium", "salt", "gmo", "cholesterol", "msg"
 NOT_A_MAKER = {"inc", "llc", "co", "company", "corp", "corporation", "ltd", "the", "usa", "us"}
 # Plain words that make another food of the term they follow, unless a term
 # holds them: a "buffalo wing sauce" is no buffalo wing, and a "steak
-# seasoning" is no steak. Only plain words, a brand's words, numbers, and
-# words of a term may stand between, as in "buffalo wing hot sauce". A word
-# that joins two foods, a comma, or "&" ends the reach, so "meatballs in
-# tomato sauce", "meatballs & sauce", and "kimchi with fish sauce" are still
-# the food. One such place anywhere rules the label out, since a description
-# often says the name twice: "buffalo wing sauce, buffalo wing".
+# seasoning" is no steak. Any words may stand between, as in "buffalo wing
+# dipping sauce". A word that joins two foods, a comma, or "&" ends the
+# reach, so "meatballs in tomato sauce", "meatballs & sauce", and "kimchi
+# with fish sauce" are still the food. One such place anywhere rules the
+# label out, since a description often says the name twice: "buffalo wing
+# sauce, buffalo wing".
 MADE_OF_IT = {"sauce", "paste", "seasoning"}
 MADE_OF_IT |= {plural(word) for word in MADE_OF_IT}
 JOINS = {"with", "in", "and", "of", "a", "an", "the"}
@@ -118,8 +118,7 @@ def made_of_it(description, brand_words, terms):
                     if word not in named:
                         return True
                     break
-                if word in JOINS or not (word in PLAIN or word in named or word in brand_words
-                                         or word[0].isdigit()):
+                if word in JOINS:
                     break
     return False
 
