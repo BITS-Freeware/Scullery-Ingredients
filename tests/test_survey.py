@@ -423,6 +423,51 @@ class SurveyTests(unittest.TestCase):
             record, counted = survey.survey(data, {"soy-sauce": ["soy sauce"]})["soy-sauce"]
         self.assertEqual(survey.exceptions(record, counted), [("soy", 400, "Soy Sauce")])
 
+    def test_what_a_survey_leaves_out_is_listed(self):
+        left = {}
+        with tempfile.TemporaryDirectory() as folder:
+            data = write_data(folder, self.labels() + [
+                label(209, "Soy Sauce Chips", "Potatoes, soy sauce, sesame.", maker="Crunch")])
+            survey.survey(data, {"soy-sauce": ["soy sauce"]}, left=left)
+        self.assertEqual(sorted(item["record"] for item in left["soy-sauce"]), [207, 208, 209])
+        self.assertEqual(survey.left_out(left["soy-sauce"], ["soy sauce"]), [
+            "  left out: 3 labels that hold a term, in 2 descriptions; "
+            "they declare peanuts 1, wheat 2, soy 3, sesame 1",
+            "    2 soy sauce chips: wheat 1, soy 2, sesame 1",
+            "    1 soy sauce (another aisle): peanuts 1, wheat 1, soy 1",
+            "    their other words: chips 2"])
+        self.assertEqual(survey.left_out([]), ["  left out: no label that holds a term"])
+
+    def test_a_result_that_one_or_two_labels_would_change_is_marked(self):
+        with tempfile.TemporaryDirectory() as folder:
+            data = write_data(folder, self.labels())
+            record, counted = survey.survey(data, {"soy-sauce": ["soy sauce"]})["soy-sauce"]
+        self.assertEqual(survey.close_calls(record, counted), [
+            "  milk: 1 of 14 labels from 1 maker, may contain; close: "
+            "with 1 fewer label declaring it, not shown",
+            "  wheat: 13 of 14 labels from 7 makers, may contain; close: "
+            "with 1 more label declaring it, contains; with 1 fewer label not declaring it, contains",
+            "  soy: 14 of 14 labels from 8 makers, contains; close: "
+            "with 1 fewer label declaring it, may contain; with 1 more label not declaring it, "
+            "may contain"])
+
+    def test_a_result_far_from_a_threshold_is_not_marked_and_one_maker_is_named(self):
+        with tempfile.TemporaryDirectory() as folder:
+            many = [label(300 + n, "Soy Sauce", "Water, wheat, soybeans.", maker=f"M{n % 7}")
+                    for n in range(37)]
+            many += [label(400 + n, "Soy Sauce", "Water, wheat, soybeans, sesame.", maker="Odd")
+                     for n in range(3)]
+            many.append(label(500, "Soy Sauce", "Water, wheat, soybeans, milk.", maker="Other"))
+            data = write_data(folder, many)
+            record, counted = survey.survey(data, {"soy-sauce": ["soy sauce"]})["soy-sauce"]
+        self.assertEqual(survey.close_calls(record, counted), [
+            "  milk: 1 of 41 labels from 1 maker, not shown; close: "
+            "with 2 more labels declaring it, may contain",
+            "  wheat: 41 of 41 labels from 9 makers, contains",
+            "  soy: 41 of 41 labels from 9 makers, contains",
+            "  sesame: 3 of 41 labels, all from 1 maker, not shown; close: "
+            "with 1 more label declaring it, may contain"])
+
     def test_the_record_passes_the_checker_when_the_entry_says_as_much(self):
         with tempfile.TemporaryDirectory() as folder:
             data = write_data(folder, self.labels())
