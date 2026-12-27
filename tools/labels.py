@@ -20,9 +20,9 @@ CLASSES = {
             "CASEINATES?|CASIENATES?|LACTALBUMIN|LACTOGLOBULIN|LACTOSE|GHEE|CURDS?|CHEESES?|YOGURT|YOGHURT|"
             "KEFIR|DAIRY|MOZZARELLA|PARMESAN|PARMIGIANO|CHEDDAR|RICOTTA|FETA|PROVOLONE|ROMANO|"
             "GOUDA|MASCARPONE|PANEER|GORGONZOLA|ASIAGO|BRIE|CAMEMBERT|GRUYERE|HAVARTI|MUENSTER|"
-            "COTIJA|HALLOUMI|QUESO",
-    "egg": "EGGS?|EGGYOLKS?|EGGWHITES?|YOLKS?|ALBUMEN|ALBUMIN|OVALBUMIN|MAYONNAISE|MERINGUE",
-    "fish": "FISH|ANCHOVY|ANCHOVIES|BONITO|TUNA|COD|POLLOCK|POLLACK|SALMON|SARDINES?|MACKEREL|"
+            "COTIJA|HALLOUMI|QUESO|HALF ?(?:&|AND) ?HALF",
+    "egg": "EGGS?|EGGES|EGGYOLKS?|EGGWHITES?|EGGALBUMEN|YOLKS?|ALBUMEN|ALBUMIN|OVALBUMIN|MAYONNAISE|MERINGUE",
+    "fish": "FISH|ANCHOVY|ANCHOVIES|ANCHOVES|ANCHOVIS|ANCHOIVES|SHARK|COBIA|SCAD|SAURY|MULLET|BONITO|TUNA|COD|POLLOCK|POLLACK|SALMON|SARDINES?|MACKEREL|"
             "WHITING|TILAPIA|HAKE|HERRING|TROUT|HADDOCK|FLOUNDER|MAHI|SWAI|BASA|HALIBUT|PERCH|"
             "SNAPPER|SPRATS?|WALLEYE|SMELT|BREAM|BARRAMUNDI|EEL|CARP|BASS|ALBACORE|SKIPJACK|"
             "YELLOWFIN|YELLOWTAIL|SURIMI|GROUPER|PANGASIUS|TURBOT|PILCHARDS?|KIPPERS?|ROUGHY|WAHOO|"
@@ -30,13 +30,13 @@ CLASSES = {
             "(?!SHELLFISH|CRAWFISH|CRAYFISH|JELLYFISH|CUTTLEFISH|STARFISH|GOLDFISH)[A-Z]+FISH",
     "crustacean-shellfish": "SHRIMPS?|CRABS?|CRABMEAT|LOBSTERS?|PRAWNS?|KRILL|CRAWFISH|CRAYFISH|"
                             "CRAWDADS?|LANGOUSTINES?|LANGOSTINOS?|SHELLFISH",
-    "tree-nuts": "ALMONDS?|CASHEWS?|WALNUTS?|PECANS?|HAZELNUTS?|HAZEL NUTS?|FILBERTS?|PISTACHIOS?|"
+    "tree-nuts": "ALMONDS?|CASHEWS?|CASHEWNUTS?|BRAZILS|WALNUTS?|PECANS?|HAZELNUTS?|HAZEL NUTS?|FILBERTS?|PISTACHIOS?|"
                  "MACADAMIAS?|BRAZIL NUTS?|PINE ?NUTS?|PIGNOLIA?S?|PINOLI|PILI NUTS?|CHESTNUTS?|"
                  "TREE ?NUTS?|MARZIPAN|GIANDUJA",
     "peanuts": "PEANUT[A-Z]*|GROUNDNUTS?|ARACHIS",
     "wheat": "WHEAT[A-Z]*|WHOLEWHEAT|SEMOLINA|DURUM|SPELT|FARINA|KAMUT|FARRO|BULGUR|BULGHUR|COUSCOUS|SEITAN|"
-             "EINKORN|EMMER|TRITICALE|FREEKEH|MATZOH?|MATZAH|GRAHAM",
-    "soy": "SOY[A-Z]*|TOFU|EDAMAME|MISO|TEMPEH|TAMARI|SHOYU|NATTO|YUBA|OKARA",
+             "EINKORN|EMMER|TRITICALE|FREEKEH|MATZOH?|MATZAH|GRAHAM|PANKO",
+    "soy": "SOY[A-Z]*|S[OY] LECITHIN|TOFU|EDAMAME|MISO|TEMPEH|TAMARI|SHOYU|NATTO|YUBA|OKARA",
     "sesame": "SESAME|SEASAME|TAHINI|TAHINA|TEHINA|BENNE|GINGELLY|GOMASIO",
 }
 
@@ -71,6 +71,15 @@ KEEP_FIRST = re.compile(
 COCONUT_AS_NUT = re.compile(
     r"((?<![A-Z])COCONUTS?(?: (?:MILK|OIL|CREAM|WATER|FLOUR))? ?[(\[] ?)TREE ?NUTS?( ?[)\]])")
 BEAN_CURD = whole("(?:SOY ?)?BEAN ?CURDS?")
+# Imitation crab is made of fish, and is no crab: it is read as surimi
+# before the stand-ins drop the word for the food it imitates.
+IMITATION_CRAB = whole("IMITATION (?:(?:KING|SNOW) )?CRABS? ?(?:MEAT)?")
+# Panko said to be free of gluten or wheat is no wheat. Only the word
+# "panko" is dropped, and only beside that wording.
+LACKS_WHEAT = "(?:(?:GLUTEN|WHEAT) ?FREE|GF)"
+NO_WHEAT_PANKO = whole(
+    rf"{LACKS_WHEAT} (?:(?:JAPANESE|ORGANIC|PLAIN) )?PANKO|"
+    rf"PANKO(?: (?:STYLE|BREAD ?CRUMBS?|BREADING|COATING)){{0,2}} ?[(\[] ?{LACKS_WHEAT} ?[)\]]")
 
 OIL_FROM = "CANOLA|COTTONSEED|CORN|PALM KERNEL|PALM|SUNFLOWER|SAFFLOWER|OLIVE|RAPESEED|PEANUT|" \
            "COCONUT|VEGETABLE|SESAME"
@@ -91,8 +100,10 @@ NOT_A_CLASS = whole(
     r"\s+OILS?(?![A-Z]))|"
     # not egg
     r"EGG ?PLANTS?|EGG REPLACER|"
-    # not wheat
-    r"BUCK WHEAT|"
+    # not wheat: panko that names another grain, before it or first in its
+    # own list. A list that also holds wheat is still read for it.
+    r"BUCK WHEAT|(?:RICE|CORN|CASSAVA|CAULIFLOWER)\s+PANKO|"
+    r"PANKO(?=(?: [A-Z]+){0,3} ?[(\[] ?(?:(?:BROWN|WHITE) )?(?:RICE|CORN|CASSAVA|TAPIOCA|CHICKPEA) (?:FLOUR|STARCH))|"
     # not a tree nut: coconut, which many labels still declare as one
     r"WATER ?CHESTNUTS?|TREE ?NUTS? ?[(\[:] ?COCONUTS?(?: (?:MILK|OIL|CREAM|WATER|FLOUR))? ?[)\]]?|"
     # not a crustacean
@@ -171,7 +182,9 @@ def end_of(text, start):
 
 
 def is_a_class_word(word):
-    return any(pattern.fullmatch(word) for pattern in PATTERNS.values())
+    # Panko is an ingredient, and no precaution names it: "may contain
+    # milk, panko" lists ingredients.
+    return word != "PANKO" and any(pattern.fullmatch(word) for pattern in PATTERNS.values())
 
 
 def without_precautions(text):
@@ -200,6 +213,8 @@ def prepared(ingredients):
     text = "".join(mark for mark in text if not unicodedata.combining(mark))
     text = " ".join(text.replace("-", " ").split())
     text = without_precautions(text)
+    text = IMITATION_CRAB.sub("SURIMI", text)
+    text = NO_WHEAT_PANKO.sub(lambda found: found.group(0).replace("PANKO", " "), text)
     for pattern, keys in STAND_INS:
         text = pattern.sub(lambda found: " ".join(
             "" if any(PATTERNS[key].fullmatch(word) for key in keys) else word
