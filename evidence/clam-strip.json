@@ -1,0 +1,32 @@
+{
+  "id": "clam-strip",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "clam strips", "breaded clam strips", "fried clams", "fried clam strips", "breaded clams",
+    "clam strip", "crispy clam strips", "crunchy clam strips", "breaded clam", "fried clam",
+    "crispy breaded clam strips", "oven crispy clam strips", "oven ready breaded clam strips",
+    "wild caught breaded clam strips", "beer battered breaded clam strips",
+    "beer battered clam strips"
+  ],
+  "labels": 8,
+  "makers": 5,
+  "classes": {
+    "milk": {
+      "labels": 7,
+      "makers": 4
+    },
+    "egg": {
+      "labels": 3,
+      "makers": 3
+    },
+    "wheat": {
+      "labels": 8,
+      "makers": 5
+    },
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [2277104, 2397125, 2471615, 2471618, 2471743, 2599076, 2601348, 2601630]
+}

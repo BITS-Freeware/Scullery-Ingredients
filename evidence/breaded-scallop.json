@@ -1,0 +1,18 @@
+{
+  "id": "breaded-scallop",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "breaded scallops", "fried scallops", "breaded sea scallops", "breaded bay scallops",
+    "battered scallops", "crunchy breaded scallops", "crispy scallops", "breaded scallop",
+    "ready to fry breaded scallops"
+  ],
+  "labels": 3,
+  "makers": 3,
+  "classes": {
+    "wheat": {
+      "labels": 3,
+      "makers": 3
+    }
+  },
+  "records": [2374468, 2508379, 2570290]
+}
