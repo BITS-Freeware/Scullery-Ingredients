@@ -1,0 +1,36 @@
+{
+  "id": "potato-roll",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "potato roll", "potato rolls", "potato bun", "potato buns", "potato bread", "potato breads"
+  ],
+  "labels": 27,
+  "makers": 14,
+  "classes": {
+    "milk": {
+      "labels": 8,
+      "makers": 6
+    },
+    "egg": {
+      "labels": 1,
+      "makers": 1
+    },
+    "wheat": {
+      "labels": 27,
+      "makers": 14
+    },
+    "soy": {
+      "labels": 12,
+      "makers": 6
+    },
+    "sesame": {
+      "labels": 5,
+      "makers": 2
+    }
+  },
+  "records": [
+    2243558, 2288075, 2289383, 2302877, 2461172, 2461660, 2461949, 2461982, 2475741, 2476093,
+    2477281, 2477654, 2486034, 2491259, 2503567, 2548653, 2550953, 2568346, 2568352, 2570248,
+    2570254, 2570255, 2579796, 2602726, 2674228, 2677229, 2677230
+  ]
+}

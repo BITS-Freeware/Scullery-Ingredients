@@ -1,0 +1,25 @@
+{
+  "id": "stew-seasoning",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "stew seasoning", "stew seasonings", "stew seasoning mix", "beef stew seasoning",
+    "beef stew seasoning mix", "beef stew seasonings"
+  ],
+  "labels": 8,
+  "makers": 8,
+  "classes": {
+    "milk": {
+      "labels": 3,
+      "makers": 3
+    },
+    "wheat": {
+      "labels": 5,
+      "makers": 5
+    },
+    "soy": {
+      "labels": 3,
+      "makers": 3
+    }
+  },
+  "records": [2338756, 2395332, 2403244, 2407565, 2423249, 2576709, 2584279, 2590561]
+}

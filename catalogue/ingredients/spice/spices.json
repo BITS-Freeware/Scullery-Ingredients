@@ -332,7 +332,8 @@
       "id": "taco-seasoning",
       "kind": "ingredient",
       "name": "taco seasoning",
-      "parentId": "spice"
+      "parentId": "spice",
+      "basis": "surveyed"
     },
     {
       "id": "steak-seasoning",
@@ -340,6 +341,33 @@
       "name": "steak seasoning",
       "parentId": "spice",
       "aliases": ["steak rub", "steak spice"],
+      "basis": "surveyed",
+      "since": 3
+    },
+    {
+      "id": "chili-seasoning",
+      "kind": "ingredient",
+      "name": "chili seasoning",
+      "parentId": "spice",
+      "aliases": ["chili seasoning mix", "chili mix"],
+      "basis": "surveyed",
+      "since": 3
+    },
+    {
+      "id": "stew-seasoning",
+      "kind": "ingredient",
+      "name": "stew seasoning",
+      "parentId": "spice",
+      "aliases": ["beef stew seasoning"],
+      "basis": "unknown",
+      "mayContain": ["beef"],
+      "since": 3
+    },
+    {
+      "id": "seasoning-mix",
+      "kind": "ingredient",
+      "name": "seasoning mix",
+      "parentId": "spice",
       "basis": "surveyed",
       "since": 3
     }

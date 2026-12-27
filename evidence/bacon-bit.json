@@ -2,22 +2,15 @@
   "id": "bacon-bit",
   "dataDate": "2026-10-29",
   "terms": [
-    "bacon bits", "real bacon bits", "bacon pieces", "real bacon pieces", "imitation bacon bits",
-    "bacon flavored bits", "imitation bacon flavored bits", "bacon crumbles", "real bacon crumbles",
-    "bacon bits and pieces", "bacon flavor bits"
+    "bacon bits", "real bacon bits", "bacon pieces", "real bacon pieces", "bacon crumbles",
+    "real bacon crumbles", "bacon bits and pieces"
   ],
-  "labels": 39,
-  "makers": 21,
-  "classes": {
-    "soy": {
-      "labels": 11,
-      "makers": 8
-    }
-  },
+  "labels": 28,
+  "makers": 15,
+  "classes": {},
   "records": [
-    2241678, 2252446, 2266501, 2272283, 2294412, 2327257, 2374710, 2394778, 2406416, 2419767,
-    2424513, 2429456, 2433553, 2433564, 2435139, 2440714, 2442258, 2446196, 2447721, 2447738,
-    2499909, 2499910, 2499913, 2502123, 2504524, 2543575, 2546367, 2600156, 2609695, 2622321,
-    2622949, 2624075, 2629158, 2633340, 2639420, 2639421, 2639979, 2639980, 2656622
+    2272283, 2294412, 2327257, 2394778, 2406416, 2424513, 2429456, 2433553, 2433564, 2435139,
+    2440714, 2447721, 2447738, 2499909, 2499910, 2499913, 2543575, 2600156, 2609695, 2622949,
+    2624075, 2629158, 2633340, 2639420, 2639421, 2639979, 2639980, 2656622
   ]
 }

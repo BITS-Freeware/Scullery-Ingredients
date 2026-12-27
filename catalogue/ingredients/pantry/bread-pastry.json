@@ -64,6 +64,27 @@
       "mayContain": ["dairy", "egg"]
     },
     {
+      "id": "bread-roll",
+      "kind": "ingredient",
+      "name": "bread roll",
+      "parentId": "bread",
+      "aliases": [
+        "dinner roll", "sandwich roll", "hamburger roll", "hot dog roll", "kaiser roll",
+        "hoagie roll", "sub roll", "onion roll", "yeast roll"
+      ],
+      "basis": "surveyed",
+      "since": 3
+    },
+    {
+      "id": "potato-roll",
+      "kind": "ingredient",
+      "name": "potato roll",
+      "parentId": "bread",
+      "basis": "surveyed",
+      "contains": ["potato"],
+      "since": 3
+    },
+    {
       "id": "ciabatta",
       "kind": "ingredient",
       "name": "ciabatta",

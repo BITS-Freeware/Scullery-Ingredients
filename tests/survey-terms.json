@@ -26,16 +26,6 @@
       "reason": "The line reads as bacon and jalapeño and warns of nothing, though every label shows milk. It names a dish that shares the word, and the line leaves a word over, so it is on the list for Phase 3 in `STATUS.md`. A name for it here would take bacon out of the line."
     },
     {
-      "entry": "bacon-bit",
-      "term": "bacon pieces",
-      "reason": "On a label this is the jar of real bits, and none of the labels that declare soy carries the name. As a recipe line it is most often bacon cut into pieces, so the line keeps reading as bacon, which holds pork for certain."
-    },
-    {
-      "entry": "bacon-bit",
-      "term": "real bacon pieces",
-      "reason": "On a label this is the jar of real bits, and none of the labels that declare soy carries the name. As a recipe line it is most often bacon cut into pieces, so the line keeps reading as bacon, which holds pork for certain."
-    },
-    {
       "entry": "imitation-crab",
       "term": "crab flavored seafood",
       "reason": "Hides four. The line reads as crab, with “flavored seafood” left over, and warns of crustacean shellfish alone, while the labels declare fish, egg, soy, and wheat. As a name of imitation crab it would lower the shellfish warning from certain to possible, so it comes in a pull request of its own, which needs the label."
@@ -69,6 +59,11 @@
       "entry": "breaded-fish",
       "term": "crispy fish",
       "reason": "Hides wheat and possible milk, soy, and egg when the line means the frozen food. The line reads as fish. As a name of breaded fish it made “crispy fish skin,” which is fish skin crisped in a pan, read as breaded fish that holds wheat, so it stays a reading of fish. “Crispy fish fillets” is a name of the entry."
+    },
+    {
+      "entry": "cream-of-chicken-soup",
+      "term": "cream of chicken",
+      "reason": "Hides one. On a label these words are the soup with its words in another order, and the line reads as cream and chicken, which warns of milk and not of the soup’s soy and wheat. The name is added in a pull request of its own, because it changes how many made-up lines read, such as “cream of chicken tenders.”"
     }
   ]
 }
