@@ -750,6 +750,46 @@
       "contains": ["beef"],
       "aisle": "Spices & Baking",
       "since": 3
+    },
+    {
+      "id": "soup",
+      "kind": "ingredient",
+      "name": "soup",
+      "parentId": "prepared",
+      "aliases": ["soup mix", "condensed soup", "canned soup"],
+      "basis": "surveyed",
+      "since": 3
+    },
+    {
+      "id": "chicken-noodle-soup",
+      "kind": "ingredient",
+      "name": "chicken noodle soup",
+      "parentId": "soup",
+      "basis": "surveyed",
+      "contains": ["chicken"],
+      "since": 3
+    },
+    {
+      "id": "imitation-bacon-bit",
+      "kind": "ingredient",
+      "name": "imitation bacon bit",
+      "parentId": "prepared",
+      "aliases": [
+        "bacon flavored bit", "bacon flavor bit", "bacon-flavored bit",
+        "imitation bacon flavored bit", "imitation bacon-flavored bit"
+      ],
+      "basis": "surveyed",
+      "since": 3
+    },
+    {
+      "id": "cinnamon-roll",
+      "kind": "ingredient",
+      "name": "cinnamon roll",
+      "parentId": "prepared",
+      "basis": "surveyed",
+      "contains": ["cinnamon"],
+      "aisle": "Bakery",
+      "since": 3
     }
   ]
 }

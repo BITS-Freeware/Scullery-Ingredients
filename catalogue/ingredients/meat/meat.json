@@ -555,11 +555,7 @@
       "kind": "ingredient",
       "name": "bacon bit",
       "parentId": "meat",
-      "aliases": [
-        "real bacon bit", "bacon flavored bit", "bacon crumble", "bacon flavor bit",
-        "bacon-flavored bit", "imitation bacon bit", "imitation bacon flavored bit",
-        "imitation bacon-flavored bit"
-      ],
+      "aliases": ["real bacon bit", "bacon crumble"],
       "basis": "surveyed",
       "mayContain": ["pork"],
       "since": 3

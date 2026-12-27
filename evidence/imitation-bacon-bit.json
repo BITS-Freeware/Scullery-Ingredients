@@ -1,0 +1,20 @@
+{
+  "id": "imitation-bacon-bit",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "imitation bacon bits", "imitation bacon bit", "bacon flavored bits",
+    "imitation bacon flavored bits", "bacon flavor bits"
+  ],
+  "labels": 11,
+  "makers": 8,
+  "classes": {
+    "soy": {
+      "labels": 11,
+      "makers": 8
+    }
+  },
+  "records": [
+    2241678, 2252446, 2266501, 2374710, 2419767, 2442258, 2446196, 2502123, 2504524, 2546367,
+    2622321
+  ]
+}
