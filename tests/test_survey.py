@@ -186,6 +186,39 @@ class ReadingTests(unittest.TestCase):
         ("Shortening (palm oil, soy lecithin)", {"soy"},
          "soy lecithin in an oil's brackets is still soy"),
         ("Soybeans, salt and canola oil", {"soy"}, "soybeans before an oil are soybeans"),
+        # Wordings found by reading every label (checkpoint 06).
+        ("Shark fillet, water, salt", {"fish"}, "shark is a fish"),
+        ("Cobia, salt", {"fish"}, "so is cobia"),
+        ("Scad, sunflower oil", {"fish"}, "and scad"),
+        ("Pacific saury, water", {"fish"}, "and saury"),
+        ("Grey mullet roe, salt", {"fish"}, "and mullet"),
+        ("Tomatoes, anchoves, olive oil", {"fish"}, "anchovies, misspelled"),
+        ("Capers, anchovis, anchoives", {"fish"}, "and misspelled two more ways"),
+        ("Imitation crab, mayonnaise (soybean oil, egg yolks)", {"fish", "egg"},
+         "imitation crab is made of fish and is no crab"),
+        ("Imitation crabmeat, rice", {"fish"}, "the same, as one word"),
+        ("Coffee, half & half, sugar", {"milk"}, "half and half is milk and cream"),
+        ("Potatoes, half and half, salt", {"milk"}, "the same, spelled out"),
+        ("Raisins, cashewnuts, brazils", {"tree-nuts"}, "cashews and Brazil nuts by other names"),
+        ("Sugar, egges, eggalbumen", {"egg"}, "eggs, misspelled or run together"),
+        ("Cocoa butter, so lecithin, vanilla", {"soy"}, "soy lecithin, misspelled"),
+        ("Sunflower oil, sy lecithin", {"soy"}, "and misspelled another way"),
+        ("Chicken, panko bread crumbs, salt", {"wheat"}, "panko is made of wheat bread"),
+        ("Shrimp, rice panko (rice flour, salt)", {"crustacean-shellfish"},
+         "panko that names rice is no wheat"),
+        ("Cod, gluten free panko (rice flour)", {"fish"}, "nor is gluten free panko"),
+        ("Cod, panko (gluten-free), salt", {"fish"}, "said after the word"),
+        ("Cod, GF panko, salt", {"fish"}, "or in two letters"),
+        ("Cod, glutenfree Japanese panko", {"fish"}, "or run together, with a word between"),
+        ("Cod, soy free panko", {"fish", "wheat"}, "panko free of something else is still wheat"),
+        ("Cauliflower, panko style coating (rice flour, pea protein)", set(),
+         "panko whose own list opens with rice flour"),
+        ("Chicken, panko bread crumbs [rice flour, wheat flour]", {"wheat"},
+         "and one whose list goes on to wheat"),
+        ("Coating (may contain milk, panko)", {"milk", "wheat"},
+         "panko is an ingredient, so this is no precaution"),
+        ("Rice, imitation snow crab, imitation crabs", {"fish"}, "imitation crab by other names"),
+        ("Lecithin (sunflower), also lecithin", set(), "a word that ends in so is no soy"),
         # What an ingredient is said not to come from.
         ("Turkey, salt, lactic acid starter culture (not from milk), spices", set(),
          "a culture that isn't from milk is no milk"),
@@ -422,6 +455,51 @@ class SurveyTests(unittest.TestCase):
             data = write_data(folder, many)
             record, counted = survey.survey(data, {"soy-sauce": ["soy sauce"]})["soy-sauce"]
         self.assertEqual(survey.exceptions(record, counted), [("soy", 400, "Soy Sauce")])
+
+    def test_what_a_survey_leaves_out_is_listed(self):
+        left = {}
+        with tempfile.TemporaryDirectory() as folder:
+            data = write_data(folder, self.labels() + [
+                label(209, "Soy Sauce Chips", "Potatoes, soy sauce, sesame.", maker="Crunch")])
+            survey.survey(data, {"soy-sauce": ["soy sauce"]}, left=left)
+        self.assertEqual(sorted(item["record"] for item in left["soy-sauce"]), [207, 208, 209])
+        self.assertEqual(survey.left_out(left["soy-sauce"], ["soy sauce"]), [
+            "  left out: 3 labels that hold a term, in 2 descriptions; "
+            "they declare peanuts 1, wheat 2, soy 3, sesame 1",
+            "    2 soy sauce chips: wheat 1, soy 2, sesame 1",
+            "    1 soy sauce (another aisle): peanuts 1, wheat 1, soy 1",
+            "    their other words: chips 2"])
+        self.assertEqual(survey.left_out([]), ["  left out: no label that holds a term"])
+
+    def test_a_result_that_one_or_two_labels_would_change_is_marked(self):
+        with tempfile.TemporaryDirectory() as folder:
+            data = write_data(folder, self.labels())
+            record, counted = survey.survey(data, {"soy-sauce": ["soy sauce"]})["soy-sauce"]
+        self.assertEqual(survey.close_calls(record, counted), [
+            "  milk: 1 of 14 labels from 1 maker, may contain; close: "
+            "with 1 fewer label declaring it, not shown",
+            "  wheat: 13 of 14 labels from 7 makers, may contain; close: "
+            "with 1 more label declaring it, contains; with 1 fewer label not declaring it, contains",
+            "  soy: 14 of 14 labels from 8 makers, contains; close: "
+            "with 1 fewer label declaring it, may contain; with 1 more label not declaring it, "
+            "may contain"])
+
+    def test_a_result_far_from_a_threshold_is_not_marked_and_one_maker_is_named(self):
+        with tempfile.TemporaryDirectory() as folder:
+            many = [label(300 + n, "Soy Sauce", "Water, wheat, soybeans.", maker=f"M{n % 7}")
+                    for n in range(37)]
+            many += [label(400 + n, "Soy Sauce", "Water, wheat, soybeans, sesame.", maker="Odd")
+                     for n in range(3)]
+            many.append(label(500, "Soy Sauce", "Water, wheat, soybeans, milk.", maker="Other"))
+            data = write_data(folder, many)
+            record, counted = survey.survey(data, {"soy-sauce": ["soy sauce"]})["soy-sauce"]
+        self.assertEqual(survey.close_calls(record, counted), [
+            "  milk: 1 of 41 labels from 1 maker, not shown; close: "
+            "with 2 more labels declaring it, may contain",
+            "  wheat: 41 of 41 labels from 9 makers, contains",
+            "  soy: 41 of 41 labels from 9 makers, contains",
+            "  sesame: 3 of 41 labels, all from 1 maker, not shown; close: "
+            "with 1 more label declaring it, may contain"])
 
     def test_the_record_passes_the_checker_when_the_entry_says_as_much(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -1,0 +1,23 @@
+{
+  "id": "turkey-bacon",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "turkey bacon", "uncured turkey bacon", "fully cooked uncured turkey bacon",
+    "fully cooked turkey bacon", "hardwood smoked turkey bacon",
+    "hickory smoked uncured turkey bacon", "hickory smoked turkey bacon", "cured turkey bacon",
+    "smoked turkey bacon", "black pepper uncured turkey bacon"
+  ],
+  "labels": 24,
+  "makers": 16,
+  "classes": {
+    "soy": {
+      "labels": 3,
+      "makers": 1
+    }
+  },
+  "records": [
+    2210850, 2281103, 2297353, 2326159, 2338255, 2373157, 2394448, 2441216, 2500266, 2561685,
+    2561686, 2568797, 2568886, 2568888, 2595061, 2611735, 2612018, 2621379, 2627950, 2634844,
+    2636348, 2639643, 2673256, 2675276
+  ]
+}

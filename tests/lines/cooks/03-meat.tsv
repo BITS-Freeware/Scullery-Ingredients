@@ -65,8 +65,10 @@ deli ham			pork	ham
 prosciutto, thinly sliced			pork	prosciutto	
 jamón serrano			pork	serrano-ham	
 speck			pork	speck	
-pork rinds, crushed			pork	pork-rind	
-chicharrones			pork	pork-rind	
+pork rinds, crushed		milk	pork	pork-rind	
+chicharrones		milk	pork	pork-rind	
+cracklins		milk	pork	pork-rind	
+cold cuts		milk soy wheat	meat	deli-meat	
 bacon fat			pork	bacon-fat	
 sweet Italian sausage, casings removed			pork meat	italian-sausage	
 hot Italian sausage			pork	italian-sausage	
