@@ -33,8 +33,8 @@
       "mayNodes": [
         "pasta", "imitation-crab", "jalapeno-popper", "onion-ring", "chicken-tender", "seafood-mix",
         "breadcrumbs", "naan", "flatbread", "croissant", "chicken-nugget", "buffalo-wing",
-        "breaded-chicken", "spring-roll-wrapper", "breaded-fish", "breaded-shrimp", "clam-strip",
-        "stuffed-clam", "breaded-calamari", "breaded-scallop"
+        "breaded-chicken", "spring-roll-wrapper", "grana-padano", "breaded-fish", "breaded-shrimp",
+        "clam-strip", "stuffed-clam", "breaded-calamari", "breaded-scallop"
       ],
       "exactMayNodes": ["noodle", "horseradish", "bread"]
     },

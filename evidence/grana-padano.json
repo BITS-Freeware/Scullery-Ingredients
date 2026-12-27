@@ -1,0 +1,18 @@
+{
+  "id": "grana-padano",
+  "dataDate": "2026-10-29",
+  "terms": ["grana padano", "grana padano cheese"],
+  "labels": 4,
+  "makers": 4,
+  "classes": {
+    "milk": {
+      "labels": 4,
+      "makers": 4
+    },
+    "egg": {
+      "labels": 4,
+      "makers": 4
+    }
+  },
+  "records": [2389044, 2499962, 2598738, 2642664]
+}
