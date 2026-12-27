@@ -6,6 +6,10 @@ cooks	cake flour, sifted	cake-flour	sifted	wheat (contains)
 cooks	whole wheat flour	whole-wheat-flour		wheat (contains)						
 cooks	white whole wheat flour	whole-wheat-flour	white	wheat (contains)	white					
 cooks	self-rising flour	self-rising-flour		wheat (contains)						
+cooks	self rising flour	self-rising-flour		wheat (contains)						
+cooks	white flour	all-purpose-flour		wheat (contains)						
+cooks	wheat flour	all-purpose-flour		wheat (contains)						
+cooks	graham flour	whole-wheat-flour		wheat (contains)						
 cooks	pastry flour	cake-flour		wheat (contains)						
 cooks	00 flour	flour		wheat (may)		wheat				
 cooks	flour	flour		wheat (may)						
@@ -27,6 +31,7 @@ cooks	one-to-one baking flour	flour-blend		milk (may), tree-nuts (may), wheat (m
 cooks	GF flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	low-carb flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	gluten-free pizza flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
+cooks	wheat flour blend	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	keto-friendly flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	wheat-free flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	grainless flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
@@ -218,7 +223,8 @@ cooks	rotisserie chicken, shredded	chicken		none
 cooks	cooked chicken, diced	chicken		none						
 cooks	ground chicken	ground-chicken		none						
 cooks	chicken livers, trimmed	chicken-liver		none						
-cooks	chicken tenders	chicken-breast		none						
+cooks	chicken tenders	chicken-tender		egg (may), milk (may), soy (may), wheat (may)						
+cooks	chicken strips	chicken-tender		egg (may), milk (may), soy (may), wheat (may)						
 cooks	Cornish game hens		cornish game hen	none	cornish game hen	chicken meat				
 cooks	chicken sausage, sliced	chicken-sausage		milk (may)						
 cooks	ground turkey	ground-turkey		none						
@@ -278,6 +284,9 @@ cooks	speck	speck		none
 cooks	pork rinds, crushed	pork-rind		milk (may)						
 cooks	chicharrones	pork-rind		milk (may)						
 cooks	cracklins	pork-rind		milk (may)						
+cooks	fried pork skins	pork-rind		milk (may)						
+cooks	bacon bits	bacon-bit		soy (may)						
+cooks	imitation bacon bits	bacon-bit		soy (may)						
 cooks	cold cuts	deli-meat		milk (may), soy (may), wheat (may)						
 cooks	bacon fat	bacon-fat		none						
 cooks	sweet Italian sausage, casings removed	italian-sausage	casing removed	none	casing					
@@ -285,6 +294,8 @@ cooks	hot Italian sausage	italian-sausage		none
 cooks	fresh Mexican chorizo	chorizo		soy (may)						
 cooks	andouille sausage	andouille		milk (may)						
 cooks	kielbasa	kielbasa		soy (may)						
+cooks	hot links	hot-link		milk (may), soy (may)						
+cooks	beef hot links, sliced	beef hot-link		milk (may), soy (may)						
 cooks	bratwurst	bratwurst		milk (may)						
 cooks	4 brats	bratwurst		milk (may)						
 cooks	’nduja	nduja		none						
@@ -293,9 +304,10 @@ cooks	breakfast sausage	pork-sausage		none
 cooks	salami, sliced	salami		milk (may)						
 cooks	soppressata	salami		milk (may)						
 cooks	capicola	capicola		none						
+cooks	hot capocollo, thinly sliced	capicola		none						
 cooks	mortadella	mortadella		milk (may), tree-nuts (may)						
 cooks	pepperoni slices	pepperoni		none						
-cooks	turkey pepperoni	turkey-pepperoni		milk (may)						
+cooks	turkey pepperoni	turkey-pepperoni		none						
 cooks	bologna	bologna		soy (may)						
 cooks	ground lamb	ground-lamb		none						
 cooks	boneless leg of lamb	lamb		none						

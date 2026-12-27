@@ -471,6 +471,41 @@ class SurveyTests(unittest.TestCase):
             "    their other words: chips 2"])
         self.assertEqual(survey.left_out([]), ["  left out: no label that holds a term"])
 
+    def test_only_a_description_that_holds_a_term_as_whole_words_is_left_out(self):
+        left = {}
+        with tempfile.TemporaryDirectory() as folder:
+            data = write_data(folder, [
+                label(500 + n, "Ham", "Pork, water, salt.", maker=f"M{n}") for n in range(3)] + [
+                label(510, "Hamburger Buns", "Wheat flour, water, sesame.", maker="Bun"),
+                label(511, "Graham Crackers", "Wheat flour, sugar, milk.", maker="Snack"),
+                label(512, "Hams With Cheese Sauce", "Pork, milk, soy.", maker="Deli"),
+                label(513, "Ham Salad Sandwich", "Ham, wheat, egg.", maker="Deli"),
+                label(520, "Frozen Blackberries Fruit Mix Cups", "Blackberries.", maker="A"),
+                label(521, "Artisan Bread Loaves Variety Pack", "Wheat flour.", maker="B"),
+                label(522, "Smoked Hot Link Party Tray", "Pork, soy.", maker="C"),
+                label(523, "Sun Dried Tomato Pesto Pasta", "Tomato, wheat.", maker="D"),
+                label(524, "Loaded Mashed Potatoes Dinner Bowl", "Potatoes, milk.", maker="E")])
+            survey.survey(data, {"ham": ["ham"], "blackberry": ["blackberry"],
+                                 "bread-loaf": ["bread loaf"], "hot-link": ["hot links"],
+                                 "dried-tomato": ["dried tomatoes"],
+                                 "mashed-potato": ["mashed potato"]}, left=left)
+        self.assertEqual(sorted(item["record"] for item in left["ham"]), [512, 513])
+        # The list finds a term in the other number, run from end to end.
+        self.assertEqual({key: [item["record"] for item in left[key]] for key in left
+                          if key != "ham"},
+                         {"blackberry": [520], "bread-loaf": [521], "hot-link": [522],
+                          "dried-tomato": [523], "mashed-potato": [524]})
+        self.assertTrue(survey.holds_a_term("Smoked Hot Links", ["hot link"]))
+        self.assertTrue(survey.holds_a_term("Hot Link", ["hot links"]))
+        self.assertTrue(survey.holds_a_term("Blackberries, Frozen", ["blackberry"]))
+        self.assertTrue(survey.holds_a_term("Instant Mashed Potatoes", ["mashed potato"]))
+        self.assertTrue(survey.holds_a_term("Sun Dried Tomato", ["dried tomatoes"]))
+        self.assertTrue(survey.holds_a_term("Stuffed Olives", ["stuffed olive"]))
+        self.assertTrue(survey.holds_a_term("Bread Loaves", ["bread loaf"]))
+        self.assertFalse(survey.holds_a_term("Speckled Eggs", ["speck"]))
+        self.assertFalse(survey.holds_a_term("Hot Dog Links", ["hot link"]))
+        self.assertFalse(survey.holds_a_term("Anything", [""]))
+
     def test_a_result_that_one_or_two_labels_would_change_is_marked(self):
         with tempfile.TemporaryDirectory() as folder:
             data = write_data(folder, self.labels())

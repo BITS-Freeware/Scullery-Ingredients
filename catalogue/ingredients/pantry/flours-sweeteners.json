@@ -18,8 +18,20 @@
       "kind": "ingredient",
       "name": "all-purpose flour",
       "parentId": "flour",
-      "aliases": ["plain flour", "ap flour", "all purpose flour"],
-      "basis": "surveyed"
+      "aliases": ["plain flour", "ap flour", "all purpose flour", "white flour", "wheat flour"],
+      "basis": "surveyed",
+      "sources": [
+        {
+          "claim": "allergen:wheat",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title21-vol2/pdf/CFR-2024-title21-vol2-part137.pdf",
+          "title": "21 CFR 137.105, Flour, in the 2024 edition of Title 21",
+          "read": "2026-12-26"
+        }
+      ],
+      "aliasesSince": {
+        "white flour": 3,
+        "wheat flour": 3
+      }
     },
     {
       "id": "bread-flour",
@@ -34,8 +46,24 @@
       "kind": "ingredient",
       "name": "whole wheat flour",
       "parentId": "flour",
-      "aliases": ["wholemeal flour", "whole-wheat flour"],
-      "basis": "surveyed"
+      "aliases": [
+        "wholemeal flour", "whole-wheat flour", "graham flour", "whole wheat graham flour",
+        "entire wheat flour"
+      ],
+      "basis": "surveyed",
+      "sources": [
+        {
+          "claim": "allergen:wheat",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title21-vol2/pdf/CFR-2024-title21-vol2-part137.pdf",
+          "title": "21 CFR 137.200, Whole wheat flour, in the 2024 edition of Title 21",
+          "read": "2026-12-26"
+        }
+      ],
+      "aliasesSince": {
+        "graham flour": 3,
+        "whole wheat graham flour": 3,
+        "entire wheat flour": 3
+      }
     },
     {
       "id": "cake-flour",
@@ -50,8 +78,12 @@
       "kind": "ingredient",
       "name": "self-rising flour",
       "parentId": "flour",
-      "aliases": ["self-raising flour"],
-      "basis": "surveyed"
+      "aliases": ["self-raising flour", "self rising flour", "self raising flour"],
+      "basis": "surveyed",
+      "aliasesSince": {
+        "self rising flour": 3,
+        "self raising flour": 3
+      }
     },
     {
       "id": "sweetener",

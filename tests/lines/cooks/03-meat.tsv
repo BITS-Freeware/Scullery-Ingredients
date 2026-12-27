@@ -8,7 +8,8 @@ rotisserie chicken, shredded			chicken	chicken
 cooked chicken, diced			chicken	chicken	
 ground chicken			chicken	ground-chicken	
 chicken livers, trimmed			chicken	chicken-liver	
-chicken tenders			chicken	chicken	
+chicken tenders		wheat milk egg soy	chicken	chicken-tender	
+chicken strips		wheat milk egg soy	chicken	chicken-tender	
 Cornish game hens			chicken meat		
 chicken sausage, sliced		milk	chicken meat	chicken-sausage	
 ground turkey			turkey meat	ground-turkey	
@@ -68,6 +69,9 @@ speck			pork	speck
 pork rinds, crushed		milk	pork	pork-rind	
 chicharrones		milk	pork	pork-rind	
 cracklins		milk	pork	pork-rind	
+fried pork skins		milk	pork	pork-rind	
+bacon bits		soy	meat	bacon-bit	
+imitation bacon bits		soy	meat	bacon-bit	
 cold cuts		milk soy wheat	meat	deli-meat	
 bacon fat			pork	bacon-fat	
 sweet Italian sausage, casings removed			pork meat	italian-sausage	
@@ -75,6 +79,8 @@ hot Italian sausage			pork	italian-sausage
 fresh Mexican chorizo		soy	pork	chorizo	
 andouille sausage		milk	pork	andouille	
 kielbasa		soy	pork	kielbasa	
+hot links		milk soy	meat	hot-link	
+beef hot links, sliced		milk soy	beef meat	hot-link	
 bratwurst		milk	pork	bratwurst	
 4 brats		milk	pork	bratwurst	
 ’nduja			pork	nduja	
@@ -83,9 +89,10 @@ breakfast sausage			meat	sausage
 salami, sliced		milk	meat	salami	
 soppressata		milk	pork meat		
 capicola			pork	capicola	
+hot capocollo, thinly sliced			pork	capicola	
 mortadella		tree-nuts milk	pork	mortadella	
 pepperoni slices			meat	pepperoni	
-turkey pepperoni		milk	turkey	turkey-pepperoni	
+turkey pepperoni			turkey	turkey-pepperoni	
 bologna		soy	meat	bologna	
 ground lamb			lamb meat	ground-lamb	
 boneless leg of lamb			lamb	lamb	

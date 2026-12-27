@@ -25,6 +25,15 @@
       "mayContain": ["pork", "beef", "chicken", "turkey"]
     },
     {
+      "id": "hot-link",
+      "kind": "ingredient",
+      "name": "hot link",
+      "parentId": "sausage",
+      "basis": "surveyed",
+      "mayContain": ["pork", "beef", "chicken", "turkey", "lamb"],
+      "since": 3
+    },
+    {
       "id": "bologna",
       "kind": "ingredient",
       "name": "bologna",
@@ -82,7 +91,7 @@
       "parentId": "chicken",
       "aliases": [
         "boneless chicken breast", "boneless skinless chicken breast", "chicken cutlet",
-        "chicken tender", "chicken tenderloin"
+        "chicken tenderloin"
       ]
     },
     {
@@ -122,13 +131,27 @@
       "id": "chicken-sausage",
       "kind": "ingredient",
       "name": "chicken sausage",
-      "parentId": "chicken",
+      "parentId": "sausage",
       "aliases": ["chicken italian sausage", "chicken apple sausage", "chicken breakfast sausage"],
-      "alsoUnder": ["sausage"],
       "basis": "surveyed",
+      "contains": ["chicken"],
+      "mayContain": ["pork", "beef"],
       "aliasesSince": {
         "chicken breakfast sausage": 3
       }
+    },
+    {
+      "id": "chicken-tender",
+      "kind": "ingredient",
+      "name": "chicken tender",
+      "parentId": "meat",
+      "aliases": [
+        "chicken strip", "chicken finger", "chicken breast tender", "chicken breast strip",
+        "breaded chicken tender", "breaded chicken strip"
+      ],
+      "basis": "surveyed",
+      "contains": ["chicken"],
+      "since": 3
     },
     {
       "id": "duck",
@@ -226,13 +249,13 @@
       "id": "beef-hot-dog",
       "kind": "ingredient",
       "name": "beef hot dog",
-      "parentId": "beef",
+      "parentId": "hot-dog",
       "aliases": [
         "beef frank", "all-beef hot dog", "beef frankfurter", "beef wiener", "all-beef frank",
         "all-beef frankfurter", "all-beef wiener"
       ],
-      "alsoUnder": ["hot-dog"],
       "basis": "surveyed",
+      "contains": ["beef"],
       "aliasesSince": {
         "beef frankfurter": 3,
         "beef wiener": 3,
@@ -369,10 +392,7 @@
       "kind": "ingredient",
       "name": "bacon",
       "parentId": "meat",
-      "aliases": [
-        "bacon strip", "streaky bacon", "slab bacon", "thick-cut bacon", "smoked bacon",
-        "bacon bit"
-      ],
+      "aliases": ["bacon strip", "streaky bacon", "slab bacon", "thick-cut bacon", "smoked bacon"],
       "basis": "surveyed",
       "contains": ["pork"],
       "sources": [
@@ -391,6 +411,20 @@
       "parentId": "bacon",
       "aliases": ["bacon lardon"],
       "basis": "unknown"
+    },
+    {
+      "id": "bacon-bit",
+      "kind": "ingredient",
+      "name": "bacon bit",
+      "parentId": "meat",
+      "aliases": [
+        "real bacon bit", "bacon flavored bit", "bacon crumble", "bacon flavor bit",
+        "bacon-flavored bit", "imitation bacon bit", "imitation bacon flavored bit",
+        "imitation bacon-flavored bit"
+      ],
+      "basis": "surveyed",
+      "mayContain": ["pork"],
+      "since": 3
     },
     {
       "id": "canadian-bacon",
@@ -428,22 +462,26 @@
       "kind": "ingredient",
       "name": "pork rind",
       "parentId": "meat",
-      "aliases": ["chicharrón", "crackling", "chicharrones", "cracklin"],
+      "aliases": [
+        "chicharrón", "crackling", "chicharrones", "cracklin", "pork skin", "fried pork skin"
+      ],
       "basis": "surveyed",
       "contains": ["pork"],
       "aliasesSince": {
         "chicharrones": 3,
-        "cracklin": 3
+        "cracklin": 3,
+        "pork skin": 3,
+        "fried pork skin": 3
       }
     },
     {
       "id": "pork-sausage",
       "kind": "ingredient",
       "name": "pork sausage",
-      "parentId": "pork",
+      "parentId": "sausage",
       "aliases": ["breakfast sausage"],
-      "alsoUnder": ["sausage"],
-      "basis": "surveyed"
+      "basis": "surveyed",
+      "contains": ["pork"]
     },
     {
       "id": "italian-sausage",
@@ -525,8 +563,13 @@
       "kind": "ingredient",
       "name": "capicola",
       "parentId": "pork",
-      "aliases": ["coppa"],
-      "basis": "surveyed"
+      "aliases": ["coppa", "capocollo", "capocolla", "capacolla"],
+      "basis": "surveyed",
+      "aliasesSince": {
+        "capocollo": 3,
+        "capocolla": 3,
+        "capacolla": 3
+      }
     },
     {
       "id": "mortadella",
@@ -561,13 +604,14 @@
       "id": "turkey-sausage",
       "kind": "ingredient",
       "name": "turkey sausage",
-      "parentId": "turkey",
+      "parentId": "sausage",
       "aliases": [
         "turkey italian sausage", "turkey kielbasa", "turkey breakfast sausage",
         "turkey polska kielbasa"
       ],
-      "alsoUnder": ["sausage"],
       "basis": "surveyed",
+      "contains": ["turkey"],
+      "mayContain": ["pork", "beef"],
       "aliasesSince": {
         "turkey breakfast sausage": 3,
         "turkey polska kielbasa": 3

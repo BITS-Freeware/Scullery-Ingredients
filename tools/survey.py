@@ -135,18 +135,48 @@ def read_rows(folder, name):
         yield from csv.DictReader(handle)
 
 
+def holds_a_term(description, terms):
+    """Whether a description holds a term as whole words, the last of them
+    in the singular or the plural, as this tool forms a plural or as the
+    app folds one. So "ham" isn't held by a hamburger bun or a graham
+    cracker, "hot link" is held by "hot links", and "mashed potato" by
+    "mashed potatoes"."""
+    found = words(description)
+    for term in terms:
+        wanted = words(term)
+        if not wanted:
+            continue
+        for start in range(len(found) - len(wanted) + 1):
+            last = found[start + len(wanted) - 1]
+            if (found[start:start + len(wanted) - 1] == wanted[:-1]
+                    and (last == wanted[-1] or plural(last) == wanted[-1]
+                         or last == plural(wanted[-1])
+                         or catalogue.singular(last) == catalogue.singular(wanted[-1]))):
+                return True
+    return False
+
+
 def labels_for(folder, foods, left=None):
     """{food id: [label]} for each food in {id: [term]}: one current US
     label per barcode, the newest. When left is a dict, it gets the labels
-    whose description holds a term and that aren't for the food itself."""
+    whose description holds a term as whole words and that aren't for the
+    food itself."""
     needles = {identifier: [" ".join(words(term)) for term in terms]
                for identifier, terms in foods.items()}
+    # For the list of labels left out, a term also finds a description that
+    # holds it in the other number: "blackberry" finds "Blackberries".
+    folded = {identifier: [" " + " ".join(map(catalogue.singular, words(term))) + " "
+                           for term in terms if words(term)]
+              for identifier, terms in foods.items()} if left is not None else {}
     candidates = collections.defaultdict(list)
     descriptions = {}
     for row in read_rows(folder, "food.csv"):
-        flat = " ".join(words(row["description"]))
+        found = words(row["description"])
+        flat = " ".join(found)
+        singular = " " + " ".join(map(catalogue.singular, found)) + " " if folded else ""
         for identifier, terms in needles.items():
-            if any(term and term in flat for term in terms):
+            if (any(term and term in flat for term in terms)
+                    or any(term in singular for term in folded.get(identifier, []))):
                 candidates[row["fdc_id"]].append(identifier)
                 descriptions[row["fdc_id"]] = row["description"]
     found = {identifier: {} for identifier in foods}
@@ -178,7 +208,8 @@ def labels_for(folder, foods, left=None):
     if left is not None:
         for identifier, labels in others.items():
             left[identifier] = [dict(label, why="another food") for key, label in labels.items()
-                                if key not in found[identifier]]
+                                if key not in found[identifier]
+                                and holds_a_term(label["description"], foods[identifier])]
     return {identifier: list(labels.values()) for identifier, labels in found.items()}
 
 
