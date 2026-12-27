@@ -131,7 +131,15 @@
       "kind": "ingredient",
       "name": "parmesan",
       "parentId": "cheese",
-      "aliases": ["parmesan cheese", "parmigiano", "parmigiano-reggiano", "grana padano"]
+      "aliases": ["parmesan cheese", "parmigiano", "parmigiano-reggiano"]
+    },
+    {
+      "id": "grana-padano",
+      "kind": "ingredient",
+      "name": "grana padano",
+      "parentId": "parmesan",
+      "basis": "surveyed",
+      "since": 3
     },
     {
       "id": "pecorino",
