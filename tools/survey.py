@@ -75,6 +75,18 @@ ANOTHER_FOOD |= {plural(word) for word in ANOTHER_FOOD}
 # "Sugar free" says nothing of what the food is made of in the nine classes.
 FREE_OF_NOTHING = {"sugar", "fat", "sodium", "salt", "gmo", "cholesterol", "msg", "preservative"}
 NOT_A_MAKER = {"inc", "llc", "co", "company", "corp", "corporation", "ltd", "the", "usa", "us"}
+# Plain words that make another food of the term they follow, unless a term
+# holds them: a "buffalo wing sauce" is no buffalo wing, and a "steak
+# seasoning" is no steak. Any words may stand between, as in "buffalo wing
+# dipping sauce". A word that joins two foods, a comma, or "&" ends the
+# reach, so "meatballs in tomato sauce", "meatballs & sauce", and "kimchi
+# with fish sauce" are still the food. One such place anywhere rules the
+# label out, since a description often says the name twice: "buffalo wing
+# sauce, buffalo wing". A description that names a sauce and no term before
+# its first comma is ruled out too: "hot sauce, garlic" is no garlic.
+MADE_OF_IT = {"sauce", "paste", "seasoning"}
+MADE_OF_IT |= {plural(word) for word in MADE_OF_IT}
+JOINS = {"with", "w", "in", "on", "over", "for", "and", "or", "plus", "of", "a", "an", "the"}
 
 
 class Refused(Exception):
@@ -89,12 +101,51 @@ def maker(name):
     return " ".join([word for word in words(name) if word not in NOT_A_MAKER][:3])
 
 
+def made_of_it(description, terms):
+    """Whether a label is a sauce, a paste, or a seasoning named after the
+    food: one of those words follows a term, or the part before the first
+    comma names such a thing and no term, as in "sauce, buffalo wing" or
+    "hot sauce, garlic". A term that holds the word keeps its labels."""
+    named = {word for term in terms for word in words(term)}
+    first = words(description.split(",")[0])
+    while first and first[-1] not in MADE_OF_IT and (first[-1] in PLAIN or first[-1][0].isdigit()):
+        first.pop()
+    if (first and first[-1] in MADE_OF_IT and first[-1] not in named
+            and catalogue.singular(first[-1]) not in named
+            and not any(first[at:at + len(wanted)] == wanted for term in terms
+                        for wanted in [words(term)] for at in range(len(first)))):
+        return True
+    found = description
+    for mark in (",", "&", "+", "/"):
+        found = found.replace(mark, " and ")
+    found = words(found)
+    if found and found[0] in MADE_OF_IT and found[0] not in named:
+        return True
+    for term in terms:
+        wanted = words(term)
+        for start in range(len(found) - len(wanted) + 1):
+            if found[start:start + len(wanted)] != wanted:
+                continue
+            for word in found[start + len(wanted):]:
+                if word in MADE_OF_IT:
+                    if word not in named:
+                        return True
+                    break
+                if word in JOINS:
+                    break
+    return False
+
+
 def is_the_food(description, brand_words, terms):
     """Whether a label is for the food itself: its description holds one
     of the terms and at most one other word that isn't a size, a brand, a
     plain descriptor, or a word of some term, and no word for another food
     or a stand-in unless a term holds that word. So the term "dark soy
-    sauce" lets "dark" stand anywhere in a soy sauce's description."""
+    sauce" lets "dark" stand anywhere in a soy sauce's description.
+    "Sauce", "paste", and "seasoning" are plain words that rule a label
+    out when one follows a term, as made_of_it() says."""
+    if made_of_it(description, terms):
+        return False
     found = words(description)
     found = [word for at, word in enumerate(found)
              if not (word == "free" and at and found[at - 1] in FREE_OF_NOTHING)]
@@ -303,6 +354,10 @@ def left_out(labels, terms=(), listed=LISTED):
         kinds[" ".join(words(label["description"]))].append(label)
     lines = [f"  left out: {len(labels)} labels that hold a term, in {len(kinds)} descriptions; "
              f"they declare {tally(labels)}"]
+    aisle = [label for label in labels if label["why"] == "another aisle"]
+    if aisle:
+        lines.append(f"    of them, {len(aisle)} are the food in another aisle; "
+                     f"they declare {tally(aisle)}")
     commonest = sorted(kinds.items(), key=lambda kind: (-len(kind[1]), kind[0]))
     for description, group in commonest[:listed]:
         aisle = all(label["why"] == "another aisle" for label in group)

@@ -301,9 +301,9 @@ The seed lists “unsweetened coconut” as an alias of `coconut`.
 
 The seed lists “prepared horseradish” as an alias of `horseradish`, a `whole` root.
 
-- **What is wrong:** the jar is a made food. Of 34 labels from 22 makers, 4 from 3 makers declare egg, and horseradish sauce nearly always does (16 of 18 labels). A line that named either read as the root and warned of nothing.
+- **What is wrong:** the jar is a made food. Of 33 labels from 22 makers, 4 from 3 makers declare egg, and horseradish sauce nearly always does (16 of 18 labels). A line that named either read as the root and warned of nothing.
 - **The fix, in three parts:** `prepared-horseradish` and `horseradish-sauce` are entries of their own, each `surveyed` and each containing `horseradish`. The alias leaves the root. The root stays `whole` and is listed in egg’s `exactMayNodes`, because cooks write “horseradish” for the jar too, and three of the four labels that declare egg are named “extra hot horseradish”, which reads as the root.
-- **Read the survey’s samples.** The first survey used the bare term “horseradish”, which drew in sauces, and it said that 17 of 51 labels declare egg. Terms for the jar alone gave 4 of 34.
+- **Read the survey’s samples.** The first survey used the bare term “horseradish”, which drew in sauces, and it said that 17 of 51 labels declare egg. Terms for the jar alone gave 4 of 34, and 4 of 33 once the survey tool set a sauce aside.
 - **A name that holds an allergen’s word stays out.** “Cream style horseradish” and “horseradish cream” were tried as names of the sauce. Each takes “cream” out of the line, so a line that held milk for certain held it only as possible, and the change report listed 710 such lines. The names came out. “Cream-style horseradish”, with the hyphen, takes no word from another entry and stayed.
 - **What the test lines expect:** “horseradish” and “extra hot horseradish” may hold egg, and “cream style horseradish” holds milk and may hold egg.
 - **Where the facts come from:** the records in `evidence/`, the app’s reader, and the change report, each run on 2026-12-25.
