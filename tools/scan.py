@@ -17,10 +17,14 @@ reason.
 
 For each name of each entry asked for, the scan takes the labels whose
 description, up to its first comma, ends with the name or with the name
-and one more word. A flavor may stand before a name with a word after it,
-as in "hot & spicy fried pork skins", and one word that says something may
-stand before a name alone. A label whose words join the name to another
-food isn't counted: "cheese food with bacon bits", or "chicken & rice". A phrase with
+and one more word, once a size, a number, or a plain word at the end is
+passed over. A label whose words join the name to another food isn't
+counted: "cheese food with bacon bits", or "chicken & rice". A flavor may
+stand before a name with a word after it, as in "hot & spicy fried pork
+skins". Before a name alone, more than one word that says something often
+makes another food of it, as in "thin crust pizza pepperoni", so those
+labels are kept apart: a line that only they bring up is printed in a
+group of its own. A phrase with
 at least `--least` labels is read by the app's reader. The scan lists it when the app reads
 every word and gives no warning of a class that at least one label in
 twenty declares, from at least two makers.
@@ -83,46 +87,59 @@ def names_of(entries):
     return dict(found)
 
 
-def joined(tokens, start, alone):
-    """Whether the words from `start` on are another food's addition, two
-    foods, or the end of a longer name. A joining word stands right before
-    them or among them, or a word that sets one food beside another stands
-    anywhere before them: "cheese food with bacon bits" isn't sold as bacon
-    bits, and "chicken & rice" isn't chicken rice. A name alone takes one
-    word before it that says something, and no more: "thin crust pizza
-    pepperoni" isn't pepperoni. A name with a word after it takes any, since
-    the flavor comes first: "hot & spicy fried pork skins" is pork skins."""
-    if (any(token in JOINS for token in tokens[max(start - 1, 0):])
-            or any(token in BESIDE for token in tokens[:start])):
-        return True
+def joined(tokens, start):
+    """Whether the words from `start` on are another food's addition or two
+    foods. A joining word stands right before them or among them, or a word
+    that sets one food beside another stands anywhere before them: "cheese
+    food with bacon bits" isn't sold as bacon bits, and "chicken & rice"
+    isn't chicken rice. "Hot & spicy fried pork skins" is pork skins."""
+    return (any(token in JOINS for token in tokens[max(start - 1, 0):])
+            or any(token in BESIDE for token in tokens[:start]))
+
+
+def crowded(tokens, start):
+    """Whether more than `BEFORE` words that say something stand before
+    `start`. Before a name alone they often make another food of it, as in
+    "thin crust pizza pepperoni", and sometimes only say how it is sold, as
+    in "uncooked breaded chicken tenderloins"."""
     others = [token for token in tokens[:start] if token not in MARKS | JOINS
               and token not in survey.PLAIN and not token[0].isdigit()]
-    return alone and len(others) > BEFORE
+    return len(others) > BEFORE
+
+
+def plain(word):
+    return (word in survey.PLAIN or catalogue.singular(word) in survey.PLAIN
+            or word[0].isdigit())
 
 
 def phrases_in(description, wanted, every):
     """The phrases a label is sold under: [(folded phrase, the words as
-    written)]. A phrase is a wanted name at the end of the part before the
-    first comma, or a wanted name and one more word there, when the two
-    together aren't a name of any entry and the word isn't a size, a number,
-    or a plain descriptor. What may stand before it is in joined()."""
+    written, whether it is crowded)]. A phrase is a wanted name at the end
+    of the part before the first comma, or a wanted name and one more word
+    there when the two together aren't a name of any entry. A size, a
+    number, or a plain descriptor at the end is passed over first, so
+    "chicken strips original 12 oz" ends with "chicken strips". What may
+    stand before a phrase is in joined() and crowded()."""
     tokens = TOKEN.findall(catalogue.fold(description.split(",")[0]).replace("\u2019", "'"))
     at = [number for number, token in enumerate(tokens) if token not in MARKS]
+    while at and plain(tokens[at[-1]]):
+        at.pop()
+    if not at:
+        return []
+    tokens = tokens[:at[-1] + 1]
     written = [tokens[number] for number in at]
     folded = [catalogue.singular(word) for word in written]
     found = []
     longest = max((len(name) for name in wanted), default=0)
     for length in range(1, min(longest, len(folded)) + 1):
-        if tuple(folded[-length:]) in wanted and not joined(tokens, at[-length], True):
-            found.append((tuple(folded[-length:]), " ".join(written[-length:])))
+        if tuple(folded[-length:]) in wanted and not joined(tokens, at[-length]):
+            found.append((tuple(folded[-length:]), " ".join(written[-length:]),
+                          crowded(tokens, at[-length])))
         if len(folded) <= length:
             continue
-        name, last = tuple(folded[-length - 1:-1]), written[-1]
-        whole = tuple(folded[-length - 1:])
-        if (name in wanted and whole not in every and last not in survey.PLAIN
-                and catalogue.singular(last) not in survey.PLAIN and not last[0].isdigit()
-                and not joined(tokens, at[-length - 1], False)):
-            found.append((whole, " ".join(written[-length - 1:])))
+        name, whole = tuple(folded[-length - 1:-1]), tuple(folded[-length - 1:])
+        if name in wanted and whole not in every and not joined(tokens, at[-length - 1]):
+            found.append((whole, " ".join(written[-length - 1:]), False))
     return found
 
 
@@ -147,12 +164,13 @@ def labels_of(folder, wanted, every):
         if date < survey.CURRENT_SINCE:
             continue
         description, held = candidates[row["fdc_id"]]
-        for phrase, written in held:
+        for phrase, written, crowd in held:
             key = row.get("gtin_upc", "").lstrip("0") or row["fdc_id"]
             old = found[phrase].get(key)
             if old is None or (date, int(row["fdc_id"])) > (old["date"], old["record"]):
                 found[phrase][key] = {
                     "record": int(row["fdc_id"]), "date": date, "written": written,
+                    "crowded": crowd,
                     "maker": (survey.maker(row.get("brand_owner", ""))
                               or survey.maker(row.get("brand_name", ""))),
                     "declares": declared(row["ingredients"]), "description": description}
@@ -195,10 +213,12 @@ def reasons(root):
 def scan(folder, entries, wanted_ids, read, least=LEAST):
     """The lines that are read in full and warn of less than their labels
     show, most labels first: [{line, entries, reads, labels, makers,
-    lacks: {class: (labels, makers)}}], and how many phrases were read.
-    `wanted_ids` is the entries to look at, or None for all. `read` takes a
-    list of lines and gives, for each, (IDs read, words left over, {class:
-    level})."""
+    lacks: {class: (labels, makers)}, crowded}], and how many phrases
+    were read. A line is `crowded` when only the labels with more words
+    before the name show what it lacks; its counts then take those labels
+    in. `wanted_ids` is the entries to look at, or None for all. `read`
+    takes a list of lines and gives, for each, (IDs read, words left over,
+    {class: level})."""
     every = names_of(entries)
     wanted = {name: ids for name, ids in every.items()
               if wanted_ids is None or set(ids) & set(wanted_ids)}
@@ -213,13 +233,18 @@ def scan(folder, entries, wanted_ids, read, least=LEAST):
     for phrase, line, (identifiers, left, held) in zip(phrases, lines, read(lines)):
         if left or not identifiers:
             continue
-        lacks = {key: count for key, count in shown(found[phrase]).items() if key not in held}
-        if lacks:
+        close = [label for label in found[phrase] if not label["crowded"]]
+        for labels in ([close] if len(close) >= least else []) + [found[phrase]]:
+            lacks = {key: count for key, count in shown(labels).items() if key not in held}
+            if not lacks:
+                continue
             name = max((name for name in wanted if phrase[:len(name)] == name), key=len)
             listed.append({
                 "line": line, "phrase": " ".join(phrase), "entries": wanted[name],
-                "reads": identifiers, "labels": len(found[phrase]),
-                "makers": len({label["maker"] for label in found[phrase]}), "lacks": lacks})
+                "reads": identifiers, "labels": len(labels),
+                "makers": len({label["maker"] for label in labels}), "lacks": lacks,
+                "crowded": labels is not close})
+            break
     listed.sort(key=lambda item: (-item["labels"], item["line"]))
     return listed, len(phrases)
 
@@ -279,7 +304,13 @@ def main():
         sys.exit(f"scan: {error}")
     open_lines = [item for item in listed if fold(item["line"]) not in excused]
     for item in open_lines:
-        print(sentence(item))
+        if not item["crowded"]:
+            print(sentence(item))
+    crowd = [item for item in open_lines if item["crowded"]]
+    if crowd:
+        print("only with more words before the name:")
+        for item in crowd:
+            print(f"  {sentence(item)}")
     with_reason = [item for item in listed if fold(item["line"]) in excused]
     if with_reason:
         print("with a reason on file:")
@@ -289,7 +320,8 @@ def main():
         for line in sorted(set(excused) - {fold(item["line"]) for item in listed}):
             print(f"listed in {REASONS} and no longer found: {' '.join(line)}; take it out")
     print(f"phrases read: {looked}; read in full and warning of less than their labels: "
-          f"{len(open_lines)}, and {len(with_reason)} more with a reason on file")
+          f"{len(open_lines) - len(crowd)}, {len(crowd)} more only with more words before "
+          f"the name, and {len(with_reason)} with a reason on file")
     if options.json:
         catalogue.write_json(options.json, {"lines": listed})
 
