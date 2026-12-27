@@ -335,10 +335,10 @@ What batch 1 found:
 
 ## What the scan lists
 
-`tools/scan.py` was first run on 2026-12-27, over the entries in `meat.json` and the download of 2026-10-29. It read 390 phrases and listed 68 that the app reads in full and that warn of less than their labels show. None has a reason on file yet, and `tests/scan-lines.json` doesn’t exist yet.
+`tools/scan.py` was first run on 2026-12-27, over the entries in `meat.json` and the download of 2026-10-29. It read 445 phrases and listed 72 that the app reads in full and that warn of less than their labels show, and 18 more that only labels with more words before the name bring up. None has a reason on file yet, and `tests/scan-lines.json` doesn’t exist yet.
 
 - **The five names that hid an allergen** are all there, since their fixes wait for the label: pork skins, bacon bits, beef sticks, chicken tenders, and chicken strips.
-- **Leads for the sixth batch:** chicken breast strips, chicken breast fillets, chicken fillets, chicken pieces, chicken wings, steak strips, beef strips, beef steak strips, pork strips, sausage sticks, and turkey links.
+- **Leads for the sixth batch:** chicken breast strips, chicken breast fillets, chicken fillets, chicken pieces, chicken wings, steak strips, beef strips, beef steak strips, pork strips, sausage sticks, and turkey links. In the second group are chicken tenderloins, which read as chicken breast though 35 of 39 labels declare wheat, chicken thighs, pork chops, pork ribs, and short ribs.
 - **Dishes,** which will get a reason: chicken parmesan, chicken marsala, beef ravioli, beef chili, and others like them.
 - **Plain names of entries,** such as sausage, chicken, bacon, ham, and pepperoni. A label with one more word before the name is often a flavored or made food, and each of these is read against its entry’s survey before it gets a reason.
 - **The reasons in `tests/survey-terms.json`** were written before the rule that a reason says whether its line hides an allergen. They are brought in line once pull request 109 has taken 17 of them out.
