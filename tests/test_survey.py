@@ -351,6 +351,30 @@ class TheFoodItselfTests(unittest.TestCase):
         self.assertFalse(self.itself("Gluten Free Soy Sauce"))
         self.assertFalse(self.itself("Za'atar Pistachios", terms=("za'atar",)))
 
+    def test_a_food_made_with_this_one_and_named_after_it_rules_a_label_out(self):
+        # "Buttermilk waffles" counted as buttermilk: 41 packs of waffles
+        # put wheat, egg, and soy on a survey of buttermilk.
+        self.assertFalse(self.itself("BUTTERMILK WAFFLES", terms=("buttermilk",)))
+        self.assertFalse(self.itself("BUTTERMILK BISCUITS", terms=("buttermilk",)))
+        self.assertFalse(self.itself("SUN-DRIED TOMATO SPREAD", terms=("sun-dried tomato",)))
+        self.assertFalse(self.itself("SMOKED SALMON CANDY", terms=("smoked salmon",)))
+        self.assertFalse(self.itself("DULCE DE LECHE LOLLIPOPS", terms=("dulce de leche",)))
+        self.assertFalse(self.itself("EGG YOLK NOUGAT", terms=("egg yolk",)))
+        self.assertFalse(self.itself("EGG REPLACER", terms=("egg",)))
+        self.assertFalse(self.itself("BRIE CHEESE & TOPPING", terms=("brie cheese",)))
+        self.assertTrue(self.itself("CULTURED BUTTERMILK", terms=("buttermilk",)))
+        self.assertTrue(self.itself("HAZELNUT SPREAD", terms=("hazelnut spread",)))
+        self.assertTrue(self.itself("WHIPPED TOPPING", terms=("whipped topping",)))
+        self.assertFalse(self.itself("CORNED BEEF HASH", terms=("corned beef",)))
+        self.assertFalse(self.itself("SEMOLINA, RIGATONI", terms=("semolina",)))
+        self.assertFalse(self.itself("100% DURUM SEMOLINA SPAGHETTI", terms=("semolina", "durum semolina")))
+        self.assertFalse(self.itself("DURUM WHEAT SEMOLINA, FARFALLINI", terms=("durum wheat semolina",)))
+        self.assertFalse(self.itself("SUN-DRIED TOMATO BRUSCHETTA", terms=("sun-dried tomato",)))
+        self.assertFalse(self.itself("OLIVE TAPENADE", terms=("olive",)))
+        # The word reads only after a term, up to "&": a sauce sold as a
+        # sauce and a spread is still the sauce.
+        self.assertTrue(self.itself("HORSERADISH SAUCE & SPREAD", terms=("horseradish sauce",)))
+
     def test_another_food_named_in_the_plural_rules_a_label_out(self):
         # "Tortilla" was on the list and "tortillas" was not, so whole
         # wheat tortillas counted as whole wheat flour.
