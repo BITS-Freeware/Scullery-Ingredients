@@ -418,6 +418,37 @@
       "since": 3
     },
     {
+      "id": "chicken-parmesan",
+      "kind": "ingredient",
+      "name": "chicken parmesan",
+      "parentId": "prepared",
+      "aliases": ["chicken parmigiana", "chicken parm"],
+      "basis": "surveyed",
+      "contains": ["chicken", "parmesan"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
+      "id": "chicken-marsala",
+      "kind": "ingredient",
+      "name": "chicken marsala",
+      "parentId": "prepared",
+      "basis": "unknown",
+      "contains": ["chicken", "marsala"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
+      "id": "beef-chili",
+      "kind": "ingredient",
+      "name": "beef chili",
+      "parentId": "prepared",
+      "basis": "surveyed",
+      "contains": ["beef", "chile"],
+      "aisle": "Canned & Jarred",
+      "since": 3
+    },
+    {
       "id": "flour-blend",
       "kind": "ingredient",
       "name": "alternative flour blend",

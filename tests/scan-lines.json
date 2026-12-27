@@ -9,10 +9,6 @@
       "reason": "No allergen is hidden. The labels are smoked, sauced, or seasoned briskets, and 3 of 6 declare soy. A cook’s brisket is the raw cut."
     },
     {
-      "line": "beef chili",
-      "reason": "Hides one, as a dish. The line reads in full as beef and chile, and 3 of 5 labels of the dish declare soy. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
-    },
-    {
       "line": "beef ravioli",
       "reason": "Hides one, and it is ravioli’s. The line reads as beef and ravioli, and 22 of 26 labels declare soy. Ravioli is reviewed with the pasta, and STATUS.md lists the line until then."
     },
@@ -53,10 +49,6 @@
       "reason": "Hides one. The line reads as chicken, since the app skips “fillets,” and 5 of 7 labels declare wheat. The bag is breaded or sauced more often than not. STATUS.md lists it for a pull request that needs the label."
     },
     {
-      "line": "chicken marsala",
-      "reason": "Hides one, as a dish. The line reads in full as chicken and marsala, and 6 of 7 labels of the dish declare milk. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
-    },
-    {
       "line": "chicken meat",
       "reason": "No allergen is hidden. One label is plain chunk chicken meat. The rest are dishes that name white chicken meat among their parts."
     },
@@ -65,12 +57,8 @@
       "reason": "No allergen is hidden. The line reads as chicken and meatball, which warns of wheat, soy, milk, and egg. Sesame is on 2 of 29 labels, both teriyaki kinds, and it is a lead for meatball’s entry."
     },
     {
-      "line": "chicken parmesan",
-      "reason": "Hides one, as a dish. The line reads in full as chicken and parmesan, which warns of milk, and all 10 labels of the dish declare wheat. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
-    },
-    {
       "line": "chicken pasta",
-      "reason": "Hides one, as a dish. The line reads in full as chicken and pasta, and all 5 labels declare milk. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
+      "reason": "Hides one, as a dish. The line reads in full as chicken and pasta, and all 5 labels declare milk. They are skillet meals and bowls of several kinds, and no one food goes by the name, so it has no entry. Whether such a line needs more than this reason is a question for the maintainer, and STATUS.md lists it."
     },
     {
       "line": "chicken pieces",
@@ -78,7 +66,7 @@
     },
     {
       "line": "chicken rice",
-      "reason": "Hides one, as a dish. The line reads in full as chicken and rice, and all 5 labels declare soy. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
+      "reason": "Hides one, as a dish. The line reads in full as chicken and rice, and all 5 labels declare soy. They are soups, bowls, and skillet meals of several kinds, and no one food goes by the name, so it has no entry. Whether such a line needs more than this reason is a question for the maintainer, and STATUS.md lists it."
     },
     {
       "line": "chicken tenderloins",

@@ -1,0 +1,25 @@
+{
+  "id": "beef-chili",
+  "dataDate": "2026-10-29",
+  "terms": ["beef chili", "beef chili with beans", "beef chili no beans"],
+  "labels": 11,
+  "makers": 9,
+  "classes": {
+    "milk": {
+      "labels": 2,
+      "makers": 2
+    },
+    "wheat": {
+      "labels": 2,
+      "makers": 2
+    },
+    "soy": {
+      "labels": 3,
+      "makers": 3
+    }
+  },
+  "records": [
+    2218710, 2302828, 2365807, 2403710, 2423135, 2440691, 2634388, 2655326, 2657574, 2657848,
+    2676686
+  ]
+}
