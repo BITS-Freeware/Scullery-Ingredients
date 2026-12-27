@@ -4,10 +4,10 @@
     "readInFull": 720,
     "readButForPreparation": 786,
     "nothingRead": 0,
-    "lacking": 224,
+    "lacking": 223,
     "misread": 33,
     "correct": 728,
-    "warnsOfMore": 98,
+    "warnsOfMore": 103,
     "unchecked": 29,
     "readersDiffer": 9
   },

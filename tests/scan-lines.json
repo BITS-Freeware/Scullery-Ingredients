@@ -162,7 +162,7 @@
     },
     {
       "line": "shrimp",
-      "reason": "No allergen is hidden. The labels that end in “shrimp” and declare milk, wheat, or soy are breaded, battered, popcorn, tempura, butterfly, stuffed, and scampi shrimp, shrimp sold with a cocktail sauce, and meals named for shrimp. A survey of 539 labels of plain shrimp from 124 makers shows wheat on 11 and milk on 9, and each of the 18 labels that declare more is a breaded, butterfly, jalapeno, or scampi kind, or a pack with a sauce. A cook’s shrimp is the plain shellfish. “Breaded shrimp” and “popcorn shrimp” read as shrimp and hide wheat, and STATUS.md lists them."
+      "reason": "No allergen is hidden. The labels that end in “shrimp” and declare milk, wheat, or soy are breaded, battered, popcorn, tempura, butterfly, stuffed, and scampi shrimp, shrimp sold with a cocktail sauce, and meals named for shrimp. A survey of 539 labels of plain shrimp from 124 makers shows wheat on 11, milk on 9, and soy on 6, and each of the 18 labels that declare more is a breaded, butterfly, jalapeno, or scampi kind, or a pack with a sauce. A cook’s shrimp is the plain shellfish. “Breaded shrimp” and “popcorn shrimp” read as shrimp and hide wheat, and STATUS.md lists them."
     },
     {
       "line": "tilapia fillets",
@@ -170,7 +170,7 @@
     },
     {
       "line": "salmon",
-      "reason": "No allergen is hidden. The labels that declare are sushi, poke, grilled salmon with a sauce or rice, a dip of imitation salmon, a meal with shrimp and scallops, a salmon whose list names wheat flour, and salmon topped with cheese. A cook’s salmon is the raw fish."
+      "reason": "No allergen is hidden. The labels that declare are sushi, poke, grilled salmon with a sauce or rice, a dip of imitation salmon, a meal with shrimp and scallops, a salmon whose list names wheat flour, and salmon topped with cheese. The labels with more words before the name that declare are seasoned, crusted, breaded, and butter-topped salmon. A cook’s salmon is the raw fish."
     },
     {
       "line": "cod fillets",
@@ -218,7 +218,7 @@
     },
     {
       "line": "scallops",
-      "reason": "No allergen is hidden. The labels that declare are seasoned, stuffed, and bacon-wrapped scallops. A survey of 46 labels of plain scallops from 30 makers shows milk and wheat on one label, a seasoned kind. A cook’s scallops are the plain shellfish."
+      "reason": "No allergen is hidden. The labels that declare are seasoned, stuffed, breaded, butter-sauced, and bacon-wrapped scallops. A survey of 46 labels of plain scallops from 30 makers shows milk and wheat on one label, a seasoned kind. A cook’s scallops are the plain shellfish. “Breaded scallops” reads as scallop and hides wheat, and STATUS.md lists it."
     },
     {
       "line": "crabmeat",
@@ -234,7 +234,7 @@
     },
     {
       "line": "fish fillets",
-      "reason": "Hides one, pending an answer. Labels sold as “fish fillets” alone are breaded or battered: 5 of 5 declare wheat, and 8 of the 60 with more words before the name declare soy as well. A cook’s fish fillets are the raw fish. Whether the plain name warns waits for the maintainer’s answer to checkpoint 08’s first question, as chicken cutlets do."
+      "reason": "Hides, pending an answer. Labels sold as “fish fillets” alone are breaded or battered: 5 of 5 declare wheat and 2 milk, and 8 of the 60 with more words before the name declare soy as well. A cook’s fish fillets are the raw fish. Whether the plain name warns waits for the maintainer’s answer to checkpoint 08’s first question, as chicken cutlets do."
     },
     {
       "line": "salmon fillets",
@@ -242,11 +242,11 @@
     },
     {
       "line": "oysters",
-      "reason": "No allergen is hidden. The labels that declare are oyster crackers, breaded oysters, roasted oysters, smoked oysters in garlic butter, and a chocolate. Oyster crackers have a reason of their own."
+      "reason": "No allergen is hidden. The labels that declare are oyster crackers, breaded oysters, roasted oysters, smoked oysters in garlic butter, and a chocolate. Oyster crackers have a reason of their own. “Breaded oysters” reads as oyster and hides wheat, and STATUS.md lists it."
     },
     {
       "line": "squid",
-      "reason": "No allergen is hidden. The three labels that declare crustacean shellfish are mixes of squid, mussels, and shrimp."
+      "reason": "No allergen is hidden. The three labels that declare crustacean shellfish are mixes of squid, mussels, and shrimp. Two labels with more words before the name are coated squid that declare wheat, and one of them soy; “breaded calamari” stands for them in STATUS.md."
     },
     {
       "line": "crab",
@@ -254,7 +254,7 @@
     },
     {
       "line": "mussels",
-      "reason": "No allergen is hidden. The six labels that declare milk are mussels in a butter, tomato, or wine sauce, and each names its sauce."
+      "reason": "No allergen is hidden. The six labels that declare milk are mussels in a butter, tomato, or wine sauce, and each names its sauce. A seventh, among the labels with more words in the name, is described as mussels alone and lists cream, wine, and butter (record 2430203); it is a sauced pack too. A cook’s mussels are the plain shellfish."
     },
     {
       "line": "haddock",
@@ -322,7 +322,7 @@
     },
     {
       "line": "fish fry",
-      "reason": "Hides one, and misreads. The line reads as fish, with “fry” left over, though the coating mix holds no fish, and 5 of 6 labels declare wheat. STATUS.md lists it among the next pull requests, which need the label."
+      "reason": "Hides one, and misreads. The line reads as fish, with “fry” left over. Of the 6 labels, 5 are coating mixes that hold no fish, and 4 of the 5 declare wheat; the fifth is cornmeal alone. The sixth label is a breaded fish for children, which declares wheat too. Two of the mixes, from one maker, list a “soluble crab spice” whose own ingredients name no crab, and they declare no shellfish. STATUS.md lists the line among the next pull requests, which need the label."
     },
     {
       "line": "oyster flavored",

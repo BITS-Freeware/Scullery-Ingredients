@@ -10,6 +10,8 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 - 2026-12-27: A plain fish’s name is also what cooks write for the can. “1 can tuna” reads as tuna, and 37 of 270 labels of canned tuna declare soy, which a survey of fillets and steaks would never show. Survey the canned, smoked, and cured names of a `whole` food as foods of their own.
 - 2026-12-27: The app reads a line that starts with “imitation” as nothing, and the tools read “imitation crabmeat” as crab. So the change report counts a lost warning where the app gives none today. Read such a line with the app’s reader before taking the report’s word for what it read.
 - 2026-12-27: With the lines that leave a word over listed, the scan gave 75 lines for 34 seafood entries, and 32 of them are dishes and snacks for Phase 3. Reading the labels behind each line took most of the batch’s time.
+- 2026-12-27: No label is sold as masago, so roe’s survey showed fish alone, and the reviewer found soy in every pack that spells its masago out. When a food is sold mostly inside other foods, search the ingredient lists of the foods that hold it before a new name goes on an entry.
+- 2026-12-27: My list of the labels behind each scan line showed the labels with more words before the name only for classes the plain labels lacked, so four reasons named fewer kinds than the labels show. List every label that declares, whichever group it is in, before a reason says what the labels are.
 
 ## Settled
 
