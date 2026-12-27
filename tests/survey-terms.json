@@ -44,6 +44,31 @@
       "entry": "imitation-crab",
       "term": "imitation crabmeat",
       "reason": "Hides five. The app reads the line as nothing and gives no warning, while the labels declare fish, egg, crustacean shellfish, soy, and wheat. The tools read it as crab, so as a name of imitation crab it would lower the shellfish warning from certain to possible in the change report. It comes in a pull request of its own, which needs the label."
+    },
+    {
+      "entry": "breaded-calamari",
+      "term": "panko calamari",
+      "reason": "Hides three that rest on a label or two. The line reads as breadcrumbs and squid and warns of wheat for certain, while two of the survey’s four labels declare soy, one milk, and one fish. As a name of breaded calamari it would lower the wheat warning from certain to possible, which the change report counts as a lost warning, so it stays a reading of breadcrumbs and squid."
+    },
+    {
+      "entry": "breaded-calamari",
+      "term": "wild panko calamari",
+      "reason": "Hides three that rest on a label or two. The line reads as breadcrumbs and squid and warns of wheat for certain, while two of the survey’s four labels declare soy, one milk, and one fish. As a name of breaded calamari it would lower the wheat warning from certain to possible, which the change report counts as a lost warning, so it stays a reading of breadcrumbs and squid."
+    },
+    {
+      "entry": "breaded-calamari",
+      "term": "squid panko strips",
+      "reason": "Hides three that rest on a label or two. The line reads as breadcrumbs and squid and warns of wheat for certain, while two of the survey’s four labels declare soy, one milk, and one fish. As a name of breaded calamari it would lower the wheat warning from certain to possible, which the change report counts as a lost warning, so it stays a reading of breadcrumbs and squid."
+    },
+    {
+      "entry": "breaded-calamari",
+      "term": "salt and pepper calamari",
+      "reason": "Hides possible wheat, fish, milk, and soy. The line reads as salt, black pepper, and squid and gives no warning. As a name of breaded calamari it would take salt and pepper out of the line, and a cook’s salt and pepper calamari is most often made at home. It is on the list for Phase 3 in STATUS.md."
+    },
+    {
+      "entry": "breaded-fish",
+      "term": "crispy fish",
+      "reason": "Hides wheat and possible milk, soy, and egg when the line means the frozen food. The line reads as fish. As a name of breaded fish it made “crispy fish skin,” which is fish skin crisped in a pan, read as breaded fish that holds wheat, so it stays a reading of fish. “Crispy fish fillets” is a name of the entry."
     }
   ]
 }

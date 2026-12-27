@@ -39,7 +39,8 @@
       "name": "Fish",
       "nodes": ["fish", "fish-sauce", "fish-stock"],
       "mayNodes": [
-        "worcestershire-sauce", "seafood-stock", "seafood-mix", "dashi", "curry-paste", "xo-sauce"
+        "worcestershire-sauce", "seafood-stock", "seafood-mix", "dashi", "curry-paste", "xo-sauce",
+        "breaded-calamari"
       ],
       "exactMayNodes": []
     },

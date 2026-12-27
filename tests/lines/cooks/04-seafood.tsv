@@ -97,5 +97,7 @@ breaded shrimp	crustacean-shellfish wheat	egg milk soy		breaded-shrimp
 popcorn shrimp	crustacean-shellfish wheat	egg milk soy		breaded-shrimp	
 clam strips	wheat	egg milk soy		clam-strip	
 stuffed clams	milk wheat	egg sesame soy		stuffed-clam	
-breaded calamari		egg milk soy wheat		breaded-calamari	
+breaded calamari		egg fish milk soy wheat		breaded-calamari	
 breaded scallops		egg milk soy wheat		breaded-scallop	
+breaded prawns	crustacean-shellfish wheat	egg milk soy		breaded-shrimp	
+fried catfish	fish wheat	egg milk soy		breaded-fish	

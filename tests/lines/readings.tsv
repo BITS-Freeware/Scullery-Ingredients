@@ -430,8 +430,10 @@ cooks	breaded shrimp	breaded-shrimp		crustacean-shellfish (contains), egg (may),
 cooks	popcorn shrimp	breaded-shrimp		crustacean-shellfish (contains), egg (may), milk (may), soy (may), wheat (contains)						
 cooks	clam strips	clam-strip		egg (may), milk (may), soy (may), wheat (contains)						
 cooks	stuffed clams	stuffed-clam		egg (may), milk (contains), sesame (may), soy (may), wheat (contains)						
-cooks	breaded calamari	breaded-calamari		egg (may), milk (may), soy (may), wheat (may)						
+cooks	breaded calamari	breaded-calamari		egg (may), fish (may), milk (may), soy (may), wheat (may)						
 cooks	breaded scallops	breaded-scallop		egg (may), milk (may), soy (may), wheat (may)						
+cooks	breaded prawns	breaded-shrimp		crustacean-shellfish (contains), egg (may), milk (may), soy (may), wheat (contains)						
+cooks	fried catfish	breaded-fish		egg (may), fish (contains), milk (may), soy (may), wheat (contains)						
 cooks	yellow onion, diced	yellow-onion		none						
 cooks	large onion, thinly sliced	onion		none						
 cooks	red onion, finely chopped	red-onion		none						
