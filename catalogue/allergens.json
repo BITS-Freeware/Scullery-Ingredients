@@ -17,7 +17,7 @@
         "onion-ring", "chicken-sausage", "andouille", "mortadella", "turkey-sausage", "deli-meat",
         "pork-rind", "chicken-tender", "hot-link", "dashi", "breadcrumbs", "cracker", "sourdough",
         "pita", "english-muffin", "flatbread", "whole-wheat-bread", "chicken-nugget",
-        "chicken-patty", "breaded-chicken", "buffalo-wing"
+        "chicken-patty", "breaded-chicken", "buffalo-wing", "chicken-bouillon", "beef-bouillon"
       ],
       "exactMayNodes": ["sausage", "bread", "stock"]
     },
@@ -28,7 +28,7 @@
       "mayNodes": [
         "pasta", "imitation-crab", "jalapeno-popper", "onion-ring", "chicken-tender", "seafood-mix",
         "breadcrumbs", "naan", "flatbread", "croissant", "chicken-nugget", "buffalo-wing",
-        "breaded-chicken"
+        "breaded-chicken", "spring-roll-wrapper"
       ],
       "exactMayNodes": ["noodle", "horseradish", "bread"]
     },
@@ -85,7 +85,8 @@
         "creamed-spinach", "sweet-potato-fry", "jalapeno-popper", "onion-ring", "deli-meat",
         "chicken-tender", "beef-jerky", "roe", "oyster-sauce", "gochujang", "ponzu", "xo-sauce",
         "za-atar", "rice-wine", "dashi", "chicken-nugget", "chicken-patty", "breaded-chicken",
-        "buffalo-wing", "turkey-jerky", "pork-jerky"
+        "buffalo-wing", "turkey-jerky", "pork-jerky", "chicken-bouillon", "beef-bouillon",
+        "spring-roll-wrapper"
       ],
       "exactMayNodes": [
         "flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend", "stock"
@@ -110,7 +111,7 @@
         "challah", "naan", "english-muffin", "ciabatta", "rye-bread", "flatbread", "bagel",
         "whole-wheat-bread", "croissant", "chicken-nugget", "chicken-patty", "breaded-chicken",
         "buffalo-wing", "boneless-wing", "turkey-ham", "beef-patty", "beef-crumble", "turkey-jerky",
-        "pork-jerky", "beef-sausage"
+        "pork-jerky", "beef-sausage", "chicken-bouillon", "beef-bouillon", "spring-roll-wrapper"
       ],
       "exactMayNodes": ["plant-milk", "sausage", "tuna", "bread", "stock"]
     },

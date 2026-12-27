@@ -14,7 +14,7 @@
       "kind": "ingredient",
       "name": "chicken stock",
       "parentId": "stock",
-      "aliases": ["chicken broth", "chicken bouillon", "chicken bouillon cube", "chicken base"],
+      "aliases": ["chicken broth", "chicken base"],
       "contains": ["chicken"]
     },
     {
@@ -29,7 +29,7 @@
       "kind": "ingredient",
       "name": "beef stock",
       "parentId": "stock",
-      "aliases": ["beef broth", "beef bouillon", "beef consommé", "consommé"],
+      "aliases": ["beef broth", "beef consommé", "consommé"],
       "contains": ["beef"]
     },
     {

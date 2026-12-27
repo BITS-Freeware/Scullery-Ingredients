@@ -87,13 +87,13 @@ Nothing here reviews an entry. Each entry below is still a seed entry with no `b
 | Bone broth | bone broth, chicken bone broth, beef bone broth | 69 from 36 | nothing |
 
 - **Plain stock now warns of possible soy, wheat, and milk, for itself alone.** “Bouillon,” “bouillon cube,” and “stock cube” are names of `stock`, and dashi is a kind of it. No label is sold as a plain bouillon cube or stock cube, so the three classes are inferred from chicken and beef bouillon, on belief. Cartons of broth rarely declare anything, so chicken stock, beef stock, and vegetable stock don’t take the warning.
-- **“Chicken bouillon,” “beef bouillon,” “chicken stock cube,” and “beef stock cube” still give no warning.** They read as chicken stock and beef stock. An entry of their own takes a name away from those entries, which the change report counts as a loosening, so it follows in a pull request that needs the maintainer’s label.
+- **“Chicken bouillon,” “beef bouillon,” “chicken stock cube,” and “beef stock cube” gave no warning after this.** They read as chicken stock and beef stock. An entry of their own takes a name away from those entries, which the change report counts as a loosening, so it came in a pull request that needs the maintainer’s label. The two entries’ surveys are on file under `evidence/`. They take the entries’ other names as terms, so chicken bouillon counts 34 labels there, one more than the table above: soy on 7, wheat on 5, and milk on 2.
 - **“Chicken base”** is a name of chicken stock and gives no warning either. Its entry waits in pull request 126.
 - **“Vegetable bouillon” and “vegetable stock cube”** read as vegetable stock. Two labels are sold under the name and neither declares anything, which proves nothing either way.
 
 ## Left for later
 
-- **Spring roll wrappers** are a name of rice paper. The terms were rice paper, spring roll wrappers, spring roll wrapper, rice paper wrappers, and spring roll pastry. Of the five labels, four declare nothing, three of them sold as rice paper, and one wheat pastry wrapper declares wheat and soy. Listing rice paper would put a false wheat warning on rice paper, so the wrapper gets an entry of its own, in the pull request with bouillon.
+- **Spring roll wrappers** are a name of rice paper. The terms were rice paper, spring roll wrappers, spring roll wrapper, rice paper wrappers, and spring roll pastry. Of the five labels, four declare nothing, three of them sold as rice paper, and one wheat pastry wrapper declares wheat and soy. Listing rice paper would put a false wheat warning on rice paper, so the wrapper has an entry of its own, left `unknown`, from the pull request with bouillon.
 - **Coconut yogurt** reads as coconut and yogurt, and warns of milk for certain. Two of its 10 labels declare milk. An entry of its own lowers that warning, so it is the maintainer’s to decide, with the dairy batch.
 - **Amaretto** reads as liqueur. No label is sold under the name, since spirits aren’t in the label data. It waits for the drinks batch.
 - **“Vegetarian oyster sauce”** reads as nothing. It waits for the condiments batch.

@@ -832,7 +832,7 @@ cooks	homemade chicken stock or water	chicken-stock water		none
 cooks	vegetable broth	vegetable-stock		none						
 cooks	beef broth	beef-stock		none						
 cooks	bone broth	bone-broth		none		meat				
-cooks	chicken bouillon cube	chicken-stock		none		wheat soy milk				
+cooks	chicken bouillon cube	chicken-bouillon		milk (may), soy (may), wheat (may)						
 cooks	vegetable bouillon	vegetable-stock		none		wheat soy milk				
 cooks	stock	stock		crustacean-shellfish (may), fish (may), milk (may), soy (may), wheat (may)				crustacean-shellfish fish milk soy wheat		
 cooks	canned crushed tomatoes	crushed-tomatoes		none						
@@ -855,6 +855,9 @@ cooks	liquid smoke		liquid smoke	none	liquid smoke
 cooks	1 bouillon cube	stock		crustacean-shellfish (may), fish (may), milk (may), soy (may), wheat (may)						
 cooks	1 stock cube, crumbled	stock		crustacean-shellfish (may), fish (may), milk (may), soy (may), wheat (may)						
 cooks	2 tbsp oyster flavored sauce	oyster-sauce		crustacean-shellfish (may), fish (may), soy (may), wheat (may)						
+cooks	2 beef bouillon cubes	beef-bouillon		milk (may), soy (may), wheat (may)						
+cooks	1 tsp chicken bouillon powder	chicken-bouillon		milk (may), soy (may), wheat (may)						
+cooks	1 tbsp chicken flavor bouillon	chicken-bouillon		milk (may), soy (may), wheat (may)						
 cooks	soy sauce	soy-sauce		soy (contains), wheat (contains)						
 cooks	low-sodium soy sauce	soy-sauce		soy (contains), wheat (contains)						
 cooks	light soy sauce	soy-sauce		soy (contains), wheat (contains)						
@@ -917,7 +920,7 @@ cooks	somen		somen	none	somen	wheat
 cooks	wonton wrappers	wonton-wrapper		egg (may), wheat (contains)						
 cooks	dumpling wrappers	wonton-wrapper		egg (may), wheat (contains)						
 cooks	egg roll wrappers	egg-roll-wrapper		egg (contains), wheat (contains)						
-cooks	spring roll wrappers	rice-paper		none		wheat				
+cooks	spring roll wrappers	spring-roll-wrapper		egg (may), soy (may), wheat (may)				egg soy		
 cooks	rice paper wrappers	rice-paper	wrapper	none	wrapper					
 cooks	gyoza wrappers	wonton-wrapper		egg (may), wheat (contains)				egg		
 cooks	kimchi, chopped		kimchi	none	kimchi	fish crustacean-shellfish				
@@ -951,6 +954,7 @@ cooks	tapioca pearls		tapioca pearl	none	tapioca pearl
 cooks	roasted peanuts, crushed	peanut		peanuts (contains)						
 cooks	tsuyu		tsuyu	none	tsuyu	soy fish wheat				
 cooks	2 tablespoons soy	soybean		soy (contains), wheat (may)						
+cooks	12 spring roll wrappers, thawed	spring-roll-wrapper		egg (may), soy (may), wheat (may)						
 cooks	Thai red curry paste	curry-paste	thai	crustacean-shellfish (may), fish (may), peanuts (may)	thai			peanuts		
 cooks	green curry paste	curry-paste		crustacean-shellfish (may), fish (may), peanuts (may)				peanuts		
 cooks	massaman curry paste	curry-paste	massaman	crustacean-shellfish (may), fish (may), peanuts (may)	massaman					
@@ -1004,7 +1008,7 @@ cooks	banana ketchup	banana ketchup		none
 cooks	bagoong		bagoong	none	bagoong	crustacean-shellfish fish				
 cooks	annatto seeds		annatto seed	none	annatto seed					
 cooks	ube halaya		ube halaya	none	ube halaya	milk				
-cooks	lumpia wrappers		lumpia wrapper	none	lumpia wrapper	wheat				
+cooks	lumpia wrappers	spring-roll-wrapper		egg (may), soy (may), wheat (may)		wheat		egg soy		
 cooks	pancit canton noodles		pancit canton noodle	none	pancit canton noodle	wheat egg				
 cooks	corn tortillas, warmed	tortilla	warmed	soy (may), wheat (may)			wheat	soy wheat		
 cooks	flour tortillas, burrito-size	tortilla	burrito-size	soy (may), wheat (may)	burrito-size	wheat		soy		
