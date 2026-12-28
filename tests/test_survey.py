@@ -554,7 +554,8 @@ class SurveyTests(unittest.TestCase):
             "this run counts 10", aisle])
         more = dict(old, labels=14, records=old["records"] + ["a record no run finds"])
         self.assertEqual(survey.fewer(new, more, left["soy-sauce"])[1:], [
-            aisle, "    1 of them no longer count for another reason, such as a term taken away"])
+            aisle, "    1 of them no longer counts for another reason, such as a term taken away "
+                   "or a newer label of the same package"])
         # a run that counts more labels than before can lose an aisle too
         with tempfile.TemporaryDirectory() as folder:
             data = write_data(folder, plain + beside)

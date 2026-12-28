@@ -428,7 +428,9 @@ def fewer(record, old, left):
     More terms can shrink a survey: they draw in labels from other aisles,
     and an aisle that held 15% of the food's labels then holds less and
     stops counting. The labels it held are the food itself, so the terms
-    need another look. The run may still count more labels than before."""
+    need another look. The run may still count more labels than before. A
+    wider term can also find a newer label of a package that was counted
+    under its older one; the food still counts then, under another record."""
     if not old or old.get("dataDate") != record["dataDate"]:
         return []
     gone = set(old.get("records", [])) - set(record["records"])
@@ -443,8 +445,8 @@ def fewer(record, old, left):
                      f"which no longer holds {USUAL_SHARE:.0%} of the food's labels")
     other = len(gone) - sum(aisles.values())
     if other:
-        lines.append(f"    {other} of them no longer count for another reason, "
-                     "such as a term taken away")
+        lines.append(f"    {other} of them no longer count{'s' if other == 1 else ''} for another "
+                     "reason, such as a term taken away or a newer label of the same package")
     return lines
 
 
