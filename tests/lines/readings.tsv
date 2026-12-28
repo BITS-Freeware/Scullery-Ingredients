@@ -235,6 +235,7 @@ cooks	frozen yogurt	frozen-yogurt		egg (may), milk (contains), peanuts (may), so
 cooks	frozen yogurt covered raisins	yogurt-covered-raisin		milk (contains), soy (contains)						
 cooks	cream cheese frosting	cream-cheese-frosting		milk (contains), soy (may)						
 cooks	coconut milk powder	coconut-milk-powder		milk (may)						
+cooks	frozen Greek yogurt	frozen-greek-yogurt		egg (may), milk (contains), peanuts (may), soy (may), wheat (may)						
 cooks	boneless, skinless chicken breasts	chicken-breast		none						
 cooks	boneless, skinless chicken thighs, trimmed	chicken-thigh		none						
 cooks	chicken wings, tips removed	chicken-wing	tip removed	none						
