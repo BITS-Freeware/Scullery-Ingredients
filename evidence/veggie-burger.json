@@ -1,0 +1,48 @@
+{
+  "id": "veggie-burger",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "veggie burger", "veggie burgers", "vegetarian burger", "vegetarian burgers",
+    "plant based burger", "plant based burgers", "plant-based burger", "plant-based burgers",
+    "veggie patty", "veggie patties", "vegetable burger", "vegetable burgers", "meatless burger",
+    "meatless burgers", "veggie burger patty", "veggie burger patties", "plant based burger patty",
+    "plant based burger patties", "plant-based burger patty", "plant-based burger patties",
+    "vegan burger", "vegan burgers"
+  ],
+  "labels": 51,
+  "makers": 26,
+  "classes": {
+    "milk": {
+      "labels": 10,
+      "makers": 4
+    },
+    "egg": {
+      "labels": 7,
+      "makers": 3
+    },
+    "tree-nuts": {
+      "labels": 1,
+      "makers": 1
+    },
+    "wheat": {
+      "labels": 26,
+      "makers": 12
+    },
+    "soy": {
+      "labels": 32,
+      "makers": 13
+    },
+    "sesame": {
+      "labels": 3,
+      "makers": 2
+    }
+  },
+  "records": [
+    2234562, 2234577, 2330411, 2339145, 2371762, 2374186, 2378933, 2381522, 2385582, 2389070,
+    2390230, 2396221, 2399013, 2399532, 2399536, 2402919, 2413381, 2419263, 2419817, 2424000,
+    2425825, 2428448, 2430271, 2444824, 2466132, 2472980, 2505311, 2518341, 2548361, 2566192,
+    2593331, 2595346, 2599104, 2599172, 2607163, 2611359, 2623802, 2623804, 2623805, 2623809,
+    2630782, 2651528, 2677998, 2718962, 2718990, 2718991, 2719624, 2738100, 2740118, 2740119,
+    2740120
+  ]
+}

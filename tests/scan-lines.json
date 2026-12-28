@@ -289,10 +289,6 @@
       "reason": "Hides three. The line reads as lobster, with “bisque” left over. All 16 labels declare milk, 13 wheat, and 3 fish. Pull request 128 gives bisque and lobster bisque entries, and it needs the label."
     },
     {
-      "line": "salmon burgers",
-      "reason": "Hides four. The line reads as salmon, with “burger” left over. Of 39 labels, 18 declare egg, 14 milk, 14 wheat, and 6 soy. A cook buys the patties as an ingredient. STATUS.md lists it among the next pull requests, which need the label."
-    },
-    {
       "line": "tuna salad",
       "reason": "Hides four. The line reads as tuna, with “salad” left over. Of 31 labels, 28 declare egg, 17 wheat, 7 soy, and 2 milk. A cook buys it as a filling. STATUS.md lists it among the next pull requests, which need the label."
     },
@@ -337,10 +333,6 @@
       "reason": "Hides, as a dish or a snack. The line reads as crab, with “soup” left over. Of 10 labels, 9 declare milk, 4 fish, and 3 wheat. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
     },
     {
-      "line": "shrimp burger",
-      "reason": "Hides, as a dish or a snack. The line reads as shrimp, with “burger” left over. Of 7 labels, 6 each declare milk and egg, and 5 wheat. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
-    },
-    {
       "line": "shrimp dip",
       "reason": "Hides, as a dish or a snack. The line reads as shrimp, with “dip” left over. All 7 labels declare milk, and 5 declare egg. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
     },
@@ -371,10 +363,6 @@
     {
       "line": "fish cakes",
       "reason": "Hides, as a dish or a snack. The line reads as fish, with “cake” left over. Of 5 labels, 3 each declare egg and wheat, and 2 each milk and soy. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
-    },
-    {
-      "line": "fish nuggets",
-      "reason": "Hides, as a dish or a snack. The line reads as fish, with “nugget” left over. All 5 labels declare wheat, and 3 declare soy. It leaves a word over, so it is on the list for Phase 3 in STATUS.md."
     },
     {
       "line": "lobster cakes",
@@ -447,6 +435,30 @@
     {
       "line": "chunk light tuna",
       "reason": "Hides two, in one flavored pouch. The labels the scan counts have a flavor before the name. Three ranch pouches declare milk, and “ranch chunk light tuna” reads as ranch dressing and canned tuna and warns of it. One herb and garlic pouch lists butter and wheat flour (record 2449812), and “herb & garlic chunk light tuna” reads as garlic and canned tuna and warns of neither. Flavored pouches are on the list for Phase 3 in STATUS.md. The plain can declares fish, and soy on some, and the entry warns of both."
+    },
+    {
+      "line": "nuggets",
+      "reason": "No allergen is hidden by the word. The labels that declare fish are catfish and pollock nuggets, and those that declare peanuts or tree nuts are pretzel nuggets filled with peanut butter, snack mixes, and chocolate with almonds. Each names its fish or its nut, and a line would too. Pollock reads as nothing yet, which STATUS.md lists for Phase 3."
+    },
+    {
+      "line": "burgers",
+      "reason": "No allergen is hidden by the word. The labels that declare fish or shellfish are salmon, tuna, pollock, mahi-mahi, and shrimp burgers, and each names it."
+    },
+    {
+      "line": "burger patties",
+      "reason": "No allergen is hidden by the word. The labels that declare fish are fish burgers that name the fish."
+    },
+    {
+      "line": "patties",
+      "reason": "No allergen is hidden by the word. The labels that declare sesame are burgers sold on a sesame seed bun, and a bun warns of sesame."
+    },
+    {
+      "line": "breaded",
+      "reason": "No allergen is hidden by the word. The labels that declare fish are breaded fish sticks and fillets, and each names the fish."
+    },
+    {
+      "line": "breaded nuggets",
+      "reason": "No allergen is hidden by the words. The labels that declare fish are breaded fish nuggets, and each names the fish."
     }
   ]
 }

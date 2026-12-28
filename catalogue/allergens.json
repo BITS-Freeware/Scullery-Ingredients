@@ -24,7 +24,8 @@
         "beef-base", "gravy", "chicken-base", "soup-base", "breaded-fish", "breaded-shrimp",
         "clam-strip", "breaded-calamari", "breaded-scallop", "chicken-marsala", "soup",
         "bread-roll", "potato-roll", "cinnamon-roll", "chowder", "lobster-base", "shrimp-base",
-        "crab-base", "fish-base", "stew-seasoning", "seasoning-mix", "taco-seasoning"
+        "crab-base", "fish-base", "stew-seasoning", "seasoning-mix", "taco-seasoning", "breaded",
+        "nugget", "patty", "burger", "veggie-burger"
       ],
       "exactMayNodes": ["sausage", "bread", "stock", "chicken-cutlet"]
     },
@@ -37,7 +38,8 @@
         "breadcrumbs", "naan", "flatbread", "croissant", "chicken-nugget", "buffalo-wing",
         "breaded-chicken", "spring-roll-wrapper", "grana-padano", "breaded-fish", "breaded-shrimp",
         "clam-strip", "stuffed-clam", "breaded-calamari", "breaded-scallop", "chicken-parmesan",
-        "soup", "bread-roll", "cinnamon-roll", "bisque"
+        "soup", "bread-roll", "cinnamon-roll", "bisque", "breaded", "patty", "burger",
+        "veggie-burger"
       ],
       "exactMayNodes": ["noodle", "horseradish", "bread", "chicken-cutlet"]
     },
@@ -102,7 +104,8 @@
         "spring-roll-wrapper", "beef-base", "gravy", "chicken-base", "soup-base",
         "breaded-calamari", "breaded-scallop", "chicken-marsala", "soup", "chowder", "bisque",
         "cream-of-chicken-soup", "chili-seasoning", "stew-seasoning", "seasoning-mix",
-        "taco-seasoning", "shrimp-base", "cooked-beef-strip"
+        "taco-seasoning", "shrimp-base", "cooked-beef-strip", "breaded", "nugget", "patty",
+        "burger", "veggie-burger"
       ],
       "exactMayNodes": [
         "flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend", "stock",
@@ -134,7 +137,8 @@
         "breaded-fish", "breaded-shrimp", "clam-strip", "stuffed-clam", "breaded-calamari",
         "breaded-scallop", "chicken-parmesan", "chicken-marsala", "soup", "bread-roll",
         "potato-roll", "cinnamon-roll", "chowder", "lobster-base", "shrimp-base", "crab-base",
-        "stew-seasoning", "seasoning-mix", "bisque", "taco-seasoning", "cooked-beef-strip"
+        "stew-seasoning", "seasoning-mix", "bisque", "taco-seasoning", "cooked-beef-strip",
+        "breaded", "nugget", "patty", "burger", "veggie-burger"
       ],
       "exactMayNodes": ["plant-milk", "sausage", "tuna", "bread", "stock", "chicken-cutlet"]
     },
@@ -146,7 +150,7 @@
         "bagel", "bun", "kale-chip", "hoisin-sauce", "gochujang", "chili-oil", "teriyaki-sauce",
         "breadcrumbs", "cracker", "za-atar", "baguette", "challah", "naan", "flatbread",
         "whole-wheat-bread", "pork-jerky", "stuffed-clam", "bread-roll", "potato-roll",
-        "seasoning-mix"
+        "seasoning-mix", "veggie-burger"
       ],
       "exactMayNodes": ["bread"]
     }

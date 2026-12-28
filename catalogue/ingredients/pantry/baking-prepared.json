@@ -790,6 +790,53 @@
       "contains": ["cinnamon"],
       "aisle": "Bakery",
       "since": 3
+    },
+    {
+      "id": "breaded",
+      "kind": "ingredient",
+      "name": "breaded",
+      "parentId": "prepared",
+      "aliases": ["battered"],
+      "basis": "unknown",
+      "since": 3
+    },
+    {
+      "id": "nugget",
+      "kind": "ingredient",
+      "name": "nugget",
+      "parentId": "prepared",
+      "basis": "unknown",
+      "since": 3
+    },
+    {
+      "id": "patty",
+      "kind": "ingredient",
+      "name": "patty",
+      "parentId": "prepared",
+      "basis": "unknown",
+      "since": 3
+    },
+    {
+      "id": "burger",
+      "kind": "ingredient",
+      "name": "burger",
+      "parentId": "prepared",
+      "basis": "unknown",
+      "since": 3
+    },
+    {
+      "id": "veggie-burger",
+      "kind": "ingredient",
+      "name": "veggie burger",
+      "parentId": "prepared",
+      "aliases": [
+        "vegetarian burger", "plant based burger", "plant-based burger", "veggie patty",
+        "vegetable burger", "meatless burger", "veggie burger patty", "plant based burger patty",
+        "plant-based burger patty", "vegan burger"
+      ],
+      "basis": "surveyed",
+      "aisle": "Frozen",
+      "since": 3
     }
   ]
 }
