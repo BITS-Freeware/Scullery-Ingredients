@@ -1374,7 +1374,7 @@
     },
     {
       "line": "bbq chicken wings",
-      "reason": "No allergen is hidden. The labels that declare wheat or soy are honey barbecue wings, sauced and named so."
+      "reason": "Hides wheat and soy, as a dish or a snack. Of 4 labels, 3 declare wheat and 3 soy. The three are honey barbecue wings, sold cooked with a seasoning that holds wheat. The app leaves “bbq” over and reads the line as chicken wings, a raw cut. It is on the list for Phase 3."
     },
     {
       "line": "beef burgers",
@@ -1398,7 +1398,7 @@
     },
     {
       "line": "beef jerky",
-      "reason": "No allergen is hidden. The labels with more words before the name that declare sesame are Korean barbecue and other sesame-flavored jerkies, named for their flavor. The jerky’s survey counts sesame on 2 of 280 labels."
+      "reason": "Hides sesame. Of 170 labels, 10 declare sesame. They are labels with more words before the name, from 7 makers: Korean barbecue, Japanese barbecue, teriyaki, bourbon barbecue, and mango habanero jerkies, and one named for sesame. Two labels with shorter names declare it too (records 2417480 and 2510921). The survey for beef jerky counts sesame on 2 of 280 labels, so the entry gives no sesame warning. A possible sesame on beef jerky would only tighten. It is a row of “Open work” in STATUS.md."
     },
     {
       "line": "beef knockwurst",
@@ -1426,7 +1426,7 @@
     },
     {
       "line": "beef sticks",
-      "reason": "No allergen is hidden. The labels with more words before the name that declare milk are beef and cheese sticks, named for the cheese."
+      "reason": "No allergen is hidden. The labels with more words before the name that declare milk are beef and cheese sticks, named for the cheese, and one jalapeno stick made with dry milk (record 2297588). The survey for beef sticks counts milk on 1 of 45 labels, which is below the level at which a survey shows a possible allergen."
     },
     {
       "line": "beef taco",
@@ -1463,10 +1463,6 @@
     {
       "line": "berry pie",
       "reason": "Hides milk, egg, wheat, and soy, as a dish or a snack. Of 9 labels, 5 declare milk, 2 egg, 9 wheat, and 2 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “pie” over. It is on the list for Phase 3."
-    },
-    {
-      "line": "big franks",
-      "reason": "Hides wheat, on a stand-in. Of 3 labels, 3 declare wheat. All three labels are one meatless frank made of wheat gluten and soy protein (records 2490047, 2490048, and 2491249). The line reads as hot dog, which warns of possible milk and soy. It is on the list for Phase 3 with the other stand-ins."
     },
     {
       "line": "bing cherries",
@@ -1538,15 +1534,15 @@
     },
     {
       "line": "bratwurst",
-      "reason": "No allergen is hidden. The labels with more words before the name that declare wheat or soy are a seasoned chicken bratwurst and plant-based bratwursts, which are stand-ins."
+      "reason": "Hides wheat and soy. Of 52 labels, 3 declare wheat and 6 soy. They are labels with more words before the name. Soy is on a beef bratwurst (record 2414045), three bratwursts of one maker (records 2538724, 2538728, and 2538732), a seasoned chicken bratwurst, and a plant-based one, which is a stand-in. Wheat is on two plant-based ones and an apple-flavored one, and two labels with shorter names declare it too, one for wheat flour and one for beer (records 2480143 and 2465706). The survey for bratwurst counts soy on 1 of 53 labels and wheat on 1, so the entry warns of neither. A possible soy or wheat on bratwurst would only tighten. It is a row of “Open work” in STATUS.md."
     },
     {
       "line": "breakfast sausage",
-      "reason": "No allergen is hidden. The labels that declare milk are egg scrambles with bacon and cheese and a cheddar sausage, named for the cheese. The labels with more words before the name that declare wheat or soy are sandwich kits with cheese and a plant-based stand-in."
+      "reason": "No allergen is hidden. The labels that declare milk are egg scrambles with bacon and cheese, a cheddar sausage, named for the cheese, and one plain sausage made with milk powder (record 2480668). The survey for pork sausage counts milk on 1 of 109 labels, which is below the level at which a survey shows a possible allergen. The labels with more words before the name that declare wheat or soy are sandwich kits with cheese and a plant-based stand-in."
     },
     {
       "line": "breakfast sausage links",
-      "reason": "No allergen is hidden. The labels that declare soy are two plant-protein links, which are stand-ins, and two labels of one maker’s fully cooked links made with soy protein concentrate (records 2736938 and 2736939). The survey for pork sausage counts soy on 1 of 109 labels."
+      "reason": "No allergen is hidden. The labels that declare soy are three plant-protein links, which are stand-ins, and two labels of one maker’s fully cooked links made with soy protein concentrate (records 2736938 and 2736939). The survey for pork sausage counts soy on 1 of 109 labels."
     },
     {
       "line": "broccoli",
@@ -1654,7 +1650,7 @@
     },
     {
       "line": "cheesy broccoli",
-      "reason": "No allergen is hidden. The labels with more words before the name that declare milk are broccoli in a cheese sauce, named so."
+      "reason": "Hides milk, as a dish or a snack. Of 4 labels, 4 declare milk. They are labels with more words before the name, and each is broccoli in a cheese sauce. The app leaves “cheesy” over. It is on the list for Phase 3."
     },
     {
       "line": "chef iceberg lettuce",
@@ -1714,7 +1710,7 @@
     },
     {
       "line": "chicken breast fries",
-      "reason": "Hides wheat and soy, as a dish or a snack. Of 4 labels, 4 declare wheat and 4 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “fries” over. It is on the list for Phase 3."
+      "reason": "Hides wheat and soy. Of 4 labels, 4 declare wheat and 4 soy. The labels are breaded chicken breast cut like fries. The app leaves “fries” over and reads the line as chicken breast. Breaded chicken and chicken nuggets have entries, and this name isn’t a name of either. It is a row of “Open work” in STATUS.md."
     },
     {
       "line": "chicken breast meat",
@@ -1750,7 +1746,7 @@
     },
     {
       "line": "chicken dippers",
-      "reason": "Hides wheat, as a dish or a snack. Of 3 labels, 3 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “dippers” over. It is on the list for Phase 3."
+      "reason": "Hides wheat. Of 3 labels, 3 declare wheat. The labels are breaded chicken pieces for dipping. The app leaves “dippers” over and reads the line as chicken. Breaded chicken and chicken nuggets have entries, and this name isn’t a name of either. It is a row of “Open work” in STATUS.md."
     },
     {
       "line": "chicken dipping",
@@ -1774,7 +1770,7 @@
     },
     {
       "line": "chicken fries",
-      "reason": "Hides wheat and soy, as a dish or a snack. Of 13 labels, 13 declare wheat and 4 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “fries” over. It is on the list for Phase 3."
+      "reason": "Hides wheat and soy. Of 13 labels, 13 declare wheat and 4 soy. The labels are breaded chicken cut like fries. The app leaves “fries” over and reads the line as chicken. Breaded chicken and chicken nuggets have entries, and this name isn’t a name of either. It is a row of “Open work” in STATUS.md."
     },
     {
       "line": "chicken noodle",
@@ -1790,7 +1786,7 @@
     },
     {
       "line": "chicken popcorn",
-      "reason": "Hides wheat, as a dish or a snack. Of 4 labels, 4 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “popcorn” over. It is on the list for Phase 3."
+      "reason": "Hides wheat. Of 4 labels, 4 declare wheat. The labels are small breaded chicken pieces. The app leaves “popcorn” over and reads the line as chicken. Breaded chicken and chicken nuggets have entries, and this name isn’t a name of either. It is a row of “Open work” in STATUS.md."
     },
     {
       "line": "chicken potstickers",
@@ -1886,7 +1882,7 @@
     },
     {
       "line": "chipped beef",
-      "reason": "Hides milk, as a dish or a snack. Of 3 labels, 2 declare milk. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “chipped” over. It is on the list for Phase 3."
+      "reason": "Hides milk, as a dish or a snack. Of 3 labels, 2 declare milk. Both are creamed chipped beef, a dish in a milk sauce. Chipped beef itself is dried beef, which cooks buy as an ingredient and which declares no allergen here. The app leaves “chipped” over and reads the line as beef. It is on the list for Phase 3."
     },
     {
       "line": "chopped romaine",
@@ -1894,7 +1890,7 @@
     },
     {
       "line": "chorizo",
-      "reason": "No allergen is hidden. The labels that declare milk, egg, or wheat are burrito bowls, charcuterie trays with cheese, and an empanada that name chorizo first. Chorizo itself warns of possible soy."
+      "reason": "No allergen is hidden. The labels that declare milk, egg, or wheat are burrito bowls, charcuterie trays with cheese, breakfast pockets, and an empanada that name chorizo first, and two plain chorizos made with lactose or dry milk (records 2475632 and 2667402). The survey for chorizo counts milk on 2 of 59 labels, which is below the level at which a survey shows a possible allergen. Chorizo itself warns of possible soy."
     },
     {
       "line": "chorizo sausage",
@@ -1914,7 +1910,7 @@
     },
     {
       "line": "cocktail franks",
-      "reason": "No allergen is hidden. The labels with more words before the name that declare wheat are mini hot dogs baked in a sweet bread."
+      "reason": "No allergen is hidden. The labels with more words before the name that declare wheat are mini hot dogs wrapped in a sweet bread and two labels of franks sold wrapped in pastry."
     },
     {
       "line": "coconut",
@@ -2030,7 +2026,7 @@
     },
     {
       "line": "corn flakes",
-      "reason": "Hides wheat, as a dish or a snack. Of 10 labels, 4 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “flakes” over. It is on the list for Phase 3."
+      "reason": "Hides wheat, which is for the cereals to answer. Of 10 labels, 4 declare wheat. The four are mixed cereals that name corn flakes first. Corn flakes are a cereal cooks use as an ingredient, and the catalogue has no entry for them. The app leaves “flakes” over and reads the line as corn. The rest of the pantry is reviewed in a later batch, and STATUS.md lists the line until then."
     },
     {
       "line": "corn muffin",
@@ -2102,7 +2098,7 @@
     },
     {
       "line": "crispy chicken",
-      "reason": "No allergen is hidden. The labels with more words before the name that declare wheat or soy are breaded crispy chicken, named so."
+      "reason": "Hides wheat and soy. Of 3 labels, 3 declare wheat and 3 soy. All three are breaded chicken, two seasoned and one in a sauce. The app leaves “crispy” over and reads the line as chicken. Breaded chicken and chicken nuggets have entries, and this name isn’t a name of either. It is a row of “Open work” in STATUS.md."
     },
     {
       "line": "crust pepperoni",
@@ -2166,7 +2162,7 @@
     },
     {
       "line": "eggplant",
-      "reason": "No allergen is hidden. The labels with more words before the name that declare egg are a grilled eggplant salad of one maker."
+      "reason": "No allergen is hidden. The labels with more words before the name that declare egg are prepared grilled eggplant in mayonnaise, from 3 makers, and a baked stacked eggplant."
     },
     {
       "line": "eggplant cutlets",
@@ -2210,7 +2206,7 @@
     },
     {
       "line": "franks",
-      "reason": "No allergen is hidden. The labels that declare wheat are three labels of one meatless frank made of wheat gluten, which has a reason of its own under “big franks.”"
+      "reason": "No allergen is hidden. The labels that declare wheat are three labels of one meatless frank made of wheat gluten, a stand-in sold under its maker’s own name for it (records 2490047, 2490048, and 2491249)."
     },
     {
       "line": "free mints",
@@ -2222,7 +2218,7 @@
     },
     {
       "line": "fried chicken",
-      "reason": "Hides milk, egg, wheat, and soy. Of 9 labels, 5 declare milk, 3 egg, 9 wheat, and 4 soy. It names a made food that cooks buy as an ingredient, a food the catalogue lacks. The app leaves “fried” over. It is a row of “Open work” in STATUS.md."
+      "reason": "Hides milk, egg, wheat, and soy. Of 9 labels, 5 declare milk, 3 egg, 9 wheat, and 4 soy. The labels are breaded and fried chicken. The app leaves “fried” over and reads the line as chicken. Breaded chicken has an entry, and this name isn’t one of its names. It is a row of “Open work” in STATUS.md."
     },
     {
       "line": "fried potatoes",
@@ -2326,7 +2322,7 @@
     },
     {
       "line": "ginger snaps",
-      "reason": "Hides wheat and soy, as a dish or a snack. Of 6 labels, 6 declare wheat and 5 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “snaps” over. It is on the list for Phase 3."
+      "reason": "Hides wheat and soy, which is for the cookies to answer. Of 6 labels, 6 declare wheat and 5 soy. Ginger snaps are a cookie cooks buy for crusts, and the catalogue has no entry for them. The app leaves “snaps” over and reads the line as ginger. The rest of the pantry is reviewed in a later batch, and STATUS.md lists the line until then."
     },
     {
       "line": "ginger vinaigrette",
@@ -2334,11 +2330,11 @@
     },
     {
       "line": "glazed carrots",
-      "reason": "No allergen is hidden. The labels with more words before the name that declare milk are carrots sold in a maple butter glaze."
+      "reason": "Hides milk, as a dish or a snack. Of 3 labels, 3 declare milk. They are labels with more words before the name, and each is carrots sold in a maple butter glaze. The app leaves “glazed” over. It is on the list for Phase 3."
     },
     {
       "line": "goji berries",
-      "reason": "Hides milk and soy, as a dish or a snack. Of 3 labels, 3 declare milk and 3 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “goji” over. It is on the list for Phase 3."
+      "reason": "No allergen is hidden. The labels with more words before the name that declare milk or soy are goji berries covered in chocolate or yogurt, named so. A cook’s goji berries are the dried fruit. The app leaves “goji” over and reads the line as berry, and the missing name is a row of “Open work” in STATUS.md."
     },
     {
       "line": "gourmet chicken breast",
@@ -2382,11 +2378,11 @@
     },
     {
       "line": "grilled chicken breast",
-      "reason": "No allergen is hidden. The labels that declare soy are seasoned and flavored grilled chicken breasts, such as a Korean barbecue kind. The labels with more words before the name that declare wheat are flavored grilled chicken breasts and a pasta meal."
+      "reason": "Hides soy. Of 6 labels, 2 declare soy. Both are plain grilled chicken breasts made with soy protein, from 2 makers (records 2620781 and 2488190). The app leaves “grilled” over and reads the line as chicken breast, a raw cut that warns of nothing. It is a row of “Open work” in STATUS.md. The labels with more words before the name that declare wheat are flavored grilled chicken breasts and a pasta meal."
     },
     {
       "line": "grilled eggplant",
-      "reason": "No allergen is hidden. The labels with more words before the name that declare egg are a grilled eggplant salad of one maker."
+      "reason": "No allergen is hidden. The labels with more words before the name that declare egg are prepared grilled eggplant in mayonnaise, from 3 makers."
     },
     {
       "line": "ham",
@@ -2434,7 +2430,7 @@
     },
     {
       "line": "honey grahams",
-      "reason": "Hides wheat and soy, as a dish or a snack. Of 7 labels, 7 declare wheat and 6 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “grahams” over. It is on the list for Phase 3."
+      "reason": "Hides wheat and soy, which is for the graham cracker to answer. Of 7 labels, 7 declare wheat and 6 soy. The labels are honey graham crackers. Graham cracker has an entry, and this name isn’t one of its names. The app leaves “grahams” over and reads the line as honey. The rest of the pantry is reviewed in a later batch, and STATUS.md lists the line until then."
     },
     {
       "line": "honey mustard",
@@ -2530,7 +2526,7 @@
     },
     {
       "line": "kielbasa",
-      "reason": "No allergen is hidden. The labels with more words before the name that declare milk are a jalapeno and cheddar kielbasa, named for the cheese, and one more."
+      "reason": "No allergen is hidden. The labels with more words before the name that declare milk are a jalapeno and cheddar kielbasa, named for the cheese, and a plain kielbasa made with dry milk (record 2443563). One label with a shorter name declares milk too (record 2658208). The survey for kielbasa counts milk on 2 of 59 labels, which is below the level at which a survey shows a possible allergen."
     },
     {
       "line": "kippered beef steak",
@@ -2618,7 +2614,7 @@
     },
     {
       "line": "loaded potato",
-      "reason": "No allergen is hidden. The labels with more words before the name that declare milk are a loaded potato soup."
+      "reason": "Hides milk, as a dish or a snack. Of 3 labels, 3 declare milk. They are labels with more words before the name, and each is a loaded potato soup. The app leaves “loaded” over. It is on the list for Phase 3."
     },
     {
       "line": "lovers potatoes",
@@ -2886,7 +2882,7 @@
     },
     {
       "line": "popping corn",
-      "reason": "No allergen is hidden. The labels with more words before the name that declare milk are butter-flavored microwave popcorn of two makers, named for the butter. A cook’s popping corn is the kernel."
+      "reason": "No allergen is hidden. The labels with more words before the name that declare milk are microwave popcorn of two makers, in butter, kettle, and other flavors. A cook’s popping corn is the kernel."
     },
     {
       "line": "pork dumpling",
@@ -2978,7 +2974,7 @@
     },
     {
       "line": "potato wedges",
-      "reason": "No allergen is hidden. The labels that declare wheat are seasoned potato wedges with a coating, named so. A cook’s potato wedges are cut potatoes."
+      "reason": "Hides wheat. Of 4 labels, 3 declare wheat. The three are seasoned potato wedges with a wheat coating, sold frozen, from 3 makers. A cook’s potato wedges are cut potatoes, and the frozen food has no entry. It is a row of “Open work” in STATUS.md."
     },
     {
       "line": "potatoes",
@@ -3098,7 +3094,7 @@
     },
     {
       "line": "red cabbage",
-      "reason": "No allergen is hidden. The labels with more words before the name that declare wheat are Asian-style salad kits with a sesame dressing and crunchy toppings."
+      "reason": "No allergen is hidden. The labels that declare wheat are four labels of one maker’s prepared red cabbage in vinegar, whose syrup is made from wheat and corn (records 2375052, 2406937, 2406940, and 2672027), and one salad kit. A cook’s red cabbage is the fresh head."
     },
     {
       "line": "red onions",
@@ -3238,7 +3234,7 @@
     },
     {
       "line": "seasoned chicken wings",
-      "reason": "No allergen is hidden. The labels with more words before the name that declare wheat are honey barbecue wings, sauced and named so."
+      "reason": "Hides wheat, as a dish or a snack. Of 6 labels, 6 declare wheat. They are labels with more words before the name, and each is honey barbecue or honey garlic wings, sold cooked with wheat flour. The app leaves “seasoned” over and reads the line as chicken wings, a raw cut. It is on the list for Phase 3."
     },
     {
       "line": "seasoned ground beef",
@@ -3414,7 +3410,7 @@
     },
     {
       "line": "sugar cones",
-      "reason": "Hides wheat and soy, as a dish or a snack. Of 17 labels, 14 declare wheat and 16 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “cones” over. It is on the list for Phase 3."
+      "reason": "Hides wheat and soy, which is for the cookies to answer. Of 17 labels, 14 declare wheat and 16 soy. Sugar cones are ice cream cones, which cooks buy for desserts, and the catalogue has no entry for them. The app leaves “cones” over and reads the line as sugar. The rest of the pantry is reviewed in a later batch, and STATUS.md lists the line until then."
     },
     {
       "line": "sugar cookie",
