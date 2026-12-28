@@ -89,6 +89,40 @@ class ScanTests(unittest.TestCase):
             "beef sticks: read as beef; 3 labels from 3 makers; "
             "no warning of soy on 3 from 3 makers")
 
+    def test_the_counts_and_the_labels_behind_a_line_are_written_by_the_tool(self):
+        found, _ = self.scan(
+            packs(100, "Fried Pork Skins", "Pork skins, salt, whey.")
+            + packs(110, "Hot & Spicy Chicharrones Fried Pork Skins", "Pork skins, milk.", 2)
+            + packs(113, "Fried Pork Skins", "Pork skins, salt, peanuts.", 1)
+            + packs(150, "Chicken Strips", "Chicken, wheat flour, egg."))
+        strips, skins = found["chicken strips"], found["pork skins"]
+        self.assertEqual(strips["declare"], {"egg": 3, "wheat": 3})
+        self.assertEqual(scan.counts(strips), "Of 3 labels, 3 declare egg and 3 wheat.")
+        self.assertEqual(strips["behind"]["egg"], [
+            [150, "Chicken Strips", False], [151, "Chicken Strips", False],
+            [152, "Chicken Strips", False]])
+        # one label in six declares peanuts: too few to list the line for,
+        # and still counted and named, so that a reason can't leave it out
+        self.assertEqual(skins["lacks"], {"milk": (5, 5)})
+        self.assertEqual(skins["declare"], {"milk": 5, "peanuts": 1})
+        self.assertEqual(scan.counts(skins), "Of 6 labels, 5 declare milk and 1 peanuts.")
+        self.assertEqual(skins["behind"]["peanuts"], [[113, "Fried Pork Skins", False]])
+        self.assertEqual([record for record, _, _ in skins["behind"]["milk"]],
+                         [100, 101, 102, 110, 111])
+        self.assertEqual(scan.labels_behind(skins, most=2), [
+            "Of 6 labels, 5 declare milk and 1 peanuts.",
+            "milk, on 5 of the phrase's labels: 100 Fried Pork Skins; 101 Fried Pork Skins; "
+            "and 3 more",
+            "peanuts, on 1 of the phrase's labels: 113 Fried Pork Skins"])
+        self.assertEqual(
+            scan.counts({"labels": 9, "declare": {"milk": 4, "tree-nuts": 2, "soy": 1}}),
+            "Of 9 labels, 4 declare milk, 2 tree nuts, and 1 soy.")
+        self.assertEqual(scan.counts({"labels": 9, "declare": {"milk": 1, "soy": 3}}),
+                         "Of 9 labels, 1 declares milk and 3 soy.")
+        self.assertEqual(
+            scan.counts({"labels": 4, "declare": {}}),
+            "Of 4 labels, none declares a class the line doesn't warn of.")
+
     def test_a_joined_food_is_not_the_food(self):
         found, looked = self.scan(
             packs(200, "Cheese Food With Bacon Bits", "Milk, bacon.")
@@ -121,6 +155,20 @@ class ScanTests(unittest.TestCase):
         self.assertEqual(found["chicken tenders"]["lacks"], {"wheat": (3, 3)})
         self.assertEqual(found["chicken tenders (apart)"]["lacks"], {"soy": (3, 3)})
         self.assertEqual(found["crunch chicken tenders"]["lacks"], {"soy": (3, 3)})
+        # The labels behind a line are those of every set, each marked, so
+        # that a reason for the crowded packs' soy can't leave out the wheat
+        # on the crowded packs too.
+        apart = found["chicken tenders (apart)"]
+        self.assertEqual(apart["declare"], {"wheat": 3, "soy": 3})
+        self.assertEqual([(record, crowded) for record, _, crowded in apart["behind"]["wheat"]],
+                         [(230, True), (231, True), (232, True), (320, False), (321, False),
+                          (322, False)])
+        self.assertEqual(apart["behind"], found["chicken tenders"]["behind"])
+        self.assertEqual(scan.labels_behind(apart)[2],
+                         "soy, on 3 of the phrase's labels: "
+                         "330 Hot Honey Crunch Chicken Tenders (more words before the name); "
+                         "331 Hot Honey Crunch Chicken Tenders (more words before the name); "
+                         "332 Hot Honey Crunch Chicken Tenders (more words before the name)")
         # Too few of each kind, and enough together.
         found, _ = self.scan(packs(340, "Chicken Tenders", "Chicken, wheat.", 2)
                              + packs(350, "Uncooked Breaded Chicken Tenders", "Chicken, wheat.", 2))
