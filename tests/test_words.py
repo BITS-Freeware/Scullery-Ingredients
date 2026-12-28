@@ -103,7 +103,8 @@ class Words(unittest.TestCase):
     def test_a_group_needs_a_name_and_a_word(self):
         self.assertEqual(words.groups_of(["breaded or battered=Breaded, battered", "patty=patty"]),
                          {"breaded or battered": {"breaded", "battered"}, "patty": {"patty"}})
-        for bad in (["breaded"], ["=breaded"], ["breaded="], ["a=b", "a=c"], []):
+        for bad in (["breaded"], ["=breaded"], ["breaded="], ["a=b", "a=c"], [],
+                    ["hot dog=hot dog"], ["fried=deep-fried,fried"]):
             with self.subTest(bad), self.assertRaises(survey.Refused):
                 words.groups_of(bad)
 
@@ -117,7 +118,7 @@ class Words(unittest.TestCase):
             done = subprocess.run([sys.executable, tool, "--data", source, "--json", out,
                                    "breaded=breaded"], capture_output=True, text=True, cwd=root)
             self.assertEqual(done.returncode, 0, done.stderr)
-            self.assertIn("breaded (breaded): 1 labels from 1 makers", done.stdout)
+            self.assertIn("breaded (breaded): 1 label from 1 maker", done.stdout)
             self.assertIn("These counts are not a survey", done.stdout)
             with open(out, encoding="utf-8") as handle:
                 self.assertEqual(json.load(handle)["breaded"]["classes"]["wheat"]["records"], [1])

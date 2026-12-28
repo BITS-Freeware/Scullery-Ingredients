@@ -228,6 +228,17 @@ def holds_a_term(description, terms):
     return False
 
 
+def current(row):
+    """The date of a row of branded_food.csv when its label is current: a
+    US label that isn't discontinued, lists its ingredients, and was
+    changed or made available since CURRENT_SINCE. Otherwise None."""
+    if (row.get("market_country") != COUNTRY or row.get("discontinued_date")
+            or not row.get("ingredients", "").strip()):
+        return None
+    date = max(row.get("modified_date", ""), row.get("available_date", ""))
+    return date if date >= CURRENT_SINCE else None
+
+
 def labels_for(folder, foods, left=None):
     """{food id: [label]} for each food in {id: [term]}: one current US
     label per barcode, the newest. When left is a dict, it gets the labels
@@ -256,11 +267,8 @@ def labels_for(folder, foods, left=None):
     for row in read_rows(folder, "branded_food.csv"):
         if row["fdc_id"] not in candidates:
             continue
-        if (row.get("market_country") != COUNTRY or row.get("discontinued_date")
-                or not row.get("ingredients", "").strip()):
-            continue
-        date = max(row.get("modified_date", ""), row.get("available_date", ""))
-        if date < CURRENT_SINCE:
+        date = current(row)
+        if date is None:
             continue
         brand_words = set(words(row.get("brand_owner", "")) + words(row.get("brand_name", ""))
                           + words(row.get("subbrand_name", "")))

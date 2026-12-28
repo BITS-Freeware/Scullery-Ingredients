@@ -14,16 +14,19 @@ words as a whole word, and what those labels declare.
 Its counts are not a survey. Nothing is written into evidence/, and an
 entry for such a word stays `unknown`, so the app says that it couldn't
 check a line that rests on the word alone (the maintainer's sixth answer
-to checkpoint 11). The counts say which warnings the entry should carry:
-the notes give them beside the entry, with this command.
+to checkpoint 11). The counts are what the maintainer weighed when
+deciding which warnings such an entry carries, and they decide nothing by
+themselves: the notes give them beside the entry, with this command.
 
 A label is current by the survey tool's own test, and one barcode counts
 once, by the newest of its labels whose name holds a word of any group
 given. So the groups of one run are counted together, and the same groups
 give the same counts. With --renamed, a barcode counts by its newest label
-whatever the name says, and it isn't counted when that name no longer holds
-a word: the food was renamed, and its old label is out of date. That count
-is the smaller one. A class isn't counted for a label whose own name already says it, as
+whatever the name says, and it isn't counted when that name no longer
+holds a word: the food was renamed, and its old label is out of date. That
+count is the smaller one. Every store category counts, where a survey
+keeps only the usual ones for its food, since a word has no usual aisle. A
+class isn't counted for a label whose own name already says it, as
 "breaded cheese sticks" says milk, since a cook's line would say it too.
 Those labels are shown apart. --json FILE writes the counts and the record
 numbers, never a brand name.
@@ -32,7 +35,6 @@ Python 3 standard library only.
 """
 
 import argparse
-import collections
 import json
 import sys
 
@@ -50,9 +52,14 @@ def groups_of(given):
     for one in given:
         name, mark, listed = one.partition("=")
         name = name.strip()
-        held = {word for part in listed.split(",") for word in survey.words(part)}
-        if not mark or not name or not held:
+        parts = [survey.words(part) for part in listed.split(",") if part.strip()]
+        if not mark or not name or not parts:
             raise survey.Refused(f"“{one}” isn't NAME=WORD[,WORD ...]")
+        if any(len(part) != 1 for part in parts):
+            # "hot dog" would count every label with "hot" or with "dog".
+            raise survey.Refused(f"“{one}” holds something that isn't one word; a label's "
+                                 "name is searched for single words")
+        held = {part[0] for part in parts}
         if name in found:
             raise survey.Refused(f"“{name}” is given twice")
         found[name] = held
@@ -75,13 +82,10 @@ def count(folder, groups, renamed=False):
         if hit:
             wanted[row["fdc_id"]] = hit, row["description"]
     def current(row):
-        if (row.get("market_country") != survey.COUNTRY or row.get("discontinued_date")
-                or not row.get("ingredients", "").strip()):
-            return None
-        date = max(row.get("modified_date", ""), row.get("available_date", ""))
+        date = survey.current(row)
         # One barcode is written with and without leading zeros.
-        return (date, row.get("gtin_upc", "").lstrip("0") or row["fdc_id"]) \
-            if date >= survey.CURRENT_SINCE else None
+        return None if date is None else (
+            date, row.get("gtin_upc", "").lstrip("0") or row["fdc_id"])
 
     # The barcodes of the labels that hold a word, then the newest current
     # label of each of those barcodes: among the labels that hold a word,
@@ -126,17 +130,21 @@ def count(folder, groups, renamed=False):
 
 def summary(name, result):
     """The lines printed for one group: the commonest class first."""
-    lines = [f"{name} ({', '.join(result['words'])}): {result['labels']} labels from "
-             f"{result['makers']} makers"]
+    def some(count, noun):
+        return f"{count} {noun}" + ("" if count == 1 else "s")
+
+    lines = [f"{name} ({', '.join(result['words'])}): {some(result['labels'], 'label')} from "
+             f"{some(result['makers'], 'maker')}"]
     for key, found in sorted(result["classes"].items(),
                              key=lambda item: (-item[1]["labels"], item[0])):
         share = found["labels"] / result["labels"] if result["labels"] else 0
         often = (share >= SHARE and found["makers"] >= MAKERS)
-        line = (f"  {key}: {found['labels']} of {result['labels']} labels from "
-                f"{found['makers']} makers, {100 * share:.1f} in 100"
+        line = (f"  {key}: {found['labels']} of {some(result['labels'], 'label')} from "
+                f"{some(found['makers'], 'maker')}, {100 * share:.1f} in 100"
                 + (", which is one label in twenty or more" if often else ""))
         if found["named"]:
-            line += f"; {found['named']} more say it in their own name"
+            line += (f"; {found['named']} more say{'s' if found['named'] == 1 else ''} it "
+                     "in their own name")
         lines.append(line)
     if not result["labels"]:
         lines.append("  no current label's name holds a word of the group")
