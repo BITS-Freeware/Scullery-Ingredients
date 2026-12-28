@@ -26,6 +26,7 @@ python3 tests/fuzz_report.py           try random name edits against the change 
 | `tools/survey.py` | Counts what the labels for a food declare, from a Branded Foods download, and writes the record in `evidence/` |
 | `tools/scan.py` | Searches the same download for foods sold under an entry’s name (by itself, with one more word after it, or with the one word before it) that the app reads as an entry, in full or with a word left over, and that warn of less than the labels show |
 | `tools/labels.py` | Reads one label’s ingredient list for the allergen classes it declares |
+| `tools/words.py` | Counts what the labels whose name holds a word such as “breaded” declare, from the same download. Its counts are not a survey: it writes nothing in `evidence/`, and an entry for such a word stays `unknown` |
 | `.github/workflows/` | The checks that run on a pull request: `validate`, `shrank`, `reader`, and `serial comma` |
 | `tools/migrate_seed.py` | Moved `seed/` into `catalogue/` once, changing nothing. It is kept as the record. |
 | `schemas/` | One schema per kind of file. The order of a schema’s properties is the order of the file’s keys. |
