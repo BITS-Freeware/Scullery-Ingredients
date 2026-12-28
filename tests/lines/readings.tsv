@@ -1433,3 +1433,5 @@ cooks	coconut Greek yogurt	coconut greek-yogurt		milk (contains)
 cooks	coconut-flavored yogurt	yogurt	coconut-flavored	milk (contains)	coconut-flavored					
 cooks	coconut flavored yogurt	coconut yogurt	flavored	milk (contains)	flavored					
 cooks	Greek coconut yogurt	greek-yogurt		milk (contains)						
+cooks	Greek-style coconut yogurt	greek-yogurt		milk (contains)						
+cooks	coconut yogurt covered raisins	yogurt-covered-raisin		milk (contains), soy (contains)						
