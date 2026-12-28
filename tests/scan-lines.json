@@ -3634,7 +3634,7 @@
     },
     {
       "line": "pumpkin seeds",
-      "reason": "Hides wheat. Of 78 labels, 7 declare wheat. They are salted pumpkin seeds in the shell from 6 makers, whose salt coating holds wheat flour (records 2615097, 2641833, and 2668381 among them). The survey for pumpkin seeds counts wheat on 6 of 145 labels, which is below the level at which a survey shows a possible allergen, so the entry gives no wheat warning. A possible wheat would only tighten. It is a row of “Open work” in STATUS.md. The labels with more words before the name that declare sesame are a spicy seed mix and a flatbread."
+      "reason": "Hid wheat until 2026-12-28. Of 78 labels, 7 declare wheat. They are salted pumpkin seeds in the shell from 6 makers, whose salt coating holds wheat flour (records 2615097, 2641833, and 2668381 among them). The survey for pumpkin seeds counts wheat on 6 of 145 labels, which is below the level at which a survey shows a possible allergen, so the entry gave no wheat warning. Counted under their own words, salted pumpkin seeds reach it, and the entry now warns of possible wheat. The labels with more words before the name that declare sesame are a spicy seed mix and a flatbread."
     },
     {
       "line": "walnuts",
@@ -3678,7 +3678,7 @@
     },
     {
       "line": "macadamia nuts",
-      "reason": "Hides peanuts. Of 35 labels, 4 declare peanuts. They are roasted and salted macadamia nuts from 3 makers, roasted in peanut oil (records 2365439, 2609249, and 2629983), and one blend of cashews and macadamia nuts. Counted with the roasted and salted kinds, macadamia nuts show peanuts on 3 of 65 labels, which is below the level at which a survey shows a possible allergen, so the entry gives no peanut warning. A possible peanut would only tighten. It is a row of “Open work” in STATUS.md. The labels with more words before the name that declare milk or soy are chocolate-covered macadamia nuts, named so."
+      "reason": "Hid peanuts until 2026-12-28. Of 35 labels, 4 declare peanuts. They are roasted and salted macadamia nuts from 3 makers, roasted in peanut oil (records 2365439, 2609249, and 2629983), and one blend of cashews and macadamia nuts. Counted with the roasted and salted kinds, macadamia nuts show peanuts on 3 of 65 labels, which is below the level at which a survey shows a possible allergen, so the entry gave no peanut warning. Counted under their own words, salted macadamia nuts reach it, and the entry now warns of possible peanuts. The labels with more words before the name that declare milk or soy are chocolate-covered macadamia nuts, named so."
     },
     {
       "line": "peanut clusters",
@@ -3830,7 +3830,7 @@
     },
     {
       "line": "salted pumpkin seeds",
-      "reason": "Hides wheat. Of 11 labels, 4 declare wheat. They are pumpkin seeds in the shell with a salt coating that holds wheat flour, from 3 makers. The same finding is under “pumpkin seeds.” It is a row of “Open work” in STATUS.md."
+      "reason": "Hid wheat until 2026-12-28. Of 11 labels, 4 declare wheat. They are pumpkin seeds in the shell with a salt coating that holds wheat flour, from 3 makers. The same finding is under “pumpkin seeds.” The entry now warns of possible wheat."
     },
     {
       "line": "chia bar",
@@ -3842,7 +3842,7 @@
     },
     {
       "line": "salted macadamia nuts",
-      "reason": "Hides peanuts. Of 10 labels, 2 declare peanuts. Both are salted macadamia nuts roasted in peanut oil. The same finding is under “macadamia nuts.” It is a row of “Open work” in STATUS.md."
+      "reason": "Hid peanuts until 2026-12-28. Of 10 labels, 2 declare peanuts. Both are salted macadamia nuts roasted in peanut oil. The same finding is under “macadamia nuts.” The entry now warns of possible peanuts."
     },
     {
       "line": "seasoned peanuts",
