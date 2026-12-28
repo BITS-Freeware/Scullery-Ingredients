@@ -320,8 +320,12 @@
       "kind": "ingredient",
       "name": "american cheese",
       "parentId": "cheese",
-      "aliases": ["processed cheese"],
-      "basis": "surveyed"
+      "aliases": ["processed cheese", "process cheese", "pasteurized process cheese"],
+      "basis": "surveyed",
+      "aliasesSince": {
+        "process cheese": 3,
+        "pasteurized process cheese": 3
+      }
     },
     {
       "id": "cotija",
@@ -384,7 +388,8 @@
       "name": "cheese spread",
       "parentId": "dairy",
       "aliases": [
-        "sheep's milk cheese spread", "sheep s milk cheese spread", "sheep milk cheese spread"
+        "process cheese spread", "pasteurized process cheese spread", "sheep's milk cheese spread",
+        "sheep s milk cheese spread", "sheep milk cheese spread"
       ],
       "basis": "surveyed",
       "contains": ["cheese"],
@@ -403,8 +408,16 @@
       "kind": "ingredient",
       "name": "greek yogurt",
       "parentId": "yogurt",
-      "aliases": ["greek yoghurt"],
-      "basis": "surveyed"
+      "aliases": [
+        "greek yoghurt", "greek coconut yogurt", "greek-style coconut yogurt",
+        "greek style coconut yogurt"
+      ],
+      "basis": "surveyed",
+      "aliasesSince": {
+        "greek coconut yogurt": 3,
+        "greek-style coconut yogurt": 3,
+        "greek style coconut yogurt": 3
+      }
     },
     {
       "id": "labneh",

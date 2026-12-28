@@ -19,7 +19,7 @@ kefir	milk			kefir
 skyr	milk				
 quark	milk				
 milk powder	milk	soy		milk-powder	
-malted milk powder	milk wheat				
+malted milk powder	milk wheat	soy		malted-milk-powder	
 ghee	milk			ghee	
 clarified butter	milk			ghee	
 European-style butter	milk			butter	
@@ -104,6 +104,11 @@ coconut milk powder		milk		coconut-milk-powder
 frozen Greek yogurt	milk	egg soy wheat peanuts		frozen-greek-yogurt	
 sheep's milk cheese	milk	egg		sheep-milk-cheese	
 sheep’s milk cheese, grated	milk	egg		sheep-milk-cheese	
+malted milk	milk wheat	soy		malted-milk-powder	
+process cheese	milk	soy		american-cheese	
+pasteurized process cheese	milk	soy		american-cheese	
+pasteurized process cheese spread	milk	egg		cheese-spread	
+process cheese sauce	milk	wheat soy		cheese-sauce	
 omega-3 milk	milk	fish		milk omega-3	
 DHA omega-3 whole milk	milk	fish		whole-milk omega-3	
 organic milk with DHA	milk	fish		milk omega-3	
