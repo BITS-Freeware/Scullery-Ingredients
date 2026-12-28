@@ -11,20 +11,25 @@
       "kind": "ingredient",
       "name": "egg",
       "parentId": "eggs",
-      "aliases": ["whole egg", "egg wash"]
+      "aliases": ["whole egg", "egg wash"],
+      "basis": "whole"
     },
     {
       "id": "egg-yolk",
       "kind": "ingredient",
       "name": "egg yolk",
-      "parentId": "egg",
-      "aliases": ["yolk"]
+      "parentId": "eggs",
+      "aliases": ["yolk"],
+      "basis": "whole",
+      "contains": ["egg"]
     },
     {
       "id": "egg-white",
       "kind": "ingredient",
       "name": "egg white",
-      "parentId": "egg"
+      "parentId": "eggs",
+      "basis": "whole",
+      "contains": ["egg"]
     }
   ]
 }

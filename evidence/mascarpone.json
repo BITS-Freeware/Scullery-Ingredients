@@ -1,0 +1,14 @@
+{
+  "id": "mascarpone",
+  "dataDate": "2026-10-29",
+  "terms": ["mascarpone", "mascarpone cheese"],
+  "labels": 9,
+  "makers": 8,
+  "classes": {
+    "milk": {
+      "labels": 9,
+      "makers": 8
+    }
+  },
+  "records": [2281341, 2289625, 2595456, 2595460, 2596631, 2604491, 2631800, 2755783, 2755867]
+}

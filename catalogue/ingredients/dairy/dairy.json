@@ -11,127 +11,147 @@
       "kind": "ingredient",
       "name": "milk",
       "parentId": "dairy",
-      "aliases": ["dairy milk", "cow's milk"]
+      "aliases": ["dairy milk", "cow's milk"],
+      "basis": "whole"
     },
     {
       "id": "whole-milk",
       "kind": "ingredient",
       "name": "whole milk",
       "parentId": "milk",
-      "aliases": ["full-fat milk"]
+      "aliases": ["full-fat milk"],
+      "basis": "whole"
     },
     {
       "id": "skim-milk",
       "kind": "ingredient",
       "name": "skim milk",
       "parentId": "milk",
-      "aliases": ["low-fat milk", "nonfat milk", "2% milk"]
+      "aliases": ["low-fat milk", "nonfat milk", "2% milk"],
+      "basis": "whole"
     },
     {
       "id": "buttermilk",
       "kind": "ingredient",
       "name": "buttermilk",
-      "parentId": "dairy"
+      "parentId": "dairy",
+      "basis": "surveyed"
     },
     {
       "id": "cream",
       "kind": "ingredient",
       "name": "cream",
-      "parentId": "dairy"
+      "parentId": "dairy",
+      "basis": "whole"
     },
     {
       "id": "heavy-cream",
       "kind": "ingredient",
       "name": "heavy cream",
       "parentId": "cream",
-      "aliases": ["double cream", "whipping cream", "heavy whipping cream"]
+      "aliases": ["double cream", "whipping cream", "heavy whipping cream"],
+      "basis": "whole"
     },
     {
       "id": "half-and-half",
       "kind": "ingredient",
       "name": "half-and-half",
       "parentId": "cream",
-      "aliases": ["half and half"]
+      "aliases": ["half and half"],
+      "basis": "surveyed"
     },
     {
       "id": "light-cream",
       "kind": "ingredient",
       "name": "light cream",
       "parentId": "cream",
-      "aliases": ["single cream"]
+      "aliases": ["single cream"],
+      "basis": "whole"
     },
     {
       "id": "whipped-cream",
       "kind": "ingredient",
       "name": "whipped cream",
-      "parentId": "cream"
+      "parentId": "dairy",
+      "basis": "surveyed",
+      "contains": ["cream"]
     },
     {
       "id": "creme-fraiche",
       "kind": "ingredient",
       "name": "crème fraîche",
-      "parentId": "cream"
+      "parentId": "cream",
+      "basis": "surveyed"
     },
     {
       "id": "sour-cream",
       "kind": "ingredient",
       "name": "sour cream",
-      "parentId": "dairy"
+      "parentId": "dairy",
+      "basis": "surveyed"
     },
     {
       "id": "cream-cheese",
       "kind": "ingredient",
       "name": "cream cheese",
       "parentId": "dairy",
-      "aliases": ["neufchâtel"]
+      "aliases": ["neufchâtel"],
+      "basis": "surveyed"
     },
     {
       "id": "butter",
       "kind": "ingredient",
       "name": "butter",
       "parentId": "dairy",
-      "aliases": ["browned butter", "cultured butter"]
+      "aliases": ["browned butter", "cultured butter"],
+      "basis": "surveyed"
     },
     {
       "id": "unsalted-butter",
       "kind": "ingredient",
       "name": "unsalted butter",
       "parentId": "butter",
-      "aliases": ["sweet butter"]
+      "aliases": ["sweet butter"],
+      "basis": "surveyed"
     },
     {
       "id": "salted-butter",
       "kind": "ingredient",
       "name": "salted butter",
-      "parentId": "butter"
+      "parentId": "butter",
+      "basis": "surveyed"
     },
     {
       "id": "ghee",
       "kind": "ingredient",
       "name": "ghee",
       "parentId": "butter",
-      "aliases": ["clarified butter"]
+      "aliases": ["clarified butter"],
+      "basis": "surveyed"
     },
     {
       "id": "cheese",
       "kind": "ingredient",
       "name": "cheese",
       "parentId": "dairy",
-      "aliases": ["cheese blend", "mexican cheese blend"]
+      "aliases": ["cheese blend", "mexican cheese blend"],
+      "basis": "surveyed"
     },
     {
       "id": "cheddar",
       "kind": "ingredient",
       "name": "cheddar",
       "parentId": "cheese",
-      "aliases": ["cheddar cheese", "sharp cheddar", "white cheddar"]
+      "aliases": ["cheddar cheese", "sharp cheddar", "white cheddar"],
+      "basis": "surveyed"
     },
     {
       "id": "parmesan",
       "kind": "ingredient",
       "name": "parmesan",
       "parentId": "cheese",
-      "aliases": ["parmesan cheese", "parmigiano", "parmigiano-reggiano"]
+      "aliases": ["parmesan cheese", "parmigiano", "parmigiano-reggiano"],
+      "basis": "surveyed"
     },
     {
       "id": "grana-padano",
@@ -146,201 +166,238 @@
       "kind": "ingredient",
       "name": "pecorino",
       "parentId": "cheese",
-      "aliases": ["pecorino romano", "romano"]
+      "aliases": ["pecorino romano", "romano"],
+      "basis": "surveyed"
     },
     {
       "id": "mozzarella",
       "kind": "ingredient",
       "name": "mozzarella",
       "parentId": "cheese",
-      "aliases": ["mozzarella cheese", "low-moisture mozzarella"]
+      "aliases": ["mozzarella cheese", "low-moisture mozzarella"],
+      "basis": "surveyed"
     },
     {
       "id": "burrata",
       "kind": "ingredient",
       "name": "burrata",
-      "parentId": "cheese"
+      "parentId": "cheese",
+      "basis": "surveyed"
     },
     {
       "id": "feta",
       "kind": "ingredient",
       "name": "feta",
       "parentId": "cheese",
-      "aliases": ["feta cheese"]
+      "aliases": ["feta cheese"],
+      "basis": "surveyed"
     },
     {
       "id": "ricotta",
       "kind": "ingredient",
       "name": "ricotta",
       "parentId": "cheese",
-      "aliases": ["ricotta cheese"]
+      "aliases": ["ricotta cheese"],
+      "basis": "surveyed"
     },
     {
       "id": "goat-cheese",
       "kind": "ingredient",
       "name": "goat cheese",
       "parentId": "cheese",
-      "aliases": ["chèvre"]
+      "aliases": ["chèvre"],
+      "basis": "surveyed"
     },
     {
       "id": "gruyere",
       "kind": "ingredient",
       "name": "gruyère",
       "parentId": "cheese",
-      "aliases": ["gruyère cheese"]
+      "aliases": ["gruyère cheese"],
+      "basis": "surveyed"
     },
     {
       "id": "swiss-cheese",
       "kind": "ingredient",
       "name": "swiss cheese",
       "parentId": "cheese",
-      "aliases": ["emmental", "emmentaler"]
+      "aliases": ["emmental", "emmentaler"],
+      "basis": "surveyed"
     },
     {
       "id": "monterey-jack",
       "kind": "ingredient",
       "name": "monterey jack",
       "parentId": "cheese",
-      "aliases": ["monterey jack cheese", "jack cheese", "pepper jack"]
+      "aliases": ["monterey jack cheese", "jack cheese", "pepper jack"],
+      "basis": "surveyed"
     },
     {
       "id": "provolone",
       "kind": "ingredient",
       "name": "provolone",
-      "parentId": "cheese"
+      "parentId": "cheese",
+      "basis": "surveyed"
     },
     {
       "id": "gouda",
       "kind": "ingredient",
       "name": "gouda",
       "parentId": "cheese",
-      "aliases": ["smoked gouda"]
+      "aliases": ["smoked gouda"],
+      "basis": "surveyed"
     },
     {
       "id": "brie",
       "kind": "ingredient",
       "name": "brie",
       "parentId": "cheese",
-      "aliases": ["camembert"]
+      "aliases": ["camembert"],
+      "basis": "surveyed"
     },
     {
       "id": "blue-cheese",
       "kind": "ingredient",
       "name": "blue cheese",
       "parentId": "cheese",
-      "aliases": ["gorgonzola", "roquefort", "stilton"]
+      "aliases": ["gorgonzola", "roquefort", "stilton"],
+      "basis": "surveyed"
     },
     {
       "id": "fontina",
       "kind": "ingredient",
       "name": "fontina",
-      "parentId": "cheese"
+      "parentId": "cheese",
+      "basis": "surveyed"
     },
     {
       "id": "asiago",
       "kind": "ingredient",
       "name": "asiago",
-      "parentId": "cheese"
+      "parentId": "cheese",
+      "basis": "surveyed"
     },
     {
       "id": "manchego",
       "kind": "ingredient",
       "name": "manchego",
-      "parentId": "cheese"
+      "parentId": "cheese",
+      "basis": "surveyed"
     },
     {
       "id": "havarti",
       "kind": "ingredient",
       "name": "havarti",
-      "parentId": "cheese"
+      "parentId": "cheese",
+      "basis": "surveyed"
     },
     {
       "id": "muenster",
       "kind": "ingredient",
       "name": "muenster",
-      "parentId": "cheese"
+      "parentId": "cheese",
+      "basis": "surveyed"
     },
     {
       "id": "colby",
       "kind": "ingredient",
       "name": "colby",
       "parentId": "cheese",
-      "aliases": ["colby jack"]
+      "aliases": ["colby jack"],
+      "basis": "surveyed"
     },
     {
       "id": "american-cheese",
       "kind": "ingredient",
       "name": "american cheese",
       "parentId": "cheese",
-      "aliases": ["processed cheese"]
+      "aliases": ["processed cheese"],
+      "basis": "surveyed"
     },
     {
       "id": "cotija",
       "kind": "ingredient",
       "name": "cotija",
-      "parentId": "cheese"
+      "parentId": "cheese",
+      "basis": "surveyed"
     },
     {
       "id": "queso-fresco",
       "kind": "ingredient",
       "name": "queso fresco",
-      "parentId": "cheese"
+      "parentId": "cheese",
+      "basis": "surveyed"
     },
     {
       "id": "paneer",
       "kind": "ingredient",
       "name": "paneer",
-      "parentId": "cheese"
+      "parentId": "cheese",
+      "basis": "surveyed"
     },
     {
       "id": "halloumi",
       "kind": "ingredient",
       "name": "halloumi",
-      "parentId": "cheese"
+      "parentId": "cheese",
+      "basis": "surveyed"
     },
     {
       "id": "mascarpone",
       "kind": "ingredient",
       "name": "mascarpone",
-      "parentId": "cheese"
+      "parentId": "cheese",
+      "basis": "surveyed"
     },
     {
       "id": "cottage-cheese",
       "kind": "ingredient",
       "name": "cottage cheese",
-      "parentId": "cheese"
+      "parentId": "cheese",
+      "basis": "surveyed"
     },
     {
       "id": "yogurt",
       "kind": "ingredient",
       "name": "yogurt",
       "parentId": "dairy",
-      "aliases": ["yoghurt", "plain yogurt", "whole-milk yogurt"]
+      "aliases": ["yoghurt", "plain yogurt", "whole-milk yogurt"],
+      "basis": "surveyed"
     },
     {
       "id": "greek-yogurt",
       "kind": "ingredient",
       "name": "greek yogurt",
       "parentId": "yogurt",
-      "aliases": ["greek yoghurt"]
+      "aliases": ["greek yoghurt"],
+      "basis": "surveyed"
     },
     {
       "id": "labneh",
       "kind": "ingredient",
       "name": "labneh",
-      "parentId": "yogurt"
+      "parentId": "yogurt",
+      "aliases": ["labne", "lebni", "labaneh"],
+      "basis": "surveyed",
+      "aliasesSince": {
+        "labne": 3,
+        "lebni": 3,
+        "labaneh": 3
+      }
     },
     {
       "id": "kefir",
       "kind": "ingredient",
       "name": "kefir",
-      "parentId": "dairy"
+      "parentId": "dairy",
+      "basis": "surveyed"
     },
     {
       "id": "evaporated-milk",
       "kind": "ingredient",
       "name": "evaporated milk",
       "parentId": "dairy",
+      "basis": "surveyed",
       "aisle": "Canned & Jarred"
     },
     {
@@ -349,6 +406,7 @@
       "name": "sweetened condensed milk",
       "parentId": "dairy",
       "aliases": ["condensed milk"],
+      "basis": "surveyed",
       "aisle": "Canned & Jarred"
     },
     {
@@ -357,6 +415,8 @@
       "name": "milk powder",
       "parentId": "dairy",
       "aliases": ["powdered milk", "dry milk", "nonfat dry milk"],
+      "basis": "surveyed",
+      "contains": ["milk"],
       "aisle": "Spices & Baking"
     },
     {
@@ -364,6 +424,7 @@
       "kind": "ingredient",
       "name": "dulce de leche",
       "parentId": "dairy",
+      "basis": "surveyed",
       "aisle": "Canned & Jarred"
     },
     {
@@ -372,6 +433,7 @@
       "name": "ice cream",
       "parentId": "dairy",
       "aliases": ["vanilla ice cream", "gelato"],
+      "basis": "surveyed",
       "mayContain": ["egg"],
       "aisle": "Frozen"
     }

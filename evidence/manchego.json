@@ -1,0 +1,26 @@
+{
+  "id": "manchego",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "manchego", "manchego cheese", "manchego sheep's milk cheese", "manchego sheep milk cheese",
+    "manchego 100% sheep's milk cheese", "spanish manchego cheese", "spanish manchego",
+    "baby manchego cheese", "baby manchego", "aged manchego", "aged manchego cheese",
+    "manchego cheese wedge"
+  ],
+  "labels": 20,
+  "makers": 12,
+  "classes": {
+    "milk": {
+      "labels": 20,
+      "makers": 12
+    },
+    "egg": {
+      "labels": 4,
+      "makers": 3
+    }
+  },
+  "records": [
+    2217662, 2268300, 2382849, 2426403, 2426572, 2450691, 2542233, 2554294, 2596662, 2599212,
+    2599213, 2602698, 2607802, 2607803, 2620702, 2620982, 2625660, 2628099, 2651666, 2669419
+  ]
+}

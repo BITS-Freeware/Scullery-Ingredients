@@ -1,0 +1,14 @@
+{
+  "id": "gruyere",
+  "dataDate": "2026-10-29",
+  "terms": ["gruyère", "gruyère cheese", "gruyere", "gruyere cheese"],
+  "labels": 9,
+  "makers": 6,
+  "classes": {
+    "milk": {
+      "labels": 9,
+      "makers": 6
+    }
+  },
+  "records": [2434719, 2442701, 2442803, 2444457, 2468553, 2553631, 2602190, 2606965, 2657416]
+}

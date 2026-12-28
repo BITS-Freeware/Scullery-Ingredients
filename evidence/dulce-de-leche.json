@@ -1,0 +1,18 @@
+{
+  "id": "dulce-de-leche",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "dulce de leche", "caramel dulce de leche", "dulce de leche caramel",
+    "dulce de leche caramel topping", "dulce de leche milk caramel",
+    "dulce de leche milk caramel spread", "dulce de leche spread"
+  ],
+  "labels": 3,
+  "makers": 3,
+  "classes": {
+    "milk": {
+      "labels": 3,
+      "makers": 3
+    }
+  },
+  "records": [2289988, 2670868, 2673731]
+}

@@ -49,10 +49,6 @@
       "about": "allergen:tree-nuts"
     },
     {
-      "entry": "american-cheese",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "angel-hair",
       "rule": "basis-missing"
     },
@@ -66,10 +62,6 @@
     },
     {
       "entry": "arborio-rice",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "asiago",
       "rule": "basis-missing"
     },
     {
@@ -141,10 +133,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "blue-cheese",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "bone-broth",
       "rule": "basis-missing"
     },
@@ -178,10 +166,6 @@
       "entry": "breadcrumbs",
       "rule": "source-missing",
       "about": "allergen:wheat"
-    },
-    {
-      "entry": "brie",
-      "rule": "basis-missing"
     },
     {
       "entry": "brioche",
@@ -233,21 +217,9 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "burrata",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "butter",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "butter>oil",
       "rule": "swap-note",
       "about": "cream"
-    },
-    {
-      "entry": "buttermilk",
-      "rule": "basis-missing"
     },
     {
       "entry": "buttermilk>milk",
@@ -339,14 +311,6 @@
       "about": "contains:egg"
     },
     {
-      "entry": "cheddar",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "cheese",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "chestnut",
       "rule": "basis-missing"
     },
@@ -432,14 +396,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "colby",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "condensed-milk",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "coriander",
       "rule": "basis-missing"
     },
@@ -449,14 +405,6 @@
     },
     {
       "entry": "cornstarch",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "cotija",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "cottage-cheese",
       "rule": "basis-missing"
     },
     {
@@ -473,23 +421,11 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "cream",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "cream-cheese",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "cream-of-tartar",
       "rule": "basis-missing"
     },
     {
       "entry": "creamed-corn",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "creme-fraiche",
       "rule": "basis-missing"
     },
     {
@@ -589,15 +525,7 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "dulce-de-leche",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "edamame",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "egg",
       "rule": "basis-missing"
     },
     {
@@ -614,23 +542,11 @@
       "about": "allergen:wheat"
     },
     {
-      "entry": "egg-white",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "egg-yolk",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "english-muffin",
       "rule": "basis-missing"
     },
     {
       "entry": "espresso-powder",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "evaporated-milk",
       "rule": "basis-missing"
     },
     {
@@ -652,10 +568,6 @@
     },
     {
       "entry": "fennel-seed",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "feta",
       "rule": "basis-missing"
     },
     {
@@ -684,10 +596,6 @@
     },
     {
       "entry": "focaccia",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "fontina",
       "rule": "basis-missing"
     },
     {
@@ -720,10 +628,6 @@
       "about": "contains:meat"
     },
     {
-      "entry": "ghee",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "gin",
       "rule": "basis-missing"
     },
@@ -733,10 +637,6 @@
     },
     {
       "entry": "gnocchi",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "goat-cheese",
       "rule": "basis-missing"
     },
     {
@@ -754,10 +654,6 @@
       "about": "contains:soybean"
     },
     {
-      "entry": "gouda",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "graham-cracker",
       "rule": "basis-missing"
     },
@@ -767,31 +663,11 @@
       "about": "allergen:wheat"
     },
     {
-      "entry": "greek-yogurt",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "ground-ginger",
       "rule": "basis-missing"
     },
     {
-      "entry": "gruyere",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "half-and-half",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "halloumi",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "harissa",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "havarti",
       "rule": "basis-missing"
     },
     {
@@ -816,10 +692,6 @@
       "entry": "hazelnut-spread",
       "rule": "source-missing",
       "about": "contains:milk-powder"
-    },
-    {
-      "entry": "heavy-cream",
-      "rule": "basis-missing"
     },
     {
       "entry": "hemp-seed",
@@ -852,10 +724,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "ice-cream",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "italian-seasoning",
       "rule": "basis-missing"
     },
@@ -868,10 +736,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "kefir",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "ketchup",
       "rule": "basis-missing"
     },
@@ -881,10 +745,6 @@
     },
     {
       "entry": "kosher-salt",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "labneh",
       "rule": "basis-missing"
     },
     {
@@ -906,10 +766,6 @@
     },
     {
       "entry": "lentil",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "light-cream",
       "rule": "basis-missing"
     },
     {
@@ -950,10 +806,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "manchego",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "margarine",
       "rule": "basis-missing"
     },
@@ -979,10 +831,6 @@
       "about": "contains:gelatin"
     },
     {
-      "entry": "mascarpone",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "mayonnaise",
       "rule": "basis-missing"
     },
@@ -997,15 +845,7 @@
       "about": "contains:egg"
     },
     {
-      "entry": "milk",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "milk-chocolate",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "milk-powder",
       "rule": "basis-missing"
     },
     {
@@ -1034,18 +874,6 @@
       "entry": "mixed-nuts",
       "rule": "source-missing",
       "about": "contains:tree-nut"
-    },
-    {
-      "entry": "monterey-jack",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "mozzarella",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "muenster",
-      "rule": "basis-missing"
     },
     {
       "entry": "mushroom-stock",
@@ -1126,15 +954,7 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "paneer",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "paprika",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "parmesan",
       "rule": "basis-missing"
     },
     {
@@ -1160,10 +980,6 @@
     },
     {
       "entry": "pecan",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "pecorino",
       "rule": "basis-missing"
     },
     {
@@ -1264,10 +1080,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "provolone",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "puff-pastry",
       "rule": "basis-missing"
     },
@@ -1278,10 +1090,6 @@
     },
     {
       "entry": "pumpkin-seed",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "queso-fresco",
       "rule": "basis-missing"
     },
     {
@@ -1356,10 +1164,6 @@
       "about": "water"
     },
     {
-      "entry": "ricotta",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "rigatoni",
       "rule": "basis-missing"
     },
@@ -1385,10 +1189,6 @@
     },
     {
       "entry": "salt",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "salted-butter",
       "rule": "basis-missing"
     },
     {
@@ -1470,19 +1270,11 @@
       "about": "allergen:crustacean-shellfish"
     },
     {
-      "entry": "skim-milk",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "smoked-paprika",
       "rule": "basis-missing"
     },
     {
       "entry": "soba",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "sour-cream",
       "rule": "basis-missing"
     },
     {
@@ -1554,10 +1346,6 @@
     },
     {
       "entry": "sushi-rice",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "swiss-cheese",
       "rule": "basis-missing"
     },
     {
@@ -1655,10 +1443,6 @@
       "about": "allergen:wheat"
     },
     {
-      "entry": "unsalted-butter",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "vanilla-bean",
       "rule": "basis-missing"
     },
@@ -1712,10 +1496,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "whipped-cream",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "whipped-topping",
       "rule": "basis-missing"
     },
@@ -1760,10 +1540,6 @@
     },
     {
       "entry": "white-wine-vinegar",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "whole-milk",
       "rule": "basis-missing"
     },
     {
@@ -1821,10 +1597,6 @@
     },
     {
       "entry": "yeast",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "yogurt",
       "rule": "basis-missing"
     },
     {
