@@ -272,14 +272,17 @@
         "beef steak", "sirloin", "ribeye", "rib-eye", "flank steak", "skirt steak", "strip steak",
         "new york strip", "filet mignon", "hanger steak", "flat iron steak", "tri-tip",
         "sirloin steak", "cooked beef strip steak", "fajita beef strip steak",
-        "grilled beef strip steak", "seasoned beef strip steak"
+        "grilled beef strip steak", "seasoned beef strip steak", "beef strip steak",
+        "beef strip loin"
       ],
       "basis": "whole",
       "aliasesSince": {
         "cooked beef strip steak": 3,
         "fajita beef strip steak": 3,
         "grilled beef strip steak": 3,
-        "seasoned beef strip steak": 3
+        "seasoned beef strip steak": 3,
+        "beef strip steak": 3,
+        "beef strip loin": 3
       }
     },
     {
@@ -882,7 +885,7 @@
       "kind": "ingredient",
       "name": "cooked beef strip",
       "parentId": "meat",
-      "aliases": ["grilled beef strip", "seasoned beef strip", "fajita beef strip"],
+      "aliases": ["grilled beef strip", "seasoned beef strip", "fajita beef strip", "beef strip"],
       "basis": "unknown",
       "contains": ["beef"],
       "since": 3
