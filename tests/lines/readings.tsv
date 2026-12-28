@@ -221,6 +221,16 @@ cooks	powdered egg whites	egg-white	powdered	egg (contains)	powdered
 cooks	meringue powder		meringue powder	none	meringue powder	egg				
 cooks	custard powder		custard powder	none	custard powder					
 cooks	eggnog		eggnog	none	eggnog	milk egg				
+cooks	pimento cheese	pimento-cheese		egg (contains), milk (contains)						
+cooks	pimento cheese spread	pimento-cheese		egg (contains), milk (contains)						
+cooks	mozzarella sticks	mozzarella-sticks		egg (may), milk (contains), soy (may), wheat (contains)						
+cooks	cheese sticks	cheese-sticks		egg (may), milk (contains), soy (may), wheat (may)						
+cooks	cheese sauce	cheese-sauce		milk (contains), soy (may), wheat (may)						
+cooks	nacho cheese sauce	cheese-sauce		milk (contains), soy (may), wheat (may)						
+cooks	cheddar cheese sauce	cheddar-cheese-sauce		egg (may), milk (contains), soy (may), wheat (may)						
+cooks	cheese spread	cheese-spread		egg (may), milk (contains)						
+cooks	cheese tortelloni	cheese tortellini		egg (may), milk (contains), wheat (contains)						
+cooks	pimento cheese-stuffed olives	pimento-cheese-stuffed-olive		egg (contains), milk (contains)						
 cooks	boneless, skinless chicken breasts	chicken-breast		none						
 cooks	boneless, skinless chicken thighs, trimmed	chicken-thigh		none						
 cooks	chicken wings, tips removed	chicken-wing	tip removed	none						
@@ -886,7 +896,7 @@ cooks	jarred salsa	salsa		none
 cooks	salsa verde	salsa		none						
 cooks	Caesar dressing	caesar-dressing		egg (contains), fish (contains), milk (contains)						
 cooks	ranch dressing	ranch-dressing		egg (may), milk (contains)						
-cooks	blue cheese dressing	blue-cheese	dressing	milk (contains)	dressing	egg				
+cooks	blue cheese dressing	blue-cheese-dressing		egg (may), milk (contains)						
 cooks	Italian dressing		italian dressing	none	italian dressing	milk				
 cooks	capers, rinsed and drained	caper		none						
 cooks	dill pickles, chopped	pickle		none						

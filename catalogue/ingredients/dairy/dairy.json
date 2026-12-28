@@ -357,6 +357,25 @@
       "basis": "surveyed"
     },
     {
+      "id": "cheese-sticks",
+      "kind": "ingredient",
+      "name": "cheese sticks",
+      "parentId": "dairy",
+      "aliases": ["cheese stick"],
+      "basis": "surveyed",
+      "contains": ["cheese"],
+      "since": 3
+    },
+    {
+      "id": "cheese-spread",
+      "kind": "ingredient",
+      "name": "cheese spread",
+      "parentId": "dairy",
+      "basis": "surveyed",
+      "contains": ["cheese"],
+      "since": 3
+    },
+    {
       "id": "yogurt",
       "kind": "ingredient",
       "name": "yogurt",
