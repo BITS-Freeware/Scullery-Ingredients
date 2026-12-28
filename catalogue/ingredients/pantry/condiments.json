@@ -405,6 +405,98 @@
       "contains": ["horseradish"],
       "mayContain": ["egg", "milk"],
       "since": 3
+    },
+    {
+      "id": "chili-sauce",
+      "kind": "ingredient",
+      "name": "chili sauce",
+      "parentId": "condiment",
+      "aliases": [
+        "chile sauce", "chilli sauce", "red chili sauce", "green chili sauce", "thai chili sauce",
+        "bird's eye chili sauce", "bird s eye chili sauce", "hot chili sauce", "fresh chili sauce"
+      ],
+      "basis": "surveyed",
+      "contains": ["chile"],
+      "sources": [
+        {
+          "claim": "contains:chile",
+          "url": "https://www.fao.org/input/download/standards/11943/CXS_306Rf.pdf",
+          "title": "Codex Stan 306R-2011, Regional Standard for Chilli Sauce, sections 2.1, 3.1.1, and 8.1.1 (the French text)",
+          "read": "2026-12-28"
+        }
+      ],
+      "since": 3
+    },
+    {
+      "id": "sweet-chili-sauce",
+      "kind": "ingredient",
+      "name": "sweet chili sauce",
+      "parentId": "condiment",
+      "aliases": [
+        "sweet chilli sauce", "thai sweet chili sauce", "sweet thai chili sauce",
+        "sweet red chili sauce"
+      ],
+      "basis": "surveyed",
+      "contains": ["chile"],
+      "sources": [
+        {
+          "claim": "contains:chile",
+          "url": "https://www.fao.org/input/download/standards/11943/CXS_306Rf.pdf",
+          "title": "Codex Stan 306R-2011, Regional Standard for Chilli Sauce, sections 2.1, 3.1.1, and 8.1.1 (the French text)",
+          "read": "2026-12-28"
+        }
+      ],
+      "since": 3
+    },
+    {
+      "id": "chili-paste",
+      "kind": "ingredient",
+      "name": "chili paste",
+      "parentId": "condiment",
+      "aliases": [
+        "chile paste", "chilli paste", "red chili paste", "green chili paste", "thai chili paste",
+        "bird's eye chili paste", "bird s eye chili paste", "hot chili paste", "fresh chili paste"
+      ],
+      "basis": "surveyed",
+      "mayContain": ["chile"],
+      "since": 3
+    },
+    {
+      "id": "chili-garlic-sauce",
+      "kind": "ingredient",
+      "name": "chili garlic sauce",
+      "parentId": "condiment",
+      "aliases": [
+        "chili garlic paste", "garlic chili sauce", "red chili garlic sauce",
+        "green chili garlic sauce", "thai chili garlic sauce", "bird's eye chili garlic sauce",
+        "bird s eye chili garlic sauce", "hot chili garlic sauce", "fresh chili garlic sauce",
+        "chili-garlic sauce", "chili-garlic paste"
+      ],
+      "basis": "surveyed",
+      "contains": ["chile", "garlic"],
+      "sources": [
+        {
+          "claim": "contains:chile",
+          "url": "https://www.fao.org/input/download/standards/11943/CXS_306Rf.pdf",
+          "title": "Codex Stan 306R-2011, Regional Standard for Chilli Sauce, sections 2.1, 3.1.1, and 8.1.1 (the French text)",
+          "read": "2026-12-28"
+        }
+      ],
+      "since": 3
+    },
+    {
+      "id": "chili-bean-paste",
+      "kind": "ingredient",
+      "name": "chili bean paste",
+      "parentId": "condiment",
+      "aliases": [
+        "chili bean sauce", "chilli bean paste", "chilli bean sauce", "doubanjiang", "toban djan",
+        "hot chili bean paste", "hot chili bean sauce", "red chili bean paste",
+        "red chili bean sauce"
+      ],
+      "basis": "unknown",
+      "mayContain": ["chile"],
+      "since": 3
     }
   ]
 }

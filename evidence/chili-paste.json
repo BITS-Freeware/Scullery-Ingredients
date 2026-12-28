@@ -1,0 +1,26 @@
+{
+  "id": "chili-paste",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "chili paste", "chile paste", "chilli paste", "red chili paste", "green chili paste",
+    "thai chili paste", "bird's eye chili paste", "bird s eye chili paste", "hot chili paste",
+    "fresh chili paste"
+  ],
+  "labels": 6,
+  "makers": 6,
+  "classes": {
+    "fish": {
+      "labels": 1,
+      "makers": 1
+    },
+    "crustacean-shellfish": {
+      "labels": 1,
+      "makers": 1
+    },
+    "peanuts": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [2438966, 2442208, 2504458, 2586389, 2595019, 2682578]
+}

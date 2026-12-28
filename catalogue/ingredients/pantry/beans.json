@@ -106,8 +106,16 @@
       "kind": "ingredient",
       "name": "tofu",
       "parentId": "soybean",
-      "aliases": ["firm tofu", "extra-firm tofu", "silken tofu", "bean curd"],
-      "aisle": "Produce"
+      "aliases": [
+        "firm tofu", "extra-firm tofu", "silken tofu", "bean curd", "chili bean curd",
+        "hot chili bean curd", "red chili bean curd"
+      ],
+      "aisle": "Produce",
+      "aliasesSince": {
+        "chili bean curd": 3,
+        "hot chili bean curd": 3,
+        "red chili bean curd": 3
+      }
     },
     {
       "id": "tempeh",
@@ -137,6 +145,17 @@
       "parentId": "pantry",
       "aliases": ["vital wheat gluten"],
       "aisle": "Produce"
+    },
+    {
+      "id": "chili-beans",
+      "kind": "ingredient",
+      "name": "chili beans",
+      "parentId": "beans-lentils",
+      "aliases": ["hot chili beans", "red chili beans"],
+      "basis": "surveyed",
+      "mayContain": ["chile"],
+      "aisle": "Canned & Jarred",
+      "since": 3
     }
   ]
 }

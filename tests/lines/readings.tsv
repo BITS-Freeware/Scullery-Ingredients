@@ -935,6 +935,15 @@ cooks	fish base	fish-base		crustacean-shellfish (may), fish (contains), milk (ma
 cooks	beef stew seasoning mix	stew-seasoning	mix	milk (may), soy (may), wheat (may)	mix					
 cooks	chili seasoning mix	chili-seasoning		wheat (may)						
 cooks	fajita seasoning mix	seasoning-mix	fajita	milk (may), sesame (may), soy (may), wheat (may)	fajita					
+cooks	1 can chili	chili		milk (may), soy (may), wheat (may)						
+cooks	chili con carne	chili		milk (may), soy (may), wheat (may)						
+cooks	1 lb turkey chili	turkey chili		milk (may), soy (may), wheat (may)						
+cooks	2 tbsp chili sauce	chili-sauce		milk (may), soy (may), wheat (may)						
+cooks	sweet chili sauce	sweet-chili-sauce		soy (may), wheat (may)						
+cooks	1 tbsp chili garlic sauce	chili-garlic-sauce		soy (may), wheat (may)						
+cooks	Thai chili paste	chili-paste		crustacean-shellfish (may), fish (may), peanuts (may)						
+cooks	1 can chili beans	chili-beans		none						
+cooks	1 tbsp chili bean paste	chili-bean-paste		soy (may), wheat (may)						
 cooks	soy sauce	soy-sauce		soy (contains), wheat (contains)						
 cooks	low-sodium soy sauce	soy-sauce		soy (contains), wheat (contains)						
 cooks	light soy sauce	soy-sauce		soy (contains), wheat (contains)						
@@ -959,7 +968,7 @@ cooks	doenjang		doenjang	none	doenjang	soy wheat
 cooks	gochujang	gochujang		sesame (may), soy (contains), wheat (may)				sesame		
 cooks	gochugaru		gochugaru	none	gochugaru					
 cooks	ssamjang		ssamjang	none	ssamjang	soy wheat sesame				
-cooks	doubanjiang		doubanjiang	none	doubanjiang	soy wheat				
+cooks	doubanjiang	chili-bean-paste		soy (may), wheat (may)		soy				
 cooks	fermented black beans	black-bean	fermented	none	fermented	soy				
 cooks	black bean sauce	black-bean	sauce	none	sauce	soy wheat				
 cooks	XO sauce	xo-sauce		crustacean-shellfish (contains), fish (may), soy (may), wheat (may)						

@@ -9,10 +9,6 @@
       "reason": "No allergen is hidden. The labels are smoked, sauced, or seasoned briskets, and 3 of 6 declare soy. A cook’s brisket is the raw cut."
     },
     {
-      "line": "beef chili",
-      "reason": "Hides one, as a dish. The line reads in full as beef and chile, and 3 of 5 labels of the dish declare soy. A line read in full is fixed with an entry and is not set aside for Phase 3. STATUS.md lists the dish among the next pull requests, which need the label."
-    },
-    {
       "line": "beef ravioli",
       "reason": "Hides one, and it is ravioli’s. The line reads as beef and ravioli, and 22 of 26 labels declare soy. Ravioli is reviewed with the pasta, and STATUS.md lists the line until then."
     },
