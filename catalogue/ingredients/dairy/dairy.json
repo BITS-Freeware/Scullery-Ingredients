@@ -455,6 +455,28 @@
       "basis": "surveyed",
       "mayContain": ["egg"],
       "aisle": "Frozen"
+    },
+    {
+      "id": "frozen-yogurt",
+      "kind": "ingredient",
+      "name": "frozen yogurt",
+      "parentId": "dairy",
+      "aliases": ["frozen yoghurt", "froyo"],
+      "basis": "surveyed",
+      "contains": ["yogurt"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
+      "id": "frozen-greek-yogurt",
+      "kind": "ingredient",
+      "name": "frozen greek yogurt",
+      "parentId": "frozen-yogurt",
+      "aliases": ["frozen greek yoghurt"],
+      "basis": "unknown",
+      "contains": ["greek-yogurt"],
+      "aisle": "Frozen",
+      "since": 3
     }
   ]
 }

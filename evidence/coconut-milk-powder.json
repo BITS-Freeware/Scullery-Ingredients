@@ -1,0 +1,14 @@
+{
+  "id": "coconut-milk-powder",
+  "dataDate": "2026-10-29",
+  "terms": ["coconut milk powder", "powdered coconut milk"],
+  "labels": 5,
+  "makers": 5,
+  "classes": {
+    "milk": {
+      "labels": 3,
+      "makers": 3
+    }
+  },
+  "records": [2300120, 2385113, 2388681, 2585945, 2629367]
+}

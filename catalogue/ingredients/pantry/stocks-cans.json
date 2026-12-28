@@ -143,6 +143,17 @@
       "aisle": "Canned & Jarred"
     },
     {
+      "id": "coconut-milk-powder",
+      "kind": "ingredient",
+      "name": "coconut milk powder",
+      "parentId": "pantry",
+      "aliases": ["powdered coconut milk"],
+      "basis": "surveyed",
+      "contains": ["coconut-milk"],
+      "aisle": "Spices & Baking",
+      "since": 3
+    },
+    {
       "id": "coconut-cream",
       "kind": "ingredient",
       "name": "coconut cream",

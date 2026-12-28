@@ -44,7 +44,7 @@ pastrami			beef meat
 beef hot dogs		milk soy	beef	beef-hot-dog	pork
 beef frankfurters		milk soy	beef	beef-hot-dog	pork
 all-beef franks		milk soy	beef	beef-hot-dog	pork
-hot dogs		milk	meat	hot-dog	
+hot dogs		milk soy	meat	hot-dog	
 pork shoulder, cut into chunks			pork meat	pork-shoulder	
 bone-in pork chops			pork	pork-chop	
 pork loin roast			pork	pork-loin	
@@ -77,7 +77,7 @@ bacon fat			pork	bacon-fat
 sweet Italian sausage, casings removed			pork meat	italian-sausage	
 hot Italian sausage			pork	italian-sausage	
 fresh Mexican chorizo		soy	pork	chorizo	
-andouille sausage		milk	pork	andouille	
+andouille sausage		milk soy	pork	andouille	
 kielbasa		soy	pork	kielbasa	
 hot links		milk soy	meat	hot-link	
 beef hot links, sliced		milk soy	beef meat	hot-link	

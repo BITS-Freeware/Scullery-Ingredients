@@ -138,6 +138,16 @@
       "contains": ["gelatin"]
     },
     {
+      "id": "cream-cheese-frosting",
+      "kind": "ingredient",
+      "name": "cream cheese frosting",
+      "parentId": "baking",
+      "basis": "surveyed",
+      "contains": ["cream-cheese"],
+      "aisle": "Spices & Baking",
+      "since": 3
+    },
+    {
       "id": "cream-of-tartar",
       "kind": "ingredient",
       "name": "cream of tartar",
@@ -370,7 +380,9 @@
       "name": "yogurt-covered raisin",
       "parentId": "prepared",
       "aliases": [
-        "yogurt covered raisin", "yogurt raisin", "yogurt-coated raisin", "yogurt coated raisin"
+        "yogurt covered raisin", "yogurt raisin", "yogurt-coated raisin", "yogurt coated raisin",
+        "frozen yogurt-covered raisin", "frozen yogurt covered raisin", "frozen yogurt raisin",
+        "frozen yogurt-coated raisin", "frozen yogurt coated raisin"
       ],
       "basis": "surveyed",
       "contains": ["raisin", "yogurt"],
