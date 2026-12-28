@@ -94,8 +94,10 @@ NOT_A_CLASS = whole(
     r"KOKUM|ILLIPE|PEAR|PLUM|PRUNE|PEACH|CHERRY) BUTTER|"
     r"BUTTER ?(?:BEANS?|NUTS?|NUT SQUASH|HEAD LETTUCE|LETTUCE)|MILK ?THISTLE|ROMANO BEANS?|"
     # not soy: highly refined oil is outside the labeling law, alone or
-    # first in a list of oils
-    r"SOY(?:BEAN|A)? OILS?|"
+    # first in a list of oils. "Soy bean oil" in two words is the same oil.
+    # "Soy bean" first in a list of oils is still read as soy: fermented
+    # bean curd lists "soy bean, sesame oil, salt".
+    r"SOY(?: ?BEAN|A)? OILS?|"
     rf"SOY(?:BEAN|A)?(?=(?:\s*(?:,|AND/OR|AND|OR|/|&)\s*(?:(?:AND/OR|AND|OR) )?(?:{OIL_FROM}))+"
     r"\s+OILS?(?![A-Z]))|"
     # not egg
@@ -114,8 +116,9 @@ NOT_A_CLASS = whole(
     r"(?: FLAVOU?R(?:ING)?)?|CRAB ?APPLES?")
 # The oils a blend is made from, in parentheses after it: "vegetable oil
 # (soybean, palm)". Only a soy word that stands alone in that list is
-# dropped: "shortening (palm oil, soy lecithin)" holds soy.
-OILS_OF = re.compile(r"((?:OILS?|SHORTENING)\s*\()([^()]*)(\))")
+# dropped: "shortening (palm oil, soy lecithin)" holds soy. A comma may
+# stand before the parentheses: "vegetable oil, (peanut, soybean)".
+OILS_OF = re.compile(r"((?:OILS?|SHORTENING)\s*,?\s*\()([^()]*)(\))")
 SOY_WORD = re.compile(r"(?<![A-Z])SOY(?:BEAN|A)?S?"
                       r"(?=\s*(?:,|$|AND(?! LECITHIN)(?![A-Z])|OR(?![A-Z])|/|&|OILS?(?![A-Z])))")
 
