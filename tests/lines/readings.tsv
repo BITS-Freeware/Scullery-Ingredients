@@ -563,7 +563,12 @@ cooks	poblano peppers, roasted and peeled	poblano roasted-red-pepper		none						
 cooks	habanero	habanero		none						
 cooks	Scotch bonnet pepper	habanero black-pepper		none						
 cooks	Thai bird chiles	chile	thai bird	none	thai bird					
-cooks	bird’s eye chili	chile	bird s eye	none	bird eye					
+cooks	bird’s eye chili	chile		none						
+cooks	1 red chili, thinly sliced	chile		none						
+cooks	1 can diced green chilies	chile		none						
+cooks	3 Thai chilies	chile		none						
+cooks	2 dried red chilies	dried-chile		none						
+cooks	1 fresh chili	chile		none						
 cooks	Fresno chile	chile		none						
 cooks	chipotle peppers in adobo sauce	chipotle-in-adobo		none						
 cooks	dried ancho chiles, stemmed and seeded	dried-chile	stemmed	none						
@@ -783,6 +788,9 @@ cooks	avocado oil	avocado-oil		none
 cooks	walnut oil	walnut-oil		tree-nuts (contains)						
 cooks	chili oil	chili-oil		peanuts (may), sesame (may), soy (may)				peanuts		
 cooks	chili crisp	chili-oil		peanuts (may), sesame (may), soy (may)						
+cooks	hot chili oil	chili-oil		peanuts (may), sesame (may), soy (may)						
+cooks	red chili crisp	chili-oil		peanuts (may), sesame (may), soy (may)						
+cooks	dried chili flakes	red-pepper-flakes		none						
 cooks	nonstick cooking spray		nonstick cooking spray	none	nonstick cooking spray	soy				
 cooks	margarine	margarine		milk (may), soy (may)						
 cooks	red wine vinegar	red-wine-vinegar		none						
@@ -949,7 +957,7 @@ cooks	Chinese sesame paste	tahini	chinese	sesame (contains)	chinese
 cooks	wasabi paste	wasabi	paste	none	paste					
 cooks	pickled ginger	ginger	pickled	none	pickled					
 cooks	Sichuan peppercorns	black-pepper	sichuan	none	sichuan					
-cooks	dried red chiles	chile		none		dried-chile				
+cooks	dried red chiles	dried-chile		none						
 cooks	firm tofu, pressed and cubed	tofu	pressed	soy (contains)						
 cooks	extra-firm tofu	tofu		soy (contains)						
 cooks	fried tofu puffs	tofu	fried puff	soy (contains)	fried puff					
