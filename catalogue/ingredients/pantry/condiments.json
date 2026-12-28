@@ -370,7 +370,7 @@
       "kind": "ingredient",
       "name": "cheese sauce",
       "parentId": "condiment",
-      "aliases": ["nacho cheese sauce", "queso sauce"],
+      "aliases": ["nacho cheese sauce"],
       "basis": "surveyed",
       "contains": ["cheese"],
       "since": 3

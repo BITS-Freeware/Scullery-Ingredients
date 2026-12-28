@@ -1,7 +1,7 @@
 {
   "id": "cheese-sauce",
   "dataDate": "2026-10-29",
-  "terms": ["cheese sauce", "nacho cheese sauce", "queso sauce"],
+  "terms": ["cheese sauce", "nacho cheese sauce"],
   "labels": 20,
   "makers": 13,
   "classes": {

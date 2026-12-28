@@ -141,7 +141,8 @@
         "potato-roll", "cinnamon-roll", "chowder", "lobster-base", "shrimp-base", "crab-base",
         "stew-seasoning", "seasoning-mix", "bisque", "taco-seasoning", "cooked-beef-strip",
         "breaded", "nugget", "patty", "burger", "veggie-burger", "american-cheese", "cotija",
-        "milk-powder", "ice-cream", "mozzarella-sticks", "cheese-sticks", "cheddar-cheese-sauce"
+        "milk-powder", "ice-cream", "mozzarella-sticks", "cheese-sticks", "cheddar-cheese-sauce",
+        "cheese-sauce"
       ],
       "exactMayNodes": [
         "plant-milk", "sausage", "tuna", "bread", "stock", "chicken-cutlet", "fish-fillet"
