@@ -386,7 +386,9 @@
       "aliases": [
         "yogurt covered raisin", "yogurt raisin", "yogurt-coated raisin", "yogurt coated raisin",
         "frozen yogurt-covered raisin", "frozen yogurt covered raisin", "frozen yogurt raisin",
-        "frozen yogurt-coated raisin", "frozen yogurt coated raisin"
+        "frozen yogurt-coated raisin", "frozen yogurt coated raisin",
+        "coconut yogurt-covered raisin", "coconut yogurt covered raisin", "coconut yogurt raisin",
+        "coconut yogurt-coated raisin", "coconut yogurt coated raisin"
       ],
       "basis": "surveyed",
       "contains": ["raisin", "yogurt"],
@@ -428,6 +430,16 @@
       "basis": "unknown",
       "contains": ["chicken"],
       "aisle": "Frozen",
+      "since": 3
+    },
+    {
+      "id": "gefilte-fish",
+      "kind": "ingredient",
+      "name": "gefilte fish",
+      "parentId": "prepared",
+      "basis": "surveyed",
+      "contains": ["fish"],
+      "aisle": "Canned & Jarred",
       "since": 3
     },
     {

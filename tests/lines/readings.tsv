@@ -158,7 +158,7 @@ cooks	kefir	kefir		milk (contains)
 cooks	skyr		skyr	none	skyr	milk				
 cooks	quark		quark	none	quark	milk				
 cooks	milk powder	milk-powder		milk (contains), soy (may)						
-cooks	malted milk powder	milk-powder	malted	milk (contains), soy (may)	malted	wheat		soy		
+cooks	malted milk powder	malted-milk-powder		milk (contains), soy (may), wheat (may)		wheat				
 cooks	ghee	ghee		milk (contains)						
 cooks	clarified butter	ghee		milk (contains)						
 cooks	European-style butter	butter	european-style	milk (contains)	european-style					
@@ -241,6 +241,13 @@ cooks	frozen yogurt covered raisins	yogurt-covered-raisin		milk (contains), soy 
 cooks	cream cheese frosting	cream-cheese-frosting		milk (contains), soy (may)						
 cooks	coconut milk powder	coconut-milk-powder		milk (may)						
 cooks	frozen Greek yogurt	frozen-greek-yogurt		egg (may), milk (contains), peanuts (may), soy (may), wheat (may)						
+cooks	sheep's milk cheese	sheep-milk-cheese		egg (may), milk (contains)						
+cooks	sheep’s milk cheese, grated	sheep-milk-cheese		egg (may), milk (contains)						
+cooks	malted milk	malted-milk-powder		milk (contains), soy (may), wheat (may)		wheat				
+cooks	process cheese	american-cheese		milk (contains), soy (may)						
+cooks	pasteurized process cheese	american-cheese		milk (contains), soy (may)						
+cooks	pasteurized process cheese spread	cheese-spread		egg (may), milk (contains)						
+cooks	process cheese sauce	cheese-sauce		milk (contains), soy (may), wheat (may)						
 cooks	omega-3 milk	omega-3 milk		fish (may), milk (contains)						
 cooks	DHA omega-3 whole milk	omega-3 whole-milk		fish (may), milk (contains)						
 cooks	organic milk with DHA	milk omega-3		fish (may), milk (contains)						
@@ -507,7 +514,7 @@ cooks	oyster sauce	oyster-sauce		crustacean-shellfish (may), fish (may), soy (ma
 cooks	shrimp paste	shrimp-paste		crustacean-shellfish (contains)						
 cooks	dried anchovies	anchovy		fish (contains)						
 cooks	crab sticks	imitation-crab		crustacean-shellfish (may), egg (may), fish (contains), soy (may), wheat (may)						
-cooks	gefilte fish	fish	gefilte	fish (contains)	gefilte	egg wheat				
+cooks	gefilte fish	gefilte-fish		egg (contains), fish (contains), wheat (may)						
 cooks	smoked mackerel, flaked	mackerel	smoked flaked	fish (contains)	smoked					
 cooks	taramasalata		taramasalata	none	taramasalata	fish wheat				
 cooks	kippers		kipper	none	kipper	fish herring				
@@ -739,7 +746,9 @@ cooks	pearl barley	barley		none
 cooks	bulgur wheat	bulgur		wheat (contains)						
 cooks	farro	farro		wheat (contains)						
 cooks	freekeh		freekeh	none	freekeh	wheat				
-cooks	wheat berries	berry	wheat	none	wheat	wheat				
+cooks	wheat berries	wheat-berry		wheat (contains)						
+cooks	hard red wheat berries	wheat-berry	hard red	wheat (contains)	hard red					
+cooks	wheatberries, cooked	wheat-berry		wheat (contains)						
 cooks	millet		millet	none	millet					
 cooks	polenta	cornmeal		none						
 cooks	yellow cornmeal	cornmeal	yellow	none	yellow					
@@ -1290,7 +1299,7 @@ cooks	vegan cheese shreds	vegan-cheese	shred	soy (may), tree-nuts (may)	shred
 cooks	dairy-free yogurt		dairy-free	none	dairy-free	soy tree-nuts				reads yogurt; milk (contains)
 cooks	non-dairy creamer	non-dairy-creamer		milk (may)						
 cooks	whipped topping, thawed	whipped-topping		milk (may), soy (may)				soy		
-cooks	coconut yogurt	coconut yogurt		milk (contains)		soy tree-nuts	milk	milk		
+cooks	coconut yogurt	coconut-yogurt		milk (may)						
 cooks	flax egg	flaxseed		none						
 cooks	egg replacer	egg	replacer	egg (contains)	replacer		egg	egg		
 cooks	aquafaba		aquafaba	none	aquafaba					
@@ -1407,7 +1416,7 @@ cooks	shepherd’s purse		shepherd s purse	none	shepherd purse
 cooks	lamb’s lettuce	lamb lettuce	s	none			lamb			
 cooks	lady’s fingers (okra)		lady s finger okra	none	lady finger okra					
 cooks	devil’s food cake mix		devil s food cake mix	none	devil food cake mix	wheat milk egg soy				
-cooks	sheep’s milk cheese	milk cheese	sheep s	milk (contains)	sheep					
+cooks	sheep’s milk cheese	sheep-milk-cheese		egg (may), milk (contains)						
 cooks	cow’s milk	milk	cow s	milk (contains)	cow					
 cooks	confectioner’s sugar	sugar	confectioner s	none	confectioner	powdered-sugar				
 cooks	hen-of-the-woods mushrooms	mushroom	hen-of-the-wood	none	hen-of-the-wood					
@@ -1438,6 +1447,12 @@ cooks	almondmilk	almond-milk		tree-nuts (contains)
 cooks	oatmilk	oat-milk		none						
 cooks	unsweetened cashewmilk	cashew-milk		tree-nuts (contains)						
 cooks	almondmilk yogurt	almond-milk yogurt		milk (contains), tree-nuts (contains)			milk	milk		
+cooks	coconut Greek yogurt	coconut greek-yogurt		milk (contains)						
+cooks	coconut-flavored yogurt	yogurt	coconut-flavored	milk (contains)	coconut-flavored					
+cooks	coconut flavored yogurt	coconut yogurt	flavored	milk (contains)	flavored					
+cooks	Greek coconut yogurt	greek-yogurt		milk (contains)						
+cooks	Greek-style coconut yogurt	greek-yogurt		milk (contains)						
+cooks	coconut yogurt covered raisins	yogurt-covered-raisin		milk (contains), soy (contains)						
 cooks	roasted cashews	cashew		peanuts (may), tree-nuts (contains)						
 cooks	roasted salted almonds	almond		peanuts (may), tree-nuts (contains)						
 cooks	roasted sunflower seeds	sunflower-seed		peanuts (may)						

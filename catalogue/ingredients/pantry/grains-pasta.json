@@ -101,6 +101,15 @@
       "parentId": "grain"
     },
     {
+      "id": "wheat-berry",
+      "kind": "ingredient",
+      "name": "wheat berries",
+      "parentId": "grain",
+      "aliases": ["wheatberries"],
+      "basis": "whole",
+      "since": 3
+    },
+    {
       "id": "cornmeal",
       "kind": "ingredient",
       "name": "cornmeal",
