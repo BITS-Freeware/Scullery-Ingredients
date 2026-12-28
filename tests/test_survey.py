@@ -545,6 +545,47 @@ class SurveyTests(unittest.TestCase):
             "which the survey doesn't show"])
         self.assertEqual(survey.aisle_adds(record, []), [])
 
+    def test_a_run_that_stops_counting_labels_says_which_aisle_fell_out(self):
+        soy = "Water, wheat, soybeans, salt."
+        plain = ([label(300 + n, "Soy Sauce", soy, maker=f"Maker{n % 6}") for n in range(10)]
+                 + [label(320 + n, "Soy Sauce", soy, maker=f"Deli{n}", category="Deli")
+                    for n in range(3)])
+        apart = [label(340 + n, "Dark Aged Soy Sauce", soy, maker=f"Dark{n}",
+                       category=f"Aisle {n}") for n in range(8)]
+        beside = [label(360 + n, "Dark Aged Soy Sauce", soy, maker=f"Dark{n}") for n in range(8)]
+        terms = {"soy-sauce": ["soy sauce", "dark aged soy sauce"]}
+        aisle = ("    3 of them are in the aisle \u201cDeli\u201d, which no longer holds 15% of the "
+                 "food's labels")
+        with tempfile.TemporaryDirectory() as folder:
+            data = write_data(folder, plain + apart)
+            old, _ = survey.survey(data, {"soy-sauce": ["soy sauce"]})["soy-sauce"]
+            left = {}
+            new, _ = survey.survey(data, terms, left=left)["soy-sauce"]
+        # Deli held 3 of 13 labels. The second term finds eight more, each in
+        # an aisle of its own, so Deli holds 3 of 21 and stops counting.
+        self.assertEqual((old["labels"], new["labels"]), (13, 10))
+        self.assertEqual(survey.fewer(new, old, left["soy-sauce"]), [
+            "  fewer: 3 of the 13 labels that the record on file counts are no longer counted; "
+            "this run counts 10", aisle])
+        more = dict(old, labels=14, records=old["records"] + ["a record no run finds"])
+        self.assertEqual(survey.fewer(new, more, left["soy-sauce"])[1:], [
+            aisle, "    1 of them no longer counts for another reason, such as a term taken away "
+                   "or a newer label of the same package"])
+        # a run that counts more labels than before can lose an aisle too
+        with tempfile.TemporaryDirectory() as folder:
+            data = write_data(folder, plain + beside)
+            left = {}
+            grown, _ = survey.survey(data, terms, left=left)["soy-sauce"]
+        self.assertEqual(grown["labels"], 18)
+        self.assertEqual(survey.fewer(grown, old, left["soy-sauce"]), [
+            "  fewer: 3 of the 13 labels that the record on file counts are no longer counted; "
+            "this run counts 18", aisle])
+        # no line when every label on file still counts, when the data
+        # differs, or when nothing is on file
+        self.assertEqual(survey.fewer(old, old, []), [])
+        self.assertEqual(survey.fewer(new, dict(old, dataDate="2020-01-01"), []), [])
+        self.assertEqual(survey.fewer(new, None, []), [])
+
     def test_a_label_counted_across_a_comma_is_named_and_still_counts(self):
         with tempfile.TemporaryDirectory() as folder:
             data = write_data(folder, self.labels() + [

@@ -66,6 +66,7 @@ REASONS = "tests/scan-lines.json"
 LEAST = 3                     # labels a phrase needs before it is read
 SHARE = 0.05                  # of a phrase's labels that declare a class
 MAKERS = 2                    # makers among them
+SHOWN = 12                    # labels --behind prints for one class of one line
 # The words of a description as tools/survey.py splits them, and the marks
 # that join two foods.
 TOKEN = re.compile(r"[a-z0-9]+(?:'[a-z]+)?|[&+/]")
@@ -297,6 +298,66 @@ def shown(labels, share=SHARE, makers=MAKERS):
             if counts[key] and counts[key] >= share * len(labels) and len(by[key]) >= makers}
 
 
+def behind(labels, held):
+    """{class: [[record, description, crowded]]} for every label that
+    declares a class the line doesn't warn of, lowest record first. It
+    takes every label of the phrase, whichever set it was judged in: a
+    list that showed the crowded labels only for classes the others lacked
+    made four reasons name fewer kinds of food than the labels show."""
+    found = {}
+    for key in survey.CLASSES:
+        if key in held:
+            continue
+        declaring = sorted((label["record"], label["description"], bool(label["crowded"]))
+                           for label in labels if key in label["declares"])
+        if declaring:
+            found[key] = [list(one) for one in declaring]
+    return found
+
+
+def declare(labels, held):
+    """{class: labels} for each class these labels declare and the line
+    doesn't warn of, however few declare it."""
+    counts = collections.Counter(key for label in labels for key in label["declares"])
+    return {key: counts[key] for key in survey.CLASSES if counts[key] and key not in held}
+
+
+SETS = {"": "without more words before the name", "apart": "with more words before the name",
+        "together": "counted together"}
+
+
+def told(opening, declare):
+    """ "Of 3 labels, 3 declare milk and 2 egg." for {class: labels}."""
+    parts = [f"{count} {key.replace('-', ' ')}" for key, count in declare.items()]
+    if not parts:
+        return f"{opening}, none declares a class the line doesn't warn of."
+    first = next(iter(declare.values()))
+    parts[0] = parts[0].replace(" ", " declares " if first == 1 else " declare ", 1)
+    if len(parts) > 2:
+        return f"{opening}, {', '.join(parts[:-1])}, and {parts[-1]}."
+    return f"{opening}, {' and '.join(parts)}."
+
+
+def counts(item):
+    """The sentence a reason opens its numbers with, written from the
+    labels and never typed: "Of 3 labels, 3 declare milk and 2 egg." It
+    counts the labels the line was listed for. When those are only some of
+    the phrase's labels, it says which, so that nobody takes its numbers
+    for the whole phrase's."""
+    if item.get("of", item["labels"]) == item["labels"]:
+        return told(f"Of {item['labels']} labels", item["declare"])
+    return told(f"Of the {item['labels']} labels {SETS[item['crowded']]}", item["declare"])
+
+
+def whole(item):
+    """The same sentence for every label of the phrase, or None when the
+    line was listed for all of them."""
+    if item.get("of", item["labels"]) == item["labels"]:
+        return None
+    return told(f"Of all {item['of']} labels of the phrase",
+                {key: len(labels) for key, labels in item["behind"].items()})
+
+
 def reasons(root):
     """{folded line: reason} from tests/scan-lines.json. No file is no
     reasons."""
@@ -359,7 +420,9 @@ def scan(folder, entries, wanted_ids, read, least=LEAST):
                     "line": line, "phrase": " ".join(phrase), "entries": entries,
                     "reads": identifiers, "left": left, "labels": len(labels),
                     "makers": len({label["maker"] for label in labels}), "lacks": lacks,
-                    "crowded": how})
+                    "crowded": how, "of": len(found[phrase]),
+                    "declare": declare(labels, held),
+                    "behind": behind(found[phrase], held)})
             return set(known) | set(lacks)
         close = [label for label in found[phrase] if not label["crowded"]]
         crowd = [label for label in found[phrase] if label["crowded"]]
@@ -397,6 +460,19 @@ def sentence(item):
             f"from {item['makers']} makers; no warning of {lacks}")
 
 
+def labels_behind(item, most=SHOWN):
+    """The lines --behind prints under a listed line: the counts, and for
+    each class the labels that declare it, with their record numbers."""
+    lines = [counts(item)] + ([whole(item)] if whole(item) else [])
+    for key, labels in item["behind"].items():
+        told = "; ".join(f"{record} {description}" + (" (more words before the name)" if crowd else "")
+                         for record, description, crowd in labels[:most])
+        rest = f"; and {len(labels) - most} more" if len(labels) > most else ""
+        lines.append(f"{key.replace('-', ' ')}, on {len(labels)} of the phrase's labels: "
+                     f"{told}{rest}")
+    return lines
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--root", default=REPOSITORY)
@@ -410,6 +486,8 @@ def main():
     parser.add_argument("--least", type=int, default=LEAST,
                         help="the labels a phrase needs before it is read")
     parser.add_argument("--json", metavar="FILE", help="write the lines here")
+    parser.add_argument("--behind", action="store_true",
+                        help="print the counts and the labels behind each line")
     options = parser.parse_args()
     try:
         cat = catalogue.Catalogue(options.root)
@@ -426,25 +504,33 @@ def main():
     except (Refused, survey.Refused, reader.Refused, KeyError, ValueError, OSError) as error:
         sys.exit(f"scan: {error}")
     open_lines = [item for item in listed if fold(item["line"]) not in excused]
+
+    def tell(item, indent="", more=""):
+        print(f"{indent}{sentence(item)}{more}")
+        if options.behind:
+            for line in labels_behind(item):
+                print(f"{indent}    {line}")
     for item in open_lines:
         if not item["crowded"] and not item["left"]:
-            print(sentence(item))
+            tell(item)
     over = [item for item in open_lines if not item["crowded"] and item["left"]]
     if over:
         print("read with a word left over:")
         for item in over:
-            print(f"  {sentence(item)}")
+            tell(item, "  ")
     crowd = [item for item in open_lines if item["crowded"]]
     if crowd:
         print("more that labels with more words before the name show:")
         for item in crowd:
-            print(f"  {sentence(item)}"
-                  + ("; counted with the other labels" if item["crowded"] == "together" else ""))
+            tell(item, "  ",
+                 "; counted with the other labels" if item["crowded"] == "together" else "")
     with_reason = [item for item in listed if fold(item["line"]) in excused]
     if with_reason:
         print("with a reason on file:")
         for item in with_reason:
-            print(f"  {sentence(item)}. Reason: {excused[fold(item['line'])]}")
+            how = {"": "", "apart": "; from labels with more words before the name",
+                   "together": "; counted with the other labels"}[item["crowded"]]
+            tell(item, "  ", f"{how}. Reason: {excused[fold(item['line'])]}")
     if not wanted:
         for line in sorted(set(excused) - {fold(item["line"]) for item in listed}):
             print(f"listed in {REASONS} and no longer found: {' '.join(line)}; take it out")
