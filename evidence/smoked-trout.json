@@ -1,0 +1,19 @@
+{
+  "id": "smoked-trout",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "smoked trout", "smoked trout fillet", "smoked trout fillets", "smoked rainbow trout",
+    "smoked rainbow trout fillets", "hot smoked trout", "hardwood smoked rainbow trout",
+    "smoked trout fillets in canola oil", "smoked trout meat", "smoked trout in canola oil",
+    "smoked trout in oil", "smoked trout fillets in oil"
+  ],
+  "labels": 5,
+  "makers": 5,
+  "classes": {
+    "fish": {
+      "labels": 5,
+      "makers": 5
+    }
+  },
+  "records": [2269247, 2470593, 2506752, 2594864, 2677968]
+}
