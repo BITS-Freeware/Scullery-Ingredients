@@ -1,0 +1,14 @@
+{
+  "id": "halloumi",
+  "dataDate": "2026-10-29",
+  "terms": ["halloumi", "halloumi cheese"],
+  "labels": 5,
+  "makers": 4,
+  "classes": {
+    "milk": {
+      "labels": 5,
+      "makers": 4
+    }
+  },
+  "records": [2472184, 2607121, 2624366, 2630722, 2757672]
+}

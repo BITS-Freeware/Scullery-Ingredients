@@ -1,0 +1,33 @@
+{
+  "id": "brie",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "brie", "camembert", "brie cheese", "camembert cheese", "double creme brie",
+    "double cream brie", "triple creme brie", "triple cream brie", "brie soft ripened cheese",
+    "brie soft-ripened cheese", "camembert soft ripened cheese", "camembert soft-ripened cheese",
+    "double creme brie soft ripened cheese", "double cream brie soft ripened cheese",
+    "triple creme brie soft ripened cheese", "soft ripened brie cheese", "french brie cheese",
+    "french brie", "soft ripened cheese brie"
+  ],
+  "labels": 62,
+  "makers": 29,
+  "classes": {
+    "milk": {
+      "labels": 62,
+      "makers": 29
+    },
+    "tree-nuts": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2286422, 2339939, 2376056, 2383966, 2383967, 2385372, 2386056, 2389880, 2395003, 2395112,
+    2403509, 2403510, 2405825, 2413958, 2415911, 2418582, 2418961, 2420994, 2421307, 2427167,
+    2429224, 2433768, 2437954, 2443203, 2445005, 2450062, 2452366, 2535538, 2552643, 2554229,
+    2568678, 2597207, 2597969, 2597984, 2598936, 2598948, 2602130, 2602131, 2602132, 2602699,
+    2602700, 2602703, 2605312, 2607055, 2616138, 2618492, 2620946, 2620947, 2624903, 2625867,
+    2625869, 2637149, 2637150, 2637491, 2642182, 2654634, 2657139, 2660625, 2676104, 2676793,
+    2678251, 2679757
+  ]
+}

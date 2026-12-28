@@ -1,0 +1,17 @@
+{
+  "id": "whipped-cream",
+  "dataDate": "2026-10-29",
+  "terms": ["whipped cream", "whipped heavy cream", "whipped light cream", "real whipped cream"],
+  "labels": 15,
+  "makers": 7,
+  "classes": {
+    "milk": {
+      "labels": 15,
+      "makers": 7
+    }
+  },
+  "records": [
+    2249659, 2249676, 2395422, 2407893, 2415536, 2416959, 2428059, 2442302, 2451715, 2550052,
+    2595647, 2622852, 2622853, 2622854, 2622856
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "paneer",
+  "dataDate": "2026-10-29",
+  "terms": ["paneer", "paneer cheese"],
+  "labels": 6,
+  "makers": 6,
+  "classes": {
+    "milk": {
+      "labels": 6,
+      "makers": 6
+    }
+  },
+  "records": [2429587, 2594293, 2597884, 2669972, 2755627, 2755819]
+}

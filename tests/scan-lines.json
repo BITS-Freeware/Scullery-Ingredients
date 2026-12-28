@@ -459,6 +459,598 @@
     {
       "line": "breaded nuggets",
       "reason": "Hides fish on one label a cook wouldn’t copy. Record 2440120 is a fish nugget named only “breaded nuggets.” A recipe line names the food."
+    },
+    {
+      "line": "cheese",
+      "reason": "Hides wheat on labels a cook wouldn’t copy, and egg in pimento cheese. Of 634 labels that end in the word, 38 declare wheat: pizzas, filled pasta such as pierogi and tortelloni named with the cheese last, and a grilled cheese sandwich. A recipe line for cheese means the cheese. Pimento cheese is a food named by the word before: the line reads in full as roasted red pepper and cheese, and all 15 labels that end in “pimento cheese,” from 12 makers, declare egg. It is first among the pull requests that follow this batch."
+    },
+    {
+      "line": "butter",
+      "reason": "Hides wheat and soy in cookie butter. The line “cookie butter” reads as butter with “cookie” left over, and 14 of 16 labels from 9 makers declare wheat and 9 soy; it is among the pull requests that follow this batch. The 28 labels that end in the word and declare tree nuts are cashew and other nut butters, and a line that names the nut warns of it. With more words before the name, the labels that declare peanuts, wheat, and soy are peanut butter cracker packs, meal kits, and spreads sold as “not butter.”"
+    },
+    {
+      "line": "cheddar cheese",
+      "reason": "Hides nothing a cook would write. With more words before the name, 17 of 240 labels declare wheat: taquitos, sandwiches, crisps, and a cheese dip. A recipe line for cheddar means the cheese."
+    },
+    {
+      "line": "cheese slices",
+      "reason": "Hides soy. Of 204 labels, 12 from 8 makers declare soy, and the ones read are slices of processed American cheese. “American cheese slices” warns of possible soy since this batch. Plain “cheese slices” can’t warn without a warning on every line that names a cheese, which is a question for the next checkpoint."
+    },
+    {
+      "line": "yogurt",
+      "reason": "Hides soy on labels of other foods. Of 199 labels, 13 declare soy: frozen yogurt, yogurt-covered raisins, cups sold with candy or a crisp topping, and one soy yogurt. Frozen yogurt reads in full as yogurt, so it is among the pull requests that follow this batch."
+    },
+    {
+      "line": "yogurt alternative",
+      "reason": "Hides tree nuts and soy. Of 143 labels, 61 declare tree nuts and 11 soy. It names a stand-in made without the food it is named for, and the app still warns of milk. The app leaves “alternative” over. It is on the list for Phase 3 with the other stand-ins."
+    },
+    {
+      "line": "buttermilk",
+      "reason": "Hides nothing a cook would write. The labels that declare egg, wheat, and soy are pancakes, waffles, and baking mixes named with “buttermilk” last. One carton, record 2483203, lists enriched flour in cultured buttermilk; it is one label."
+    },
+    {
+      "line": "cheese spread",
+      "reason": "Hides egg, tree nuts, and soy. Of 121 labels, 40 declare egg, 11 tree nuts, and 9 soy. It names a made food that cooks buy as an ingredient. The app leaves “spread” over. It is among the pull requests that follow this batch."
+    },
+    {
+      "line": "white cheddar cheese",
+      "reason": "Hides nothing a cook would write. The labels that declare tree nuts, peanuts, wheat, and soy are snack packs of cheese with nuts, dried fruit, or chocolate, and baked snacks flavored with the cheese."
+    },
+    {
+      "line": "cheese pizza",
+      "reason": "Hides wheat, soy, and egg. Of 101 labels, 86 declare wheat, 32 soy, and 9 egg. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “pizza” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese sticks",
+      "reason": "Hides wheat and soy. Of 96 labels, 12 declare wheat and 8 soy: breaded and pastry-wrapped cheese sticks, and sticks of meat and cheese. Most labels are plain string cheese. It reads in full as cheese, so breaded cheese sticks are among the pull requests that follow this batch."
+    },
+    {
+      "line": "mozzarella cheese",
+      "reason": "Hides nothing a cook would write. Of 93 labels, 13 declare wheat: pizzas and flatbreads that list their cheeses in their names, and one filled pasta."
+    },
+    {
+      "line": "cheddar",
+      "reason": "Hides little. The labels that declare egg, wheat, or soy are snack packs with crackers or a dip, crackers and biscuit dough named with the cheese last, and one horseradish cheddar spread, record 2623553, that lists egg yolks."
+    },
+    {
+      "line": "greek yogurt",
+      "reason": "Hides little. Of 85 labels, 7 declare soy and 5 wheat: frozen Greek yogurt and cups sold with a cookie or candy mix-in, one of them named only “low-fat Greek yogurt” (record 2582670). Frozen yogurt is among the pull requests that follow this batch."
+    },
+    {
+      "line": "yogurt smoothie",
+      "reason": "Hides wheat and tree nuts. Of 84 labels, 9 declare wheat and 7 tree nuts. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “smoothie” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "milk cheese",
+      "reason": "Hides egg. Sheep’s and goat’s milk cheeses read as milk and cheese, and 10 of 73 labels from 6 makers declare egg, as egg white lysozyme: manchego, which warns of possible egg since this batch, and cheeses sold only as “sheep’s milk cheese” (record 2432049). An entry for sheep’s milk cheese takes “milk” out of the line, so it waits for a pull request of its own with the maintainer’s approval."
+    },
+    {
+      "line": "cheese sauce",
+      "reason": "Hides wheat and soy. Of 67 labels, 23 declare wheat and 8 soy. It names a made food that cooks buy as an ingredient. The app leaves “sauce” over. It is among the pull requests that follow this batch."
+    },
+    {
+      "line": "cheese dip",
+      "reason": "Hides egg, soy, and wheat. Of 63 labels, 16 declare egg, 8 soy, and 6 wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “dip” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cream cheese",
+      "reason": "Hides little. With more words before the name, the labels that declare tree nuts are cashew and plant milk stand-ins, and a line that names the nut warns of it; the ones that declare wheat or soy are flavored spreads, pastries, and imitation cream cheese."
+    },
+    {
+      "line": "pepper jack cheese",
+      "reason": "Hides nothing a cook would write. The 6 labels that declare peanuts are snack packs of cheese with peanuts and raisins."
+    },
+    {
+      "line": "yogurt pretzels",
+      "reason": "Hides soy and wheat. Of 61 labels, 61 declare soy and 60 wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “pretzel” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "white cheddar popcorn",
+      "reason": "Hides soy. Of 58 labels, 3 declare soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “popcorn” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "butter cookies",
+      "reason": "Hides wheat, soy, egg, and tree nuts. Of 56 labels, 55 declare wheat, 35 soy, 18 egg, and 4 tree nuts. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “cooky” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "sour cream",
+      "reason": "Hides little. With more words before the name, 4 of 54 labels declare soy: French onion dips and a tofu stand-in."
+    },
+    {
+      "line": "cheese mozzarella",
+      "reason": "Hides nothing a cook would write. The labels are pizzas, breads, and filled pasta that list their cheeses in their names."
+    },
+    {
+      "line": "mozzarella",
+      "reason": "Hides nothing a cook would write. Of 51 labels, 33 declare wheat: pizzas, toast, and school pizza sticks that list their cheeses in their names."
+    },
+    {
+      "line": "blue cheese dressing",
+      "reason": "Hides egg. Of 42 labels, 25 declare egg. It names a made food that cooks buy as an ingredient. The app leaves “dressing” over. It is among the pull requests that follow this batch."
+    },
+    {
+      "line": "buttermilk biscuits",
+      "reason": "Hides wheat and soy. Of 42 labels, 42 declare wheat and 4 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “biscuit” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese balls",
+      "reason": "Hides tree nuts. Of 41 labels, 9 declare tree nuts. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “ball” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese curds",
+      "reason": "Hides little. Of 40 labels, 2 declare wheat and 2 soy, and those are breaded curds. Plain cheese curds are cheese, and the app leaves “curd” over."
+    },
+    {
+      "line": "buttermilk waffles",
+      "reason": "Hides egg, wheat, and soy. Of 38 labels, 38 declare egg, 38 wheat, and 37 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “waffle” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "white cheddar",
+      "reason": "Hides nothing a cook would write. With more words before the name, the 20 labels that declare wheat are crackers, from 2 makers."
+    },
+    {
+      "line": "cheese crisps",
+      "reason": "Hides wheat. Of 36 labels, 4 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “crisp” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cream",
+      "reason": "Hides egg in salad cream, on 2 of 2 labels: the line reads as cream with “salad” left over, a food for Phase 3. The other labels that declare egg, wheat, or soy are candies sold as “creams,” a chocolate assortment, and a cannoli cream."
+    },
+    {
+      "line": "butter miniature",
+      "reason": "Hides peanuts and soy. Of 33 labels, 33 declare peanuts and 31 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “miniature” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese puffs",
+      "reason": "Hides soy. Of 33 labels, 2 declare soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “puff” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cream pie",
+      "reason": "Hides wheat, soy, egg, and peanuts. Of 33 labels, 31 declare wheat, 28 soy, 24 egg, and 4 peanuts. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “pie” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "mozzarella sticks",
+      "reason": "Hides wheat, egg, and soy. Of 32 labels, 28 declare wheat, 10 egg, and 10 soy: the sticks are breaded. The line reads in full as mozzarella, so an entry for them is among the pull requests that follow this batch."
+    },
+    {
+      "line": "buttermilk pancakes",
+      "reason": "Hides egg, wheat, and soy. Of 29 labels, 29 declare egg, 29 wheat, and 19 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “pancake” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese bites",
+      "reason": "Hides wheat, soy, and egg. Of 29 labels, 3 declare wheat, 3 soy, and 2 egg. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “bite” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "parmesan",
+      "reason": "Hides wheat and egg on a dish. The labels that end in the word and declare them are eggplant parmesan, which reads in full as eggplant and parmesan: 7 of 18 declare wheat and 2 egg. Chicken parmesan has an entry, and eggplant parmesan is among the pull requests that follow this batch. With more words before the name, the labels are pizzas, a dressing, and crackers."
+    },
+    {
+      "line": "greek yogurt bars",
+      "reason": "Hides soy and wheat. Of 26 labels, 16 declare soy and 5 wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “bar” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "ricotta",
+      "reason": "Hides nothing a cook would write. The labels that declare egg, wheat, soy, or sesame are ravioli that list their cheeses in their names."
+    },
+    {
+      "line": "brie",
+      "reason": "Hides nothing a cook would write. The labels that declare egg or wheat are baked brie in pastry and a cheese and fruit tray."
+    },
+    {
+      "line": "butter bar",
+      "reason": "Hides soy, peanuts, tree nuts, and wheat. Of 25 labels, 15 declare soy, 14 peanuts, 8 tree nuts, and 4 wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “bar” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "yogurt dip",
+      "reason": "Hides egg. Of 25 labels, 3 declare egg. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “dip” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheddar cheese sauce",
+      "reason": "Hides soy, egg, and wheat. Of 24 labels, 3 declare soy, 2 egg, and 2 wheat. It names a made food that cooks buy as an ingredient. The app leaves “sauce” over. It is among the pull requests that follow this batch."
+    },
+    {
+      "line": "sour cream dip",
+      "reason": "Hides soy. Of 24 labels, 4 declare soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “dip” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "swiss cheese",
+      "reason": "Hides nothing a cook would write. With more words before the name, the 3 labels that declare wheat are submarine sandwiches and a salad kit."
+    },
+    {
+      "line": "sharp cheddar",
+      "reason": "Hides nothing a cook would write. The labels that declare tree nuts or wheat are a snack pack with cashews, macaroni and cheese, a vegan stand-in, and a potato dish."
+    },
+    {
+      "line": "yogurt dressing",
+      "reason": "Hides egg. Of 21 labels, 21 declare egg. It names a made food that cooks buy as an ingredient. The app leaves “dressing” over. It is among the pull requests that follow this batch."
+    },
+    {
+      "line": "cheddar popcorn",
+      "reason": "Hides soy. Of 20 labels, 4 declare soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “popcorn” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese alternative",
+      "reason": "Hides soy, tree nuts, and wheat. Of 20 labels, 5 declare soy, 3 tree nuts, and 2 wheat. It names a stand-in made without the food it is named for, and the app still warns of milk. The app leaves “alternative” over. It is on the list for Phase 3 with the other stand-ins."
+    },
+    {
+      "line": "greek yogurt dip",
+      "reason": "Hides egg. Of 20 labels, 6 declare egg. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “dip” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "yogurt bars",
+      "reason": "Hides soy. Of 20 labels, 3 declare soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “bar” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "asiago cheese",
+      "reason": "Hides nothing a cook would write. The 2 labels that declare wheat are asiago cheese breads; one, record 2416279, is named only for the cheese and lists flour first."
+    },
+    {
+      "line": "cheddar cheese balls",
+      "reason": "Hides tree nuts. Of 18 labels, 6 declare tree nuts. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “ball” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "mozzarella cheese sticks",
+      "reason": "Hides wheat, egg, and soy. Of 18 labels, 9 declare wheat, 4 egg, and 4 soy: half are breaded, and the rest are string cheese. An entry for breaded mozzarella sticks is among the pull requests that follow this batch."
+    },
+    {
+      "line": "cheddar cheese popcorn",
+      "reason": "Hides soy. Of 16 labels, 3 declare soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “popcorn” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cream sauce",
+      "reason": "Hides egg. Of 16 labels, 10 declare egg. It names a made food that cooks buy as an ingredient. The app leaves “sauce” over. It is among the pull requests that follow this batch."
+    },
+    {
+      "line": "cheese cake",
+      "reason": "Hides egg, wheat, and soy. Of 15 labels, 14 declare egg, 13 wheat, and 7 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “cake” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese danish",
+      "reason": "Hides egg, wheat, and soy. Of 15 labels, 15 declare egg, 15 wheat, and 15 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “danish” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "pepper jack",
+      "reason": "Hides nothing a cook would write. The labels that declare peanuts or wheat are cracker packs and crackers named with the cheese last."
+    },
+    {
+      "line": "butter spread",
+      "reason": "Hides soy. Of 12 labels, 2 declare soy. It names a made food that cooks buy as an ingredient. The app leaves “spread” over. It is among the pull requests that follow this batch."
+    },
+    {
+      "line": "milk balls",
+      "reason": "Hides wheat and soy. Of 12 labels, 12 declare wheat and 12 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “ball” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese lasagna",
+      "reason": "Hides soy on 3 of 11 labels of the frozen dish. The line reads in full as cheese and lasagna noodles, which warn of milk, wheat, and possible egg. A recipe line names the noodles and the cheese and not a finished lasagna."
+    },
+    {
+      "line": "cheese tortelloni",
+      "reason": "Hides egg and wheat. Of 11 labels, 11 declare egg and 11 wheat. It names a filled pasta that cooks buy as an ingredient, and “tortelloni” isn’t yet a name of the entry for tortellini, so the app leaves the word over. It is among the pull requests that follow this batch."
+    },
+    {
+      "line": "cheddar cheese spread",
+      "reason": "Hides egg. Of 10 labels, 2 declare egg. It names a made food that cooks buy as an ingredient. The app leaves “spread” over. It is among the pull requests that follow this batch."
+    },
+    {
+      "line": "greek yogurt dressing",
+      "reason": "Hides egg. Of 10 labels, 5 declare egg. It names a made food that cooks buy as an ingredient. The app leaves “dressing” over. It is among the pull requests that follow this batch."
+    },
+    {
+      "line": "milk beverage",
+      "reason": "Hides soy. Of 10 labels, 5 declare soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “beverage” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheddar dip",
+      "reason": "Hides egg. Of 9 labels, 5 declare egg. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “dip” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese blintzes",
+      "reason": "Hides egg, wheat, and soy. Of 9 labels, 9 declare egg, 7 wheat, and 3 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “blintze” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese burrito",
+      "reason": "Hides wheat, soy, and egg. Of 9 labels, 9 declare wheat, 3 soy, and 2 egg. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “burrito” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cream cheese alternative",
+      "reason": "Hides tree nuts. Of 9 labels, 5 declare tree nuts. It names a stand-in made without the food it is named for, and the app still warns of milk. The app leaves “alternative” over. It is on the list for Phase 3 with the other stand-ins."
+    },
+    {
+      "line": "cream cheese frosting",
+      "reason": "Hides soy. Of 9 labels, 2 declare soy. It names a made food that cooks buy as an ingredient. The app leaves “frosting” over. It is among the pull requests that follow this batch."
+    },
+    {
+      "line": "provolone",
+      "reason": "Hides nothing a cook would write. With more words before the name, the labels that declare wheat or soy are pizzas that list their cheeses."
+    },
+    {
+      "line": "butter bites",
+      "reason": "Hides tree nuts and peanuts. Of 8 labels, 6 declare tree nuts and 2 peanuts. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “bite” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "butter shortbread",
+      "reason": "Hides wheat. Of 8 labels, 7 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “shortbread” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheddar pierogies",
+      "reason": "Hides wheat. Of 8 labels, 8 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “pierogy” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese alfredo",
+      "reason": "Hides egg. Of 8 labels, 5 declare egg. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “alfredo” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "feta dip",
+      "reason": "Hides egg. Of 8 labels, 2 declare egg. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “dip” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "parmesan crisps",
+      "reason": "Hides sesame. Of 8 labels, 2 declare sesame. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “crisp” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "butter cake",
+      "reason": "Hides egg, soy, and wheat. Of 7 labels, 6 declare egg, 6 soy, and 4 wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “cake” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "butter rolls",
+      "reason": "Hides wheat and soy. Of 7 labels, 7 declare wheat and 2 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “roll” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese calzone",
+      "reason": "Hides wheat and soy. Of 7 labels, 7 declare wheat and 2 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “calzone” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese ricotta",
+      "reason": "Hides nothing a cook would write. The labels are ravioli and manicotti that list their cheeses in their names."
+    },
+    {
+      "line": "gouda",
+      "reason": "Hides nothing a cook would write. With more words before the name, the 2 labels that declare wheat and soy are a sandwich and a pizza."
+    },
+    {
+      "line": "greek yogurt sandwiches",
+      "reason": "Hides wheat. Of 7 labels, 7 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “sandwich” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "milk drink",
+      "reason": "Hides soy. Of 7 labels, 4 declare soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “drink” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "parmesan dip",
+      "reason": "Hides egg. Of 7 labels, 4 declare egg. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “dip” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "butter biscuits",
+      "reason": "Hides wheat and soy. Of 6 labels, 6 declare wheat and 2 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “biscuit” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "butter sauce",
+      "reason": "Hides soy. Of 6 labels, 2 declare soy. It names a made food that cooks buy as an ingredient. The app leaves “sauce” over. It is among the pull requests that follow this batch."
+    },
+    {
+      "line": "cheddar stick",
+      "reason": "Hides soy on 2 of 6 labels: a stick of beef and processed cheese, and a plant milk stand-in."
+    },
+    {
+      "line": "cheese enchilada",
+      "reason": "Hides wheat. Of 6 labels, 2 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “enchilada” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese omelet",
+      "reason": "Hides egg. Of 6 labels, 6 declare egg. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “omelet” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese sandwich",
+      "reason": "Hides wheat, soy, and egg. Of 6 labels, 6 declare wheat, 4 soy, and 2 egg. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “sandwich” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cream cheese cake",
+      "reason": "Hides egg, wheat, and soy. Of 6 labels, 6 declare egg, 6 wheat, and 6 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “cake” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "whole milk mozzarella",
+      "reason": "Hides nothing a cook would write. The 5 labels that declare wheat are pizzas that list their cheeses in their names."
+    },
+    {
+      "line": "cheese rolls",
+      "reason": "Hides egg. Of 5 labels, 4 declare egg. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “roll” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese salad",
+      "reason": "Hides tree nuts and egg. Of 5 labels, 3 declare tree nuts and 2 egg. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “salad” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cream cake",
+      "reason": "Hides egg, wheat, and soy. Of 5 labels, 5 declare egg, 4 wheat, and 2 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “cake” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cream puffs",
+      "reason": "Hides egg, wheat, and soy. Of 5 labels, 5 declare egg, 4 wheat, and 4 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “puff” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "creams candy",
+      "reason": "Hides wheat and soy. Of 5 labels, 3 declare wheat and 3 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “candy” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "fontina",
+      "reason": "Hides nothing a cook would write. The 2 labels that declare wheat are pizzas that list their cheeses."
+    },
+    {
+      "line": "parmesan sauce",
+      "reason": "Hides egg. Of 5 labels, 4 declare egg. It names a made food that cooks buy as an ingredient. The app leaves “sauce” over. It is among the pull requests that follow this batch."
+    },
+    {
+      "line": "queso fresco",
+      "reason": "Hides soy on one maker’s labels. Three of 5 labels declare soy: a vegan blend and 2 regional kinds from one maker, whose 6 labels in the entry’s survey list soy too. The survey takes two makers to add a warning, so none is added."
+    },
+    {
+      "line": "romano",
+      "reason": "Hides nothing a cook would write. With more words before the name, the 2 labels that declare wheat are a pizza and a breaded chicken dish."
+    },
+    {
+      "line": "asiago",
+      "reason": "Hides nothing a cook would write. With more words before the name, the 2 labels that declare wheat are Texas toast."
+    },
+    {
+      "line": "blue cheese spread",
+      "reason": "Hides egg. Of 4 labels, 2 declare egg. It names a made food that cooks buy as an ingredient. The app leaves “spread” over. It is among the pull requests that follow this batch."
+    },
+    {
+      "line": "butter cereal",
+      "reason": "Hides wheat. Of 4 labels, 4 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “cereal” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "butter chicken",
+      "reason": "Hides tree nuts on the dish. Three of 4 labels declare them. The line reads in full as butter and chicken, with no word left over, so it isn’t one for the Phase 3 list: it is a dish read as its two ingredients, like “chicken rice,” and a recipe for it lists its own ingredients."
+    },
+    {
+      "line": "cheddar rice",
+      "reason": "Hides wheat on 2 of 4 labels of a rice dish. The line reads in full as cheddar and rice, and a recipe line names an ingredient and not the finished dish."
+    },
+    {
+      "line": "cheese biscuits",
+      "reason": "Hides wheat. Of 4 labels, 4 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “biscuit” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese flan",
+      "reason": "Hides egg. Of 4 labels, 4 declare egg. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “flan” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cream cheesecake",
+      "reason": "Hides egg, wheat, and soy. Of 4 labels, 4 declare egg, 4 wheat, and 4 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “cheesecake” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "dulce de leche lollipops",
+      "reason": "Hides soy. Of 4 labels, 4 declare soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “lollipop” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "emmentaler",
+      "reason": "Hides nothing a cook would write. The 3 labels that declare wheat and soy are small pizzas named with the cheese first."
+    },
+    {
+      "line": "feta",
+      "reason": "Hides nothing a cook would write. With more words before the name, the 2 labels that declare wheat are pita chips and a sandwich."
+    },
+    {
+      "line": "milk alternative",
+      "reason": "Hides soy. Of 4 labels, 2 declare soy. It names a stand-in made without the food it is named for, and the app still warns of milk. The app leaves “alternative” over. It is on the list for Phase 3 with the other stand-ins."
+    },
+    {
+      "line": "mozzarella cheese pizza",
+      "reason": "Hides wheat. Of 4 labels, 4 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “pizza” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "mozzarella pizza",
+      "reason": "Hides wheat. Of 4 labels, 3 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “pizza” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "whole milk powder",
+      "reason": "Hides soy on 4 of 4 labels from 2 makers. The line reads as whole milk with “powder” left over. As a name of milk powder it stops holding whole milk, which the change report counts as a loosening, so it waits for a pull request of its own with the maintainer’s approval, as `tests/survey-terms.json` says."
+    },
+    {
+      "line": "blue cheese dip",
+      "reason": "Hides egg. Of 3 labels, 3 declare egg. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “dip” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "burrata",
+      "reason": "Hides nothing a cook would write. The 2 labels that declare egg and wheat are ravioli."
+    },
+    {
+      "line": "butter creamy",
+      "reason": "Hides tree nuts. Of 3 labels, 2 declare tree nuts. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “creamy” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "butter crisp",
+      "reason": "Hides wheat. Of 3 labels, 3 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “crisp” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "butter crunchy",
+      "reason": "Hides soy. Of 3 labels, 3 declare soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “crunchy” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheddar biscuits",
+      "reason": "Hides wheat. Of 3 labels, 2 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “biscuit” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheddar cheese straws",
+      "reason": "Hides wheat. Of 3 labels, 3 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “straw” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese breadsticks",
+      "reason": "Hides wheat. Of 3 labels, 3 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “breadstick” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese manicotti",
+      "reason": "Hides egg and wheat. Of 3 labels, 3 declare egg and 2 wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “manicotti” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese straws",
+      "reason": "Hides wheat. Of 3 labels, 2 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “straw” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cheese sub",
+      "reason": "Hides wheat. Of 3 labels, 3 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “sub” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "jack cheese spread",
+      "reason": "Hides egg. Of 3 labels, 2 declare egg. It names a made food that cooks buy as an ingredient. The app leaves “spread” over. It is among the pull requests that follow this batch."
+    },
+    {
+      "line": "parmesan dressing",
+      "reason": "Hides egg. Of 3 labels, 2 declare egg. It names a made food that cooks buy as an ingredient. The app leaves “dressing” over. It is among the pull requests that follow this batch."
+    },
+    {
+      "line": "smoked gouda sliders",
+      "reason": "Hides egg, wheat, and soy. Of 3 labels, 3 declare egg, 3 wheat, and 3 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “slider” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "sour cream alternative",
+      "reason": "Hides tree nuts. Of 3 labels, 2 declare tree nuts. It names a stand-in made without the food it is named for, and the app still warns of milk. The app leaves “alternative” over. It is on the list for Phase 3 with the other stand-ins."
+    },
+    {
+      "line": "yogurt almonds",
+      "reason": "Hides soy. All 3 labels are almonds in a yogurt coating, and each declares soy. The line reads in full as yogurt and almond. Yogurt-covered nuts and fruit are on the list of “-covered” foods for the next checkpoint."
+    },
+    {
+      "line": "eggs",
+      "reason": "Hides nothing a cook would write. The labels that end in the word and declare milk, wheat, or soy are breakfast sandwiches, burritos, and bowls named with the egg first, and the ones that declare peanuts are chocolate eggs and snack packs."
+    },
+    {
+      "line": "egg nog",
+      "reason": "Hides milk on 54 of 55 labels. Written as two words, the line reads as egg with “nog” left over. Eggnog is a drink the catalogue lacks, and it is on the list for Phase 3."
+    },
+    {
+      "line": "eggs candy",
+      "reason": "Hides milk, soy, wheat, and peanuts. Of 53 labels, 16 declare milk, 16 soy, 7 wheat, and 3 peanuts. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “candy” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "egg whites",
+      "reason": "Hides nothing a cook would write. The labels that declare milk or wheat are egg bites, scramble cups, and breakfast sandwiches."
+    },
+    {
+      "line": "egg bites",
+      "reason": "Hides milk and soy. Of 47 labels, 44 declare milk and 4 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “bite” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "egg rolls",
+      "reason": "Hides wheat, soy, sesame, crustacean shellfish, fish, and milk. Of 38 labels, 38 declare wheat, 30 soy, 18 sesame, 4 crustacean shellfish, 3 fish, and 2 milk. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “roll” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "egg salad",
+      "reason": "Hides wheat and soy. Of 20 labels, 6 declare wheat and 2 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “salad” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "egg matzos",
+      "reason": "Hides wheat. Of 5 labels, 5 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “matzo” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "whole egg",
+      "reason": "Hides nothing a cook would write. The 4 labels that declare milk are breakfast burritos and omelets."
+    },
+    {
+      "line": "egg bows",
+      "reason": "Hides wheat. Of 3 labels, 3 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “bow” over. It is on the list for Phase 3."
     }
   ]
 }
