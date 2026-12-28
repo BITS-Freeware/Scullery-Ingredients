@@ -420,7 +420,7 @@
       "kind": "ingredient",
       "name": "cheese sauce",
       "parentId": "condiment",
-      "aliases": ["nacho cheese sauce"],
+      "aliases": ["nacho cheese sauce", "process cheese sauce", "pasteurized process cheese sauce"],
       "basis": "surveyed",
       "contains": ["cheese"],
       "since": 3

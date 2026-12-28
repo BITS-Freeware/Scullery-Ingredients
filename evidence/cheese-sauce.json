@@ -1,7 +1,10 @@
 {
   "id": "cheese-sauce",
   "dataDate": "2026-10-29",
-  "terms": ["cheese sauce", "nacho cheese sauce"],
+  "terms": [
+    "cheese sauce", "nacho cheese sauce", "process cheese sauce",
+    "pasteurized process cheese sauce"
+  ],
   "labels": 20,
   "makers": 13,
   "classes": {
