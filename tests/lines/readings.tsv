@@ -1430,3 +1430,7 @@ cooks	chocolate-covered strawberries	chocolate strawberry	covered	milk (may), so
 cooks	4 veggie burgers	veggie-burger		egg (may), milk (may), sesame (may), soy (may), tree-nuts (may), wheat (may)						
 cooks	plant-based burger patties	veggie-burger		egg (may), milk (may), sesame (may), soy (may), tree-nuts (may), wheat (may)						
 cooks	black bean burgers	black-bean burger		egg (may), milk (may), sesame (may), soy (may), wheat (may)						
+cooks	almondmilk	almond-milk		tree-nuts (contains)						
+cooks	oatmilk	oat-milk		none						
+cooks	unsweetened cashewmilk	cashew-milk		tree-nuts (contains)						
+cooks	almondmilk yogurt	almond-milk yogurt		milk (contains), tree-nuts (contains)			milk	milk		
