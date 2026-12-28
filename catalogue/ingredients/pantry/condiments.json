@@ -97,6 +97,18 @@
       "contains": ["hazelnut", "milk-powder"]
     },
     {
+      "id": "cookie-butter",
+      "kind": "ingredient",
+      "name": "cookie butter",
+      "parentId": "condiment",
+      "aliases": [
+        "speculoos cookie butter", "cookie butter spread", "speculoos spread",
+        "creamy cookie butter", "crunchy cookie butter", "speculoos cookie spread"
+      ],
+      "basis": "surveyed",
+      "since": 3
+    },
+    {
       "id": "apple-butter",
       "kind": "ingredient",
       "name": "apple butter",
@@ -396,7 +408,9 @@
       "kind": "ingredient",
       "name": "blue cheese dressing",
       "parentId": "condiment",
-      "aliases": ["blue cheese salad dressing", "chunky blue cheese dressing"],
+      "aliases": [
+        "blue cheese salad dressing", "chunky blue cheese dressing", "bleu cheese dressing"
+      ],
       "basis": "surveyed",
       "contains": ["blue-cheese"],
       "since": 3

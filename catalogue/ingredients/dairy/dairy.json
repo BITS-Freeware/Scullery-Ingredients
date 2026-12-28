@@ -433,10 +433,16 @@
       "kind": "ingredient",
       "name": "milk powder",
       "parentId": "dairy",
-      "aliases": ["powdered milk", "dry milk", "nonfat dry milk"],
+      "aliases": [
+        "powdered milk", "dry milk", "nonfat dry milk", "dry whole milk", "whole milk powder"
+      ],
       "basis": "surveyed",
       "contains": ["milk"],
-      "aisle": "Spices & Baking"
+      "aisle": "Spices & Baking",
+      "aliasesSince": {
+        "dry whole milk": 3,
+        "whole milk powder": 3
+      }
     },
     {
       "id": "dulce-de-leche",
