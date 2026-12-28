@@ -422,6 +422,41 @@ def aisle_adds(record, labels):
     return lines
 
 
+def fewer(record, old, left):
+    """Lines to print when this run no longer counts labels that the
+    record on file for the same data counts, with the aisle each is in.
+    More terms can shrink a survey: they draw in labels from other aisles,
+    and an aisle that held 15% of the food's labels then holds less and
+    stops counting. The labels it held are the food itself, so the terms
+    need another look. The run may still count more labels than before."""
+    if not old or old.get("dataDate") != record["dataDate"]:
+        return []
+    gone = set(old.get("records", [])) - set(record["records"])
+    if not gone:
+        return []
+    lines = [f"  fewer: {len(gone)} of the {old['labels']} labels that the record on file "
+             f"counts are no longer counted; this run counts {record['labels']}"]
+    aisles = collections.Counter(label["category"] for label in left
+                                 if label["why"] == "another aisle" and label["record"] in gone)
+    for category, count in sorted(aisles.items(), key=lambda item: (-item[1], item[0])):
+        lines.append(f"    {count} of them are in the aisle \u201c{category or 'no aisle named'}\u201d, "
+                     f"which no longer holds {USUAL_SHARE:.0%} of the food's labels")
+    other = len(gone) - sum(aisles.values())
+    if other:
+        lines.append(f"    {other} of them no longer count for another reason, "
+                     "such as a term taken away")
+    return lines
+
+
+def on_file(evidence, identifier):
+    """The record in evidence/ for this food, or None."""
+    try:
+        with open(os.path.join(evidence, identifier + ".json"), encoding="utf-8") as handle:
+            return json.load(handle)
+    except (OSError, ValueError):
+        return None
+
+
 def across_a_comma(description, terms):
     """True when a description holds a term only with the words on both
     sides of a comma run together: "Butter Cookie, Butter" holds "cookie
@@ -610,7 +645,8 @@ def main():
         for line in (close_calls(record, counted) + let_through(record, counted)
                      + comma_matches(record, counted)
                      + left_out(left[identifier], record["terms"])
-                     + aisle_adds(record, left[identifier])):
+                     + aisle_adds(record, left[identifier])
+                     + fewer(record, on_file(evidence, identifier), left[identifier])):
             print(line)
         for key, number, description in exceptions(record, counted):
             print(f"  no {key}: record {number}, {description}")
