@@ -161,7 +161,7 @@
       "name": "flaxseed",
       "parentId": "seed",
       "aliases": ["flax seed", "flaxseed meal", "ground flaxseed", "flax egg", "linseed"],
-      "basis": "whole"
+      "basis": "surveyed"
     },
     {
       "id": "poppy-seed",

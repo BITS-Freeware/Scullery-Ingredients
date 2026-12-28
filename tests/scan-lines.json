@@ -3602,11 +3602,11 @@
     },
     {
       "line": "almonds",
-      "reason": "No allergen is hidden. The labels that declare milk or soy are flavored and coated almonds, such as smoked, tamari, and chocolate almonds, named so, and mixes that name almonds first. The labels with more words before the name that declare wheat are wasabi and soy sauce almonds, Jordan almonds, and cereal bars."
+      "reason": "No allergen is hidden at the level a survey shows. The labels that declare milk or soy are flavored and coated almonds, such as smoked, tamari, and chocolate almonds, named so, and mixes that name almonds first. Five labels of dry roasted almonds declare soy for the soy lecithin in their seasoning, records 2387440, 2387444, 2547529, 2391861, and 2493288; the survey counts soy on 23 of 699 labels, which is under the level. The labels with more words before the name that declare wheat are wasabi and soy sauce almonds, Jordan almonds, and cereal bars."
     },
     {
       "line": "peanuts",
-      "reason": "No allergen is hidden. The labels that declare milk, egg, tree nuts, wheat, or sesame are candy bars, chocolate candies, and trail mixes that name peanuts first, and flavored peanuts such as wasabi, Cajun, and Japanese-style ones, named so."
+      "reason": "No allergen is hidden at the level a survey shows. The labels that declare milk, egg, tree nuts, wheat, or sesame are candy bars, chocolate candies, and trail mixes that name peanuts first, and flavored peanuts such as wasabi, Cajun, and Japanese-style ones, named so. Seven labels of plain salted peanuts are roasted in a blend of nut oils with sesame, records 2549619 and 2553048 among them; “salted peanuts” has a row for them under “Open work” in STATUS.md."
     },
     {
       "line": "cashews",
@@ -3650,7 +3650,7 @@
     },
     {
       "line": "salted peanuts",
-      "reason": "No allergen is hidden. The labels that declare tree nuts or sesame are nut mixes and trail mixes that name salted peanuts first, and two labels whose lists name a blend of nut oils, one of them with sesame seeds (records 2549619 and 2553048). The labels with more words before the name that declare milk or wheat are trail mixes with chocolate candies that name salted peanuts last."
+      "reason": "An allergen is hidden on some labels. Seven labels of plain salted peanuts, from two makers, are roasted in a blend of nut oils and list sesame seeds or sesame oil, and they declare tree nuts and sesame: records 2549619, 2553048, 2690780, 2695443, 2695491, 2695523, and 2695536. The survey for peanuts counts tree nuts on 7 of 441 labels and sesame on 4, which is under the level for a warning. It has a row under “Open work” in STATUS.md. The other labels that declare tree nuts are nut mixes and trail mixes that name salted peanuts first. The labels with more words before the name that declare milk or wheat are trail mixes with chocolate candies that name salted peanuts last."
     },
     {
       "line": "pepitas",
