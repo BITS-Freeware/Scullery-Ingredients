@@ -311,8 +311,12 @@
       "kind": "ingredient",
       "name": "american cheese",
       "parentId": "cheese",
-      "aliases": ["processed cheese"],
-      "basis": "surveyed"
+      "aliases": ["processed cheese", "process cheese", "pasteurized process cheese"],
+      "basis": "surveyed",
+      "aliasesSince": {
+        "process cheese": 3,
+        "pasteurized process cheese": 3
+      }
     },
     {
       "id": "cotija",
@@ -371,6 +375,7 @@
       "kind": "ingredient",
       "name": "cheese spread",
       "parentId": "dairy",
+      "aliases": ["process cheese spread", "pasteurized process cheese spread"],
       "basis": "surveyed",
       "contains": ["cheese"],
       "since": 3

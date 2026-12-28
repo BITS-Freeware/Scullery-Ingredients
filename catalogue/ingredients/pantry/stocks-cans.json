@@ -157,6 +157,17 @@
       "since": 3
     },
     {
+      "id": "malted-milk-powder",
+      "kind": "ingredient",
+      "name": "malted milk powder",
+      "parentId": "pantry",
+      "aliases": ["malted milk"],
+      "basis": "unknown",
+      "contains": ["milk-powder"],
+      "aisle": "Spices & Baking",
+      "since": 3
+    },
+    {
       "id": "coconut-cream",
       "kind": "ingredient",
       "name": "coconut cream",

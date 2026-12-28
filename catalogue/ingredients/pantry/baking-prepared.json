@@ -427,6 +427,16 @@
       "since": 3
     },
     {
+      "id": "gefilte-fish",
+      "kind": "ingredient",
+      "name": "gefilte fish",
+      "parentId": "prepared",
+      "basis": "surveyed",
+      "contains": ["fish"],
+      "aisle": "Canned & Jarred",
+      "since": 3
+    },
+    {
       "id": "breaded-fish",
       "kind": "ingredient",
       "name": "breaded fish",
