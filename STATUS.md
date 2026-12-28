@@ -53,10 +53,8 @@ Each change a checkpoint proposes, each line it finds that hides an allergen, an
 | Work | From | State |
 | --- | --- | --- |
 | An entry for the word “fried,” as “breaded” has one, so that fried chicken warns. “Fried egg” would then warn falsely, and the checkpoint didn’t try the word against the test lines’ score. The words “gefilte,” “malted,” and “process” need none now: their foods have entries and names since pull request 160 | Checkpoint 12, change 3 | Not started. A trial against the score comes first |
-| The roadmap gains three rules: survey every kind the app reads as the plain food before a food is `whole`; hold a line’s own words to the survey’s level of 5% from 2 makers; and merge a word’s entry first when it gives the missing warning with no loosening. It also says that peanut oil counts as peanut on purpose, and takes in the maintainer’s second answer to checkpoint 08. The open lessons go where the report says | Checkpoint 12, change 4 | Not started. A reviewer says whether any of it lets through what is stopped today |
 | `tools/survey.py` says when a run counts fewer labels than the file on record, and which aisle fell out | Checkpoint 12, change 5 | Not started |
 | `tools/scan.py` writes the counts and record numbers of a line’s reason itself | Checkpoint 12, change 6, which is checkpoint 09’s change 5 | Not started |
-| The blind run of the hidden lines cuts `tests/lines/differ.tsv` to its first line: write the step down | Checkpoint 12, change 7 | Not started |
 | Smoked trout and pickled herring become entries of their own | Checkpoint 12, change 8 | Not started. Needs the label if the change report lists a loosening |
 | Raw almonds, raw cashews, and sliced, slivered, and blanched almonds get names that don’t warn of possible peanuts: no label that says “raw” declares peanuts among 326, and none of 161 of cut almonds | Checkpoint 12: its second question and tenth change | The maintainer said yes to the plan on 2026-12-28 (checkpoint 12, answer 2): one pull request with one label. Not started. The label is asked for when it is ready |
 | Anchovy paste, pickled herring, and masago with tobiko become entries of their own | Checkpoint 09, change 4 | Not started |
@@ -77,7 +75,6 @@ Each change a checkpoint proposes, each line it finds that hides an allergen, an
 
 | Work | From | State |
 | --- | --- | --- |
-| The roadmap says that one pull request, with one label, may hold several new names when all that any of them loses is the general food it reads as today, and that a name that loses an allergen, meat, or alcohol goes in its own | Checkpoint 12, answer 4 | Not started |
 | “Broccolini,” “craisin,” and “sunbutter” go to the trade-name list after a label record for each; Vidalia onion gets an entry under yellow onion; “unsweetened coconut” comes out. One pull request, which needs the label | Checkpoint 05, the fourth answer, and “Answers from counsel” below | Not started |
 | Chili oil moves only with a survey that settles soy, and rice wine only with the source for wheat | The conditions on the Phase 1 table | Each waits for its batch |
 | Sesame oil and walnut oil move before the Phase 1 gate, with plain oil saying that it may hold sesame and tree nuts. Its own pull request, which needs a new label | The conditions on the Phase 1 table | Not started |
@@ -269,7 +266,7 @@ On 2026-12-28 the maintainer answered the report’s five questions and added a 
 1. **Soy bean oil:** yes. The label reader stops taking “soy bean oil,” and oils in parentheses after a comma, for soy. Bean curd keeps its soy: “soy bean, sesame oil, salt” still declares it. Sesame sticks may lose possible soy, under one label.
 2. **Raw almonds, raw cashews, and sliced, slivered, and blanched almonds:** yes, names that don’t warn of peanuts, in one pull request with one label.
 3. **Chestnut:** no change. It keeps its tree nut warning.
-4. **Several new names in one pull request with one label:** yes, when all that any of them loses is the general food it reads as today. A name that loses an allergen, meat, or alcohol goes in its own pull request.
+4. **Several new names in one pull request with one label:** yes, when all that any of them loses is the general food it reads as today. A name that loses an allergen, meat, or alcohol goes in its own pull request. Written into the roadmap on 2026-12-28.
 5. **“Chicken fries” is an ordinary name:** yes. It is a name of chicken nuggets since pull request 171.
 6. **Beef strips:** add possible sesame (record 2659316). “Beef, cut into strips” stays plain beef. Made on 2026-12-28.
 
