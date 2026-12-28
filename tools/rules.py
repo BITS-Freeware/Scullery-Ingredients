@@ -705,10 +705,11 @@ def listed_parents(ctx):
     if not os.path.isfile(path):
         return {}
     try:
-        rows = catalogue.read_json(path)["parents"]
+        whole = catalogue.read_json(path)
+        rows = whole["parents"]
         found = {(row["parent"], row["allergen"]): (list(row["children"]), row["reason"])
                  for row in rows}
-        good = (len(found) == len(rows)
+        good = (set(whole) == {"parents"} and len(found) == len(rows)
                 and all(set(row) == {"parent", "allergen", "children", "reason"} for row in rows)
                 and all(isinstance(part, str) for key, (children, _) in found.items()
                         for part in list(key) + children))
@@ -730,8 +731,9 @@ def check_parents(ctx):
     decided that a parent stays as it is, the reason is written in
     tests/parent-reasons.json and shown beside the warning, which stays.
     The reason is written for the children it names: when the warning
-    names others, or no longer stands, the listing is a failure, so the
-    list can't outlive its reasons."""
+    names others, or no longer stands, the listing is a failure, so a
+    reason can't outlive its warning. A reason whose facts have changed,
+    such as a survey's counts, is for the writer who changes them."""
     lacking = {}
     for entry in ctx.ingredients:
         identifier = entry["id"]
