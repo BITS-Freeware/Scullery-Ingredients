@@ -395,7 +395,7 @@ cooks	chicken breast cutlets	chicken-cutlet		egg (may), milk (may), soy (may), w
 cooks	chicken cutlets, pounded thin	chicken-cutlet	pounded	egg (may), milk (may), soy (may), wheat (may)	pounded					
 cooks	chicken fillets	chicken-cutlet		egg (may), milk (may), soy (may), wheat (may)						
 cooks	2 boneless skinless chicken breast cutlets	chicken-cutlet		egg (may), milk (may), soy (may), wheat (may)						
-cooks	grilled beef strips	cooked-beef-strip		soy (may), wheat (may)						
+cooks	grilled beef strips	cooked-beef-strip		sesame (may), soy (may), wheat (may)						
 cooks	breaded chicken cutlets	breaded-chicken		egg (may), milk (may), soy (may), wheat (may)						
 cooks	deli turkey	deli-turkey		none						
 cooks	sliced deli turkey breast	deli-turkey		none						
@@ -425,7 +425,7 @@ cooks	yeast rolls	bread-roll		egg (may), milk (may), sesame (may), soy (may), wh
 cooks	2 breaded pork chops	breaded pork-chop		egg (may), milk (may), soy (may), wheat (may)						
 cooks	turkey burgers	turkey burger		egg (may), milk (may), sesame (may), soy (may), wheat (may)						
 cooks	sausage patties	sausage patty		egg (may), milk (may), soy (may), wheat (may)						
-cooks	beef strips	cooked-beef-strip		soy (may), wheat (may)						
+cooks	beef strips	cooked-beef-strip		sesame (may), soy (may), wheat (may)						
 cooks	beef, cut into strips	beef		none						
 cooks	beef sirloin, cut into thin strips	beef steak		none						
 cooks	beef strip steak	steak		none						
