@@ -218,7 +218,7 @@
     },
     {
       "line": "fish fillets",
-      "reason": "Hides, pending an answer. Labels sold as “fish fillets” alone are breaded or battered: 5 of 5 declare wheat and 2 milk, and 8 of the 60 with more words before the name declare soy as well. A cook’s fish fillets are the raw fish. Whether the plain name warns waits for the maintainer’s answer to checkpoint 08’s first question, as chicken cutlets do."
+      "reason": "No allergen is hidden now. The line read as fish and warned of fish alone. It now reads as the fish fillet entry, which stays the raw fish and warns of possible wheat, milk, egg, and soy, as the maintainer decided for chicken cutlets on 2026-12-27. Of the 72 labels that hold the name, 57 declare wheat, 50 milk, 9 soy, and 5 egg, and nearly all are breaded or battered."
     },
     {
       "line": "salmon fillets",

@@ -26,7 +26,7 @@
         "bread-roll", "potato-roll", "cinnamon-roll", "chowder", "lobster-base", "shrimp-base",
         "crab-base", "fish-base", "stew-seasoning", "seasoning-mix", "taco-seasoning"
       ],
-      "exactMayNodes": ["sausage", "bread", "stock", "chicken-cutlet"]
+      "exactMayNodes": ["sausage", "bread", "stock", "chicken-cutlet", "fish-fillet"]
     },
     {
       "id": "egg",
@@ -39,7 +39,7 @@
         "clam-strip", "stuffed-clam", "breaded-calamari", "breaded-scallop", "chicken-parmesan",
         "soup", "bread-roll", "cinnamon-roll", "bisque"
       ],
-      "exactMayNodes": ["noodle", "horseradish", "bread", "chicken-cutlet"]
+      "exactMayNodes": ["noodle", "horseradish", "bread", "chicken-cutlet", "fish-fillet"]
     },
     {
       "id": "fish",
@@ -106,7 +106,7 @@
       ],
       "exactMayNodes": [
         "flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend", "stock",
-        "chicken-cutlet"
+        "chicken-cutlet", "fish-fillet"
       ]
     },
     {
@@ -136,7 +136,9 @@
         "potato-roll", "cinnamon-roll", "chowder", "lobster-base", "shrimp-base", "crab-base",
         "stew-seasoning", "seasoning-mix", "bisque", "taco-seasoning", "cooked-beef-strip"
       ],
-      "exactMayNodes": ["plant-milk", "sausage", "tuna", "bread", "stock", "chicken-cutlet"]
+      "exactMayNodes": [
+        "plant-milk", "sausage", "tuna", "bread", "stock", "chicken-cutlet", "fish-fillet"
+      ]
     },
     {
       "id": "sesame",

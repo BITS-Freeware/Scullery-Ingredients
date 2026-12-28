@@ -427,6 +427,8 @@ cooks	arctic char		arctic char	none	arctic char	fish
 cooks	eel		eel	none	eel	fish				
 cooks	skate wing		skate wing	none	skate wing	fish				
 cooks	firm white fish fillets	fish		fish (contains)						
+cooks	4 fish fillets	fish-fillet		egg (may), fish (contains), milk (may), soy (may), wheat (may)						
+cooks	frozen fish fillets, thawed	fish-fillet		egg (may), fish (contains), milk (may), soy (may), wheat (may)						
 cooks	white fish, such as cod or haddock	fish cod haddock		fish (contains)						
 cooks	whole fish, gutted	fish	gutted	fish (contains)						
 cooks	fish bones and heads	fish	bone	fish (contains)	bone					

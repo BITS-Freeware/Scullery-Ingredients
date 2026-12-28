@@ -11,8 +11,16 @@
       "kind": "ingredient",
       "name": "fish",
       "parentId": "seafood",
-      "aliases": ["white fish", "whitefish", "fish fillet", "firm white fish"],
+      "aliases": ["white fish", "whitefish", "firm white fish"],
       "basis": "whole"
+    },
+    {
+      "id": "fish-fillet",
+      "kind": "ingredient",
+      "name": "fish fillet",
+      "parentId": "fish",
+      "basis": "whole",
+      "since": 3
     },
     {
       "id": "salmon",
