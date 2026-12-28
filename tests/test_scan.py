@@ -164,6 +164,24 @@ class ScanTests(unittest.TestCase):
         self.assertEqual(found["pork bacon"]["labels"], 3)
         self.assertEqual(sorted(self.scan(labels, wanted={"pork"})[0]), ["pork bacon"])
 
+    def test_a_run_for_one_entry_counts_a_phrase_as_a_run_for_all_does(self):
+        """ "Turkey Bacon Pork" ends in pork, with bacon before it, and
+        "bacon pork" is bacon's phrase only through the label that says no
+        more. A run for bacon still counts all five."""
+        labels = (packs(800, "Bacon Pork", "Pork, soy protein.")
+                  + packs(810, "Turkey Bacon Pork", "Turkey, pork, soy protein.", 2))
+        whole, _ = self.scan(labels)
+        self.assertEqual(whole["bacon pork"]["labels"], 5)
+        self.assertEqual(whole["bacon pork"]["entries"], ["bacon", "pork"])
+        for wanted, entries in (("bacon", ["bacon"]), ("pork", ["pork"])):
+            found, _ = self.scan(labels, wanted={wanted})
+            self.assertEqual(found["bacon pork"]["labels"], 5)
+            self.assertEqual(found["bacon pork"]["lacks"], whole["bacon pork"]["lacks"])
+            self.assertEqual(found["bacon pork"]["entries"], entries)
+        # Turkey bacon's own phrases stay out of a run for bacon.
+        found, _ = self.scan(labels, wanted={"bacon"})
+        self.assertNotIn("turkey bacon pork", found)
+
     def test_the_word_before_a_name_makes_a_line_of_its_own(self):
         """Among all the labels that end in a name, those of another food
         sold under it are too few to show."""

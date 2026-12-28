@@ -235,12 +235,25 @@ def labels_of(folder, wanted, every):
     """{folded phrase: [label]}: one current US label per barcode, the
     newest, as tools/survey.py takes them, for each phrase the label is
     sold under, and {folded phrase: [name]}: the wanted names the phrase
-    was found under. Each label carries the words it was found under."""
-    candidates = {}
+    was found under. Each label carries the words it was found under.
+
+    A phrase is kept when any of its labels gives it a wanted name, and
+    then every label of the phrase counts, so that a run for one entry
+    counts as a run for all of them does: "goat milk cheese" is cheese's
+    label for "milk cheese", and a run for milk alone still counts it."""
+    candidates, maybe = {}, set()
     for row in survey.read_rows(folder, "food.csv"):
-        held = named_phrases(row["description"], wanted, every)
+        held = named_phrases(row["description"], every, every)
         if held:
             candidates[row["fdc_id"]] = (row["description"], held)
+            maybe |= {phrase for phrase, _, _, name in held if name in wanted}
+    for number in list(candidates):
+        description, held = candidates[number]
+        held = [one for one in held if one[0] in maybe]
+        if held:
+            candidates[number] = (description, held)
+        else:
+            del candidates[number]
     found = collections.defaultdict(dict)
     under = collections.defaultdict(set)
     for row in survey.read_rows(folder, "branded_food.csv"):
@@ -269,8 +282,10 @@ def labels_of(folder, wanted, every):
                     "maker": (survey.maker(row.get("brand_owner", ""))
                               or survey.maker(row.get("brand_name", ""))),
                     "declares": declared(row["ingredients"]), "description": description}
-    return ({phrase: list(labels.values()) for phrase, labels in found.items()},
-            {phrase: sorted(names) for phrase, names in under.items()})
+    under = {phrase: sorted(name for name in names if name in wanted)
+             for phrase, names in under.items()}
+    return ({phrase: list(labels.values()) for phrase, labels in found.items() if under[phrase]},
+            {phrase: names for phrase, names in under.items() if names})
 
 
 def shown(labels, share=SHARE, makers=MAKERS):
