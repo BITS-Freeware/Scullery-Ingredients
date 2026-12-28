@@ -1,0 +1,18 @@
+{
+  "id": "sheep-milk-cheese",
+  "dataDate": "2026-10-29",
+  "terms": ["sheep's milk cheese", "sheep s milk cheese", "sheep milk cheese"],
+  "labels": 6,
+  "makers": 5,
+  "classes": {
+    "milk": {
+      "labels": 6,
+      "makers": 5
+    },
+    "egg": {
+      "labels": 3,
+      "makers": 2
+    }
+  },
+  "records": [2390843, 2432049, 2599212, 2599213, 2653117, 2655665]
+}

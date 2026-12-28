@@ -1,7 +1,10 @@
 {
   "id": "cheese-spread",
   "dataDate": "2026-10-29",
-  "terms": ["cheese spread", "process cheese spread", "pasteurized process cheese spread"],
+  "terms": [
+    "cheese spread", "process cheese spread", "pasteurized process cheese spread",
+    "sheep's milk cheese spread", "sheep s milk cheese spread", "sheep milk cheese spread"
+  ],
   "labels": 56,
   "makers": 31,
   "classes": {

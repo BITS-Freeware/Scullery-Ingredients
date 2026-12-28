@@ -5,7 +5,8 @@
       "allergen": "egg",
       "children": [
         "grana-padano",
-        "manchego"
+        "manchego",
+        "sheep-milk-cheese"
       ],
       "reason": "The maintainer decided on 2026-12-28 that plain cheese gives no egg warning (checkpoint 11, the third answer). A warning on cheese would also show on a line that names a kind and then the word “cheese,” such as “gouda cheese” and “brie cheese,” and the surveys for gouda and brie show no egg on any label. Of the 755 labels in the survey for plain cheese, 7 declare egg, from 7 makers, which is below the level a survey shows. The cheeses that may hold egg warn under their own names."
     },

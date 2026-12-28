@@ -42,7 +42,7 @@
         "soup", "bread-roll", "cinnamon-roll", "bisque", "breaded", "patty", "burger",
         "veggie-burger", "ice-cream", "manchego", "mozzarella-sticks", "cheese-spread",
         "blue-cheese-dressing", "cheese-sticks", "cheddar-cheese-sauce", "frozen-yogurt",
-        "eggplant-parmesan", "cookie-butter"
+        "eggplant-parmesan", "cookie-butter", "sheep-milk-cheese"
       ],
       "exactMayNodes": ["noodle", "horseradish", "bread", "chicken-cutlet", "fish-fillet"]
     },
