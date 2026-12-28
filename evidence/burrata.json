@@ -1,0 +1,14 @@
+{
+  "id": "burrata",
+  "dataDate": "2026-10-29",
+  "terms": ["burrata", "burrata cheese", "burrata buffalo cream", "burrata cheese ball"],
+  "labels": 6,
+  "makers": 6,
+  "classes": {
+    "milk": {
+      "labels": 6,
+      "makers": 6
+    }
+  },
+  "records": [2340205, 2382796, 2403117, 2506341, 2554604, 2755791]
+}

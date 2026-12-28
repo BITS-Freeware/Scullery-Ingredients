@@ -1,0 +1,17 @@
+{
+  "id": "fontina",
+  "dataDate": "2026-10-29",
+  "terms": ["fontina", "fontina cheese"],
+  "labels": 11,
+  "makers": 9,
+  "classes": {
+    "milk": {
+      "labels": 11,
+      "makers": 9
+    }
+  },
+  "records": [
+    2278182, 2392862, 2400939, 2443257, 2609074, 2625870, 2630789, 2651629, 2654570, 2665553,
+    2672360
+  ]
+}

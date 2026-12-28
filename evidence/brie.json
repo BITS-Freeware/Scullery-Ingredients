@@ -1,0 +1,18 @@
+{
+  "id": "brie",
+  "dataDate": "2026-10-29",
+  "terms": ["brie", "camembert", "brie cheese", "camembert cheese"],
+  "labels": 9,
+  "makers": 7,
+  "classes": {
+    "milk": {
+      "labels": 9,
+      "makers": 7
+    },
+    "tree-nuts": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [2286422, 2376056, 2383966, 2383967, 2385812, 2445005, 2618492, 2676793, 2678251]
+}

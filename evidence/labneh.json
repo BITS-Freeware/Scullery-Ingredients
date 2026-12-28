@@ -1,0 +1,17 @@
+{
+  "id": "labneh",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "labneh", "labne", "lebni", "labaneh", "plain labneh", "turkish labneh", "lebni yogurt spread",
+    "lebni kefir cheese", "labne yogurt spread", "labneh mediterranean style dip"
+  ],
+  "labels": 5,
+  "makers": 4,
+  "classes": {
+    "milk": {
+      "labels": 5,
+      "makers": 4
+    }
+  },
+  "records": [2431528, 2550543, 2604558, 2604560, 2676102]
+}

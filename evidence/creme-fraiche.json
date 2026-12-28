@@ -1,0 +1,17 @@
+{
+  "id": "creme-fraiche",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "crème fraîche", "creme fraiche", "creme fraiche french style cultured cream",
+    "creme fraiche rich sour cream"
+  ],
+  "labels": 4,
+  "makers": 4,
+  "classes": {
+    "milk": {
+      "labels": 4,
+      "makers": 4
+    }
+  },
+  "records": [2276524, 2468125, 2674009, 2756196]
+}

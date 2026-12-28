@@ -157,13 +157,13 @@ cooks	labneh	labneh		milk (contains)
 cooks	kefir	kefir		milk (contains)						
 cooks	skyr		skyr	none	skyr	milk				
 cooks	quark		quark	none	quark	milk				
-cooks	milk powder	milk-powder		milk (contains)						
-cooks	malted milk powder	milk-powder	malted	milk (contains)	malted	wheat				
+cooks	milk powder	milk-powder		milk (contains), soy (may)						
+cooks	malted milk powder	milk-powder	malted	milk (contains), soy (may)	malted	wheat		soy		
 cooks	ghee	ghee		milk (contains)						
 cooks	clarified butter	ghee		milk (contains)						
 cooks	European-style butter	butter	european-style	milk (contains)	european-style					
 cooks	whey protein powder		whey protein powder	none	whey protein powder	milk soy				
-cooks	vanilla ice cream	ice-cream		egg (may), milk (contains)						
+cooks	vanilla ice cream	ice-cream		egg (may), milk (contains), peanuts (may), soy (may), tree-nuts (may), wheat (may)				peanuts soy tree-nuts wheat		
 cooks	sharp cheddar, shredded	cheddar		milk (contains)						
 cooks	extra-sharp cheddar cheese, grated	cheddar	extra-sharp	milk (contains)						
 cooks	Parmesan, finely grated	parmesan		milk (contains)						
@@ -185,19 +185,19 @@ cooks	Monterey Jack, shredded	monterey-jack		milk (contains)
 cooks	pepper Jack cheese	monterey-jack cheese		milk (contains)						
 cooks	provolone slices	provolone		milk (contains)						
 cooks	smoked Gouda	gouda		milk (contains)						
-cooks	Brie, rind removed	brie	rind removed	milk (contains)	rind					
-cooks	Camembert	brie		milk (contains)						
+cooks	Brie, rind removed	brie	rind removed	milk (contains), tree-nuts (may)	rind			tree-nuts		
+cooks	Camembert	brie		milk (contains), tree-nuts (may)				tree-nuts		
 cooks	blue cheese crumbles	blue-cheese	crumble	milk (contains)	crumble					
 cooks	Gorgonzola dolce	blue-cheese	dolce	milk (contains)	dolce					
 cooks	Roquefort	blue-cheese		milk (contains)						
 cooks	fontina, cubed	fontina		milk (contains)						
 cooks	Asiago, shaved	asiago	shaved	milk (contains)	shaved					
-cooks	Manchego	manchego		milk (contains)						
+cooks	Manchego	manchego		egg (may), milk (contains)						
 cooks	Havarti	havarti		milk (contains)						
 cooks	Muenster	muenster		milk (contains)						
 cooks	Colby Jack	colby		milk (contains)						
-cooks	American cheese slices	american-cheese		milk (contains)						
-cooks	cotija, crumbled	cotija		milk (contains)						
+cooks	American cheese slices	american-cheese		milk (contains), soy (may)						
+cooks	cotija, crumbled	cotija		milk (contains), soy (may)				soy		
 cooks	queso fresco	queso-fresco		milk (contains)						
 cooks	queso Oaxaca		queso oaxaca	none	queso oaxaca	milk cheese				
 cooks	paneer, cubed	paneer		milk (contains)						
