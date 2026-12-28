@@ -214,6 +214,26 @@ class CheckTests(unittest.TestCase):
             self.assertEqual(report.failures, [])
             self.assertEqual([w for w in report.warnings if w[0] == "survey-term"], [])
 
+    def test_a_listed_parent_keeps_its_warning_with_the_reason_beside_it(self):
+        """A reason for leaving a parent as it is clears nothing: the
+        warning stands, and the reason is printed with it."""
+        example = helpers.catalogue.read_json(
+            os.path.join(helpers.ALLOWED, "parent-reason-listed-beside-its-warning.json"))
+        with tempfile.TemporaryDirectory() as folder:
+            root = helpers.copy_fixture(folder)
+            helpers.apply(root, example["edits"][0])
+            report, _ = check.check(root)
+            plain = [w for w in report.warnings if w[:2] == ("parent-lacks", "oat")]
+            self.assertEqual(len(plain), 1)
+            self.assertNotIn("The reason it stays so", plain[0][2])
+            helpers.apply(root, example["edits"][1])
+            report, _ = check.check(root)
+            self.assertEqual(report.failures, [])
+            listed = [w for w in report.warnings if w[:2] == ("parent-lacks", "oat")]
+            self.assertEqual(len(listed), 1)
+            self.assertTrue(listed[0][2].startswith(plain[0][2]))
+            self.assertIn("The reason it stays so: Oat cakes are a made food", listed[0][2])
+
     def test_a_name_is_a_term_in_the_plural_or_with_a_hyphen(self):
         """A term is what a label says, so it is often the plural of the
         name, and a hyphen in either is a space."""

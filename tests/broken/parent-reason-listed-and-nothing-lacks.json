@@ -1,0 +1,21 @@
+{
+  "rule": "parent-reason-listed",
+  "why": "The list holds a reason only beside a warning that stands. No child of oat holds egg, so the listing has to come out.",
+  "edits": [
+    {
+      "file": "tests/parent-reasons.json",
+      "write": {
+        "parents": [
+          {
+            "parent": "oat",
+            "allergen": "egg",
+            "children": [
+              "oat-cake"
+            ],
+            "reason": "Oat cakes are a made food that nobody means by plain oats, for the test fixture."
+          }
+        ]
+      }
+    }
+  ]
+}
