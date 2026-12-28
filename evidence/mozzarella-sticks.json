@@ -1,0 +1,37 @@
+{
+  "id": "mozzarella-sticks",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "mozzarella sticks", "mozzarella stick", "mozzarella cheese sticks",
+    "breaded mozzarella sticks", "fried mozzarella sticks", "breaded mozzarella cheese sticks"
+  ],
+  "labels": 29,
+  "makers": 16,
+  "classes": {
+    "milk": {
+      "labels": 29,
+      "makers": 16
+    },
+    "egg": {
+      "labels": 8,
+      "makers": 6
+    },
+    "wheat": {
+      "labels": 29,
+      "makers": 16
+    },
+    "soy": {
+      "labels": 10,
+      "makers": 8
+    },
+    "sesame": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2256155, 2413344, 2427706, 2437542, 2460242, 2470214, 2474481, 2475906, 2478626, 2479414,
+    2483606, 2487259, 2510553, 2535141, 2545606, 2580616, 2596344, 2603455, 2609496, 2611342,
+    2611344, 2620564, 2621630, 2633361, 2633362, 2655131, 2658951, 2658955, 2670796
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pimento-cheese",
+  "dataDate": "2026-10-29",
+  "terms": ["pimento cheese", "pimiento cheese", "pimento cheese spread", "pimiento cheese spread"],
+  "labels": 17,
+  "makers": 15,
+  "classes": {
+    "milk": {
+      "labels": 17,
+      "makers": 15
+    },
+    "egg": {
+      "labels": 17,
+      "makers": 15
+    }
+  },
+  "records": [
+    2245981, 2270576, 2279878, 2283904, 2289273, 2381467, 2401922, 2456060, 2463104, 2504315,
+    2527116, 2576154, 2599012, 2603526, 2604424, 2629736, 2673080
+  ]
+}

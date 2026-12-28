@@ -1,0 +1,24 @@
+{
+  "id": "cheddar-cheese-sauce",
+  "dataDate": "2026-10-29",
+  "terms": ["cheddar cheese sauce", "cheddar sauce"],
+  "labels": 10,
+  "makers": 7,
+  "classes": {
+    "milk": {
+      "labels": 10,
+      "makers": 7
+    },
+    "egg": {
+      "labels": 2,
+      "makers": 1
+    },
+    "soy": {
+      "labels": 2,
+      "makers": 1
+    }
+  },
+  "records": [
+    2311749, 2385652, 2385654, 2393583, 2411109, 2421138, 2595682, 2595684, 2702963, 2704354
+  ]
+}
