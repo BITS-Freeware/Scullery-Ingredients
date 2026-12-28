@@ -139,8 +139,11 @@
       "kind": "ingredient",
       "name": "coconut milk",
       "parentId": "pantry",
-      "aliases": ["canned coconut milk", "full-fat coconut milk"],
-      "aisle": "Canned & Jarred"
+      "aliases": ["canned coconut milk", "full-fat coconut milk", "coconutmilk"],
+      "aisle": "Canned & Jarred",
+      "aliasesSince": {
+        "coconutmilk": 3
+      }
     },
     {
       "id": "coconut-milk-powder",
@@ -173,13 +176,21 @@
       "kind": "ingredient",
       "name": "almond milk",
       "parentId": "plant-milk",
-      "contains": ["almond"]
+      "aliases": ["almondmilk"],
+      "contains": ["almond"],
+      "aliasesSince": {
+        "almondmilk": 3
+      }
     },
     {
       "id": "oat-milk",
       "kind": "ingredient",
       "name": "oat milk",
-      "parentId": "plant-milk"
+      "parentId": "plant-milk",
+      "aliases": ["oatmilk"],
+      "aliasesSince": {
+        "oatmilk": 3
+      }
     },
     {
       "id": "soy-milk",
@@ -193,14 +204,22 @@
       "id": "rice-milk",
       "kind": "ingredient",
       "name": "rice milk",
-      "parentId": "plant-milk"
+      "parentId": "plant-milk",
+      "aliases": ["ricemilk"],
+      "aliasesSince": {
+        "ricemilk": 3
+      }
     },
     {
       "id": "cashew-milk",
       "kind": "ingredient",
       "name": "cashew milk",
       "parentId": "plant-milk",
-      "contains": ["cashew"]
+      "aliases": ["cashewmilk"],
+      "contains": ["cashew"],
+      "aliasesSince": {
+        "cashewmilk": 3
+      }
     },
     {
       "id": "non-dairy-milk",
