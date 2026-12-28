@@ -1,0 +1,22 @@
+{
+  "parents": [
+    {
+      "parent": "cheese",
+      "allergen": "egg",
+      "children": [
+        "grana-padano",
+        "manchego"
+      ],
+      "reason": "The maintainer decided on 2026-12-28 that plain cheese gives no egg warning (checkpoint 11, the third answer). A warning on cheese would reach every kind of it, such as gouda and brie, whose surveys show no egg on any label. Of the 755 labels in the survey for plain cheese, 7 declare egg, which is below the level a survey shows. The cheeses that may hold egg warn under their own names."
+    },
+    {
+      "parent": "cheese",
+      "allergen": "soy",
+      "children": [
+        "american-cheese",
+        "cotija"
+      ],
+      "reason": "The maintainer decided on 2026-12-28 that plain cheese gives no soy warning (checkpoint 11, the third answer). A warning on cheese would reach every kind of it, such as gouda and brie, whose surveys show no soy on any label. Of the 755 labels in the survey for plain cheese, 11 declare soy, all from one maker, which is below the level a survey shows. The cheeses that may hold soy warn under their own names."
+    }
+  ]
+}
