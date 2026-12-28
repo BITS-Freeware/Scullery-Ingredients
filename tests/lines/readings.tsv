@@ -1281,7 +1281,7 @@ cooks	vegan cheese shreds	vegan-cheese	shred	soy (may), tree-nuts (may)	shred
 cooks	dairy-free yogurt		dairy-free	none	dairy-free	soy tree-nuts				reads yogurt; milk (contains)
 cooks	non-dairy creamer	non-dairy-creamer		milk (may)						
 cooks	whipped topping, thawed	whipped-topping		milk (may), soy (may)				soy		
-cooks	coconut yogurt	coconut yogurt		milk (contains)		soy tree-nuts	milk	milk		
+cooks	coconut yogurt	coconut-yogurt		milk (may)						
 cooks	flax egg	flaxseed		none						
 cooks	egg replacer	egg	replacer	egg (contains)	replacer		egg	egg		
 cooks	aquafaba		aquafaba	none	aquafaba					
@@ -1429,3 +1429,7 @@ cooks	almondmilk	almond-milk		tree-nuts (contains)
 cooks	oatmilk	oat-milk		none						
 cooks	unsweetened cashewmilk	cashew-milk		tree-nuts (contains)						
 cooks	almondmilk yogurt	almond-milk yogurt		milk (contains), tree-nuts (contains)			milk	milk		
+cooks	coconut Greek yogurt	coconut greek-yogurt		milk (contains)						
+cooks	coconut-flavored yogurt	yogurt	coconut-flavored	milk (contains)	coconut-flavored					
+cooks	coconut flavored yogurt	coconut yogurt	flavored	milk (contains)	flavored					
+cooks	Greek coconut yogurt	greek-yogurt		milk (contains)						

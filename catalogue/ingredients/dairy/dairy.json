@@ -388,8 +388,11 @@
       "kind": "ingredient",
       "name": "greek yogurt",
       "parentId": "yogurt",
-      "aliases": ["greek yoghurt"],
-      "basis": "surveyed"
+      "aliases": ["greek yoghurt", "greek coconut yogurt"],
+      "basis": "surveyed",
+      "aliasesSince": {
+        "greek coconut yogurt": 3
+      }
     },
     {
       "id": "labneh",

@@ -28,7 +28,7 @@ vegan cheese shreds		soy tree-nuts		vegan-cheese	milk cheese
 dairy-free yogurt		soy tree-nuts			milk
 non-dairy creamer		milk		non-dairy-creamer	
 whipped topping, thawed		milk		whipped-topping	
-coconut yogurt		soy tree-nuts			milk
+coconut yogurt		milk		coconut-yogurt	
 flax egg					egg
 egg replacer					egg
 aquafaba					egg
@@ -176,3 +176,7 @@ almondmilk	tree-nuts			almond-milk	milk
 oatmilk				oat-milk	milk
 unsweetened cashewmilk	tree-nuts			cashew-milk	milk
 almondmilk yogurt	tree-nuts				milk
+coconut Greek yogurt	milk			greek-yogurt	
+coconut-flavored yogurt	milk			yogurt	
+coconut flavored yogurt	milk			yogurt	
+Greek coconut yogurt	milk			greek-yogurt	

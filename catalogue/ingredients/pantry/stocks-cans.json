@@ -157,6 +157,17 @@
       "since": 3
     },
     {
+      "id": "coconut-yogurt",
+      "kind": "ingredient",
+      "name": "coconut yogurt",
+      "parentId": "pantry",
+      "aliases": ["coconut milk yogurt", "coconutmilk yogurt"],
+      "basis": "surveyed",
+      "contains": ["coconut"],
+      "aisle": "Dairy & Eggs",
+      "since": 3
+    },
+    {
       "id": "coconut-cream",
       "kind": "ingredient",
       "name": "coconut cream",
