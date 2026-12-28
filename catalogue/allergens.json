@@ -88,19 +88,19 @@
         "mixed-nuts", "curry-paste", "chili-oil", "ice-cream", "chili-paste", "frozen-yogurt",
         "cookie-butter"
       ],
-      "exactMayNodes": []
+      "exactMayNodes": ["almond", "cashew", "sunflower-seed", "pecan", "pumpkin-seed"]
     },
     {
       "id": "wheat",
       "name": "Wheat",
       "nodes": [
         "all-purpose-flour", "bread-flour", "whole-wheat-flour", "cake-flour", "self-rising-flour",
-        "semolina", "couscous", "bulgur", "farro", "wheat-berry", "seitan", "pasta", "bread",
-        "breadcrumbs", "crouton", "graham-cracker", "pastry-dough", "pie-crust", "puff-pastry",
-        "phyllo-dough", "pizza-dough", "udon", "ramen-noodle", "lo-mein", "wonton-wrapper",
-        "egg-roll-wrapper", "soy-sauce", "teriyaki-sauce", "boneless-wing", "breaded-fish",
-        "breaded-shrimp", "clam-strip", "stuffed-clam", "chicken-parmesan", "chicken-noodle-soup",
-        "cinnamon-roll", "mozzarella-sticks"
+        "semolina", "couscous", "bulgur", "farro", "seitan", "pasta", "bread", "breadcrumbs",
+        "crouton", "graham-cracker", "pastry-dough", "pie-crust", "puff-pastry", "phyllo-dough",
+        "pizza-dough", "udon", "ramen-noodle", "lo-mein", "wonton-wrapper", "egg-roll-wrapper",
+        "soy-sauce", "teriyaki-sauce", "boneless-wing", "breaded-fish", "breaded-shrimp",
+        "clam-strip", "stuffed-clam", "chicken-parmesan", "chicken-noodle-soup", "cinnamon-roll",
+        "mozzarella-sticks", "sesame-stick", "wheat-berry"
       ],
       "mayNodes": [
         "soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour",
@@ -152,10 +152,11 @@
         "milk-powder", "ice-cream", "mozzarella-sticks", "cheese-sticks", "cheddar-cheese-sauce",
         "cheese-sauce", "chili", "chili-sauce", "sweet-chili-sauce", "chili-garlic-sauce",
         "chili-bean-paste", "frozen-yogurt", "cream-cheese-frosting", "andouille", "hot-dog",
-        "cookie-butter"
+        "cookie-butter", "sesame-stick"
       ],
       "exactMayNodes": [
-        "plant-milk", "sausage", "tuna", "bread", "stock", "chicken-cutlet", "fish-fillet"
+        "plant-milk", "sausage", "tuna", "bread", "stock", "chicken-cutlet", "fish-fillet",
+        "peanut"
       ]
     },
     {
