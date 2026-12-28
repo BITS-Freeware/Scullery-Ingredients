@@ -107,3 +107,6 @@ process cheese	milk	soy		american-cheese
 pasteurized process cheese	milk	soy		american-cheese	
 pasteurized process cheese spread	milk	egg		cheese-spread	
 process cheese sauce	milk	wheat soy		cheese-sauce	
+omega-3 milk	milk	fish		milk omega-3	
+DHA omega-3 whole milk	milk	fish		whole-milk omega-3	
+organic milk with DHA	milk	fish		milk omega-3	
