@@ -1,7 +1,11 @@
 {
   "id": "yogurt-covered-raisin",
   "dataDate": "2026-10-29",
-  "terms": ["yogurt covered raisins", "yogurt raisins", "yogurt covered raisin"],
+  "terms": [
+    "yogurt covered raisins", "yogurt raisins", "yogurt covered raisin",
+    "frozen yogurt-covered raisin", "frozen yogurt covered raisin", "frozen yogurt raisin",
+    "frozen yogurt-coated raisin", "frozen yogurt coated raisin"
+  ],
   "labels": 20,
   "makers": 19,
   "classes": {
