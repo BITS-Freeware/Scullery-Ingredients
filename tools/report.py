@@ -622,7 +622,8 @@ def markdown(report):
         made = set(report["madeUp"])
 
         def made_up(item):
-            return item["what"] == "line" and item["name"] in made
+            # A made-up line that now reads as nothing is a "name gone".
+            return item["what"] in ("line", "name gone") and item["name"] in made
         count = sum(made_up(item) for item in report["loosenings"])
         if count:
             lines += [("Of them, 1 is on a line that this report made up by joining two names "

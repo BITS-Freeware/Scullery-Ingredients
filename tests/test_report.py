@@ -232,6 +232,17 @@ class ReportTests(unittest.TestCase):
         self.assertIn("Of them, 1 is on a line that this report made up", text)
         self.assertIn("## Allergen warnings lost (1)", text)
         self.assertIn("## Allergen warnings lost on lines made up from two names (1)", text)
+        # A made-up line that now reads as nothing is listed apart too.
+        names = staple("almond", "aliases", set=["zig zag", "zag zog"])
+        gone = changed(staple("almond", "aliases", set=[]), before=[names])
+        self.assertIn("zig zag zog", gone["madeUp"])
+        item = [i for i in gone["loosenings"] if i.get("name") == "zig zag zog"][0]
+        self.assertEqual(item["what"], "name gone")
+        text = report.markdown(gone)
+        count = sum(i.get("name") in gone["madeUp"] for i in gone["loosenings"])
+        self.assertIn(f"Of them, {count} ", text)
+        apart = text.split("on lines made up from two names")[1].split("##")[0]
+        self.assertIn("“zig zag zog”", apart)
         # With no such line, the report says nothing about them.
         plain = report.markdown(changed(staple("oat", "aliases", set=["rolled oat"])))
         self.assertNotIn("made up", plain)
