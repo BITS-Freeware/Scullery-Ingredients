@@ -53,7 +53,11 @@
       "kind": "ingredient",
       "name": "almond extract",
       "parentId": "baking",
-      "mayContain": ["almond"]
+      "aliases": ["raw almond extract"],
+      "mayContain": ["almond"],
+      "aliasesSince": {
+        "raw almond extract": 3
+      }
     },
     {
       "id": "cocoa-powder",

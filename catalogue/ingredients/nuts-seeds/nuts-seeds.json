@@ -23,8 +23,18 @@
       "kind": "ingredient",
       "name": "almond",
       "parentId": "tree-nut",
-      "aliases": ["marcona almond"],
-      "basis": "surveyed"
+      "aliases": [
+        "marcona almond", "roasted sliced almond", "roasted slivered almond",
+        "roasted blanched almond", "roasted salted sliced almond", "roasted salted slivered almond"
+      ],
+      "basis": "surveyed",
+      "aliasesSince": {
+        "roasted sliced almond": 3,
+        "roasted slivered almond": 3,
+        "roasted blanched almond": 3,
+        "roasted salted sliced almond": 3,
+        "roasted salted slivered almond": 3
+      }
     },
     {
       "id": "raw-almond",
