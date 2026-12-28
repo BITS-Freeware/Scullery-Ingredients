@@ -23,8 +23,17 @@
       "kind": "ingredient",
       "name": "almond",
       "parentId": "tree-nut",
-      "aliases": ["slivered almond", "blanched almond", "marcona almond"],
+      "aliases": ["marcona almond"],
       "basis": "surveyed"
+    },
+    {
+      "id": "raw-almond",
+      "kind": "ingredient",
+      "name": "raw almond",
+      "parentId": "almond",
+      "aliases": ["sliced almond", "slivered almond", "blanched almond"],
+      "basis": "surveyed",
+      "since": 3
     },
     {
       "id": "walnut",
@@ -48,6 +57,14 @@
       "name": "cashew",
       "parentId": "tree-nut",
       "basis": "surveyed"
+    },
+    {
+      "id": "raw-cashew",
+      "kind": "ingredient",
+      "name": "raw cashew",
+      "parentId": "cashew",
+      "basis": "surveyed",
+      "since": 3
     },
     {
       "id": "pistachio",

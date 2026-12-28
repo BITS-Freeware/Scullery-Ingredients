@@ -1,8 +1,8 @@
 line	holds	may hold	also	reads	not
-raw almonds	tree-nuts			almond	
+raw almonds	tree-nuts			raw-almond	peanuts
 walnuts, roughly chopped	tree-nuts			walnut	
 pecan halves	tree-nuts			pecan	
-raw cashews	tree-nuts			cashew	
+raw cashews	tree-nuts			raw-cashew	peanuts
 pistachios, shelled and chopped	tree-nuts			pistachio	
 macadamia nuts	tree-nuts			macadamia-nut	
 Brazil nuts	tree-nuts			brazil-nut	
@@ -189,3 +189,6 @@ dry roasted peanuts	peanuts	soy		peanut
 sesame sticks	sesame wheat	soy		sesame-stick	
 salted macadamia nuts	tree-nuts	peanuts		macadamia-nut	
 salted pumpkin seeds		peanuts wheat		pumpkin-seed	
+slivered almonds	tree-nuts			raw-almond	peanuts
+raw almond butter	tree-nuts			almond-butter	milk peanuts
+raw cashew cheese		tree-nuts soy		vegan-cheese	milk
