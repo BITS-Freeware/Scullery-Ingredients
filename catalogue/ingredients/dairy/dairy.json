@@ -311,17 +311,11 @@
       "kind": "ingredient",
       "name": "american cheese",
       "parentId": "cheese",
-      "aliases": [
-        "processed cheese", "process cheese", "pasteurized process cheese", "process cheese food",
-        "pasteurized process cheese food", "cheese food"
-      ],
+      "aliases": ["processed cheese", "process cheese", "pasteurized process cheese"],
       "basis": "surveyed",
       "aliasesSince": {
         "process cheese": 3,
-        "pasteurized process cheese": 3,
-        "process cheese food": 3,
-        "pasteurized process cheese food": 3,
-        "cheese food": 3
+        "pasteurized process cheese": 3
       }
     },
     {

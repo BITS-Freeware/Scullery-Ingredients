@@ -243,7 +243,7 @@ cooks	coconut milk powder	coconut-milk-powder		milk (may)
 cooks	frozen Greek yogurt	frozen-greek-yogurt		egg (may), milk (contains), peanuts (may), soy (may), wheat (may)						
 cooks	malted milk	malted-milk-powder		milk (contains), soy (may), wheat (may)		wheat				
 cooks	process cheese	american-cheese		milk (contains), soy (may)						
-cooks	pasteurized process cheese food	american-cheese		milk (contains), soy (may)						
+cooks	pasteurized process cheese	american-cheese		milk (contains), soy (may)						
 cooks	pasteurized process cheese spread	cheese-spread		egg (may), milk (contains)						
 cooks	process cheese sauce	cheese-sauce		milk (contains), soy (may), wheat (may)						
 cooks	boneless, skinless chicken breasts	chicken-breast		none						
