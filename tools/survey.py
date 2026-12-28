@@ -437,11 +437,13 @@ def fewer(record, old, left):
     if not gone:
         return []
     lines = [f"  fewer: {len(gone)} of the {old['labels']} labels that the record on file "
-             f"counts are no longer counted; this run counts {record['labels']}"]
+             f"counts {'is' if len(gone) == 1 else 'are'} no longer counted; "
+             f"this run counts {record['labels']}"]
     aisles = collections.Counter(label["category"] for label in left
                                  if label["why"] == "another aisle" and label["record"] in gone)
     for category, count in sorted(aisles.items(), key=lambda item: (-item[1], item[0])):
-        lines.append(f"    {count} of them are in the aisle \u201c{category or 'no aisle named'}\u201d, "
+        lines.append(f"    {count} of them {'is' if count == 1 else 'are'} in the aisle "
+                     f"\u201c{category or 'no aisle named'}\u201d, "
                      f"which no longer holds {USUAL_SHARE:.0%} of the food's labels")
     other = len(gone) - sum(aisles.values())
     if other:

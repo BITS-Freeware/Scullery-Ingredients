@@ -565,6 +565,14 @@ class SurveyTests(unittest.TestCase):
         self.assertEqual(survey.fewer(grown, old, left["soy-sauce"]), [
             "  fewer: 3 of the 13 labels that the record on file counts are no longer counted; "
             "this run counts 18", aisle])
+        # one label takes "is"
+        deli = [label["record"] for label in left["soy-sauce"] if label["category"] == "Deli"]
+        one = dict(grown, labels=19, records=grown["records"] + deli[:1])
+        self.assertEqual(survey.fewer(grown, one, left["soy-sauce"]), [
+            "  fewer: 1 of the 19 labels that the record on file counts is no longer counted; "
+            "this run counts 18",
+            "    1 of them is in the aisle \u201cDeli\u201d, which no longer holds 15% of the "
+            "food's labels"])
         # no line when every label on file still counts, when the data
         # differs, or when nothing is on file
         self.assertEqual(survey.fewer(old, old, []), [])
