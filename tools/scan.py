@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Scans the label data for foods sold under an entry's name, by itself or
-with one more word after it. It lists each one that the app reads as an
-entry, in full or with a word left over, and that warns of less than the
-labels show.
+"""Scans the label data for foods sold under an entry's name: by itself,
+with one more word after it, or with the one word before it. It lists each
+one that the app reads as an entry, in full or with a word left over, and
+that warns of less than the labels show.
 
     python3 tools/scan.py --data FOLDER --program DIR
                           [--file meat/meat.json ...] [--entry ID ...]
@@ -21,7 +21,10 @@ declare wheat. Those lines are printed in a group of their own.
 For each name of each entry asked for, the scan takes the labels whose
 description, up to its first comma, ends with the name or with the name
 and one more word, once a size, a number, or a plain word at the end is
-passed over. "Sauce", "seasoning", and "paste" are plain words to a survey
+passed over. The word before a name at the end makes a phrase too, under
+that name: "pimento cheese" is no cheese and "cookie butter" is no butter,
+and among all the labels that end in "cheese" or "butter" theirs are too
+few to show. "Sauce", "seasoning", and "paste" are plain words to a survey
 and are kept here, since each makes another food of the name before it:
 "steak seasoning" is no steak. A label whose words join the name to another food isn't
 counted: "cheese food with bacon bits", or "chicken & rice". A flavor may
@@ -118,6 +121,14 @@ def crowded(tokens, start):
     return len(others) > BEFORE
 
 
+def says_something(word):
+    """Whether a word before a name may make another food of it: not a
+    joining word, a word that sets one food beside another, a size, a
+    number, or a plain descriptor."""
+    return (word not in MARKS | JOINS | BETWEEN and word not in survey.PLAIN
+            and catalogue.singular(word) not in survey.PLAIN and not word[0].isdigit())
+
+
 def kept(word):
     return word in KEPT or catalogue.singular(word) in KEPT
 
@@ -135,7 +146,8 @@ def phrases_in(description, wanted, every):
     """The phrases a label is sold under: [(folded phrase, the words as
     written, whether it is crowded)]. A phrase is a wanted name at the end
     of the part before the first comma, or a wanted name and one more word
-    there when the two together aren't a name of any entry. Where two names
+    there when the two together aren't a name of any entry, or a wanted
+    name at the end and the one word before it, on the same terms. Where two names
     end at the same word, the longer one is the label's. A name of two or
     more words gives way to a name with a word after it that takes in more
     words; a one-word name always counts. A size, a
@@ -148,13 +160,22 @@ def phrases_in(description, wanted, every):
     seasoning" is "steak seasoning". When that gives no phrase for any
     name, the word is passed over as any plain word is, so "shrimp with
     sauce" is still shrimp and no label goes uncounted for the word."""
+    held = {}
+    for phrase, written, crowd, _ in named_phrases(description, wanted, every):
+        held.setdefault(phrase, (phrase, written, crowd))
+    return list(held.values())
+
+
+def named_phrases(description, wanted, every):
+    """The phrases of phrases_in(), each with the wanted name it was found
+    under. A phrase that starts with one name and ends with another comes
+    once for each that is wanted: "pork bacon" is pork's and bacon's."""
     tokens = TOKEN.findall(catalogue.fold(description.split(",")[0]).replace("\u2019", "'"))
     # Whether the word gives a phrase is decided over every name, so that
     # a run for one entry counts a label as a run for all of them does:
     # "tomato sauce" isn't tomato, whether or not tomato sauce was asked for.
     found = _phrases(tokens, every, True) or _phrases(tokens, every, False)
-    return [(phrase, written, crowd) for phrase, written, crowd, name in found
-            if name in wanted]
+    return [one for one in found if one[3] in wanted]
 
 
 def _phrases(tokens, every, keep):
@@ -195,19 +216,46 @@ def _phrases(tokens, every, keep):
     if name:
         found.append((name, " ".join(written[-len(name):]), crowded(tokens, at[-len(name)]),
                       name))
+        if (len(written) > len(name) and says_something(written[-len(name) - 1])
+                and not joined(tokens, at[-len(name) - 1])):
+            # The word before a name makes a phrase of its own, under the
+            # name: "pimento cheese" is no cheese, and "cookie butter" is no
+            # butter. Where the word is a name itself, the phrase is already
+            # the word's, and it is the name's as well, so that a run for
+            # butter alone still reads "cookie butter".
+            phrase = tuple(folded[-len(name) - 1:])
+            if phrase not in every:
+                same = [crowd for other, _, crowd, _ in found if other == phrase]
+                crowd = same[0] if same else crowded(tokens, at[-len(name) - 1])
+                found.append((phrase, " ".join(written[-len(name) - 1:]), crowd, name))
     return found
 
 
 def labels_of(folder, wanted, every):
     """{folded phrase: [label]}: one current US label per barcode, the
     newest, as tools/survey.py takes them, for each phrase the label is
-    sold under. Each label carries the words it was found under."""
-    candidates = {}
+    sold under, and {folded phrase: [name]}: the wanted names the phrase
+    was found under. Each label carries the words it was found under.
+
+    A phrase is kept when any of its labels gives it a wanted name, and
+    then every label of the phrase counts, so that a run for one entry
+    counts as a run for all of them does: "goat milk cheese" is cheese's
+    label for "milk cheese", and a run for milk alone still counts it."""
+    candidates, maybe = {}, set()
     for row in survey.read_rows(folder, "food.csv"):
-        held = phrases_in(row["description"], wanted, every)
+        held = named_phrases(row["description"], every, every)
         if held:
             candidates[row["fdc_id"]] = (row["description"], held)
+            maybe |= {phrase for phrase, _, _, name in held if name in wanted}
+    for number in list(candidates):
+        description, held = candidates[number]
+        held = [one for one in held if one[0] in maybe]
+        if held:
+            candidates[number] = (description, held)
+        else:
+            del candidates[number]
     found = collections.defaultdict(dict)
+    under = collections.defaultdict(set)
     for row in survey.read_rows(folder, "branded_food.csv"):
         if row["fdc_id"] not in candidates:
             continue
@@ -219,7 +267,12 @@ def labels_of(folder, wanted, every):
         if date < survey.CURRENT_SINCE:
             continue
         description, held = candidates[row["fdc_id"]]
-        for phrase, written, crowd in held:
+        seen = set()
+        for phrase, written, crowd, name in held:
+            under[phrase].add(name)
+            if phrase in seen:
+                continue        # the same phrase under a second name
+            seen.add(phrase)
             key = row.get("gtin_upc", "").lstrip("0") or row["fdc_id"]
             old = found[phrase].get(key)
             if old is None or (date, int(row["fdc_id"])) > (old["date"], old["record"]):
@@ -229,7 +282,10 @@ def labels_of(folder, wanted, every):
                     "maker": (survey.maker(row.get("brand_owner", ""))
                               or survey.maker(row.get("brand_name", ""))),
                     "declares": declared(row["ingredients"]), "description": description}
-    return {phrase: list(labels.values()) for phrase, labels in found.items()}
+    under = {phrase: sorted(name for name in names if name in wanted)
+             for phrase, names in under.items()}
+    return ({phrase: list(labels.values()) for phrase, labels in found.items() if under[phrase]},
+            {phrase: names for phrase, names in under.items() if names})
 
 
 def shown(labels, share=SHARE, makers=MAKERS):
@@ -281,8 +337,8 @@ def scan(folder, entries, wanted_ids, read, least=LEAST):
     every = names_of(entries)
     wanted = {name: ids for name, ids in every.items()
               if wanted_ids is None or set(ids) & set(wanted_ids)}
-    found = {phrase: labels for phrase, labels in labels_of(folder, wanted, every).items()
-             if len(labels) >= least}
+    found, under = labels_of(folder, wanted, every)
+    found = {phrase: labels for phrase, labels in found.items() if len(labels) >= least}
     phrases = sorted(found)
     lines = []
     for phrase in phrases:
@@ -292,7 +348,9 @@ def scan(folder, entries, wanted_ids, read, least=LEAST):
     for phrase, line, (identifiers, left, held) in zip(phrases, lines, read(lines)):
         if not identifiers:
             continue
-        name = max((name for name in wanted if phrase[:len(name)] == name), key=len)
+        entries = []
+        for name in under[phrase]:
+            entries += [identifier for identifier in wanted[name] if identifier not in entries]
 
         def judge(labels, known, how):
             """Lists the line for the classes these labels show, the app
@@ -301,7 +359,7 @@ def scan(folder, entries, wanted_ids, read, least=LEAST):
                      if key not in held and key not in known} if len(labels) >= least else {}
             if lacks:
                 listed.append({
-                    "line": line, "phrase": " ".join(phrase), "entries": wanted[name],
+                    "line": line, "phrase": " ".join(phrase), "entries": entries,
                     "reads": identifiers, "left": left, "labels": len(labels),
                     "makers": len({label["maker"] for label in labels}), "lacks": lacks,
                     "crowded": how})
