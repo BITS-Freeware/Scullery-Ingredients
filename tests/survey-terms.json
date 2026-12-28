@@ -61,11 +61,6 @@
       "reason": "Hides wheat and possible milk, soy, and egg when the line means the frozen food. The line reads as fish. As a name of breaded fish it made “crispy fish skin,” which is fish skin crisped in a pan, read as breaded fish that holds wheat, so it stays a reading of fish. “Crispy fish fillets” is a name of the entry."
     },
     {
-      "entry": "cream-of-chicken-soup",
-      "term": "cream of chicken",
-      "reason": "Hides one. On a label these words are the soup with its words in another order, and the line reads as cream and chicken, which warns of milk and not of the soup’s soy and wheat. The name is added in a pull request of its own, because it changes how many made-up lines read, such as “cream of chicken tenders.”"
-    },
-    {
       "entry": "american-cheese",
       "term": "american singles",
       "reason": "Hides milk and soy only in that the app can’t read the line: it reads as nothing, leaves both words over, and gives no warning. “Singles” may be a trade name, so it isn’t a name here until the maintainer says it may be."
