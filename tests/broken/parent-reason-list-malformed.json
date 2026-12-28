@@ -1,0 +1,42 @@
+{
+  "rule": "parent-reason-listed",
+  "why": "A list the checker can't read counts as empty, and it is a failure, so a broken file can't pass as a list of reasons.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "oat-cake",
+        "kind": "ingredient",
+        "name": "oat cake",
+        "parentId": "oat",
+        "basis": "defined",
+        "contains": [
+          "egg"
+        ],
+        "sources": [
+          {
+            "claim": "contains:egg",
+            "url": "https://www.ecfr.gov/current/title-21/section-136.110",
+            "title": "A standard of identity, for the test fixture",
+            "read": "2026-12-23"
+          }
+        ],
+        "since": 3
+      }
+    },
+    {
+      "file": "tests/parent-reasons.json",
+      "write": {
+        "parents": [
+          {
+            "parent": "oat",
+            "allergen": "egg"
+          }
+        ]
+      }
+    }
+  ]
+}
