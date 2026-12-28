@@ -53,7 +53,6 @@ Each change a checkpoint proposes, each line it finds that hides an allergen, an
 | Work | From | State |
 | --- | --- | --- |
 | An entry for the word “fried,” as “breaded” has one, so that fried chicken warns. “Fried egg” would then warn falsely, and the checkpoint didn’t try the word against the test lines’ score. The words “gefilte,” “malted,” and “process” need none now: their foods have entries and names since pull request 160 | Checkpoint 12, change 3 | Not started. A trial against the score comes first |
-| `tools/survey.py` says when a run counts fewer labels than the file on record, and which aisle fell out | Checkpoint 12, change 5 | Not started |
 | `tools/scan.py` writes the counts and record numbers of a line’s reason itself | Checkpoint 12, change 6, which is checkpoint 09’s change 5 | Not started |
 | Smoked trout and pickled herring become entries of their own | Checkpoint 12, change 8 | Not started. Needs the label if the change report lists a loosening |
 | Raw almonds, raw cashews, and sliced, slivered, and blanched almonds get names that don’t warn of possible peanuts: no label that says “raw” declares peanuts among 326, and none of 161 of cut almonds | Checkpoint 12: its second question and tenth change | The maintainer said yes to the plan on 2026-12-28 (checkpoint 12, answer 2): one pull request with one label. Not started. The label is asked for when it is ready |
