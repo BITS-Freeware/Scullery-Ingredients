@@ -1134,11 +1134,11 @@
     },
     {
       "line": "nacho cheese",
-      "reason": "Hides nothing a cook would write. Of 7 labels, 2 declare wheat and 2 soy. The labels that declare wheat and soy are snack packs, a breaded fish portion, and a snack flavored as nacho cheese."
+      "reason": "Hides wheat and soy. Of 7 labels, 2 declare wheat and 2 soy, and they are snack packs, a breaded fish portion, and a snack flavored as nacho cheese. But a cook who writes the line most often means the sauce: “nacho cheese sauce” warns of possible wheat and soy, and the line reads as plain cheese with “nacho” left over. It is a row of “Open work” in STATUS.md."
     },
     {
       "line": "slices cheese",
-      "reason": "Hides nothing a cook would write. Of 27 labels, 3 declare soy. It is how labels write “cheese slices.” The labels that declare soy are process American cheese and one other food, and “american cheese” warns of possible soy."
+      "reason": "Hides soy. Of 27 labels, 3 declare soy. It is how labels write “cheese slices,” and a cook’s “4 slices cheese” reads the same way, as plain cheese. The reason for “cheese slices” answers it: plain cheese can’t warn of soy without a warning on every line that names a cheese, and checkpoint 11’s third answer keeps plain cheese without one."
     },
     {
       "line": "table cheese",
