@@ -241,6 +241,9 @@ cooks	frozen yogurt covered raisins	yogurt-covered-raisin		milk (contains), soy 
 cooks	cream cheese frosting	cream-cheese-frosting		milk (contains), soy (may)						
 cooks	coconut milk powder	coconut-milk-powder		milk (may)						
 cooks	frozen Greek yogurt	frozen-greek-yogurt		egg (may), milk (contains), peanuts (may), soy (may), wheat (may)						
+cooks	omega-3 milk	omega-3 milk		fish (may), milk (contains)						
+cooks	DHA omega-3 whole milk	omega-3 whole-milk		fish (may), milk (contains)						
+cooks	organic milk with DHA	milk omega-3		fish (may), milk (contains)						
 cooks	boneless, skinless chicken breasts	chicken-breast		none						
 cooks	boneless, skinless chicken thighs, trimmed	chicken-thigh		none						
 cooks	chicken wings, tips removed	chicken-wing	tip removed	none						
@@ -1138,7 +1141,7 @@ cooks	pasilla chiles	dried-chile		none
 cooks	Mexican oregano	dried-oregano	mexican	none	mexican					
 cooks	achiote paste		achiote paste	none	achiote paste					
 cooks	epazote sprigs		epazote	none	epazote					
-cooks	pepitas	pumpkin-seed		peanuts (may)				peanuts		
+cooks	pepitas	pumpkin-seed		peanuts (may), wheat (may)				peanuts wheat		
 cooks	pickled jalapeños	jalapeno	pickled	none	pickled					
 cooks	salsa roja	salsa	roja	none	roja					
 cooks	guacamole		guacamole	none	guacamole	avocado				
@@ -1261,14 +1264,14 @@ cooks	walnuts, roughly chopped	walnut		tree-nuts (contains)
 cooks	pecan halves	pecan		peanuts (may), tree-nuts (contains)				peanuts		
 cooks	raw cashews	cashew		peanuts (may), tree-nuts (contains)				peanuts		
 cooks	pistachios, shelled and chopped	pistachio	shelled	tree-nuts (contains)						
-cooks	macadamia nuts	macadamia-nut		tree-nuts (contains)						
+cooks	macadamia nuts	macadamia-nut		peanuts (may), tree-nuts (contains)				peanuts		
 cooks	Brazil nuts	brazil-nut		tree-nuts (contains)						
 cooks	roasted chestnuts	chestnut		tree-nuts (contains)						
 cooks	pine nuts	pine-nut		tree-nuts (contains)						
 cooks	mixed nuts	mixed-nuts		peanuts (may), tree-nuts (contains)						
 cooks	tiger nuts	mixed-nuts	tiger	peanuts (may), tree-nuts (contains)	tiger		tree-nuts	peanuts tree-nuts		
 cooks	sunflower seeds	sunflower-seed		peanuts (may)				peanuts		
-cooks	pumpkin seeds	pumpkin-seed		peanuts (may)				peanuts		
+cooks	pumpkin seeds	pumpkin-seed		peanuts (may), wheat (may)				peanuts wheat		
 cooks	chia seeds	chia-seed		none						
 cooks	ground flaxseed	flaxseed		none						
 cooks	hemp hearts	hemp-seed		none						
@@ -1444,3 +1447,5 @@ cooks	roasted salted almonds	almond		peanuts (may), tree-nuts (contains)
 cooks	roasted sunflower seeds	sunflower-seed		peanuts (may)						
 cooks	dry roasted peanuts	peanut		peanuts (contains), soy (may)						
 cooks	sesame sticks	sesame-stick		sesame (contains), soy (may), wheat (contains)						
+cooks	salted macadamia nuts	macadamia-nut		peanuts (may), tree-nuts (contains)						
+cooks	salted pumpkin seeds	pumpkin-seed		peanuts (may), wheat (may)						
