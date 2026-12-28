@@ -305,9 +305,48 @@
       "parentId": "peppers",
       "aliases": [
         "chili", "chili pepper", "hot pepper", "chile pepper", "chilli", "thai chile",
-        "bird's eye chile", "red chile", "green chile", "fresno chile"
+        "bird's eye chile", "red chile", "green chile", "fresno chile", "chilies", "chillies",
+        "red chili", "green chili", "thai chili", "bird's eye chili", "bird s eye chili",
+        "hot chili", "fresh chili", "red chilies", "green chilies", "thai chilies",
+        "bird's eye chilies", "bird s eye chilies", "hot chilies", "fresh chilies", "red chilli",
+        "red chillies", "green chilli", "green chillies", "thai chilli", "bird's eye chilli",
+        "bird s eye chilli", "red chili pepper", "green chili pepper", "thai chili pepper",
+        "bird's eye chili pepper", "bird s eye chili pepper", "hot chili pepper",
+        "fresh chili pepper"
       ],
-      "basis": "whole"
+      "basis": "whole",
+      "aliasesSince": {
+        "chilies": 3,
+        "chillies": 3,
+        "red chili": 3,
+        "green chili": 3,
+        "thai chili": 3,
+        "bird's eye chili": 3,
+        "bird s eye chili": 3,
+        "hot chili": 3,
+        "fresh chili": 3,
+        "red chilies": 3,
+        "green chilies": 3,
+        "thai chilies": 3,
+        "bird's eye chilies": 3,
+        "bird s eye chilies": 3,
+        "hot chilies": 3,
+        "fresh chilies": 3,
+        "red chilli": 3,
+        "red chillies": 3,
+        "green chilli": 3,
+        "green chillies": 3,
+        "thai chilli": 3,
+        "bird's eye chilli": 3,
+        "bird s eye chilli": 3,
+        "red chili pepper": 3,
+        "green chili pepper": 3,
+        "thai chili pepper": 3,
+        "bird's eye chili pepper": 3,
+        "bird s eye chili pepper": 3,
+        "hot chili pepper": 3,
+        "fresh chili pepper": 3
+      }
     },
     {
       "id": "jalapeno",
@@ -321,8 +360,11 @@
       "kind": "ingredient",
       "name": "serrano",
       "parentId": "chile",
-      "aliases": ["serrano pepper", "serrano chile"],
-      "basis": "whole"
+      "aliases": ["serrano pepper", "serrano chile", "serrano chilies"],
+      "basis": "whole",
+      "aliasesSince": {
+        "serrano chilies": 3
+      }
     },
     {
       "id": "poblano",
@@ -345,7 +387,7 @@
       "kind": "ingredient",
       "name": "chipotle",
       "parentId": "peppers",
-      "aliases": ["chipotle pepper", "chipotle chile"],
+      "aliases": ["chipotle pepper", "chipotle chile", "chipotle chilies"],
       "basis": "whole",
       "contains": ["chile"],
       "aisle": "Spices & Baking",
@@ -356,7 +398,10 @@
           "title": "National Organic Standards Board, formal recommendation on chipotle chile pepper, April 2007",
           "read": "2026-12-25"
         }
-      ]
+      ],
+      "aliasesSince": {
+        "chipotle chilies": 3
+      }
     },
     {
       "id": "chipotle-in-adobo",
@@ -365,7 +410,8 @@
       "parentId": "peppers",
       "aliases": [
         "chipotle in adobo sauce", "chipotle pepper in adobo", "chipotle pepper in adobo sauce",
-        "chipotle chile in adobo", "chipotle chile in adobo sauce"
+        "chipotle chile in adobo", "chipotle chile in adobo sauce", "chipotle chilies in adobo",
+        "chipotle chilies in adobo sauce"
       ],
       "basis": "surveyed",
       "contains": ["chipotle"],
@@ -379,11 +425,26 @@
       "parentId": "peppers",
       "aliases": [
         "ancho chile", "guajillo chile", "ancho", "guajillo", "chile de arbol", "arbol chile",
-        "pasilla chile"
+        "pasilla chile", "dried chili", "dried chilies", "dried chilli", "dried chillies",
+        "dried red chile", "dried red chilies", "dried chili pepper", "ancho chilies",
+        "guajillo chilies", "pasilla chilies", "arbol chilies"
       ],
       "basis": "whole",
       "contains": ["chile"],
-      "aisle": "Spices & Baking"
+      "aisle": "Spices & Baking",
+      "aliasesSince": {
+        "dried chili": 3,
+        "dried chilies": 3,
+        "dried chilli": 3,
+        "dried chillies": 3,
+        "dried red chile": 3,
+        "dried red chilies": 3,
+        "dried chili pepper": 3,
+        "ancho chilies": 3,
+        "guajillo chilies": 3,
+        "pasilla chilies": 3,
+        "arbol chilies": 3
+      }
     },
     {
       "id": "leafy-green",

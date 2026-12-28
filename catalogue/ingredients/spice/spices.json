@@ -84,7 +84,21 @@
       "kind": "ingredient",
       "name": "chili powder",
       "parentId": "spice",
-      "aliases": ["chile powder"]
+      "aliases": [
+        "chile powder", "red chili powder", "green chili powder", "thai chili powder",
+        "bird's eye chili powder", "bird s eye chili powder", "hot chili powder",
+        "fresh chili powder", "dried chili powder"
+      ],
+      "aliasesSince": {
+        "red chili powder": 3,
+        "green chili powder": 3,
+        "thai chili powder": 3,
+        "bird's eye chili powder": 3,
+        "bird s eye chili powder": 3,
+        "hot chili powder": 3,
+        "fresh chili powder": 3,
+        "dried chili powder": 3
+      }
     },
     {
       "id": "red-pepper-flakes",
@@ -93,8 +107,18 @@
       "parentId": "spice",
       "aliases": [
         "crushed red pepper", "chili flakes", "red chili flakes", "crushed red pepper flakes",
-        "aleppo pepper"
-      ]
+        "aleppo pepper", "green chili flakes", "thai chili flakes", "bird's eye chili flakes",
+        "bird s eye chili flakes", "hot chili flakes", "fresh chili flakes", "dried chili flakes"
+      ],
+      "aliasesSince": {
+        "green chili flakes": 3,
+        "thai chili flakes": 3,
+        "bird's eye chili flakes": 3,
+        "bird s eye chili flakes": 3,
+        "hot chili flakes": 3,
+        "fresh chili flakes": 3,
+        "dried chili flakes": 3
+      }
     },
     {
       "id": "cinnamon",
@@ -349,7 +373,16 @@
       "kind": "ingredient",
       "name": "chili seasoning",
       "parentId": "spice",
-      "aliases": ["chili seasoning mix", "chili mix"],
+      "aliases": [
+        "chili seasoning mix", "chili mix", "red chili seasoning", "green chili seasoning",
+        "thai chili seasoning", "bird's eye chili seasoning", "bird s eye chili seasoning",
+        "hot chili seasoning", "fresh chili seasoning", "dried chili seasoning",
+        "red chili seasoning mix", "green chili seasoning mix", "thai chili seasoning mix",
+        "bird's eye chili seasoning mix", "bird s eye chili seasoning mix",
+        "hot chili seasoning mix", "fresh chili seasoning mix", "dried chili seasoning mix",
+        "red chili mix", "green chili mix", "thai chili mix", "bird's eye chili mix",
+        "bird s eye chili mix", "hot chili mix", "fresh chili mix", "dried chili mix"
+      ],
       "basis": "surveyed",
       "since": 3
     },
