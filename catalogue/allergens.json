@@ -53,7 +53,7 @@
       "mayNodes": [
         "worcestershire-sauce", "seafood-stock", "seafood-mix", "dashi", "curry-paste", "xo-sauce",
         "oyster-sauce", "steak-sauce", "breaded-calamari", "chowder", "lobster-base", "shrimp-base",
-        "crab-base", "bisque", "chili-paste", "chili-sauce"
+        "crab-base", "bisque", "chili-paste", "chili-sauce", "omega-3"
       ],
       "exactMayNodes": []
     },
@@ -88,7 +88,9 @@
         "mixed-nuts", "curry-paste", "chili-oil", "ice-cream", "chili-paste", "frozen-yogurt",
         "cookie-butter"
       ],
-      "exactMayNodes": ["almond", "cashew", "sunflower-seed", "pecan", "pumpkin-seed"]
+      "exactMayNodes": [
+        "almond", "cashew", "sunflower-seed", "pecan", "pumpkin-seed", "macadamia-nut"
+      ]
     },
     {
       "id": "wheat",
@@ -119,7 +121,7 @@
       ],
       "exactMayNodes": [
         "flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend", "stock",
-        "chicken-cutlet", "fish-fillet"
+        "chicken-cutlet", "fish-fillet", "pumpkin-seed"
       ]
     },
     {
