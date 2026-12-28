@@ -204,6 +204,38 @@ class ReportTests(unittest.TestCase):
         self.assertEqual({item["name"] for item in found["loosenings"] if item["what"] == "line"},
                          {"sweet soy sauce", "raw wheat flour"})
 
+    def test_lines_made_up_from_two_names_are_listed_apart(self):
+        """They count as any other loosening does, under the same label,
+        and a reader sees which lines nobody wrote."""
+        edits = (staple("oat", "aliases", set=["rolled oat", "sweet soy"]),
+                 staple("almond", "aliases", set=["raw wheat"]))
+        found = changed(*edits)
+        self.assertEqual(found["madeUp"], ["raw wheat flour", "sweet soy sauce"])
+        text = report.markdown(found)
+        mark = report.fingerprint(found["loosenings"])
+        self.assertIn("**3 loosenings need the maintainer's approval.**", text)
+        self.assertIn(f"    {report.APPROVAL}{mark}\n", text)
+        self.assertIn("Of them, 2 are on lines that this report made up", text)
+        self.assertIn("## Allergen warnings lost on lines made up from two names (2)", text)
+        self.assertNotIn("## Allergen warnings lost (", text)
+        self.assertIn("## Other contents lost, or a reading narrowed (1)", text)
+        # A line a cook wrote is no made-up line, though two names meet in
+        # it. The list, its count, and its label are the same either way.
+        wrote = {"file": "tests/lines/cooks/a.tsv",
+                 "text": "line\tholds\tmay hold\talso\treads\tnot\n"
+                         "sweet soy sauce\tsoy, wheat\t\t\tsoy-sauce\t\n"}
+        tested = changed(*edits, before=[wrote])
+        self.assertEqual(tested["madeUp"], ["raw wheat flour"])
+        self.assertEqual(tested["loosenings"], found["loosenings"])
+        text = report.markdown(tested)
+        self.assertIn(f"    {report.APPROVAL}{mark}\n", text)
+        self.assertIn("Of them, 1 is on a line that this report made up", text)
+        self.assertIn("## Allergen warnings lost (1)", text)
+        self.assertIn("## Allergen warnings lost on lines made up from two names (1)", text)
+        # With no such line, the report says nothing about them.
+        plain = report.markdown(changed(staple("oat", "aliases", set=["rolled oat"])))
+        self.assertNotIn("made up", plain)
+
     def test_a_name_with_a_mark_is_read_without_it_too(self):
         """A comma stops the new name from matching as written, and a cook
         writes it without."""
