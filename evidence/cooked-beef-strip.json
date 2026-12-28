@@ -1,0 +1,22 @@
+{
+  "id": "cooked-beef-strip",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "cooked beef strips", "cooked beef strip", "grilled beef strips", "grilled beef strip",
+    "seasoned beef strips", "seasoned beef strip", "fajita beef strips", "fajita beef strip",
+    "grilled seasoned beef strips", "fully cooked beef strips"
+  ],
+  "labels": 3,
+  "makers": 2,
+  "classes": {
+    "wheat": {
+      "labels": 2,
+      "makers": 1
+    },
+    "soy": {
+      "labels": 2,
+      "makers": 1
+    }
+  },
+  "records": [2325295, 2624654, 2677921]
+}

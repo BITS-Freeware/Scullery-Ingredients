@@ -113,8 +113,7 @@
       "name": "chicken breast",
       "parentId": "chicken",
       "aliases": [
-        "boneless chicken breast", "boneless skinless chicken breast", "chicken cutlet",
-        "chicken tenderloin"
+        "boneless chicken breast", "boneless skinless chicken breast", "chicken tenderloin"
       ],
       "basis": "whole"
     },
@@ -219,7 +218,9 @@
       "parentId": "meat",
       "aliases": [
         "breaded chicken breast", "breaded chicken tenderloin", "breaded chicken breast tenderloin",
-        "breaded boneless skinless chicken breast", "breaded boneless chicken breast"
+        "breaded boneless skinless chicken breast", "breaded boneless chicken breast",
+        "breaded chicken cutlet", "breaded chicken breast cutlet", "breaded chicken fillet",
+        "breaded chicken breast fillet"
       ],
       "basis": "surveyed",
       "contains": ["chicken"],
@@ -270,9 +271,16 @@
       "aliases": [
         "beef steak", "sirloin", "ribeye", "rib-eye", "flank steak", "skirt steak", "strip steak",
         "new york strip", "filet mignon", "hanger steak", "flat iron steak", "tri-tip",
-        "sirloin steak"
+        "sirloin steak", "cooked beef strip steak", "fajita beef strip steak",
+        "grilled beef strip steak", "seasoned beef strip steak"
       ],
-      "basis": "whole"
+      "basis": "whole",
+      "aliasesSince": {
+        "cooked beef strip steak": 3,
+        "fajita beef strip steak": 3,
+        "grilled beef strip steak": 3,
+        "seasoned beef strip steak": 3
+      }
     },
     {
       "id": "beef-chuck",
@@ -854,6 +862,29 @@
       "name": "ground bison",
       "parentId": "bison",
       "basis": "unknown",
+      "since": 3
+    },
+    {
+      "id": "chicken-cutlet",
+      "kind": "ingredient",
+      "name": "chicken cutlet",
+      "parentId": "chicken-breast",
+      "aliases": [
+        "chicken breast cutlet", "chicken fillet", "chicken breast fillet",
+        "boneless chicken breast cutlet", "boneless skinless chicken breast cutlet",
+        "boneless chicken breast fillet", "boneless skinless chicken breast fillet"
+      ],
+      "basis": "whole",
+      "since": 3
+    },
+    {
+      "id": "cooked-beef-strip",
+      "kind": "ingredient",
+      "name": "cooked beef strip",
+      "parentId": "meat",
+      "aliases": ["grilled beef strip", "seasoned beef strip", "fajita beef strip"],
+      "basis": "unknown",
+      "contains": ["beef"],
       "since": 3
     }
   ]

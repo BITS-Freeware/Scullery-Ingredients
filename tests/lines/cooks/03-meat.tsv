@@ -139,6 +139,12 @@ turkey jerky		soy wheat	turkey	turkey-jerky
 pork jerky		soy wheat sesame	pork	pork-jerky	
 frozen chicken parmesan	milk wheat	egg soy	chicken parmesan	chicken-parmesan	
 chicken marsala		milk wheat soy	chicken marsala	chicken-marsala	
+chicken breast cutlets		wheat milk egg soy	chicken	chicken-cutlet chicken-breast	
+chicken cutlets, pounded thin		wheat milk egg soy	chicken	chicken-cutlet	
+chicken fillets		wheat milk egg soy	chicken	chicken-cutlet	
+2 boneless skinless chicken breast cutlets		wheat milk egg soy	chicken	chicken-cutlet chicken-breast	
+grilled beef strips		soy wheat	beef	cooked-beef-strip	
+breaded chicken cutlets		wheat milk egg soy	chicken	breaded-chicken	
 deli turkey			turkey	deli-turkey	
 sliced deli turkey breast			turkey	deli-turkey	
 turkey gravy		milk soy wheat	turkey	turkey-gravy	
