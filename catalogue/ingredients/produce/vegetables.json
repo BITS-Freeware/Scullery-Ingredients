@@ -560,8 +560,16 @@
       "kind": "ingredient",
       "name": "squash",
       "parentId": "produce",
-      "aliases": ["summer squash", "winter squash"],
-      "basis": "whole"
+      "aliases": [
+        "summer squash", "winter squash", "gold nugget squash", "patty pan squash",
+        "golden nugget squash"
+      ],
+      "basis": "whole",
+      "aliasesSince": {
+        "gold nugget squash": 3,
+        "patty pan squash": 3,
+        "golden nugget squash": 3
+      }
     },
     {
       "id": "zucchini",
