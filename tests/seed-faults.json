@@ -23,10 +23,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "almond",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "almond-butter",
       "rule": "basis-missing"
     },
@@ -138,10 +134,6 @@
     },
     {
       "entry": "brandy",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "brazil-nut",
       "rule": "basis-missing"
     },
     {
@@ -281,10 +273,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "cashew",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "cashew-milk",
       "rule": "basis-missing"
     },
@@ -309,14 +297,6 @@
       "entry": "challah",
       "rule": "source-missing",
       "about": "contains:egg"
-    },
-    {
-      "entry": "chestnut",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "chia-seed",
-      "rule": "basis-missing"
     },
     {
       "entry": "chicken-stock",
@@ -591,10 +571,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "flaxseed",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "focaccia",
       "rule": "basis-missing"
     },
@@ -671,10 +647,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "hazelnut",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "hazelnut-spread",
       "rule": "basis-missing"
     },
@@ -692,10 +664,6 @@
       "entry": "hazelnut-spread",
       "rule": "source-missing",
       "about": "contains:milk-powder"
-    },
-    {
-      "entry": "hemp-seed",
-      "rule": "basis-missing"
     },
     {
       "entry": "herbes-de-provence",
@@ -794,10 +762,6 @@
       "about": "allergen:wheat"
     },
     {
-      "entry": "macadamia-nut",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "macaroni",
       "rule": "basis-missing"
     },
@@ -865,15 +829,6 @@
       "entry": "miso",
       "rule": "source-missing",
       "about": "contains:soybean"
-    },
-    {
-      "entry": "mixed-nuts",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "mixed-nuts",
-      "rule": "source-missing",
-      "about": "contains:tree-nut"
     },
     {
       "entry": "mushroom-stock",
@@ -967,19 +922,11 @@
       "about": "allergen:wheat"
     },
     {
-      "entry": "peanut",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "peanut-butter",
       "rule": "basis-missing"
     },
     {
       "entry": "peanut-oil",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "pecan",
       "rule": "basis-missing"
     },
     {
@@ -1028,15 +975,7 @@
       "about": "allergen:wheat"
     },
     {
-      "entry": "pine-nut",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "pinto-bean",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "pistachio",
       "rule": "basis-missing"
     },
     {
@@ -1076,10 +1015,6 @@
       "about": "contains:soybean"
     },
     {
-      "entry": "poppy-seed",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "puff-pastry",
       "rule": "basis-missing"
     },
@@ -1087,10 +1022,6 @@
       "entry": "puff-pastry",
       "rule": "source-missing",
       "about": "allergen:wheat"
-    },
-    {
-      "entry": "pumpkin-seed",
-      "rule": "basis-missing"
     },
     {
       "entry": "quinoa",
@@ -1231,10 +1162,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "sesame-seed",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "sherry",
       "rule": "basis-missing"
     },
@@ -1338,10 +1265,6 @@
     },
     {
       "entry": "sunflower-butter",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "sunflower-seed",
       "rule": "basis-missing"
     },
     {
@@ -1472,10 +1395,6 @@
     },
     {
       "entry": "vodka",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "walnut",
       "rule": "basis-missing"
     },
     {
