@@ -265,7 +265,10 @@
       "aliases": [
         "korean chili paste", "korean red chili paste", "korean hot chili paste",
         "korean fermented chili paste", "korean chile paste", "fermented korean chili paste",
-        "korean chilli paste", "korean red chile paste"
+        "korean chilli paste", "korean red chile paste", "korean hot chile paste",
+        "korean hot chilli paste", "korean red chilli paste", "korean fermented chile paste",
+        "korean fermented chilli paste", "korean chili pepper paste", "korean hot pepper paste",
+        "korean spicy chili paste", "korean style chili paste", "korean-style chili paste"
       ],
       "contains": ["soybean", "chile"],
       "sources": [
@@ -284,7 +287,17 @@
         "korean chile paste": 3,
         "fermented korean chili paste": 3,
         "korean chilli paste": 3,
-        "korean red chile paste": 3
+        "korean red chile paste": 3,
+        "korean hot chile paste": 3,
+        "korean hot chilli paste": 3,
+        "korean red chilli paste": 3,
+        "korean fermented chile paste": 3,
+        "korean fermented chilli paste": 3,
+        "korean chili pepper paste": 3,
+        "korean hot pepper paste": 3,
+        "korean spicy chili paste": 3,
+        "korean style chili paste": 3,
+        "korean-style chili paste": 3
       }
     },
     {
