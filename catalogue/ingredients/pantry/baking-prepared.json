@@ -681,6 +681,17 @@
       "since": 3
     },
     {
+      "id": "eggplant-parmesan",
+      "kind": "ingredient",
+      "name": "eggplant parmesan",
+      "parentId": "prepared",
+      "aliases": ["eggplant parmigiana", "eggplant parm"],
+      "basis": "surveyed",
+      "contains": ["eggplant", "parmesan"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
       "id": "mozzarella-sticks",
       "kind": "ingredient",
       "name": "mozzarella sticks",

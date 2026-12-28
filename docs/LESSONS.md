@@ -16,6 +16,8 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 - 2026-12-28: A tool was never run over the work done before it. The scan arrived with the sixth batch, and vegetables, fruit, herbs, flours, sweeteners, and the first meat batches were never run through it: run over every entry, it lists 491 lines with no reason for them. When a tool is added or changed, run it over everything already reviewed and write the count in `STATUS.md`.
 - 2026-12-28: A run of the scan for one entry counted fewer labels for a phrase than a run for every entry: 73 for “milk cheese” where the full run counts 102, since a label was dropped when its phrase came under a name that wasn’t asked for. The reviewer found it by running both. A tool that can be run in part needs a test that the part gives the whole’s answer.
 - 2026-12-28: A reason in `tests/scan-lines.json` answers for every way its line is listed. “Milk cheese” had a reason about egg, and the changed scan listed the line a second way, for tree nuts and soy on labels with more words before the name, and it was excused without being read. A reason should name the classes it answers for.
+- 2026-12-28: When a new entry leaves a nearby line warning of more than its labels show, fix that line in the same pull request. “String cheese sticks” warned of possible wheat once cheese sticks had an entry. Taking the warning back later counts as a loosening, and it would take the warning from “fried string cheese sticks” too.
+- 2026-12-28: A preparation word before a name can make a new name. “Frozen yogurt” took “yogurt” out of “frozen yogurt-covered raisins”; giving the older entry the longer names kept the line, and its soy.
 
 ## Settled
 
