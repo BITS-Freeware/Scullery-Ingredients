@@ -42,7 +42,7 @@
     },
     {
       "line": "chicken breast fillets",
-      "reason": "Hides one. The line reads as chicken breast, since the app skips “fillets,” and 8 of 13 labels declare wheat. The bag is breaded more often than not, as chicken tenders are. STATUS.md lists it for a pull request that needs the label."
+      "reason": "No allergen is hidden now. The line read as chicken breast, since the app skips “fillets,” and gave no warning. It now reads as the chicken cutlet entry, which stays the raw cut and warns of possible wheat, milk, egg, and soy, as the maintainer decided on 2026-12-27. Of the 37 labels that hold “chicken fillet” or “chicken breast fillet,” 28 declare wheat, and most are breaded."
     },
     {
       "line": "chicken chorizo",
@@ -50,7 +50,7 @@
     },
     {
       "line": "chicken fillets",
-      "reason": "Hides one. The line reads as chicken, since the app skips “fillets,” and 5 of 7 labels declare wheat. The bag is breaded or sauced more often than not. STATUS.md lists it for a pull request that needs the label."
+      "reason": "No allergen is hidden now. The line read as chicken, since the app skips “fillets,” and gave no warning. It now reads as the chicken cutlet entry, which stays the raw cut and warns of possible wheat, milk, egg, and soy, as the maintainer decided on 2026-12-27."
     },
     {
       "line": "chicken meat",

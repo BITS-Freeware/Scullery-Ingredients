@@ -869,7 +869,11 @@
       "kind": "ingredient",
       "name": "chicken cutlet",
       "parentId": "chicken-breast",
-      "aliases": ["chicken breast cutlet", "chicken fillet", "chicken breast fillet"],
+      "aliases": [
+        "chicken breast cutlet", "chicken fillet", "chicken breast fillet",
+        "boneless chicken breast cutlet", "boneless skinless chicken breast cutlet",
+        "boneless chicken breast fillet", "boneless skinless chicken breast fillet"
+      ],
       "basis": "whole",
       "since": 3
     },
