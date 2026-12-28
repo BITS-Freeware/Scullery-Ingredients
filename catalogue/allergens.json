@@ -100,7 +100,7 @@
         "pizza-dough", "udon", "ramen-noodle", "lo-mein", "wonton-wrapper", "egg-roll-wrapper",
         "soy-sauce", "teriyaki-sauce", "boneless-wing", "breaded-fish", "breaded-shrimp",
         "clam-strip", "stuffed-clam", "chicken-parmesan", "chicken-noodle-soup", "cinnamon-roll",
-        "mozzarella-sticks"
+        "mozzarella-sticks", "sesame-stick"
       ],
       "mayNodes": [
         "soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour",
@@ -152,7 +152,7 @@
         "milk-powder", "ice-cream", "mozzarella-sticks", "cheese-sticks", "cheddar-cheese-sauce",
         "cheese-sauce", "chili", "chili-sauce", "sweet-chili-sauce", "chili-garlic-sauce",
         "chili-bean-paste", "frozen-yogurt", "cream-cheese-frosting", "andouille", "hot-dog",
-        "cookie-butter"
+        "cookie-butter", "sesame-stick"
       ],
       "exactMayNodes": [
         "plant-milk", "sausage", "tuna", "bread", "stock", "chicken-cutlet", "fish-fillet",

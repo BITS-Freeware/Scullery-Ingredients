@@ -178,6 +178,15 @@
       "aisle": "Bakery"
     },
     {
+      "id": "sesame-stick",
+      "kind": "ingredient",
+      "name": "sesame stick",
+      "parentId": "pantry",
+      "basis": "surveyed",
+      "contains": ["sesame-seed"],
+      "since": 3
+    },
+    {
       "id": "pastry-dough",
       "kind": "category",
       "name": "Doughs and pastry",
