@@ -1709,10 +1709,6 @@
       "reason": "No allergen is hidden. The labels that declare milk, wheat, or soy are breaded kinds, and a line that says “breaded” warns by that word."
     },
     {
-      "line": "chicken breast fries",
-      "reason": "Hides wheat and soy. Of 4 labels, 4 declare wheat and 4 soy. The labels are breaded chicken breast cut like fries. The app leaves “fries” over and reads the line as chicken breast. Breaded chicken and chicken nuggets have entries, and this name isn’t a name of either. It is a row of “Open work” in STATUS.md."
-    },
-    {
       "line": "chicken breast meat",
       "reason": "No allergen is hidden. The labels that declare milk are a salad with bacon and egg and a rice bowl that name the chicken first."
     },
@@ -1745,10 +1741,6 @@
       "reason": "Hides milk, egg, wheat, and soy, on a sauce, a dip, a dressing, or a seasoning. Of 18 labels, 18 declare milk, 13 egg, 2 wheat, and 2 soy. It only shares the entry’s word and is a food the catalogue lacks. The app leaves “dip” over. Such foods are reviewed with the condiments and the pantry, and it is on the list for Phase 3 until then."
     },
     {
-      "line": "chicken dippers",
-      "reason": "Hides wheat. Of 3 labels, 3 declare wheat. The labels are breaded chicken pieces for dipping. The app leaves “dippers” over and reads the line as chicken. Breaded chicken and chicken nuggets have entries, and this name isn’t a name of either. It is a row of “Open work” in STATUS.md."
-    },
-    {
       "line": "chicken dipping",
       "reason": "Hides egg, on a sauce, a dip, a dressing, or a seasoning. Of 6 labels, 6 declare egg. It only shares the entry’s word and is a food the catalogue lacks. The app leaves “dipping” over. Such foods are reviewed with the condiments and the pantry, and it is on the list for Phase 3 until then."
     },
@@ -1769,10 +1761,6 @@
       "reason": "Hides milk and soy, as a dish or a snack. Of 7 labels, 4 declare milk and 2 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “fajitas” over. It is on the list for Phase 3."
     },
     {
-      "line": "chicken fries",
-      "reason": "Hides wheat and soy. Of 13 labels, 13 declare wheat and 4 soy. The labels are breaded chicken cut like fries. The app leaves “fries” over and reads the line as chicken. Breaded chicken and chicken nuggets have entries, and this name isn’t a name of either. It is a row of “Open work” in STATUS.md."
-    },
-    {
       "line": "chicken noodle",
       "reason": "Hides egg, wheat, and soy, as a dish or a snack. Of 8 labels, 7 declare egg, 8 wheat, and 3 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “noodle” over. It is on the list for Phase 3."
     },
@@ -1786,7 +1774,7 @@
     },
     {
       "line": "chicken popcorn",
-      "reason": "Hides wheat. Of 4 labels, 4 declare wheat. The labels are small breaded chicken pieces. The app leaves “popcorn” over and reads the line as chicken. Breaded chicken and chicken nuggets have entries, and this name isn’t a name of either. It is a row of “Open work” in STATUS.md."
+      "reason": "Hides wheat. Of 4 labels, 4 declare wheat. The labels are small breaded chicken pieces, and the name is one maker’s word order for popcorn chicken, which reads as chicken nuggets and warns. The app leaves “popcorn” over and reads the line as chicken. It is a row of “Open work” in STATUS.md."
     },
     {
       "line": "chicken potstickers",

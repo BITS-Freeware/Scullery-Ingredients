@@ -419,6 +419,9 @@ cooks	beef strips	cooked-beef-strip		soy (may), wheat (may)
 cooks	beef, cut into strips	beef		none						
 cooks	beef sirloin, cut into thin strips	beef steak		none						
 cooks	beef strip steak	steak		none						
+cooks	chicken fries	chicken-nugget		egg (may), milk (may), soy (may), wheat (may)						
+cooks	chicken dippers	chicken-nugget		egg (may), milk (may), soy (may), wheat (may)						
+cooks	chicken breast fries	chicken-nugget		egg (may), milk (may), soy (may), wheat (may)						
 cooks	salmon fillets, skin on	salmon		fish (contains)						
 cooks	skinless salmon fillet	salmon		fish (contains)						
 cooks	wild-caught sockeye salmon	salmon	wild-caught sockeye	fish (contains)	sockeye					
