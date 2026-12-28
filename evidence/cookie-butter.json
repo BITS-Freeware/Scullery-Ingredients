@@ -1,0 +1,37 @@
+{
+  "id": "cookie-butter",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "cookie butter", "speculoos cookie butter", "cookie butter spread", "speculoos spread",
+    "creamy speculoos cookie butter", "crunchy speculoos cookie butter", "creamy cookie butter",
+    "crunchy cookie butter", "speculoos cookie butter spread", "speculoos cookie spread"
+  ],
+  "labels": 13,
+  "makers": 9,
+  "classes": {
+    "milk": {
+      "labels": 3,
+      "makers": 3
+    },
+    "egg": {
+      "labels": 1,
+      "makers": 1
+    },
+    "peanuts": {
+      "labels": 1,
+      "makers": 1
+    },
+    "wheat": {
+      "labels": 11,
+      "makers": 7
+    },
+    "soy": {
+      "labels": 8,
+      "makers": 5
+    }
+  },
+  "records": [
+    2428223, 2434377, 2450685, 2471172, 2495306, 2495307, 2522683, 2524574, 2633588, 2638980,
+    2638981, 2675217, 2675218
+  ]
+}

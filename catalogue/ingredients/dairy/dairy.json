@@ -134,8 +134,14 @@
       "kind": "ingredient",
       "name": "cheese",
       "parentId": "dairy",
-      "aliases": ["cheese blend", "mexican cheese blend"],
-      "basis": "surveyed"
+      "aliases": [
+        "cheese blend", "mexican cheese blend", "string cheese sticks", "string cheese stick"
+      ],
+      "basis": "surveyed",
+      "aliasesSince": {
+        "string cheese sticks": 3,
+        "string cheese stick": 3
+      }
     },
     {
       "id": "cheddar",
@@ -433,10 +439,16 @@
       "kind": "ingredient",
       "name": "milk powder",
       "parentId": "dairy",
-      "aliases": ["powdered milk", "dry milk", "nonfat dry milk"],
+      "aliases": [
+        "powdered milk", "dry milk", "nonfat dry milk", "dry whole milk", "whole milk powder"
+      ],
       "basis": "surveyed",
       "contains": ["milk"],
-      "aisle": "Spices & Baking"
+      "aisle": "Spices & Baking",
+      "aliasesSince": {
+        "dry whole milk": 3,
+        "whole milk powder": 3
+      }
     },
     {
       "id": "dulce-de-leche",
@@ -455,6 +467,17 @@
       "basis": "surveyed",
       "mayContain": ["egg"],
       "aisle": "Frozen"
+    },
+    {
+      "id": "frozen-yogurt",
+      "kind": "ingredient",
+      "name": "frozen yogurt",
+      "parentId": "dairy",
+      "aliases": ["frozen yoghurt", "froyo"],
+      "basis": "surveyed",
+      "contains": ["yogurt"],
+      "aisle": "Frozen",
+      "since": 3
     }
   ]
 }

@@ -1,0 +1,29 @@
+{
+  "id": "eggplant-parmesan",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "eggplant parmesan", "eggplant parmigiana", "eggplant parm", "breaded eggplant parmesan",
+    "eggplant parmigiana lightly breaded eggplant slices", "eggplant parmesan with marinara sauce",
+    "italian style eggplant parmesan"
+  ],
+  "labels": 14,
+  "makers": 10,
+  "classes": {
+    "milk": {
+      "labels": 14,
+      "makers": 10
+    },
+    "egg": {
+      "labels": 9,
+      "makers": 5
+    },
+    "wheat": {
+      "labels": 13,
+      "makers": 9
+    }
+  },
+  "records": [
+    2378460, 2404010, 2433274, 2442834, 2455129, 2467972, 2477365, 2535291, 2565388, 2595823,
+    2595826, 2607841, 2620487, 2623107
+  ]
+}

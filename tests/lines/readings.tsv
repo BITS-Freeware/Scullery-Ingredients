@@ -231,6 +231,14 @@ cooks	cheddar cheese sauce	cheddar-cheese-sauce		egg (may), milk (contains), soy
 cooks	cheese spread	cheese-spread		egg (may), milk (contains)						
 cooks	cheese tortelloni	cheese tortellini		egg (may), milk (contains), wheat (contains)						
 cooks	pimento cheese-stuffed olives	pimento-cheese-stuffed-olive		egg (contains), milk (contains)						
+cooks	frozen yogurt	frozen-yogurt		egg (may), milk (contains)						
+cooks	eggplant parmesan	eggplant-parmesan		egg (may), milk (contains), wheat (may)						
+cooks	cookie butter	cookie-butter		egg (may), milk (may), peanuts (may), soy (may), wheat (may)				egg peanuts		
+cooks	bleu cheese dressing	blue-cheese-dressing		egg (may), milk (contains)						
+cooks	string cheese sticks	cheese		milk (contains)						
+cooks	dry whole milk	milk-powder		milk (contains), soy (may)						
+cooks	whole milk powder	milk-powder		milk (contains), soy (may)						
+cooks	frozen yogurt covered raisins	yogurt-covered-raisin		milk (contains), soy (contains)						
 cooks	boneless, skinless chicken breasts	chicken-breast		none						
 cooks	boneless, skinless chicken thighs, trimmed	chicken-thigh		none						
 cooks	chicken wings, tips removed	chicken-wing	tip removed	none						

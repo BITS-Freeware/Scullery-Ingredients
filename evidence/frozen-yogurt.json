@@ -1,0 +1,35 @@
+{
+  "id": "frozen-yogurt",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "frozen yogurt", "froyo", "frozen yoghurt", "vanilla frozen yogurt", "chocolate frozen yogurt",
+    "strawberry frozen yogurt", "peach frozen yogurt", "low fat frozen yogurt",
+    "lowfat frozen yogurt", "fat free frozen yogurt", "nonfat frozen yogurt",
+    "vanilla fat free frozen yogurt", "vanilla low fat frozen yogurt",
+    "chocolate low fat frozen yogurt", "peach fat free frozen yogurt", "greek frozen yogurt",
+    "vanilla greek frozen yogurt", "premium quality frozen yogurt"
+  ],
+  "labels": 42,
+  "makers": 25,
+  "classes": {
+    "milk": {
+      "labels": 42,
+      "makers": 25
+    },
+    "egg": {
+      "labels": 3,
+      "makers": 2
+    },
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2213026, 2283693, 2286093, 2286238, 2315018, 2315019, 2322648, 2323657, 2338644, 2378264,
+    2443279, 2463607, 2467534, 2472320, 2472323, 2472332, 2473866, 2476723, 2476737, 2488945,
+    2493281, 2493344, 2501228, 2501245, 2502864, 2544421, 2548534, 2612186, 2612187, 2621800,
+    2625809, 2631996, 2631997, 2635828, 2636194, 2636857, 2636858, 2636862, 2658915, 2665229,
+    2667940, 2675200
+  ]
+}
