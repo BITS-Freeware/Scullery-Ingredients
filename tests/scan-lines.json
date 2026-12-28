@@ -462,7 +462,7 @@
     },
     {
       "line": "milk cheese",
-      "reason": "Hides egg. Sheep’s and goat’s milk cheeses read as milk and cheese, and 10 of 102 labels from 6 makers declare egg, as egg white lysozyme: manchego, which warns of possible egg since batch 8, and cheeses sold only as “sheep’s milk cheese” (record 2432049). “Sheep’s milk cheese” has an entry that may hold egg since 2026-12-28, with the maintainer’s label. A cheese written with another word before “milk cheese” still reads as milk and cheese. Counted with other words between, 10 of 62 labels declare tree nuts and 6 soy: they are stand-ins sold as almond milk cheese and cashew milk cheese, which read as the nut milk and warn of tree nuts."
+      "reason": "Hides egg. Sheep’s and goat’s milk cheeses read as milk and cheese, and 10 of 102 labels from 6 makers declare egg, as egg white lysozyme: manchego, which warns of possible egg since batch 8, and cheeses sold only as “sheep’s milk cheese” (record 2432049). “Sheep’s milk cheese” has an entry of its own that may hold egg. A cheese written another way, such as “ewe’s milk cheese” or “sheep’s and goat’s milk cheese,” still reads as milk and cheese, and it has a row of “Open work” in STATUS.md. Counted with other words between, 10 of 62 labels declare tree nuts and 6 soy: they are stand-ins sold as almond milk cheese and cashew milk cheese, which read as the nut milk and warn of tree nuts."
     },
     {
       "line": "cheese dip",
