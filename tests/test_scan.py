@@ -164,7 +164,16 @@ class ScanTests(unittest.TestCase):
                          [(230, True), (231, True), (232, True), (320, False), (321, False),
                           (322, False)])
         self.assertEqual(apart["behind"], found["chicken tenders"]["behind"])
-        self.assertEqual(scan.labels_behind(apart)[2],
+        # The sentence says which labels it counts, and a second one counts
+        # the whole phrase, so that neither is taken for the other.
+        self.assertEqual((apart["labels"], apart["of"]), (6, 9))
+        self.assertEqual(scan.labels_behind(apart)[:2], [
+            "Of the 6 labels with more words before the name, 3 declare wheat and 3 soy.",
+            "Of all 9 labels of the phrase, 6 declare wheat and 3 soy."])
+        self.assertEqual(scan.labels_behind(found["chicken tenders"])[:2], [
+            "Of the 3 labels without more words before the name, 3 declare wheat.",
+            "Of all 9 labels of the phrase, 6 declare wheat and 3 soy."])
+        self.assertEqual(scan.labels_behind(apart)[3],
                          "soy, on 3 of the phrase's labels: "
                          "330 Hot Honey Crunch Chicken Tenders (more words before the name); "
                          "331 Hot Honey Crunch Chicken Tenders (more words before the name); "

@@ -322,19 +322,40 @@ def declare(labels, held):
     return {key: counts[key] for key in survey.CLASSES if counts[key] and key not in held}
 
 
-def counts(item):
-    """The sentence a reason opens its numbers with, written from the
-    labels and never typed: "Of 3 labels, 3 declare milk and 2 egg." """
-    parts = [f"{count} {key.replace('-', ' ')}" for key, count in item["declare"].items()]
+SETS = {"": "without more words before the name", "apart": "with more words before the name",
+        "together": "counted together"}
+
+
+def told(opening, declare):
+    """ "Of 3 labels, 3 declare milk and 2 egg." for {class: labels}."""
+    parts = [f"{count} {key.replace('-', ' ')}" for key, count in declare.items()]
     if not parts:
-        return f"Of {item['labels']} labels, none declares a class the line doesn't warn of."
-    first = next(iter(item["declare"].values()))
+        return f"{opening}, none declares a class the line doesn't warn of."
+    first = next(iter(declare.values()))
     parts[0] = parts[0].replace(" ", " declares " if first == 1 else " declare ", 1)
     if len(parts) > 2:
-        told = ", ".join(parts[:-1]) + ", and " + parts[-1]
-    else:
-        told = " and ".join(parts)
-    return f"Of {item['labels']} labels, {told}."
+        return f"{opening}, {', '.join(parts[:-1])}, and {parts[-1]}."
+    return f"{opening}, {' and '.join(parts)}."
+
+
+def counts(item):
+    """The sentence a reason opens its numbers with, written from the
+    labels and never typed: "Of 3 labels, 3 declare milk and 2 egg." It
+    counts the labels the line was listed for. When those are only some of
+    the phrase's labels, it says which, so that nobody takes its numbers
+    for the whole phrase's."""
+    if item.get("of", item["labels"]) == item["labels"]:
+        return told(f"Of {item['labels']} labels", item["declare"])
+    return told(f"Of the {item['labels']} labels {SETS[item['crowded']]}", item["declare"])
+
+
+def whole(item):
+    """The same sentence for every label of the phrase, or None when the
+    line was listed for all of them."""
+    if item.get("of", item["labels"]) == item["labels"]:
+        return None
+    return told(f"Of all {item['of']} labels of the phrase",
+                {key: len(labels) for key, labels in item["behind"].items()})
 
 
 def reasons(root):
@@ -399,7 +420,8 @@ def scan(folder, entries, wanted_ids, read, least=LEAST):
                     "line": line, "phrase": " ".join(phrase), "entries": entries,
                     "reads": identifiers, "left": left, "labels": len(labels),
                     "makers": len({label["maker"] for label in labels}), "lacks": lacks,
-                    "crowded": how, "declare": declare(labels, held),
+                    "crowded": how, "of": len(found[phrase]),
+                    "declare": declare(labels, held),
                     "behind": behind(found[phrase], held)})
             return set(known) | set(lacks)
         close = [label for label in found[phrase] if not label["crowded"]]
@@ -441,7 +463,7 @@ def sentence(item):
 def labels_behind(item, most=SHOWN):
     """The lines --behind prints under a listed line: the counts, and for
     each class the labels that declare it, with their record numbers."""
-    lines = [counts(item)]
+    lines = [counts(item)] + ([whole(item)] if whole(item) else [])
     for key, labels in item["behind"].items():
         told = "; ".join(f"{record} {description}" + (" (more words before the name)" if crowd else "")
                          for record, description, crowd in labels[:most])
@@ -506,7 +528,9 @@ def main():
     if with_reason:
         print("with a reason on file:")
         for item in with_reason:
-            tell(item, "  ", f". Reason: {excused[fold(item['line'])]}")
+            how = {"": "", "apart": "; from labels with more words before the name",
+                   "together": "; counted with the other labels"}[item["crowded"]]
+            tell(item, "  ", f"{how}. Reason: {excused[fold(item['line'])]}")
     if not wanted:
         for line in sorted(set(excused) - {fold(item["line"]) for item in listed}):
             print(f"listed in {REASONS} and no longer found: {' '.join(line)}; take it out")
