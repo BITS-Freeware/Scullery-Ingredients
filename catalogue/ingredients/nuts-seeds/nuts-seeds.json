@@ -40,7 +40,7 @@
       "name": "pecan",
       "parentId": "tree-nut",
       "aliases": ["pecan half"],
-      "basis": "whole"
+      "basis": "surveyed"
     },
     {
       "id": "cashew",
@@ -133,7 +133,11 @@
       "kind": "ingredient",
       "name": "sunflower seed",
       "parentId": "seed",
-      "basis": "surveyed"
+      "aliases": ["sunflower kernel"],
+      "basis": "surveyed",
+      "aliasesSince": {
+        "sunflower kernel": 3
+      }
     },
     {
       "id": "pumpkin-seed",
@@ -141,7 +145,7 @@
       "name": "pumpkin seed",
       "parentId": "seed",
       "aliases": ["pepita"],
-      "basis": "whole"
+      "basis": "surveyed"
     },
     {
       "id": "chia-seed",
