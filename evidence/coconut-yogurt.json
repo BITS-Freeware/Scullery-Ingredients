@@ -1,0 +1,16 @@
+{
+  "id": "coconut-yogurt",
+  "dataDate": "2026-10-29",
+  "terms": ["coconut yogurt", "coconut milk yogurt", "coconutmilk yogurt"],
+  "labels": 10,
+  "makers": 8,
+  "classes": {
+    "milk": {
+      "labels": 2,
+      "makers": 2
+    }
+  },
+  "records": [
+    2214950, 2393840, 2450009, 2538403, 2663708, 2755614, 2755631, 2756097, 2756389, 2756611
+  ]
+}
