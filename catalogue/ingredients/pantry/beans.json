@@ -137,6 +137,17 @@
       "parentId": "pantry",
       "aliases": ["vital wheat gluten"],
       "aisle": "Produce"
+    },
+    {
+      "id": "chili-beans",
+      "kind": "ingredient",
+      "name": "chili beans",
+      "parentId": "beans-lentils",
+      "aliases": ["hot chili beans", "red chili beans"],
+      "basis": "surveyed",
+      "mayContain": ["chile"],
+      "aisle": "Canned & Jarred",
+      "since": 3
     }
   ]
 }

@@ -304,15 +304,14 @@
       "name": "chile",
       "parentId": "peppers",
       "aliases": [
-        "chili", "chili pepper", "hot pepper", "chile pepper", "chilli", "thai chile",
-        "bird's eye chile", "red chile", "green chile", "fresno chile", "chilies", "chillies",
-        "red chili", "green chili", "thai chili", "bird's eye chili", "bird s eye chili",
-        "hot chili", "fresh chili", "red chilies", "green chilies", "thai chilies",
-        "bird's eye chilies", "bird s eye chilies", "hot chilies", "fresh chilies", "red chilli",
-        "red chillies", "green chilli", "green chillies", "thai chilli", "bird's eye chilli",
-        "bird s eye chilli", "red chili pepper", "green chili pepper", "thai chili pepper",
-        "bird's eye chili pepper", "bird s eye chili pepper", "hot chili pepper",
-        "fresh chili pepper"
+        "chili pepper", "hot pepper", "chile pepper", "chilli", "thai chile", "bird's eye chile",
+        "red chile", "green chile", "fresno chile", "chilies", "chillies", "red chili",
+        "green chili", "thai chili", "bird's eye chili", "bird s eye chili", "hot chili",
+        "fresh chili", "red chilies", "green chilies", "thai chilies", "bird's eye chilies",
+        "bird s eye chilies", "hot chilies", "fresh chilies", "red chilli", "red chillies",
+        "green chilli", "green chillies", "thai chilli", "bird's eye chilli", "bird s eye chilli",
+        "red chili pepper", "green chili pepper", "thai chili pepper", "bird's eye chili pepper",
+        "bird s eye chili pepper", "hot chili pepper", "fresh chili pepper"
       ],
       "basis": "whole",
       "aliasesSince": {

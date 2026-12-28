@@ -1,0 +1,23 @@
+{
+  "id": "chili-garlic-sauce",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "chili garlic sauce", "chili garlic paste", "garlic chili sauce", "red chili garlic sauce",
+    "green chili garlic sauce", "thai chili garlic sauce", "bird's eye chili garlic sauce",
+    "bird s eye chili garlic sauce", "hot chili garlic sauce", "fresh chili garlic sauce",
+    "chili-garlic sauce", "chili-garlic paste", "chilli garlic sauce"
+  ],
+  "labels": 6,
+  "makers": 5,
+  "classes": {
+    "wheat": {
+      "labels": 1,
+      "makers": 1
+    },
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [2210217, 2440294, 2564745, 2594284, 2595017, 2595018]
+}

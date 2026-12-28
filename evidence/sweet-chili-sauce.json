@@ -1,0 +1,29 @@
+{
+  "id": "sweet-chili-sauce",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "sweet chili sauce", "sweet chilli sauce", "thai sweet chili sauce", "sweet thai chili sauce",
+    "sweet red chili sauce"
+  ],
+  "labels": 29,
+  "makers": 26,
+  "classes": {
+    "fish": {
+      "labels": 1,
+      "makers": 1
+    },
+    "wheat": {
+      "labels": 3,
+      "makers": 3
+    },
+    "soy": {
+      "labels": 3,
+      "makers": 3
+    }
+  },
+  "records": [
+    2241904, 2253946, 2285888, 2304249, 2395557, 2415946, 2419771, 2439641, 2439651, 2454977,
+    2497222, 2523929, 2533682, 2535257, 2539522, 2542455, 2579638, 2580377, 2581145, 2600617,
+    2601338, 2606605, 2609620, 2611573, 2616781, 2619647, 2633834, 2672659, 2679334
+  ]
+}
