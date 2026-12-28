@@ -32,6 +32,8 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 - 2026-12-28: The label download keeps old records of the same package. A count made by searching `food.csv` alone counted one package six times, and a first count for “breaded” came to 9,359 labels where 1,178 are current. Count labels as `survey.labels_for` chooses them: sold in the US, not discontinued, with an ingredient list, and the newest record for each barcode.
 - 2026-12-28: The labels a survey leaves out can hold the entry’s own food under a longer name. Manchego’s survey counted 14 labels and no egg, and the labels it left out, sold as “manchego sheep’s milk cheese,” declare egg. Read the left-out labels for the food itself before the survey’s result is written down, and add their wordings to the terms.
 - 2026-12-28: A warning listed for a plain parent alone reaches every line that names a kind and says the parent’s word: “pepper Jack cheese” reads as the kind and as cheese. Read such lines before listing a parent in `exactMayNodes`.
+- 2026-12-28: The scan adds a word after an entry’s name and never before it. “Pimento cheese” reads in full as a pepper and cheese and hides egg, and “cookie butter” hides wheat, and the scan listed neither: each sat inside the count for the plain name. When a plain name’s labels declare a class, read which word stands before the name.
+- 2026-12-28: A thin survey with a stray label isn’t a reason to add a warning. Brie’s nine labels held one with a nut topping, and the labels the survey left out were plain brie under longer names; with them as terms the survey was full and the warning went.
 
 ## Settled
 

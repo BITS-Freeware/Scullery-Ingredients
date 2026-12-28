@@ -78,12 +78,12 @@
     {
       "entry": "milk-powder",
       "term": "dry whole milk",
-      "reason": "Hides soy. The line reads as whole milk, which warns of milk alone, and 10 of the survey’s 11 labels that declare soy are sold as dry whole milk. As a name of milk powder it would take “milk” out of lines such as “dry whole milk chocolate,” which the change report counts as loosenings, so it waits for a pull request of its own with the maintainer’s approval."
+      "reason": "Hides soy. The line reads as whole milk, which warns of milk alone, and 8 of the survey’s 11 labels that declare soy are sold as dry whole milk. As a name of milk powder it would take “milk” out of lines such as “dry whole milk chocolate,” which the change report counts as loosenings, so it waits for a pull request of its own with the maintainer’s approval."
     },
     {
       "entry": "milk-powder",
       "term": "whole milk powder",
-      "reason": "Hides soy. The line reads as whole milk, which warns of milk alone, while dry whole milk declares soy on 10 labels. As a name of milk powder it stops holding whole milk for certain, which the change report counts as a loosening, so it waits for a pull request of its own with the maintainer’s approval."
+      "reason": "Hides soy. The line reads as whole milk, which warns of milk alone, while dry whole milk declares soy on 8 labels. As a name of milk powder it stops holding whole milk for certain, which the change report counts as a loosening, so it waits for a pull request of its own with the maintainer’s approval."
     }
   ]
 }

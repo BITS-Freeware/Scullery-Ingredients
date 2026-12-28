@@ -185,8 +185,8 @@ cooks	Monterey Jack, shredded	monterey-jack		milk (contains)
 cooks	pepper Jack cheese	monterey-jack cheese		milk (contains)						
 cooks	provolone slices	provolone		milk (contains)						
 cooks	smoked Gouda	gouda		milk (contains)						
-cooks	Brie, rind removed	brie	rind removed	milk (contains), tree-nuts (may)	rind			tree-nuts		
-cooks	Camembert	brie		milk (contains), tree-nuts (may)				tree-nuts		
+cooks	Brie, rind removed	brie	rind removed	milk (contains)	rind					
+cooks	Camembert	brie		milk (contains)						
 cooks	blue cheese crumbles	blue-cheese	crumble	milk (contains)	crumble					
 cooks	Gorgonzola dolce	blue-cheese	dolce	milk (contains)	dolce					
 cooks	Roquefort	blue-cheese		milk (contains)						

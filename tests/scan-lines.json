@@ -462,11 +462,11 @@
     },
     {
       "line": "cheese",
-      "reason": "Hides wheat on labels a cook wouldn’t copy. Of 634 labels that end in the word, 38 declare wheat: pizzas, filled pasta such as pierogi and tortelloni named with the cheese last, and a grilled cheese sandwich. A recipe line for cheese means the cheese."
+      "reason": "Hides wheat on labels a cook wouldn’t copy, and egg in pimento cheese. Of 634 labels that end in the word, 38 declare wheat: pizzas, filled pasta such as pierogi and tortelloni named with the cheese last, and a grilled cheese sandwich. A recipe line for cheese means the cheese. Pimento cheese is a food named by the word before: the line reads in full as roasted red pepper and cheese, and all 15 labels that end in “pimento cheese,” from 12 makers, declare egg. It is first among the pull requests that follow this batch."
     },
     {
       "line": "butter",
-      "reason": "Hides nothing a cook would write. The 28 labels that declare tree nuts are cashew and other nut butters, and a line that names the nut warns of it. With more words before the name, the labels that declare peanuts, wheat, and soy are peanut butter cracker packs, meal kits, and spreads sold as “not butter.”"
+      "reason": "Hides wheat and soy in cookie butter. The line “cookie butter” reads as butter with “cookie” left over, and 14 of 16 labels from 9 makers declare wheat and 9 soy; it is among the pull requests that follow this batch. The 28 labels that end in the word and declare tree nuts are cashew and other nut butters, and a line that names the nut warns of it. With more words before the name, the labels that declare peanuts, wheat, and soy are peanut butter cracker packs, meal kits, and spreads sold as “not butter.”"
     },
     {
       "line": "cheddar cheese",
@@ -594,7 +594,7 @@
     },
     {
       "line": "cream",
-      "reason": "Hides nothing a cook would write. The labels that declare egg, wheat, or soy are candies sold as “creams,” a chocolate assortment, a salad cream, and a cannoli cream."
+      "reason": "Hides egg in salad cream, on 2 of 2 labels: the line reads as cream with “salad” left over, a food for Phase 3. The other labels that declare egg, wheat, or soy are candies sold as “creams,” a chocolate assortment, and a cannoli cream."
     },
     {
       "line": "butter miniature",
@@ -726,7 +726,7 @@
     },
     {
       "line": "cheese tortelloni",
-      "reason": "Hides egg and wheat. Of 11 labels, 11 declare egg and 11 wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “tortelloni” over. It is on the list for Phase 3."
+      "reason": "Hides egg and wheat. Of 11 labels, 11 declare egg and 11 wheat. It names a filled pasta that cooks buy as an ingredient, and “tortelloni” isn’t yet a name of the entry for tortellini, so the app leaves the word over. It is among the pull requests that follow this batch."
     },
     {
       "line": "cheddar cheese spread",
@@ -902,7 +902,7 @@
     },
     {
       "line": "butter chicken",
-      "reason": "Hides tree nuts on the dish. Three of 4 labels declare them. The line reads in full as butter and chicken, and a recipe for the dish lists its own ingredients. The jarred sauce is a food the catalogue lacks, for Phase 3."
+      "reason": "Hides tree nuts on the dish. Three of 4 labels declare them. The line reads in full as butter and chicken, with no word left over, so it isn’t one for the Phase 3 list: it is a dish read as its two ingredients, like “chicken rice,” and a recipe for it lists its own ingredients."
     },
     {
       "line": "cheddar rice",
