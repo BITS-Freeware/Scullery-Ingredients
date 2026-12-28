@@ -395,6 +395,47 @@ def left_out(labels, terms=(), listed=LISTED):
     return lines
 
 
+def aisle_adds(record, labels):
+    """Each label left out for its aisle that declares a class the survey
+    doesn't warn of, as lines to print, each with its record number. The
+    aisle rule drops the food itself when its aisle holds few of its
+    labels, and a class on such a label never reaches the record: two cans
+    of nacho cheese sauce in another aisle declared soy, and the survey of
+    cheese sauce showed none. The rule to read the labels left out was
+    written down and missed three times, so the tool names each one."""
+    warned = rules.survey_levels(record)[1]
+    lines = []
+    for label in sorted(labels, key=lambda one: one["record"]):
+        more = [key for key in CLASSES if key in label["declares"] and key not in warned]
+        if label["why"] == "another aisle" and more:
+            lines.append(f"  read: record {label['record']}, {label['description']}, is left out "
+                         f"for its aisle and declares {', '.join(more)}, which the survey "
+                         "doesn't show")
+    return lines
+
+
+def across_a_comma(description, terms):
+    """True when a description holds a term only with the words on both
+    sides of a comma run together: "Butter Cookie, Butter" holds "cookie
+    butter" that way, and it is a cookie. Most such labels are the food
+    itself, as "Chipotle Peppers, In Adobo Sauce" is, so they still count,
+    and a reader decides."""
+    needles = [" ".join(words(term)) for term in terms]
+    whole = " ".join(words(description))
+    parts = [" ".join(words(part)) for part in description.split(",")]
+    return (any(needle and needle in whole for needle in needles)
+            and not any(needle and needle in part for needle in needles for part in parts))
+
+
+def comma_matches(record, counted):
+    """Each counted label that holds a term only across a comma, as lines
+    to print, each with its record number."""
+    return [f"  read: record {label['record']}, {label['description']}, holds a term only "
+            "across a comma"
+            for label in sorted(counted, key=lambda one: one["record"])
+            if across_a_comma(label["description"], record["terms"])]
+
+
 def let_through(record, counted):
     """The words beyond the terms that counted labels were let through
     with, as lines to print: each word with its number of labels, the
@@ -559,7 +600,9 @@ def main():
     for identifier, (record, counted) in found.items():
         print(summary(record))
         for line in (close_calls(record, counted) + let_through(record, counted)
-                     + left_out(left[identifier], record["terms"])):
+                     + comma_matches(record, counted)
+                     + left_out(left[identifier], record["terms"])
+                     + aisle_adds(record, left[identifier])):
             print(line)
         for key, number, description in exceptions(record, counted):
             print(f"  no {key}: record {number}, {description}")
