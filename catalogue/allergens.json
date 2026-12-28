@@ -32,14 +32,15 @@
     {
       "id": "egg",
       "name": "Egg",
-      "nodes": ["eggs", "mayonnaise", "aioli"],
+      "nodes": ["eggs", "mayonnaise", "aioli", "pimento-cheese"],
       "mayNodes": [
         "pasta", "imitation-crab", "jalapeno-popper", "onion-ring", "chicken-tender", "seafood-mix",
         "breadcrumbs", "naan", "flatbread", "croissant", "chicken-nugget", "buffalo-wing",
         "breaded-chicken", "spring-roll-wrapper", "grana-padano", "breaded-fish", "breaded-shrimp",
         "clam-strip", "stuffed-clam", "breaded-calamari", "breaded-scallop", "chicken-parmesan",
         "soup", "bread-roll", "cinnamon-roll", "bisque", "breaded", "patty", "burger",
-        "veggie-burger", "ice-cream", "manchego"
+        "veggie-burger", "ice-cream", "manchego", "mozzarella-sticks", "cheese-spread",
+        "blue-cheese-dressing", "cheese-sticks", "cheddar-cheese-sauce"
       ],
       "exactMayNodes": ["noodle", "horseradish", "bread", "chicken-cutlet", "fish-fillet"]
     },
@@ -93,7 +94,8 @@
         "crouton", "graham-cracker", "pastry-dough", "pie-crust", "puff-pastry", "phyllo-dough",
         "pizza-dough", "udon", "ramen-noodle", "lo-mein", "wonton-wrapper", "egg-roll-wrapper",
         "soy-sauce", "teriyaki-sauce", "boneless-wing", "breaded-fish", "breaded-shrimp",
-        "clam-strip", "stuffed-clam", "chicken-parmesan", "chicken-noodle-soup", "cinnamon-roll"
+        "clam-strip", "stuffed-clam", "chicken-parmesan", "chicken-noodle-soup", "cinnamon-roll",
+        "mozzarella-sticks"
       ],
       "mayNodes": [
         "soba", "hoisin-sauce", "cream-soup", "miso", "barbecue-sauce", "rye-flour",
@@ -106,8 +108,8 @@
         "breaded-calamari", "breaded-scallop", "chicken-marsala", "soup", "chowder", "bisque",
         "cream-of-chicken-soup", "chili-seasoning", "stew-seasoning", "seasoning-mix",
         "taco-seasoning", "shrimp-base", "cooked-beef-strip", "breaded", "nugget", "patty",
-        "burger", "veggie-burger", "ice-cream", "chili", "chili-sauce", "sweet-chili-sauce",
-        "chili-garlic-sauce", "chili-bean-paste"
+        "burger", "veggie-burger", "ice-cream", "cheese-sauce", "cheese-sticks", "chili",
+        "chili-sauce", "sweet-chili-sauce", "chili-garlic-sauce", "chili-bean-paste"
       ],
       "exactMayNodes": [
         "flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend", "stock",
@@ -141,8 +143,9 @@
         "potato-roll", "cinnamon-roll", "chowder", "lobster-base", "shrimp-base", "crab-base",
         "stew-seasoning", "seasoning-mix", "bisque", "taco-seasoning", "cooked-beef-strip",
         "breaded", "nugget", "patty", "burger", "veggie-burger", "american-cheese", "cotija",
-        "milk-powder", "ice-cream", "chili", "chili-sauce", "sweet-chili-sauce",
-        "chili-garlic-sauce", "chili-bean-paste"
+        "milk-powder", "ice-cream", "mozzarella-sticks", "cheese-sticks", "cheddar-cheese-sauce",
+        "cheese-sauce", "chili", "chili-sauce", "sweet-chili-sauce", "chili-garlic-sauce",
+        "chili-bean-paste"
       ],
       "exactMayNodes": [
         "plant-milk", "sausage", "tuna", "bread", "stock", "chicken-cutlet", "fish-fillet"

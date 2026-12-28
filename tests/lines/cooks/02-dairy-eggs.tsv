@@ -82,3 +82,13 @@ powdered egg whites	egg			egg-white
 meringue powder	egg				
 custard powder					egg
 eggnog	milk egg				
+pimento cheese	milk egg			pimento-cheese	
+pimento cheese spread	milk egg			pimento-cheese	
+mozzarella sticks	milk wheat	egg soy		mozzarella-sticks	
+cheese sticks	milk	wheat egg soy		cheese-sticks	
+cheese sauce	milk	wheat soy		cheese-sauce	
+nacho cheese sauce	milk	wheat soy		cheese-sauce	
+cheddar cheese sauce	milk	wheat egg soy		cheddar-cheese-sauce	
+cheese spread	milk	egg		cheese-spread	
+cheese tortelloni	wheat milk	egg		cheese tortellini	
+pimento cheese-stuffed olives	milk egg			pimento-cheese-stuffed-olive	

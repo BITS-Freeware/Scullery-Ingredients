@@ -669,6 +669,44 @@
       "since": 3
     },
     {
+      "id": "mozzarella-sticks",
+      "kind": "ingredient",
+      "name": "mozzarella sticks",
+      "parentId": "prepared",
+      "aliases": ["mozzarella stick", "mozzarella cheese sticks", "fried mozzarella sticks"],
+      "basis": "surveyed",
+      "contains": ["mozzarella"],
+      "aisle": "Frozen",
+      "since": 3
+    },
+    {
+      "id": "pimento-cheese",
+      "kind": "ingredient",
+      "name": "pimento cheese",
+      "parentId": "prepared",
+      "aliases": ["pimiento cheese", "pimento cheese spread", "pimiento cheese spread"],
+      "basis": "surveyed",
+      "contains": ["cheese", "roasted-red-pepper"],
+      "aisle": "Dairy & Eggs",
+      "since": 3
+    },
+    {
+      "id": "pimento-cheese-stuffed-olive",
+      "kind": "ingredient",
+      "name": "pimento cheese-stuffed olive",
+      "parentId": "prepared",
+      "aliases": [
+        "pimento cheese-stuffed olives", "pimento cheese-stuffed green olive",
+        "pimento cheese-stuffed green olives", "pimiento cheese-stuffed olive",
+        "pimiento cheese-stuffed olives", "pimiento cheese-stuffed green olive",
+        "pimiento cheese-stuffed green olives"
+      ],
+      "basis": "unknown",
+      "contains": ["cheese-stuffed-olive", "pimento-cheese"],
+      "aisle": "Canned & Jarred",
+      "since": 3
+    },
+    {
       "id": "chicken-marsala",
       "kind": "ingredient",
       "name": "chicken marsala",

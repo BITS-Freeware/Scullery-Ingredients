@@ -84,6 +84,11 @@
       "entry": "milk-powder",
       "term": "whole milk powder",
       "reason": "Hides soy. The line reads as whole milk, which warns of milk alone, while dry whole milk declares soy on 8 labels. As a name of milk powder it stops holding whole milk for certain, which the change report counts as a loosening, so it waits for a pull request of its own with the maintainer’s approval."
+    },
+    {
+      "entry": "blue-cheese-dressing",
+      "term": "bleu cheese dressing",
+      "reason": "“Bleu cheese dressing” reads as plain cheese, with “bleu” and “dressing” left over, and gives no egg warning. As a name of this entry it would narrow the reading from cheese to blue cheese, which the change report counts as a loosening, so the name waits for a pull request with the maintainer’s approval. The labels under it are the same dressing, so they stay in the survey."
     }
   ]
 }

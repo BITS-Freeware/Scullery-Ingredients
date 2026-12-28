@@ -1,0 +1,29 @@
+{
+  "id": "cheese-sticks",
+  "dataDate": "2026-10-29",
+  "terms": ["cheese sticks", "cheese stick", "breaded cheese sticks"],
+  "labels": 13,
+  "makers": 9,
+  "classes": {
+    "milk": {
+      "labels": 13,
+      "makers": 9
+    },
+    "egg": {
+      "labels": 1,
+      "makers": 1
+    },
+    "wheat": {
+      "labels": 3,
+      "makers": 3
+    },
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2395115, 2427874, 2435892, 2435893, 2436325, 2461249, 2474481, 2608564, 2622121, 2649624,
+    2700337, 2700461, 2700589
+  ]
+}

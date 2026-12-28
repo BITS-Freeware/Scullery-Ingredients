@@ -230,8 +230,11 @@
       "kind": "ingredient",
       "name": "tortellini",
       "parentId": "pasta",
-      "aliases": ["cheese tortellini"],
-      "mayContain": ["egg", "dairy", "meat"]
+      "aliases": ["cheese tortellini", "tortelloni"],
+      "mayContain": ["egg", "dairy", "meat"],
+      "aliasesSince": {
+        "tortelloni": 3
+      }
     },
     {
       "id": "ravioli",

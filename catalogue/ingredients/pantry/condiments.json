@@ -392,6 +392,36 @@
       "mayContain": ["egg"]
     },
     {
+      "id": "blue-cheese-dressing",
+      "kind": "ingredient",
+      "name": "blue cheese dressing",
+      "parentId": "condiment",
+      "aliases": ["blue cheese salad dressing", "chunky blue cheese dressing"],
+      "basis": "surveyed",
+      "contains": ["blue-cheese"],
+      "since": 3
+    },
+    {
+      "id": "cheese-sauce",
+      "kind": "ingredient",
+      "name": "cheese sauce",
+      "parentId": "condiment",
+      "aliases": ["nacho cheese sauce"],
+      "basis": "surveyed",
+      "contains": ["cheese"],
+      "since": 3
+    },
+    {
+      "id": "cheddar-cheese-sauce",
+      "kind": "ingredient",
+      "name": "cheddar cheese sauce",
+      "parentId": "condiment",
+      "aliases": ["cheddar sauce"],
+      "basis": "surveyed",
+      "contains": ["cheddar", "cheese-sauce"],
+      "since": 3
+    },
+    {
       "id": "caper",
       "kind": "ingredient",
       "name": "caper",
