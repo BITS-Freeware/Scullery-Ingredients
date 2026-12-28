@@ -18,6 +18,7 @@ Things learned along the way that aren’t rules yet, one dated line each: what 
 - 2026-12-28: A reason in `tests/scan-lines.json` answers for every way its line is listed. “Milk cheese” had a reason about egg, and the changed scan listed the line a second way, for tree nuts and soy on labels with more words before the name, and it was excused without being read. A reason should name the classes it answers for.
 - 2026-12-28: When a new entry leaves a nearby line warning of more than its labels show, fix that line in the same pull request. “String cheese sticks” warned of possible wheat once cheese sticks had an entry. Taking the warning back later counts as a loosening, and it would take the warning from “fried string cheese sticks” too.
 - 2026-12-28: A preparation word before a name can make a new name. “Frozen yogurt” took “yogurt” out of “frozen yogurt-covered raisins”; giving the older entry the longer names kept the line, and its soy.
+- 2026-12-28: A nut or seed sold under its own name is often roasted in oil, and its label says so in two words, “roasted & salted,” which a survey of the plain name leaves out. The first survey for pecans counted peanuts on 2 of 239 labels, and with “roasted salted pecans” as a term it counts 23 of 337, from peanut oil. The line for the labels the survey left out showed it: 365 of them declared peanuts. Before a `whole` basis is written for a food that is also sold cooked or salted, survey it with those kinds as terms, and read what the left-out labels declare.
 
 ## Settled
 
