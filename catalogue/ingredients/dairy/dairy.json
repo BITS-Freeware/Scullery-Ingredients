@@ -285,6 +285,15 @@
       "basis": "surveyed"
     },
     {
+      "id": "sheep-milk-cheese",
+      "kind": "ingredient",
+      "name": "sheep's milk cheese",
+      "parentId": "cheese",
+      "aliases": ["sheep s milk cheese", "sheep milk cheese"],
+      "basis": "surveyed",
+      "since": 3
+    },
+    {
       "id": "havarti",
       "kind": "ingredient",
       "name": "havarti",

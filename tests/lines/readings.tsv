@@ -241,6 +241,8 @@ cooks	frozen yogurt covered raisins	yogurt-covered-raisin		milk (contains), soy 
 cooks	cream cheese frosting	cream-cheese-frosting		milk (contains), soy (may)						
 cooks	coconut milk powder	coconut-milk-powder		milk (may)						
 cooks	frozen Greek yogurt	frozen-greek-yogurt		egg (may), milk (contains), peanuts (may), soy (may), wheat (may)						
+cooks	sheep's milk cheese	sheep-milk-cheese		egg (may), milk (contains)						
+cooks	sheep’s milk cheese, grated	sheep-milk-cheese		egg (may), milk (contains)						
 cooks	boneless, skinless chicken breasts	chicken-breast		none						
 cooks	boneless, skinless chicken thighs, trimmed	chicken-thigh		none						
 cooks	chicken wings, tips removed	chicken-wing	tip removed	none						
@@ -1398,7 +1400,7 @@ cooks	shepherd’s purse		shepherd s purse	none	shepherd purse
 cooks	lamb’s lettuce	lamb lettuce	s	none			lamb			
 cooks	lady’s fingers (okra)		lady s finger okra	none	lady finger okra					
 cooks	devil’s food cake mix		devil s food cake mix	none	devil food cake mix	wheat milk egg soy				
-cooks	sheep’s milk cheese	milk cheese	sheep s	milk (contains)	sheep					
+cooks	sheep’s milk cheese	sheep-milk-cheese		egg (may), milk (contains)						
 cooks	cow’s milk	milk	cow s	milk (contains)	cow					
 cooks	confectioner’s sugar	sugar	confectioner s	none	confectioner	powdered-sugar				
 cooks	hen-of-the-woods mushrooms	mushroom	hen-of-the-wood	none	hen-of-the-wood					
