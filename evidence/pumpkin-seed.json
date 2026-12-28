@@ -1,0 +1,56 @@
+{
+  "id": "pumpkin-seed",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "pumpkin seed", "pumpkin seeds", "pepita", "pepitas", "raw pumpkin seeds",
+    "roasted pumpkin seeds", "salted pumpkin seeds", "unsalted pumpkin seeds",
+    "roasted salted pumpkin seeds", "salted roasted pumpkin seeds",
+    "roasted unsalted pumpkin seeds", "unsalted roasted pumpkin seeds",
+    "lightly salted pumpkin seeds", "dry roasted pumpkin seeds", "whole pumpkin seeds",
+    "shelled pumpkin seeds", "chopped pumpkin seeds", "sliced pumpkin seeds",
+    "natural pumpkin seeds", "raw pepitas", "roasted pepitas", "salted pepitas", "unsalted pepitas",
+    "roasted salted pepitas", "salted roasted pepitas", "roasted unsalted pepitas",
+    "unsalted roasted pepitas", "lightly salted pepitas", "dry roasted pepitas", "whole pepitas",
+    "shelled pepitas", "chopped pepitas", "sliced pepitas", "natural pepitas",
+    "raw pumpkin seed kernels", "roasted pumpkin seed kernels", "salted pumpkin seed kernels",
+    "unsalted pumpkin seed kernels", "roasted salted pumpkin seed kernels",
+    "salted roasted pumpkin seed kernels", "roasted unsalted pumpkin seed kernels",
+    "unsalted roasted pumpkin seed kernels", "lightly salted pumpkin seed kernels",
+    "dry roasted pumpkin seed kernels", "whole pumpkin seed kernels",
+    "shelled pumpkin seed kernels", "chopped pumpkin seed kernels", "sliced pumpkin seed kernels",
+    "natural pumpkin seed kernels"
+  ],
+  "labels": 145,
+  "makers": 83,
+  "classes": {
+    "peanuts": {
+      "labels": 18,
+      "makers": 12
+    },
+    "wheat": {
+      "labels": 6,
+      "makers": 6
+    },
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2276255, 2278349, 2287597, 2288949, 2299657, 2313187, 2321598, 2338760, 2366326, 2366547,
+    2373466, 2374517, 2374588, 2374597, 2374965, 2375177, 2375379, 2375390, 2375824, 2375853,
+    2377728, 2378170, 2378557, 2382240, 2383108, 2385045, 2385046, 2385731, 2386693, 2387652,
+    2387908, 2388772, 2389953, 2390510, 2392890, 2393513, 2395137, 2395940, 2395967, 2398256,
+    2399839, 2399848, 2401581, 2403255, 2409415, 2415748, 2420460, 2421437, 2423218, 2423474,
+    2423935, 2423938, 2424168, 2425580, 2425586, 2426743, 2427148, 2427907, 2429138, 2430009,
+    2430047, 2430783, 2430975, 2433945, 2436908, 2438309, 2438342, 2438715, 2439316, 2439674,
+    2440686, 2440824, 2440988, 2442028, 2442480, 2447095, 2448436, 2449443, 2451738, 2453345,
+    2453772, 2455158, 2455801, 2473440, 2473443, 2473444, 2483520, 2484684, 2486055, 2486419,
+    2496358, 2496988, 2497124, 2497221, 2497406, 2499422, 2505716, 2507022, 2542752, 2546209,
+    2549662, 2551691, 2551869, 2552098, 2552565, 2552566, 2552658, 2552910, 2553505, 2554058,
+    2590057, 2595597, 2598639, 2603206, 2603680, 2603734, 2604223, 2604224, 2604254, 2606022,
+    2608445, 2612337, 2612342, 2612353, 2612354, 2616732, 2619476, 2626290, 2626589, 2629900,
+    2630972, 2632202, 2632203, 2632257, 2632581, 2636932, 2637888, 2640149, 2641833, 2654128,
+    2654553, 2660356, 2668381, 2677060, 2677466
+  ]
+}
