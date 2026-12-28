@@ -238,6 +238,9 @@ cooks	bleu cheese dressing	blue-cheese-dressing		egg (may), milk (contains)
 cooks	dry whole milk	milk-powder		milk (contains), soy (may)						
 cooks	whole milk powder	milk-powder		milk (contains), soy (may)						
 cooks	frozen yogurt covered raisins	yogurt-covered-raisin		milk (contains), soy (contains)						
+cooks	cream cheese frosting	cream-cheese-frosting		milk (contains), soy (may)						
+cooks	coconut milk powder	coconut-milk-powder		milk (may)						
+cooks	frozen Greek yogurt	frozen-greek-yogurt		egg (may), milk (contains), peanuts (may), soy (may), wheat (may)						
 cooks	boneless, skinless chicken breasts	chicken-breast		none						
 cooks	boneless, skinless chicken thighs, trimmed	chicken-thigh		none						
 cooks	chicken wings, tips removed	chicken-wing	tip removed	none						
@@ -283,7 +286,7 @@ cooks	pastrami		pastrami	none	pastrami	beef meat
 cooks	beef hot dogs	beef-hot-dog		milk (may), soy (may)						
 cooks	beef frankfurters	beef-hot-dog		milk (may), soy (may)						
 cooks	all-beef franks	beef-hot-dog		milk (may), soy (may)						
-cooks	hot dogs	hot-dog		milk (may)						
+cooks	hot dogs	hot-dog		milk (may), soy (may)						
 cooks	pork shoulder, cut into chunks	pork-shoulder	chunk	none						
 cooks	bone-in pork chops	pork-chop		none						
 cooks	pork loin roast	pork-loin	roast	none	roast					
@@ -316,7 +319,7 @@ cooks	bacon fat	bacon-fat		none
 cooks	sweet Italian sausage, casings removed	italian-sausage	casing removed	none	casing					
 cooks	hot Italian sausage	italian-sausage		none						
 cooks	fresh Mexican chorizo	chorizo		soy (may)						
-cooks	andouille sausage	andouille		milk (may)						
+cooks	andouille sausage	andouille		milk (may), soy (may)						
 cooks	kielbasa	kielbasa		soy (may)						
 cooks	hot links	hot-link		milk (may), soy (may)						
 cooks	beef hot links, sliced	beef hot-link		milk (may), soy (may)						
@@ -1356,7 +1359,7 @@ cooks	Cool Whip	whipped-topping		milk (may), soy (may)		milk		soy
 cooks	Hondashi	dashi		fish (contains), milk (may), soy (may), wheat (may)				soy wheat		
 cooks	Maldon salt	sea-salt		none						
 cooks	Tabasco		tabasco	none	tabasco	hot-sauce				
-cooks	Frank’s RedHot	hot-dog	s redhot	milk (may)	redhot	hot-sauce		milk		
+cooks	Frank’s RedHot	hot-dog	s redhot	milk (may), soy (may)	redhot	hot-sauce		milk soy		
 cooks	Old Bay seasoning		old bay seasoning	none	old bay seasoning					
 cooks	Velveeta		velveeta	none	velveeta	milk				
 cooks	Bisquick		bisquick	none	bisquick	wheat				

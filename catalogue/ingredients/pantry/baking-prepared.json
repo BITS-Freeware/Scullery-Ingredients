@@ -138,6 +138,16 @@
       "contains": ["gelatin"]
     },
     {
+      "id": "cream-cheese-frosting",
+      "kind": "ingredient",
+      "name": "cream cheese frosting",
+      "parentId": "baking",
+      "basis": "surveyed",
+      "contains": ["cream-cheese"],
+      "aisle": "Spices & Baking",
+      "since": 3
+    },
+    {
       "id": "cream-of-tartar",
       "kind": "ingredient",
       "name": "cream of tartar",

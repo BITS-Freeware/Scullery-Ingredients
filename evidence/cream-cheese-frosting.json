@@ -1,0 +1,18 @@
+{
+  "id": "cream-cheese-frosting",
+  "dataDate": "2026-10-29",
+  "terms": ["cream cheese frosting"],
+  "labels": 6,
+  "makers": 6,
+  "classes": {
+    "milk": {
+      "labels": 3,
+      "makers": 3
+    },
+    "soy": {
+      "labels": 2,
+      "makers": 2
+    }
+  },
+  "records": [2302794, 2541922, 2560415, 2638854, 2738629, 2757194]
+}
