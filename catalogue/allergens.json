@@ -155,7 +155,7 @@
         "bagel", "bun", "kale-chip", "hoisin-sauce", "gochujang", "chili-oil", "teriyaki-sauce",
         "breadcrumbs", "cracker", "za-atar", "baguette", "challah", "naan", "flatbread",
         "whole-wheat-bread", "pork-jerky", "stuffed-clam", "bread-roll", "potato-roll",
-        "seasoning-mix", "veggie-burger", "burger", "chili-sauce"
+        "seasoning-mix", "veggie-burger", "burger", "chili-sauce", "chili-bean-curd"
       ],
       "exactMayNodes": ["bread"]
     }

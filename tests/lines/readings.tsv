@@ -966,6 +966,9 @@ cooks	white miso paste	miso	paste	soy (contains), wheat (may)	paste			wheat
 cooks	red miso	miso		soy (contains), wheat (may)				wheat		
 cooks	doenjang		doenjang	none	doenjang	soy wheat				
 cooks	gochujang	gochujang		sesame (may), soy (contains), wheat (may)				sesame		
+cooks	Korean chili paste	gochujang		sesame (may), soy (contains), wheat (may)						
+cooks	Korean red chili paste	gochujang		sesame (may), soy (contains), wheat (may)						
+cooks	fermented chili bean curd	chili-bean-curd		sesame (may), soy (contains)						
 cooks	gochugaru		gochugaru	none	gochugaru					
 cooks	ssamjang		ssamjang	none	ssamjang	soy wheat sesame				
 cooks	doubanjiang	chili-bean-paste		soy (may), wheat (may)		soy				

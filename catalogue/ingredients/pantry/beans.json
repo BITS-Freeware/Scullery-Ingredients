@@ -106,16 +106,8 @@
       "kind": "ingredient",
       "name": "tofu",
       "parentId": "soybean",
-      "aliases": [
-        "firm tofu", "extra-firm tofu", "silken tofu", "bean curd", "chili bean curd",
-        "hot chili bean curd", "red chili bean curd"
-      ],
-      "aisle": "Produce",
-      "aliasesSince": {
-        "chili bean curd": 3,
-        "hot chili bean curd": 3,
-        "red chili bean curd": 3
-      }
+      "aliases": ["firm tofu", "extra-firm tofu", "silken tofu", "bean curd"],
+      "aisle": "Produce"
     },
     {
       "id": "tempeh",

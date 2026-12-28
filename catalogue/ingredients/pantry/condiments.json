@@ -262,10 +262,29 @@
       "kind": "ingredient",
       "name": "gochujang",
       "parentId": "condiment",
-      "aliases": ["korean chili paste"],
-      "contains": ["soybean"],
+      "aliases": [
+        "korean chili paste", "korean red chili paste", "korean hot chili paste",
+        "korean fermented chili paste", "korean chile paste", "fermented korean chili paste",
+        "korean chilli paste", "korean red chile paste"
+      ],
+      "contains": ["soybean", "chile"],
+      "sources": [
+        {
+          "claim": "contains:chile",
+          "url": "https://www.fao.org/input/download/standards/11260/CXS_294e.pdf",
+          "title": "Codex Stan 294R-2009, Regional Standard for Gochujang, sections 2.1 and 3.1.1",
+          "read": "2026-12-28"
+        }
+      ],
       "aliasesSince": {
-        "korean chili paste": 3
+        "korean chili paste": 3,
+        "korean red chili paste": 3,
+        "korean hot chili paste": 3,
+        "korean fermented chili paste": 3,
+        "korean chile paste": 3,
+        "fermented korean chili paste": 3,
+        "korean chilli paste": 3,
+        "korean red chile paste": 3
       }
     },
     {
@@ -501,6 +520,20 @@
         "red chili bean sauce"
       ],
       "basis": "unknown",
+      "mayContain": ["chile"],
+      "since": 3
+    },
+    {
+      "id": "chili-bean-curd",
+      "kind": "ingredient",
+      "name": "chili bean curd",
+      "parentId": "condiment",
+      "aliases": [
+        "hot chili bean curd", "red chili bean curd", "fermented chili bean curd",
+        "chilli bean curd"
+      ],
+      "basis": "unknown",
+      "contains": ["tofu"],
       "mayContain": ["chile"],
       "since": 3
     }
