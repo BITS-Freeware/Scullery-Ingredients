@@ -420,6 +420,10 @@ cooks	yeast rolls	bread-roll		egg (may), milk (may), sesame (may), soy (may), wh
 cooks	2 breaded pork chops	breaded pork-chop		egg (may), milk (may), soy (may), wheat (may)						
 cooks	turkey burgers	turkey burger		egg (may), milk (may), sesame (may), soy (may), wheat (may)						
 cooks	sausage patties	sausage patty		egg (may), milk (may), soy (may), wheat (may)						
+cooks	beef strips	cooked-beef-strip		soy (may), wheat (may)						
+cooks	beef, cut into strips	beef		none						
+cooks	beef sirloin, cut into thin strips	beef steak		none						
+cooks	beef strip steak	steak		none						
 cooks	salmon fillets, skin on	salmon		fish (contains)						
 cooks	skinless salmon fillet	salmon		fish (contains)						
 cooks	wild-caught sockeye salmon	salmon	wild-caught sockeye	fish (contains)	sockeye					
