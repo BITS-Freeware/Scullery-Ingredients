@@ -46,7 +46,7 @@ Each change a checkpoint proposes, each line it finds that hides an allergen, an
 | Correct two notes, now in [docs/phase-1/notes.md](docs/phase-1/notes.md): roast beef is given as 32 labels from 20 makers, and its file has 13 from 10; whole wheat flour is given as a thin survey of 7 labels, and its file has 34 from 23 | Checkpoint 10, change 5 | Not started. Semolina’s and corned beef’s counts, from the same change, are corrected |
 | Ground lamb and ground bison are still `unknown`, though meat that is only ground may be `whole` | Checkpoint 08’s fourth answer; checkpoint 11 | Not started |
 | A line for the style guide on a parent’s warning reaching its kinds, now that plain cheese stays without an egg or soy warning | Checkpoint 11, lessons, and answer 3 | Not started |
-| Cream, heavy cream, and light cream get a survey on file and become `surveyed`, and milk with added vitamins stays `whole`; a reason beside the two `parent-lacks` warnings for cheese; the counts for “breaded” as a script in `tools/` | Checkpoint 11, answers 2, 3, and 6 | Not started |
+| Cream, heavy cream, and light cream get a survey on file and become `surveyed`, and milk with added vitamins stays `whole`; a reason beside the two `parent-lacks` warnings for cheese | Checkpoint 11’s second and third answers | Pull requests 166 and 167 are open |
 | Score the hidden lines | Checkpoint 11, the plan | At the next checkpoint |
 
 **Work that earlier answers asked for.**
