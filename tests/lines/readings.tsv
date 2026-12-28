@@ -746,7 +746,9 @@ cooks	pearl barley	barley		none
 cooks	bulgur wheat	bulgur		wheat (contains)						
 cooks	farro	farro		wheat (contains)						
 cooks	freekeh		freekeh	none	freekeh	wheat				
-cooks	wheat berries	berry	wheat	none	wheat	wheat				
+cooks	wheat berries	wheat-berry		wheat (contains)						
+cooks	hard red wheat berries	wheat-berry	hard red	wheat (contains)	hard red					
+cooks	wheatberries, cooked	wheat-berry		wheat (contains)						
 cooks	millet		millet	none	millet					
 cooks	polenta	cornmeal		none						
 cooks	yellow cornmeal	cornmeal	yellow	none	yellow					
