@@ -262,7 +262,11 @@
       "kind": "ingredient",
       "name": "gochujang",
       "parentId": "condiment",
-      "contains": ["soybean"]
+      "aliases": ["korean chili paste"],
+      "contains": ["soybean"],
+      "aliasesSince": {
+        "korean chili paste": 3
+      }
     },
     {
       "id": "sambal-oelek",
@@ -413,7 +417,8 @@
       "parentId": "condiment",
       "aliases": [
         "chile sauce", "chilli sauce", "red chili sauce", "green chili sauce", "thai chili sauce",
-        "bird's eye chili sauce", "bird s eye chili sauce", "hot chili sauce", "fresh chili sauce"
+        "bird's eye chili sauce", "bird s eye chili sauce", "hot chili sauce", "fresh chili sauce",
+        "red chile sauce", "green chile sauce"
       ],
       "basis": "surveyed",
       "contains": ["chile"],
@@ -455,7 +460,8 @@
       "parentId": "condiment",
       "aliases": [
         "chile paste", "chilli paste", "red chili paste", "green chili paste", "thai chili paste",
-        "bird's eye chili paste", "bird s eye chili paste", "hot chili paste", "fresh chili paste"
+        "bird's eye chili paste", "bird s eye chili paste", "hot chili paste", "fresh chili paste",
+        "red chile paste"
       ],
       "basis": "surveyed",
       "mayContain": ["chile"],
@@ -470,7 +476,7 @@
         "chili garlic paste", "garlic chili sauce", "red chili garlic sauce",
         "green chili garlic sauce", "thai chili garlic sauce", "bird's eye chili garlic sauce",
         "bird s eye chili garlic sauce", "hot chili garlic sauce", "fresh chili garlic sauce",
-        "chili-garlic sauce", "chili-garlic paste"
+        "chili-garlic sauce", "chili-garlic paste", "chilli garlic sauce"
       ],
       "basis": "surveyed",
       "contains": ["chile", "garlic"],

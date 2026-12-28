@@ -2,10 +2,11 @@
   "id": "chili",
   "dataDate": "2026-10-29",
   "terms": [
-    "chili", "chili con carne", "chili with beans", "chili no beans", "chili without beans",
-    "chili con carne with beans", "beef chili", "beef chili with beans", "turkey chili",
-    "turkey chili with beans", "chicken chili", "white chicken chili", "vegetarian chili",
-    "veggie chili", "vegetable chili", "canned chili", "chili with meat"
+    "chili", "chili con carne", "chilli con carne", "chile con carne", "chili with beans",
+    "chili no beans", "chili without beans", "chili con carne with beans", "beef chili",
+    "beef chili with beans", "turkey chili", "turkey chili with beans", "chicken chili",
+    "white chicken chili", "vegetarian chili", "veggie chili", "vegetable chili", "canned chili",
+    "chili with meat"
   ],
   "labels": 115,
   "makers": 47,

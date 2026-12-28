@@ -843,7 +843,7 @@
       "kind": "ingredient",
       "name": "chili",
       "parentId": "prepared",
-      "aliases": ["chili con carne"],
+      "aliases": ["chili con carne", "chilli con carne", "chile con carne"],
       "basis": "surveyed",
       "mayContain": ["chile", "beef", "pork"],
       "aisle": "Canned & Jarred",

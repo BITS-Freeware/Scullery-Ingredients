@@ -50,7 +50,7 @@
       "mayNodes": [
         "worcestershire-sauce", "seafood-stock", "seafood-mix", "dashi", "curry-paste", "xo-sauce",
         "oyster-sauce", "steak-sauce", "breaded-calamari", "chowder", "lobster-base", "shrimp-base",
-        "crab-base", "bisque", "chili-paste"
+        "crab-base", "bisque", "chili-paste", "chili-sauce"
       ],
       "exactMayNodes": []
     },
@@ -155,7 +155,7 @@
         "bagel", "bun", "kale-chip", "hoisin-sauce", "gochujang", "chili-oil", "teriyaki-sauce",
         "breadcrumbs", "cracker", "za-atar", "baguette", "challah", "naan", "flatbread",
         "whole-wheat-bread", "pork-jerky", "stuffed-clam", "bread-roll", "potato-roll",
-        "seasoning-mix", "veggie-burger", "burger"
+        "seasoning-mix", "veggie-burger", "burger", "chili-sauce"
       ],
       "exactMayNodes": ["bread"]
     }
