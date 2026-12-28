@@ -1,0 +1,49 @@
+{
+  "rule": "parent-reason-listed",
+  "why": "The list holds its rows and nothing else, so nothing beside them can pass as part of it.",
+  "edits": [
+    {
+      "file": "catalogue/ingredients/pantry/staples.json",
+      "at": [
+        "entries"
+      ],
+      "append": {
+        "id": "oat-cake",
+        "kind": "ingredient",
+        "name": "oat cake",
+        "parentId": "oat",
+        "basis": "defined",
+        "contains": [
+          "egg"
+        ],
+        "sources": [
+          {
+            "claim": "contains:egg",
+            "url": "https://www.ecfr.gov/current/title-21/section-136.110",
+            "title": "A standard of identity, for the test fixture",
+            "read": "2026-12-23"
+          }
+        ],
+        "since": 3
+      }
+    },
+    {
+      "file": "tests/parent-reasons.json",
+      "write": {
+        "parents": [
+          {
+            "parent": "oat",
+            "allergen": "egg",
+            "children": [
+              "oat-cake"
+            ],
+            "reason": "Oat cakes are a made food that nobody means by plain oats, for the test fixture."
+          }
+        ],
+        "cleared": [
+          "oat"
+        ]
+      }
+    }
+  ]
+}

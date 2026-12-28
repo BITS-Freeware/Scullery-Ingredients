@@ -61,6 +61,8 @@ NO_PLURAL = {"agave", "asparagus", "brie", "couscous", "fraiche", "leche", "merg
 ESTABLISHED = ("whole", "defined", "surveyed")
 # Survey terms known to read as less than their survey shows, with reasons.
 TERMS = "tests/survey-terms.json"
+# Parents that stay without a warning their kinds may hold, with reasons.
+PARENTS = "tests/parent-reasons.json"
 CUP_ML = 236.5882365
 VOLUME = {"cup": 1, "tbsp": 16, "tsp": 48}
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
@@ -694,11 +696,44 @@ def check_names(ctx):
                                     f"{folded!r}, not {raw[-1]!r}; list it as an alias")
 
 
+def listed_parents(ctx):
+    """The parents that stay without a warning their kinds may hold, each
+    with the kinds the reason was written for and the reason itself:
+    {(parent, allergen): (kinds, reason)}. A file that can't be read as
+    such a list is a failure, and counts as empty."""
+    path = os.path.join(ctx.cat.root, PARENTS)
+    if not os.path.isfile(path):
+        return {}
+    try:
+        whole = catalogue.read_json(path)
+        rows = whole["parents"]
+        found = {(row["parent"], row["allergen"]): (list(row["children"]), row["reason"])
+                 for row in rows}
+        good = (set(whole) == {"parents"} and len(found) == len(rows)
+                and all(set(row) == {"parent", "allergen", "children", "reason"} for row in rows)
+                and all(isinstance(part, str) for key, (children, _) in found.items()
+                        for part in list(key) + children))
+    except (OSError, ValueError, KeyError, TypeError):
+        good = False
+    if not good:
+        ctx.report.fail("parent-reason-listed", PARENTS,
+                        "the list is {\"parents\": [{parent, allergen, children, reason}]}, "
+                        "with each parent and allergen listed once")
+        return {}
+    return found
+
+
 def check_parents(ctx):
     """A plain parent may hold a class only when one of the class's own
     entries sits under it. When a child holds a class any other way, a
     line that names only the parent gives no warning of it, so the parent
-    should say so in its own `mayContain`."""
+    should say so in its own `mayContain`. Where the maintainer has
+    decided that a parent stays as it is, the reason is written in
+    tests/parent-reasons.json and shown beside the warning, which stays.
+    The reason is written for the children it names: when the warning
+    names others, or no longer stands, the listing is a failure, so a
+    reason can't outlive its warning. A reason whose facts have changed,
+    such as a survey's counts, is for the writer who changes them."""
     lacking = {}
     for entry in ctx.ingredients:
         identifier = entry["id"]
@@ -711,11 +746,30 @@ def check_parents(ctx):
             for allergen in held:
                 if allergen not in above:
                     lacking.setdefault((ancestor, allergen), []).append(identifier)
+    listed = listed_parents(ctx)
     for (parent, allergen), children in sorted(lacking.items()):
-        ctx.report.warn("parent-lacks", parent,
-                        f"{', '.join(children)} under it may hold {allergen}, and a line that "
-                        f"names only {parent!r} gives no warning; say `mayContain`, or move "
-                        f"a child that isn't a kind of {parent!r}")
+        message = (f"{', '.join(children)} under it may hold {allergen}, and a line that "
+                   f"names only {parent!r} gives no warning; say `mayContain`, or move "
+                   f"a child that isn't a kind of {parent!r}")
+        if (parent, allergen) in listed:
+            named, reason = listed[parent, allergen]
+            if sorted(named) != sorted(children):
+                ctx.report.fail("parent-reason-listed", parent,
+                                f"the reason in {PARENTS} for {allergen} is written for "
+                                f"{', '.join(sorted(named)) or 'no child'}, and the warning "
+                                f"now names {', '.join(sorted(children))}; read the reason "
+                                "again and correct the listing", allergen)
+            elif not isinstance(reason, str) or not reason.strip():
+                ctx.report.fail("parent-reason-listed", parent,
+                                f"{allergen} is listed in {PARENTS} with no reason", allergen)
+            else:
+                message += f". The reason it stays so: {reason.strip()}"
+        ctx.report.warn("parent-lacks", parent, message)
+    for parent, allergen in sorted(set(listed) - set(lacking)):
+        ctx.report.fail("parent-reason-listed", parent,
+                        f"{allergen} is listed in {PARENTS}, and no child under {parent!r} "
+                        "holds it beyond what the parent warns of; take the listing out",
+                        allergen)
 
 
 def check_rest(ctx):
