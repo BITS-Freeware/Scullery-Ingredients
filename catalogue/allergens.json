@@ -25,7 +25,8 @@
         "clam-strip", "breaded-calamari", "breaded-scallop", "chicken-marsala", "soup",
         "bread-roll", "potato-roll", "cinnamon-roll", "chowder", "lobster-base", "shrimp-base",
         "crab-base", "fish-base", "stew-seasoning", "seasoning-mix", "taco-seasoning", "breaded",
-        "nugget", "patty", "burger", "veggie-burger", "chili", "chili-sauce", "coconut-milk-powder"
+        "nugget", "patty", "burger", "veggie-burger", "chili", "chili-sauce", "coconut-milk-powder",
+        "cookie-butter"
       ],
       "exactMayNodes": ["sausage", "bread", "stock", "chicken-cutlet", "fish-fillet"]
     },
@@ -40,7 +41,8 @@
         "clam-strip", "stuffed-clam", "breaded-calamari", "breaded-scallop", "chicken-parmesan",
         "soup", "bread-roll", "cinnamon-roll", "bisque", "breaded", "patty", "burger",
         "veggie-burger", "ice-cream", "manchego", "mozzarella-sticks", "cheese-spread",
-        "blue-cheese-dressing", "cheese-sticks", "cheddar-cheese-sauce", "frozen-yogurt"
+        "blue-cheese-dressing", "cheese-sticks", "cheddar-cheese-sauce", "frozen-yogurt",
+        "eggplant-parmesan", "cookie-butter"
       ],
       "exactMayNodes": ["noodle", "horseradish", "bread", "chicken-cutlet", "fish-fillet"]
     },
@@ -83,7 +85,8 @@
       "name": "Peanuts",
       "nodes": ["peanut", "peanut-oil", "peanut-butter"],
       "mayNodes": [
-        "mixed-nuts", "curry-paste", "chili-oil", "ice-cream", "chili-paste", "frozen-yogurt"
+        "mixed-nuts", "curry-paste", "chili-oil", "ice-cream", "chili-paste", "frozen-yogurt",
+        "cookie-butter"
       ],
       "exactMayNodes": []
     },
@@ -112,7 +115,7 @@
         "taco-seasoning", "shrimp-base", "cooked-beef-strip", "breaded", "nugget", "patty",
         "burger", "veggie-burger", "ice-cream", "cheese-sauce", "cheese-sticks", "chili",
         "chili-sauce", "sweet-chili-sauce", "chili-garlic-sauce", "chili-bean-paste",
-        "frozen-yogurt"
+        "frozen-yogurt", "eggplant-parmesan", "cookie-butter"
       ],
       "exactMayNodes": [
         "flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend", "stock",
@@ -148,7 +151,8 @@
         "breaded", "nugget", "patty", "burger", "veggie-burger", "american-cheese", "cotija",
         "milk-powder", "ice-cream", "mozzarella-sticks", "cheese-sticks", "cheddar-cheese-sauce",
         "cheese-sauce", "chili", "chili-sauce", "sweet-chili-sauce", "chili-garlic-sauce",
-        "chili-bean-paste", "frozen-yogurt", "cream-cheese-frosting", "andouille", "hot-dog"
+        "chili-bean-paste", "frozen-yogurt", "cream-cheese-frosting", "andouille", "hot-dog",
+        "cookie-butter"
       ],
       "exactMayNodes": [
         "plant-milk", "sausage", "tuna", "bread", "stock", "chicken-cutlet", "fish-fillet"

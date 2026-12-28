@@ -74,21 +74,6 @@
       "entry": "swiss-cheese",
       "term": "swiss",
       "reason": "Hides milk only in that the app can’t read the line: “4 slices Swiss” reads as nothing and leaves the word over. As a name, the bare word would warn of milk on Swiss chard’s neighbors, such as a Swiss roll or Swiss steak, so it stays out."
-    },
-    {
-      "entry": "milk-powder",
-      "term": "dry whole milk",
-      "reason": "Hides soy. The line reads as whole milk, which warns of milk alone, and 8 of the survey’s 11 labels that declare soy are sold as dry whole milk. As a name of milk powder it would take “milk” out of lines such as “dry whole milk chocolate,” which the change report counts as loosenings, so it waits for a pull request of its own with the maintainer’s approval."
-    },
-    {
-      "entry": "milk-powder",
-      "term": "whole milk powder",
-      "reason": "Hides soy. The line reads as whole milk, which warns of milk alone, while dry whole milk declares soy on 8 labels. As a name of milk powder it stops holding whole milk for certain, which the change report counts as a loosening, so it waits for a pull request of its own with the maintainer’s approval."
-    },
-    {
-      "entry": "blue-cheese-dressing",
-      "term": "bleu cheese dressing",
-      "reason": "“Bleu cheese dressing” reads as plain cheese, with “bleu” and “dressing” left over, and gives no egg warning. As a name of this entry it would narrow the reading from cheese to blue cheese, which the change report counts as a loosening, so the name waits for a pull request with the maintainer’s approval. The labels under it are the same dressing, so they stay in the survey."
     }
   ]
 }
