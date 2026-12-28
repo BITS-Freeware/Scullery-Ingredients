@@ -517,6 +517,32 @@ class SurveyTests(unittest.TestCase):
             record, counted = survey.survey(data, {"soy-sauce": ["soy sauce"]})["soy-sauce"]
         self.assertEqual(survey.exceptions(record, counted), [("soy", 400, "Soy Sauce")])
 
+    def test_a_label_left_out_for_its_aisle_that_declares_more_is_named(self):
+        left = {}
+        with tempfile.TemporaryDirectory() as folder:
+            data = write_data(folder, self.labels() + [
+                label(210, "Soy Sauce", "Water, wheat, soybeans.", maker="Deli", category="Deli")])
+            record, _ = survey.survey(data, {"soy-sauce": ["soy sauce"]}, left=left)["soy-sauce"]
+        # 207 declares peanuts, which the survey doesn't show; 210 declares
+        # only what the survey warns of, and 208 is another food.
+        self.assertEqual(survey.aisle_adds(record, left["soy-sauce"]), [
+            "  read: record 207, Soy Sauce, is left out for its aisle and declares peanuts, "
+            "which the survey doesn't show"])
+        self.assertEqual(survey.aisle_adds(record, []), [])
+
+    def test_a_label_counted_across_a_comma_is_named_and_still_counts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            data = write_data(folder, self.labels() + [
+                label(220, "Soy, Sauce", "Water, wheat, soybeans.", maker="Comma"),
+                label(221, "Soy Sauce, Dark", "Water, wheat, soybeans.", maker="Plain")])
+            record, counted = survey.survey(data, {"soy-sauce": ["soy sauce"]})["soy-sauce"]
+        self.assertIn(220, record["records"])
+        self.assertEqual(survey.comma_matches(record, counted), [
+            "  read: record 220, Soy, Sauce, holds a term only across a comma"])
+        self.assertTrue(survey.across_a_comma("Butter Cookie, Butter", ["cookie butter"]))
+        self.assertFalse(survey.across_a_comma("Cookie Butter, Crunchy", ["cookie butter"]))
+        self.assertFalse(survey.across_a_comma("Butter Cookies", ["cookie butter"]))
+
     def test_what_a_survey_leaves_out_is_listed(self):
         left = {}
         with tempfile.TemporaryDirectory() as folder:

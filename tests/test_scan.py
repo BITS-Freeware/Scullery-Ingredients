@@ -71,8 +71,12 @@ class ScanTests(unittest.TestCase):
             + packs(130, "Original Beef Sticks, Original", "Beef, soy protein.")
             + packs(140, "Breaded Chicken Tenders", "Chicken, wheat flour.")
             + packs(150, "Chicken Strips", "Chicken, wheat flour, egg."))
-        self.assertEqual(sorted(found), ["bacon bits", "beef sticks", "chicken strips",
-                                         "chicken tenders", "pork skins"])
+        # The word before a name makes a line of its own, with its own labels.
+        self.assertEqual(sorted(found), [
+            "bacon bits", "beef sticks", "breaded chicken tenders", "chicken strips",
+            "chicken tenders", "imitation bacon bits", "pork skins"])
+        self.assertEqual(found["imitation bacon bits"]["entries"], ["bacon"])
+        self.assertEqual(found["imitation bacon bits"]["left"], "imitation")
         self.assertEqual(found["pork skins"]["reads"], ["pork"])
         self.assertEqual(found["pork skins"]["labels"], 5)
         self.assertEqual(found["pork skins"]["lacks"], {"milk": (5, 5)})
@@ -98,20 +102,25 @@ class ScanTests(unittest.TestCase):
         labels that show what the line lacks."""
         crowd = packs(230, "Uncooked Breaded Chicken Tenders", "Chicken, wheat flour.")
         found, _ = self.scan(crowd)
-        self.assertEqual(sorted(found), ["chicken tenders (apart)"])
+        # One word stands before "breaded chicken tenders", so that line
+        # isn't crowded.
+        self.assertEqual(sorted(found), ["breaded chicken tenders", "chicken tenders (apart)"])
         self.assertEqual(found["chicken tenders (apart)"]["labels"], 3)
         # Forty plain packs would hide the three by sheer number, were
         # the two kinds counted together.
         found, _ = self.scan(crowd + packs(250, "Chicken Tenders", "Chicken, salt.", 60))
-        self.assertEqual(sorted(found), ["chicken tenders (apart)"])
+        self.assertEqual(sorted(found), ["breaded chicken tenders", "chicken tenders (apart)"])
         self.assertEqual(found["chicken tenders (apart)"]["lacks"], {"wheat": (3, 3)})
         # A class the plain packs show is listed once, with their counts,
         # and the crowded packs add only what is new.
         found, _ = self.scan(crowd + packs(320, "Crispy Chicken Tenders", "Chicken, wheat.")
                              + packs(330, "Hot Honey Crunch Chicken Tenders", "Chicken, soy."))
-        self.assertEqual(sorted(found), ["chicken tenders", "chicken tenders (apart)"])
+        self.assertEqual(sorted(found), [
+            "breaded chicken tenders", "chicken tenders", "chicken tenders (apart)",
+            "crispy chicken tenders", "crunch chicken tenders"])
         self.assertEqual(found["chicken tenders"]["lacks"], {"wheat": (3, 3)})
         self.assertEqual(found["chicken tenders (apart)"]["lacks"], {"soy": (3, 3)})
+        self.assertEqual(found["crunch chicken tenders"]["lacks"], {"soy": (3, 3)})
         # Too few of each kind, and enough together.
         found, _ = self.scan(packs(340, "Chicken Tenders", "Chicken, wheat.", 2)
                              + packs(350, "Uncooked Breaded Chicken Tenders", "Chicken, wheat.", 2))
@@ -124,14 +133,17 @@ class ScanTests(unittest.TestCase):
         found, looked = self.scan(
             packs(360, "Boneless Chicken Breast", "Chicken, soy protein.")
             + packs(370, "Chicken Breast Strips", "Chicken, wheat flour."))
-        self.assertEqual(sorted(found), ["chicken breast", "chicken breast strips"])
-        self.assertEqual(looked, 2)
+        self.assertEqual(sorted(found), ["boneless chicken breast", "chicken breast",
+                                         "chicken breast strips"])
+        self.assertEqual(looked, 3)
         self.assertEqual(found["chicken breast strips"]["entries"], ["chicken-breast"])
         # Bacon is a name too, and these labels aren't sold as it.
         found, _ = self.scan(packs(380, "Uncured Turkey Bacon", "Turkey, soy protein.")
                              + packs(390, "Turkey Bacon Bits", "Turkey, wheat flour."))
-        self.assertEqual(sorted(found), ["turkey bacon", "turkey bacon bits"])
+        self.assertEqual(sorted(found), ["turkey bacon", "turkey bacon bits",
+                                         "uncured turkey bacon"])
         self.assertEqual(found["turkey bacon bits"]["entries"], ["turkey-bacon"])
+        self.assertEqual(found["uncured turkey bacon"]["entries"], ["turkey-bacon"])
         # That holds when only bacon is asked for: the labels are still
         # turkey bacon's, so they bring up no line at all.
         found, _ = self.scan(packs(380, "Uncured Turkey Bacon", "Turkey, soy protein.")
@@ -141,8 +153,67 @@ class ScanTests(unittest.TestCase):
 
     def test_a_one_word_name_counts_whatever_comes_before_it(self):
         labels = packs(400, "Pork Bacon", "Pork, soy protein.")
-        self.assertEqual(sorted(self.scan(labels)[0]), ["bacon", "pork bacon"])
-        self.assertEqual(sorted(self.scan(labels, wanted={"bacon"})[0]), ["bacon"])
+        found, _ = self.scan(labels)
+        self.assertEqual(sorted(found), ["bacon", "pork bacon"])
+        # The line is pork's, with a word after it, and bacon's, with a
+        # word before it, so a run for either one reads it.
+        self.assertEqual(found["pork bacon"]["entries"], ["bacon", "pork"])
+        found, _ = self.scan(labels, wanted={"bacon"})
+        self.assertEqual(sorted(found), ["bacon", "pork bacon"])
+        self.assertEqual(found["pork bacon"]["entries"], ["bacon"])
+        self.assertEqual(found["pork bacon"]["labels"], 3)
+        self.assertEqual(sorted(self.scan(labels, wanted={"pork"})[0]), ["pork bacon"])
+
+    def test_a_run_for_one_entry_counts_a_phrase_as_a_run_for_all_does(self):
+        """ "Turkey Bacon Pork" ends in pork, with bacon before it, and
+        "bacon pork" is bacon's phrase only through the label that says no
+        more. A run for bacon still counts all five."""
+        labels = (packs(800, "Bacon Pork", "Pork, soy protein.")
+                  + packs(810, "Turkey Bacon Pork", "Turkey, pork, soy protein.", 2))
+        whole, _ = self.scan(labels)
+        self.assertEqual(whole["bacon pork"]["labels"], 5)
+        self.assertEqual(whole["bacon pork"]["entries"], ["bacon", "pork"])
+        for wanted, entries in (("bacon", ["bacon"]), ("pork", ["pork"])):
+            found, _ = self.scan(labels, wanted={wanted})
+            self.assertEqual(found["bacon pork"]["labels"], 5)
+            self.assertEqual(found["bacon pork"]["lacks"], whole["bacon pork"]["lacks"])
+            self.assertEqual(found["bacon pork"]["entries"], entries)
+        # Turkey bacon's own phrases stay out of a run for bacon.
+        found, _ = self.scan(labels, wanted={"bacon"})
+        self.assertNotIn("turkey bacon pork", found)
+
+    def test_the_word_before_a_name_makes_a_line_of_its_own(self):
+        """Among all the labels that end in a name, those of another food
+        sold under it are too few to show."""
+        labels = (packs(500, "Bacon", "Pork, salt.", 120)
+                  + packs(700, "Coconut Bacon", "Coconut, soy sauce.")
+                  + packs(710, "Smoky Maple Coconut Bacon", "Coconut, soy sauce, wheat.", 2))
+        found, _ = self.scan(labels, wanted={"bacon"})
+        # Five labels in 125 are too few for "bacon" to be listed.
+        self.assertEqual(sorted(found), ["coconut bacon", "coconut bacon (together)"])
+        self.assertEqual(found["coconut bacon"]["reads"], ["bacon"])
+        self.assertEqual(found["coconut bacon"]["left"], "coconut")
+        self.assertEqual(found["coconut bacon"]["entries"], ["bacon"])
+        self.assertEqual(found["coconut bacon"]["lacks"], {"soy": (3, 3)})
+        self.assertEqual(found["coconut bacon (together)"]["labels"], 5)
+        self.assertEqual(found["coconut bacon (together)"]["lacks"], {"wheat": (2, 2)})
+        names = scan.names_of(ENTRIES)
+
+        def held(description):
+            return [(written, crowd)
+                    for _, written, crowd in scan.phrases_in(description, names, names)]
+        # A size, a number, a plain word, or a joining word before a name
+        # makes no line, and neither does a word that makes a longer name.
+        self.assertEqual(held("Organic Pepperoni"), [("pepperoni", False)])
+        self.assertEqual(held("Zesty 12 Pepperoni"), [("pepperoni", False)])
+        self.assertEqual(held("The Pepperoni"), [("pepperoni", False)])
+        self.assertEqual(held("Hickory & Turkey Bacon"), [("bacon", True)])
+        self.assertEqual(held("Hickory & Turkey Bacon Bits"), [("bacon bits", True)])
+        # More than one word before the two is a crowd, as before a name.
+        self.assertEqual(held("Thin Crust Pizza Pepperoni"),
+                         [("pepperoni", True), ("pizza pepperoni", True)])
+        self.assertEqual(held("Supreme Deluxe Pepperoni"),
+                         [("pepperoni", True), ("deluxe pepperoni", False)])
 
     def test_a_joined_name_gives_way_to_a_shorter_one_that_is_not(self):
         names = scan.names_of(ENTRIES)
@@ -158,15 +229,18 @@ class ScanTests(unittest.TestCase):
         def held(description):
             return [(written, crowd)
                     for _, written, crowd in scan.phrases_in(description, names, names)]
-        self.assertEqual(held("UNCURED PEPPERONI, SLICED"), [("pepperoni", False)])
-        self.assertEqual(held("Original Sliced Pepperoni"), [("pepperoni", False)])
-        self.assertEqual(held("Supreme Deluxe Pepperoni"), [("pepperoni", True)])
+        self.assertEqual(held("UNCURED PEPPERONI, SLICED"),
+                         [("pepperoni", False), ("uncured pepperoni", False)])
+        self.assertEqual(held("Original Sliced Pepperoni"),
+                         [("pepperoni", False), ("sliced pepperoni", False)])
+        self.assertEqual(held("Supreme Deluxe Pepperoni")[0], ("pepperoni", True))
         self.assertEqual(held("Zesty 12 Pepperoni"), [("pepperoni", False)])
         self.assertEqual(held("Zesty or Original Pepperoni"), [("pepperoni", False)])
         self.assertEqual(held("Hot & Spicy Fried Pork Skins"), [("pork skins", False)])
         self.assertEqual(held("Pork Skins"), [("pork skins", False)])
         self.assertEqual(held("Pork & Skins"), [])
-        self.assertEqual(held("Boneless Chicken Breast"), [("chicken breast", False)])
+        self.assertEqual(held("Boneless Chicken Breast"),
+                         [("chicken breast", False), ("boneless chicken breast", False)])
         self.assertEqual(held("Mutton Chops"), [])
         self.assertEqual(held(""), [])
 
