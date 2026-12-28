@@ -134,14 +134,8 @@
       "kind": "ingredient",
       "name": "cheese",
       "parentId": "dairy",
-      "aliases": [
-        "cheese blend", "mexican cheese blend", "string cheese sticks", "string cheese stick"
-      ],
-      "basis": "surveyed",
-      "aliasesSince": {
-        "string cheese sticks": 3,
-        "string cheese stick": 3
-      }
+      "aliases": ["cheese blend", "mexican cheese blend"],
+      "basis": "surveyed"
     },
     {
       "id": "cheddar",

@@ -92,11 +92,10 @@ cheddar cheese sauce	milk	wheat egg soy		cheddar-cheese-sauce
 cheese spread	milk	egg		cheese-spread	
 cheese tortelloni	wheat milk	egg		cheese tortellini	
 pimento cheese-stuffed olives	milk egg			pimento-cheese-stuffed-olive	
-frozen yogurt	milk	egg		frozen-yogurt	
+frozen yogurt	milk	egg soy wheat peanuts		frozen-yogurt	
 eggplant parmesan	milk	wheat egg		eggplant-parmesan	
 cookie butter		wheat soy milk		cookie-butter	
 bleu cheese dressing	milk	egg		blue-cheese-dressing	
-string cheese sticks	milk			cheese	
 dry whole milk	milk	soy		milk-powder	
 whole milk powder	milk	soy		milk-powder	
 frozen yogurt covered raisins	milk soy			yogurt-covered-raisin	
