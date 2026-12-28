@@ -361,7 +361,10 @@
       "kind": "ingredient",
       "name": "cheese sticks",
       "parentId": "dairy",
-      "aliases": ["cheese stick"],
+      "aliases": [
+        "cheese stick", "sheep's milk cheese stick", "sheep s milk cheese stick",
+        "sheep milk cheese stick"
+      ],
       "basis": "surveyed",
       "contains": ["cheese"],
       "since": 3
@@ -371,6 +374,9 @@
       "kind": "ingredient",
       "name": "cheese spread",
       "parentId": "dairy",
+      "aliases": [
+        "sheep's milk cheese spread", "sheep s milk cheese spread", "sheep milk cheese spread"
+      ],
       "basis": "surveyed",
       "contains": ["cheese"],
       "since": 3

@@ -420,7 +420,10 @@
       "kind": "ingredient",
       "name": "cheese sauce",
       "parentId": "condiment",
-      "aliases": ["nacho cheese sauce"],
+      "aliases": [
+        "nacho cheese sauce", "sheep's milk cheese sauce", "sheep s milk cheese sauce",
+        "sheep milk cheese sauce"
+      ],
       "basis": "surveyed",
       "contains": ["cheese"],
       "since": 3

@@ -1,7 +1,10 @@
 {
   "id": "cheese-spread",
   "dataDate": "2026-10-29",
-  "terms": ["cheese spread"],
+  "terms": [
+    "cheese spread", "sheep's milk cheese spread", "sheep s milk cheese spread",
+    "sheep milk cheese spread"
+  ],
   "labels": 52,
   "makers": 29,
   "classes": {

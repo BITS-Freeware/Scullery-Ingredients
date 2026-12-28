@@ -1,7 +1,10 @@
 {
   "id": "cheese-sticks",
   "dataDate": "2026-10-29",
-  "terms": ["cheese sticks", "cheese stick", "breaded cheese sticks"],
+  "terms": [
+    "cheese sticks", "cheese stick", "breaded cheese sticks", "sheep's milk cheese stick",
+    "sheep s milk cheese stick", "sheep milk cheese stick"
+  ],
   "labels": 13,
   "makers": 9,
   "classes": {
