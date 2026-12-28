@@ -290,7 +290,15 @@
       "kind": "ingredient",
       "name": "glass noodle",
       "parentId": "noodle",
-      "aliases": ["cellophane noodle", "bean thread", "mung bean noodle"]
+      "aliases": [
+        "cellophane noodle", "bean thread", "mung bean noodle", "chili bean thread",
+        "hot chili bean thread", "red chili bean thread"
+      ],
+      "aliasesSince": {
+        "chili bean thread": 3,
+        "hot chili bean thread": 3,
+        "red chili bean thread": 3
+      }
     },
     {
       "id": "wonton-wrapper",

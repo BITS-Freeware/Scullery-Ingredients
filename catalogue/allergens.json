@@ -25,7 +25,7 @@
         "clam-strip", "breaded-calamari", "breaded-scallop", "chicken-marsala", "soup",
         "bread-roll", "potato-roll", "cinnamon-roll", "chowder", "lobster-base", "shrimp-base",
         "crab-base", "fish-base", "stew-seasoning", "seasoning-mix", "taco-seasoning", "breaded",
-        "nugget", "patty", "burger", "veggie-burger"
+        "nugget", "patty", "burger", "veggie-burger", "chili", "chili-sauce"
       ],
       "exactMayNodes": ["sausage", "bread", "stock", "chicken-cutlet", "fish-fillet"]
     },
@@ -51,7 +51,7 @@
       "mayNodes": [
         "worcestershire-sauce", "seafood-stock", "seafood-mix", "dashi", "curry-paste", "xo-sauce",
         "oyster-sauce", "steak-sauce", "breaded-calamari", "chowder", "lobster-base", "shrimp-base",
-        "crab-base", "bisque"
+        "crab-base", "bisque", "chili-paste", "chili-sauce"
       ],
       "exactMayNodes": []
     },
@@ -60,7 +60,8 @@
       "name": "Crustacean shellfish",
       "nodes": ["crustacean", "shrimp-paste", "shrimp-stock", "xo-sauce", "seafood-mix"],
       "mayNodes": [
-        "seafood-stock", "curry-paste", "roe", "oyster-sauce", "bisque", "chowder", "fish-base"
+        "seafood-stock", "curry-paste", "roe", "oyster-sauce", "bisque", "chowder", "fish-base",
+        "chili-paste"
       ],
       "exactMayNodes": []
     },
@@ -81,7 +82,7 @@
       "id": "peanuts",
       "name": "Peanuts",
       "nodes": ["peanut", "peanut-oil", "peanut-butter"],
-      "mayNodes": ["mixed-nuts", "curry-paste", "chili-oil", "ice-cream"],
+      "mayNodes": ["mixed-nuts", "curry-paste", "chili-oil", "ice-cream", "chili-paste"],
       "exactMayNodes": []
     },
     {
@@ -107,7 +108,8 @@
         "breaded-calamari", "breaded-scallop", "chicken-marsala", "soup", "chowder", "bisque",
         "cream-of-chicken-soup", "chili-seasoning", "stew-seasoning", "seasoning-mix",
         "taco-seasoning", "shrimp-base", "cooked-beef-strip", "breaded", "nugget", "patty",
-        "burger", "veggie-burger", "ice-cream", "cheese-sauce", "cheese-sticks"
+        "burger", "veggie-burger", "ice-cream", "cheese-sauce", "cheese-sticks", "chili",
+        "chili-sauce", "sweet-chili-sauce", "chili-garlic-sauce", "chili-bean-paste"
       ],
       "exactMayNodes": [
         "flour", "noodle", "tortilla", "cracker", "soybean", "flour-blend", "stock",
@@ -142,7 +144,8 @@
         "stew-seasoning", "seasoning-mix", "bisque", "taco-seasoning", "cooked-beef-strip",
         "breaded", "nugget", "patty", "burger", "veggie-burger", "american-cheese", "cotija",
         "milk-powder", "ice-cream", "mozzarella-sticks", "cheese-sticks", "cheddar-cheese-sauce",
-        "cheese-sauce"
+        "cheese-sauce", "chili", "chili-sauce", "sweet-chili-sauce", "chili-garlic-sauce",
+        "chili-bean-paste"
       ],
       "exactMayNodes": [
         "plant-milk", "sausage", "tuna", "bread", "stock", "chicken-cutlet", "fish-fillet"
@@ -156,7 +159,7 @@
         "bagel", "bun", "kale-chip", "hoisin-sauce", "gochujang", "chili-oil", "teriyaki-sauce",
         "breadcrumbs", "cracker", "za-atar", "baguette", "challah", "naan", "flatbread",
         "whole-wheat-bread", "pork-jerky", "stuffed-clam", "bread-roll", "potato-roll",
-        "seasoning-mix", "veggie-burger", "burger"
+        "seasoning-mix", "veggie-burger", "burger", "chili-sauce", "chili-bean-curd"
       ],
       "exactMayNodes": ["bread"]
     }
