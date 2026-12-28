@@ -890,7 +890,7 @@
       "kind": "ingredient",
       "name": "omega-3",
       "parentId": "prepared",
-      "aliases": ["omega 3", "omega3", "DHA"],
+      "aliases": ["omega 3", "omega 3s", "omega3", "DHA"],
       "basis": "unknown",
       "since": 3
     },
