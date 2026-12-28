@@ -259,12 +259,9 @@ def labels_of(folder, wanted, every):
     for row in survey.read_rows(folder, "branded_food.csv"):
         if row["fdc_id"] not in candidates:
             continue
-        # The same tests of a label as survey.labels_for makes.
-        if (row.get("market_country") != survey.COUNTRY or row.get("discontinued_date")
-                or not row.get("ingredients", "").strip()):
-            continue
-        date = max(row.get("modified_date", ""), row.get("available_date", ""))
-        if date < survey.CURRENT_SINCE:
+        # The same test of a label as survey.labels_for makes.
+        date = survey.current(row)
+        if date is None:
             continue
         description, held = candidates[row["fdc_id"]]
         seen = set()
