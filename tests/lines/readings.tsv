@@ -18,7 +18,7 @@ cooks	strong white bread flour	bread flour	strong	egg (may), milk (may), sesame 
 cooks	spelt flour	flour	spelt	wheat (may)	spelt	wheat				
 cooks	rye flour	rye-flour		wheat (may)				wheat		
 cooks	almond flour	almond-flour		tree-nuts (contains)						
-cooks	blanched almond flour	almond flour		tree-nuts (contains), wheat (may)		almond-flour	wheat	wheat		
+cooks	blanched almond flour	almond flour		peanuts (may), tree-nuts (contains), wheat (may)		almond-flour	wheat	peanuts wheat		
 cooks	gluten-free flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	grain-free flour blend	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	paleo flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
@@ -117,7 +117,7 @@ cooks	old-fashioned rolled oats	oats	old-fashioned	none
 cooks	quick-cooking oats	oats	quick-cooking	none						
 cooks	sweetened shredded coconut	coconut		none						
 cooks	unsweetened desiccated coconut	coconut		none						
-cooks	sliced almonds, toasted	almond		tree-nuts (contains)						
+cooks	sliced almonds, toasted	almond		peanuts (may), tree-nuts (contains)				peanuts		
 cooks	chopped pecans	pecan		tree-nuts (contains)						
 cooks	walnut halves	walnut		tree-nuts (contains)						
 cooks	hazelnuts, toasted and skinned	hazelnut	skinned	tree-nuts (contains)						
@@ -130,7 +130,7 @@ cooks	rainbow sprinkles		rainbow sprinkle	none	rainbow sprinkle	soy
 cooks	instant espresso powder	espresso-powder	powder	none	powder					
 cooks	poppy seeds	poppy-seed		none						
 cooks	marzipan		marzipan	none	marzipan	tree-nuts				
-cooks	almond paste	almond	paste	tree-nuts (contains)	paste					
+cooks	almond paste	almond	paste	peanuts (may), tree-nuts (contains)	paste			peanuts		
 cooks	ladyfingers		ladyfinger	none	ladyfinger	wheat egg				
 cooks	mini marshmallows	marshmallow		fish (may)				fish		
 cooks	marshmallow creme	marshmallow	creme	fish (may)	creme	egg		fish		
@@ -896,7 +896,7 @@ cooks	garlic aioli	garlic aioli		egg (contains)
 cooks	ketchup	ketchup		none						
 cooks	creamy peanut butter	peanut-butter		peanuts (contains)						
 cooks	almond butter	almond-butter		tree-nuts (contains)						
-cooks	cashew butter	cashew butter		milk (contains), tree-nuts (contains)			milk	milk		
+cooks	cashew butter	cashew butter		milk (contains), peanuts (may), tree-nuts (contains)			milk	milk peanuts		
 cooks	sunflower seed butter	sunflower-butter		none						
 cooks	chocolate-hazelnut spread		chocolate-hazelnut spread	none	chocolate-hazelnut spread	tree-nuts milk soy hazelnut-spread				
 cooks	apple butter	apple-butter		none						
@@ -1064,7 +1064,7 @@ cooks	shichimi togarashi		shichimi togarashi	none	shichimi togarashi	sesame
 cooks	matcha powder	tea	powder	none	powder					
 cooks	red bean paste		red bean paste	none	red bean paste					
 cooks	tapioca pearls		tapioca pearl	none	tapioca pearl					
-cooks	roasted peanuts, crushed	peanut		peanuts (contains)						
+cooks	roasted peanuts, crushed	peanut		milk (may), peanuts (contains), soy (may)				milk soy		
 cooks	tsuyu		tsuyu	none	tsuyu	soy fish wheat				
 cooks	2 tablespoons soy	soybean		soy (contains), wheat (may)						
 cooks	12 spring roll wrappers, thawed	spring-roll-wrapper		egg (may), soy (may), wheat (may)						
@@ -1083,7 +1083,7 @@ cooks	fresh turmeric root	turmeric	root	none	root
 cooks	pandan leaves		pandan	none	pandan					
 cooks	Thai chiles, smashed	chile	smashed	none						
 cooks	fried shallots	shallot	fried	none	fried	wheat				
-cooks	roasted unsalted peanuts	peanut		peanuts (contains)						
+cooks	roasted unsalted peanuts	peanut		milk (may), peanuts (contains), soy (may)				milk soy		
 cooks	unsweetened coconut cream	coconut cream		milk (contains)		coconut-cream	milk	milk		
 cooks	coconut water	coconut water		none						
 cooks	banana leaves	banana		none						
@@ -1107,7 +1107,7 @@ cooks	Kashmiri chili powder	chili-powder	kashmiri	none	kashmiri
 cooks	tandoori masala		tandoori masala	none	tandoori masala					
 cooks	chaat masala		chaat masala	none	chaat masala					
 cooks	ginger-garlic paste		ginger-garlic paste	none	ginger-garlic paste	ginger garlic				
-cooks	cashews, soaked	cashew	soaked	tree-nuts (contains)						
+cooks	cashews, soaked	cashew	soaked	peanuts (may), tree-nuts (contains)				peanuts		
 cooks	roti		roti	none	roti	wheat				
 cooks	chapati		chapati	none	chapati	wheat				
 cooks	papadums		papadum	none	papadum					
@@ -1207,7 +1207,7 @@ cooks	phyllo pastry	phyllo-dough	pastry	wheat (contains)	pastry
 cooks	kataifi		kataifi	none	kataifi	wheat				
 cooks	shelled pistachios	pistachio	shelled	tree-nuts (contains)						
 cooks	pine nuts, toasted	pine-nut		tree-nuts (contains)						
-cooks	blanched almonds	almond		tree-nuts (contains)						
+cooks	blanched almonds	almond		peanuts (may), tree-nuts (contains)				peanuts		
 cooks	Medjool dates	date		none						
 cooks	halva		halva	none	halva	sesame tree-nuts				
 cooks	tahini sauce	tahini	sauce	sesame (contains)	sauce					
@@ -1248,7 +1248,7 @@ cooks	spätzle		spatzle	none	spatzle	wheat egg
 cooks	sauerkraut, drained		sauerkraut	none	sauerkraut	cabbage				
 cooks	smoked paprika (pimentón)	smoked-paprika		none						
 cooks	piquillo peppers	black-pepper	piquillo	none	piquillo					
-cooks	Marcona almonds	almond		tree-nuts (contains)						
+cooks	Marcona almonds	almond		peanuts (may), tree-nuts (contains)				peanuts		
 cooks	membrillo		membrillo	none	membrillo					
 cooks	black pudding		black pudding	none	black pudding	wheat pork				
 cooks	suet	beef-tallow		none						
@@ -1256,10 +1256,10 @@ cooks	Marmite		marmite	none	marmite	wheat
 cooks	golden caster sugar	granulated-sugar	golden	none	golden					
 cooks	self-raising flour	self-rising-flour		wheat (contains)						
 cooks	digestive biscuits		digestive biscuit	none	digestive biscuit	wheat				
-cooks	raw almonds	almond		tree-nuts (contains)						
+cooks	raw almonds	almond		peanuts (may), tree-nuts (contains)				peanuts		
 cooks	walnuts, roughly chopped	walnut		tree-nuts (contains)						
 cooks	pecan halves	pecan		tree-nuts (contains)						
-cooks	raw cashews	cashew		tree-nuts (contains)						
+cooks	raw cashews	cashew		peanuts (may), tree-nuts (contains)				peanuts		
 cooks	pistachios, shelled and chopped	pistachio	shelled	tree-nuts (contains)						
 cooks	macadamia nuts	macadamia-nut		tree-nuts (contains)						
 cooks	Brazil nuts	brazil-nut		tree-nuts (contains)						
@@ -1267,7 +1267,7 @@ cooks	roasted chestnuts	chestnut		tree-nuts (contains)
 cooks	pine nuts	pine-nut		tree-nuts (contains)						
 cooks	mixed nuts	mixed-nuts		peanuts (may), tree-nuts (contains)						
 cooks	tiger nuts	mixed-nuts	tiger	peanuts (may), tree-nuts (contains)	tiger		tree-nuts	peanuts tree-nuts		
-cooks	sunflower seeds	sunflower-seed		none						
+cooks	sunflower seeds	sunflower-seed		peanuts (may)				peanuts		
 cooks	pumpkin seeds	pumpkin-seed		none						
 cooks	chia seeds	chia-seed		none						
 cooks	ground flaxseed	flaxseed		none						
@@ -1423,7 +1423,7 @@ cooks	kale chips	kale-chip		sesame (may), soy (may), tree-nuts (may)
 cooks	blue-cheese-stuffed olives	cheese-stuffed-olive		milk (contains)						
 cooks	onion rings	onion-ring		egg (may), milk (may), soy (may), wheat (may)						
 cooks	crispy onion rings	onion-ring		egg (may), milk (may), soy (may), wheat (may)						
-cooks	almond-stuffed olives	almond olive	stuffed	tree-nuts (contains)	stuffed					
+cooks	almond-stuffed olives	almond olive	stuffed	peanuts (may), tree-nuts (contains)	stuffed			peanuts		
 cooks	parmesan-stuffed olives	parmesan olive	stuffed	milk (contains)	stuffed					
 cooks	chocolate-covered strawberries	chocolate strawberry	covered	milk (may), soy (may)	covered					
 cooks	4 veggie burgers	veggie-burger		egg (may), milk (may), sesame (may), soy (may), tree-nuts (may), wheat (may)						
@@ -1433,3 +1433,7 @@ cooks	almondmilk	almond-milk		tree-nuts (contains)
 cooks	oatmilk	oat-milk		none						
 cooks	unsweetened cashewmilk	cashew-milk		tree-nuts (contains)						
 cooks	almondmilk yogurt	almond-milk yogurt		milk (contains), tree-nuts (contains)			milk	milk		
+cooks	roasted cashews	cashew		peanuts (may), tree-nuts (contains)						
+cooks	roasted salted almonds	almond		peanuts (may), tree-nuts (contains)						
+cooks	roasted sunflower seeds	sunflower-seed		peanuts (may)						
+cooks	dry roasted peanuts	peanut		milk (may), peanuts (contains), soy (may)				milk		

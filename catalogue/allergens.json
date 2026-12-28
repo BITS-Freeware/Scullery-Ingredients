@@ -28,7 +28,7 @@
         "nugget", "patty", "burger", "veggie-burger", "chili", "chili-sauce", "coconut-milk-powder",
         "cookie-butter"
       ],
-      "exactMayNodes": ["sausage", "bread", "stock", "chicken-cutlet", "fish-fillet"]
+      "exactMayNodes": ["sausage", "bread", "stock", "chicken-cutlet", "fish-fillet", "peanut"]
     },
     {
       "id": "egg",
@@ -88,7 +88,7 @@
         "mixed-nuts", "curry-paste", "chili-oil", "ice-cream", "chili-paste", "frozen-yogurt",
         "cookie-butter"
       ],
-      "exactMayNodes": []
+      "exactMayNodes": ["almond", "cashew", "sunflower-seed"]
     },
     {
       "id": "wheat",
@@ -155,7 +155,8 @@
         "cookie-butter"
       ],
       "exactMayNodes": [
-        "plant-milk", "sausage", "tuna", "bread", "stock", "chicken-cutlet", "fish-fillet"
+        "plant-milk", "sausage", "tuna", "bread", "stock", "chicken-cutlet", "fish-fillet",
+        "peanut"
       ]
     },
     {

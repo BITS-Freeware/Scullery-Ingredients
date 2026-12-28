@@ -23,74 +23,85 @@
       "kind": "ingredient",
       "name": "almond",
       "parentId": "tree-nut",
-      "aliases": ["slivered almond", "blanched almond", "marcona almond"]
+      "aliases": ["slivered almond", "blanched almond", "marcona almond"],
+      "basis": "surveyed"
     },
     {
       "id": "walnut",
       "kind": "ingredient",
       "name": "walnut",
       "parentId": "tree-nut",
-      "aliases": ["walnut half"]
+      "aliases": ["walnut half"],
+      "basis": "whole"
     },
     {
       "id": "pecan",
       "kind": "ingredient",
       "name": "pecan",
       "parentId": "tree-nut",
-      "aliases": ["pecan half"]
+      "aliases": ["pecan half"],
+      "basis": "whole"
     },
     {
       "id": "cashew",
       "kind": "ingredient",
       "name": "cashew",
-      "parentId": "tree-nut"
+      "parentId": "tree-nut",
+      "basis": "surveyed"
     },
     {
       "id": "pistachio",
       "kind": "ingredient",
       "name": "pistachio",
-      "parentId": "tree-nut"
+      "parentId": "tree-nut",
+      "basis": "whole"
     },
     {
       "id": "hazelnut",
       "kind": "ingredient",
       "name": "hazelnut",
       "parentId": "tree-nut",
-      "aliases": ["filbert"]
+      "aliases": ["filbert"],
+      "basis": "whole"
     },
     {
       "id": "macadamia-nut",
       "kind": "ingredient",
       "name": "macadamia nut",
       "parentId": "tree-nut",
-      "aliases": ["macadamia"]
+      "aliases": ["macadamia"],
+      "basis": "whole"
     },
     {
       "id": "pine-nut",
       "kind": "ingredient",
       "name": "pine nut",
       "parentId": "tree-nut",
-      "aliases": ["pignoli"]
+      "aliases": ["pignoli"],
+      "basis": "whole"
     },
     {
       "id": "brazil-nut",
       "kind": "ingredient",
       "name": "brazil nut",
-      "parentId": "tree-nut"
+      "parentId": "tree-nut",
+      "basis": "whole"
     },
     {
       "id": "chestnut",
       "kind": "ingredient",
       "name": "chestnut",
       "parentId": "tree-nut",
-      "aliases": ["roasted chestnut"]
+      "aliases": ["roasted chestnut"],
+      "basis": "whole"
     },
     {
       "id": "peanut",
       "kind": "ingredient",
       "name": "peanut",
       "parentId": "nut",
-      "aliases": ["roasted peanut", "dry-roasted peanut"]
+      "aliases": ["roasted peanut", "dry-roasted peanut"],
+      "basis": "surveyed"
     },
     {
       "id": "mixed-nuts",
@@ -98,6 +109,7 @@
       "name": "nuts",
       "parentId": "nut",
       "aliases": ["mixed nuts", "nut"],
+      "basis": "surveyed",
       "contains": ["tree-nut"],
       "mayContain": ["peanut"]
     },
@@ -113,40 +125,46 @@
       "name": "sesame seed",
       "parentId": "seed",
       "aliases": ["sesame", "toasted sesame seed", "black sesame seed"],
+      "basis": "whole",
       "aisle": "Spices & Baking"
     },
     {
       "id": "sunflower-seed",
       "kind": "ingredient",
       "name": "sunflower seed",
-      "parentId": "seed"
+      "parentId": "seed",
+      "basis": "surveyed"
     },
     {
       "id": "pumpkin-seed",
       "kind": "ingredient",
       "name": "pumpkin seed",
       "parentId": "seed",
-      "aliases": ["pepita"]
+      "aliases": ["pepita"],
+      "basis": "whole"
     },
     {
       "id": "chia-seed",
       "kind": "ingredient",
       "name": "chia seed",
       "parentId": "seed",
-      "aliases": ["chia"]
+      "aliases": ["chia"],
+      "basis": "whole"
     },
     {
       "id": "flaxseed",
       "kind": "ingredient",
       "name": "flaxseed",
       "parentId": "seed",
-      "aliases": ["flax seed", "flaxseed meal", "ground flaxseed", "flax egg", "linseed"]
+      "aliases": ["flax seed", "flaxseed meal", "ground flaxseed", "flax egg", "linseed"],
+      "basis": "whole"
     },
     {
       "id": "poppy-seed",
       "kind": "ingredient",
       "name": "poppy seed",
       "parentId": "seed",
+      "basis": "whole",
       "aisle": "Spices & Baking"
     },
     {
@@ -154,7 +172,8 @@
       "kind": "ingredient",
       "name": "hemp seed",
       "parentId": "seed",
-      "aliases": ["hemp heart"]
+      "aliases": ["hemp heart"],
+      "basis": "whole"
     }
   ]
 }
