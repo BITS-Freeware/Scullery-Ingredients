@@ -143,7 +143,7 @@ chicken breast cutlets		wheat milk egg soy	chicken	chicken-cutlet chicken-breast
 chicken cutlets, pounded thin		wheat milk egg soy	chicken	chicken-cutlet	
 chicken fillets		wheat milk egg soy	chicken	chicken-cutlet	
 2 boneless skinless chicken breast cutlets		wheat milk egg soy	chicken	chicken-cutlet chicken-breast	
-grilled beef strips		soy wheat	beef	cooked-beef-strip	
+grilled beef strips		soy wheat sesame	beef	cooked-beef-strip	
 breaded chicken cutlets		wheat milk egg soy	chicken	breaded-chicken	
 deli turkey			turkey	deli-turkey	
 sliced deli turkey breast			turkey	deli-turkey	
@@ -173,10 +173,10 @@ yeast rolls	wheat	egg milk sesame soy		bread-roll
 2 breaded pork chops		wheat milk egg soy	pork	pork-chop breaded	
 turkey burgers		wheat milk egg soy sesame	turkey	turkey burger	
 sausage patties		wheat milk egg soy		sausage patty	
-beef strips		soy wheat	beef	cooked-beef-strip	
-beef, cut into strips			beef	beef	soy wheat
+beef strips		soy wheat sesame	beef	cooked-beef-strip	
+beef, cut into strips			beef	beef	soy wheat sesame
 beef sirloin, cut into thin strips			beef		soy wheat
-beef strip steak			beef	steak	soy wheat
+beef strip steak			beef	steak	soy wheat sesame
 chicken fries		wheat milk egg soy	chicken	chicken-nugget	
 chicken dippers		wheat milk egg soy	chicken	chicken-nugget	
 chicken breast fries		wheat milk egg soy	chicken	chicken-nugget	
