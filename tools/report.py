@@ -350,7 +350,7 @@ def compare(old, new):
     report = {key: [] for key in (
         "loosenings", "added", "aliasesAdded", "aliasesRemoved", "moved", "retired",
         "leftOut", "nowUnknown", "nowEstablished", "grew", "readsDifferently", "noLongerRead", "weights", "swaps", "swapsRemoved",
-        "preparationWords", "narrowed", "byTable", "followed")}
+        "preparationWords", "narrowed", "byTable", "followed", "madeUp")}
     loose = report["loosenings"]
     for identifier, entry in new.by_id.items():
         before = old.by_id.get(identifier)
@@ -430,10 +430,17 @@ def compare(old, new):
         for text, was, now in both:
             if was != now and was:  # a name the last build left unread held nothing there
                 readings.append(("name", text, was, now))
-    readings += [("line", *change) for change in changed_lines(old, new) if change[1]]
+    joined = [change for change in changed_lines(old, new) if change[1]]
+    readings += [("line", *change) for change in joined]
     # The test lines of both sides, so that taking one out hides nothing.
     told = {text for _, text, _, _ in readings}
-    for text in dict.fromkeys(lines.texts(old.root) + lines.texts(new.root)):
+    tested = dict.fromkeys(lines.texts(old.root) + lines.texts(new.root))
+    # The lines this report made up by joining two names, and that nobody
+    # wrote as a test line. They are listed apart: each counts as any
+    # other loosening does, and the fingerprint covers it, but a reader
+    # weighs "cookie butter bean" differently from a line a cook writes.
+    report["madeUp"] = sorted({text for text, _, _ in joined} - set(tested))
+    for text in tested:
         was, now = old.names.find(text), new.names.find(text)
         if was != now and was and text not in told:
             readings.append(("line", text, was, now))
@@ -612,6 +619,19 @@ def markdown(report):
         lines += [f"**{len(report['loosenings'])} loosenings need the maintainer's approval.** "
                   "To approve them, the maintainer adds this label to the pull request:",
                   "", f"    {APPROVAL}{mark}", ""]
+        made = set(report["madeUp"])
+
+        def made_up(item):
+            # A made-up line that now reads as nothing is a "name gone".
+            return item["what"] in ("line", "name gone") and item["name"] in made
+        count = sum(made_up(item) for item in report["loosenings"])
+        if count:
+            lines += [("Of them, 1 is on a line that this report made up by joining two names "
+                       "and that isn't a test line. It is listed apart below, and the label "
+                       "covers it too.") if count == 1 else
+                      (f"Of them, {count} are on lines that this report made up by joining two "
+                       "names and that aren't test lines. They are listed apart below, and the "
+                       "label covers them too."), ""]
         warnings = [i for i in report["loosenings"] if "allergens" in i or i["what"] == "class"]
         tests = [i for i in report["loosenings"] if i["what"] == "test line"]
         records = [i for i in report["loosenings"] if i["what"] == "app readings"]
@@ -619,9 +639,16 @@ def markdown(report):
         others = [i for i in report["loosenings"]
                   if i not in warnings and i not in tests and i not in records
                   and i not in tables]
+        apart = "on lines made up from two names"
         for title, items in (("The Phase 1 table", tables),
-                             ("Allergen warnings lost", warnings),
-                             ("Other contents lost, or a reading narrowed", others),
+                             ("Allergen warnings lost",
+                              [i for i in warnings if not made_up(i)]),
+                             (f"Allergen warnings lost {apart}",
+                              [i for i in warnings if made_up(i)]),
+                             ("Other contents lost, or a reading narrowed",
+                              [i for i in others if not made_up(i)]),
+                             (f"Other contents lost, or a reading narrowed, {apart}",
+                              [i for i in others if made_up(i)]),
                              ("Test lines removed, or expecting less", tests),
                              ("Test lines with no recorded reading by the app", records)):
             if items:
