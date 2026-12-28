@@ -72,7 +72,7 @@
       ],
       "mayNodes": [
         "almond-extract", "non-dairy-milk", "plant-butter", "vegan-cheese", "mixed-nuts",
-        "kale-chip", "mortadella"
+        "kale-chip", "mortadella", "veggie-burger"
       ],
       "exactMayNodes": ["plant-milk"]
     },

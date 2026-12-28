@@ -1387,6 +1387,6 @@ cooks	crispy onion rings	onion-ring		egg (may), milk (may), soy (may), wheat (ma
 cooks	almond-stuffed olives	almond olive	stuffed	tree-nuts (contains)	stuffed					
 cooks	parmesan-stuffed olives	parmesan olive	stuffed	milk (contains)	stuffed					
 cooks	chocolate-covered strawberries	chocolate strawberry	covered	milk (may), soy (may)	covered					
-cooks	4 veggie burgers	veggie-burger		egg (may), milk (may), sesame (may), soy (may), wheat (may)						
-cooks	plant-based burger patties	veggie-burger		egg (may), milk (may), sesame (may), soy (may), wheat (may)						
+cooks	4 veggie burgers	veggie-burger		egg (may), milk (may), sesame (may), soy (may), tree-nuts (may), wheat (may)						
+cooks	plant-based burger patties	veggie-burger		egg (may), milk (may), sesame (may), soy (may), tree-nuts (may), wheat (may)						
 cooks	black bean burgers	black-bean burger		egg (may), milk (may), soy (may), wheat (may)						
