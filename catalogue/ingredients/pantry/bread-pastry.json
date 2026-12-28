@@ -182,6 +182,7 @@
       "kind": "ingredient",
       "name": "sesame stick",
       "parentId": "pantry",
+      "aliases": ["sesame stix"],
       "basis": "surveyed",
       "contains": ["sesame-seed"],
       "since": 3

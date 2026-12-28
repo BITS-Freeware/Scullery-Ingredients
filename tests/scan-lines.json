@@ -3599,6 +3599,590 @@
     {
       "line": "yams",
       "reason": "No allergen is hidden. The labels with more words before the name that declare milk are candied yams in a syrup with butter."
+    },
+    {
+      "line": "almonds",
+      "reason": "No allergen is hidden. The labels that declare milk or soy are flavored and coated almonds, such as smoked, tamari, and chocolate almonds, named so, and mixes that name almonds first. The labels with more words before the name that declare wheat are wasabi and soy sauce almonds, Jordan almonds, and cereal bars."
+    },
+    {
+      "line": "peanuts",
+      "reason": "No allergen is hidden. The labels that declare milk, egg, tree nuts, wheat, or sesame are candy bars, chocolate candies, and trail mixes that name peanuts first, and flavored peanuts such as wasabi, Cajun, and Japanese-style ones, named so."
+    },
+    {
+      "line": "cashews",
+      "reason": "No allergen is hidden. The labels with more words before the name that declare milk or soy are chocolate-covered cashews, named so."
+    },
+    {
+      "line": "pecans",
+      "reason": "No allergen is hidden. The labels that declare milk or soy are praline, cinnamon, toffee, and chocolate pecans, named so, and mixes that name pecans first. The labels with more words before the name that declare wheat are honey vanilla bourbon pecans, honey glazed pecans, and cereal bars."
+    },
+    {
+      "line": "roasted peanuts",
+      "reason": "No allergen is hidden. The labels that declare milk, tree nuts, or wheat are trail mixes that name roasted peanuts first, chocolate and toffee kinds, and honey roasted peanuts, which have a row of their own under “Open work” in STATUS.md. The labels with more words before the name that declare sesame are snack mixes that name roasted peanuts last."
+    },
+    {
+      "line": "sunflower seeds",
+      "reason": "No allergen is hidden. The labels that declare tree nuts are mixes of seeds, fruit, and nuts that name sunflower seeds first. The labels with more words before the name that declare milk or soy are ranch, nacho cheese, and barbecue flavored sunflower seeds, named so."
+    },
+    {
+      "line": "sunflower kernels",
+      "reason": "No allergen is hidden. The labels that declare soy are energy mixes that name sunflower kernels first, and three roasted kinds: two dry roasted ones seasoned with hydrolyzed soy protein, and one roasted in “soybean and/or peanut” oil (records 2495215, 2491211, and 2391262). The survey for sunflower seeds counts soy on 4 of 199 labels, which is below the level at which a survey shows a possible allergen."
+    },
+    {
+      "line": "nuts",
+      "reason": "No allergen is hidden. The labels that declare milk, wheat, or soy are flavored nuts, mixes of nuts with chocolate or seeds, and soy nuts, each named for what it is. The labels with more words before the name that declare egg are chocolate mixes, soup nuts, and a muffin batter."
+    },
+    {
+      "line": "pumpkin seeds",
+      "reason": "Hides wheat. Of 78 labels, 7 declare wheat. They are salted pumpkin seeds in the shell from 6 makers, whose salt coating holds wheat flour (records 2615097, 2641833, and 2668381 among them). The survey for pumpkin seeds counts wheat on 6 of 145 labels, which is below the level at which a survey shows a possible allergen, so the entry gives no wheat warning. A possible wheat would only tighten. It is a row of “Open work” in STATUS.md. The labels with more words before the name that declare sesame are a spicy seed mix and a flatbread."
+    },
+    {
+      "line": "walnuts",
+      "reason": "No allergen is hidden. The labels with more words before the name that declare milk, wheat, or soy are chocolate-covered and flavored walnuts, such as garlic parmesan ones, and an ice cream."
+    },
+    {
+      "line": "honey roasted peanuts",
+      "reason": "Hides milk and wheat. Of 73 labels, 4 declare milk and 13 wheat. The line reads in full as honey and peanut, which warns of possible soy and not of wheat. The labels are peanuts in a honey coating, and a survey run for this batch counts wheat on 11 of 69 labels from 9 makers. An entry for them breaks “honey-roasted peanut butter” on lines made up of two names, so it comes in a pull request of its own. It is a row of “Open work” in STATUS.md. The labels with more words before the name that declare tree nuts or sesame are trail mixes that name honey roasted peanuts last."
+    },
+    {
+      "line": "nut bars",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 61 labels, 12 declare milk and 37 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “bars” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "salted peanuts",
+      "reason": "No allergen is hidden. The labels that declare tree nuts or sesame are nut mixes and trail mixes that name salted peanuts first, and two labels whose lists name a blend of nut oils, one of them with sesame seeds (records 2549619 and 2553048). The labels with more words before the name that declare milk or wheat are trail mixes with chocolate candies that name salted peanuts last."
+    },
+    {
+      "line": "pepitas",
+      "reason": "No allergen is hidden. The labels that declare tree nuts are mixes of pepitas with nuts, which name the pepitas first. The labels with more words before the name that declare soy or milk are glazed and herb-seasoned pepitas, named so."
+    },
+    {
+      "line": "virginia peanuts",
+      "reason": "Hides milk, as a dish or a snack. Of 50 labels, 8 declare milk. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “virginia” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "hazelnuts",
+      "reason": "No allergen is hidden. The labels that declare milk, egg, peanuts, wheat, or soy are chocolates, wafers, and filled candies that name hazelnut first, and sweet and spicy hazelnuts."
+    },
+    {
+      "line": "nut mix",
+      "reason": "Hides milk, soy, and sesame, as a dish or a snack. Of 43 labels, 9 declare milk, 10 soy, and 5 sesame. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “mix” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "pecan pie",
+      "reason": "Hides milk, egg, wheat, and soy, as a dish or a snack. Of 39 labels, 25 declare milk, 38 egg, 38 wheat, and 11 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “pie” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "almond granola",
+      "reason": "Hides milk, wheat, and soy, as a dish or a snack. Of 36 labels, 5 declare milk, 4 wheat, and 6 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “granola” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "macadamia nuts",
+      "reason": "Hides peanuts. Of 35 labels, 4 declare peanuts. They are roasted and salted macadamia nuts from 3 makers, roasted in peanut oil (records 2365439, 2609249, and 2629983), and one blend of cashews and macadamia nuts. Counted with the roasted and salted kinds, macadamia nuts show peanuts on 3 of 65 labels, which is below the level at which a survey shows a possible allergen, so the entry gives no peanut warning. A possible peanut would only tighten. It is a row of “Open work” in STATUS.md. The labels with more words before the name that declare milk or soy are chocolate-covered macadamia nuts, named so."
+    },
+    {
+      "line": "peanut clusters",
+      "reason": "Hides milk and egg, as a dish or a snack. Of 34 labels, 34 declare milk and 3 egg. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “clusters” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "chocolate peanuts",
+      "reason": "Hides tree nuts, as a dish or a snack. Of 33 labels, 3 declare tree nuts. The line reads in full as chocolate and peanut, and the labels are chocolate-covered peanuts and candy mixes. It is on the list for Phase 3."
+    },
+    {
+      "line": "sesame seeds",
+      "reason": "No allergen is hidden. The labels with more words before the name that declare milk are a seasoning blend of sesame seeds, garlic, and onion, and one more."
+    },
+    {
+      "line": "dry roasted peanuts",
+      "reason": "No allergen is hidden. The labels with more words before the name that declare milk or tree nuts are chocolate kinds and trail mixes that name dry roasted peanuts last."
+    },
+    {
+      "line": "almond bars",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 29 labels, 10 declare milk and 14 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “bars” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "toffee peanuts",
+      "reason": "Hides milk, as a dish or a snack. Of 27 labels, 24 declare milk. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “toffee” over. It is on the list for Phase 3. The labels with more words before the name that declare tree nuts, wheat, or sesame are longer names of the same kind of snack, and mixes that hold it."
+    },
+    {
+      "line": "nut clusters",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 26 labels, 10 declare milk and 12 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “clusters” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "peanut brittle",
+      "reason": "Hides milk, as a dish or a snack. Of 26 labels, 9 declare milk. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “brittle” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "salted roasted peanuts",
+      "reason": "No allergen is hidden. The labels that declare tree nuts are nut mixes that name salted roasted peanuts first."
+    },
+    {
+      "line": "flavored almonds",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 12 labels, 8 declare milk and 7 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “flavored” over. It is on the list for Phase 3. The labels with more words before the name that declare wheat are longer names of the same kind of snack, and mixes that hold it."
+    },
+    {
+      "line": "almond cereal",
+      "reason": "Hides wheat and soy, as a dish or a snack. Of 24 labels, 12 declare wheat and 8 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “cereal” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "covered peanuts",
+      "reason": "Hides milk, as a dish or a snack. Of 8 labels, 8 declare milk. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “covered” over. It is on the list for Phase 3. The labels with more words before the name that declare tree nuts are longer names of the same kind of snack, and mixes that hold it."
+    },
+    {
+      "line": "peanut spread",
+      "reason": "Hides milk, as a dish or a snack. Of 24 labels, 8 declare milk. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “spread” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "jumbo sunflower seeds",
+      "reason": "No allergen is hidden. The labels with more words before the name that declare milk are ranch, cheese, and other flavored jumbo sunflower seeds of 2 makers, named so."
+    },
+    {
+      "line": "nut granola",
+      "reason": "Hides milk and wheat, as a dish or a snack. Of 22 labels, 13 declare milk and 3 wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “granola” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "pistachio kernels",
+      "reason": "No allergen is hidden. The labels that declare peanuts are flavored pistachio kernels of 2 makers, such as spicy Cajun and hot and spicy ones, made with peanut oil and named for their flavor. The app leaves “kernels” over and reads the line as pistachio. Counted with the roasted and salted kinds, pistachios show peanuts on 2 of 172 labels, which is below the level at which a survey shows a possible allergen."
+    },
+    {
+      "line": "nut muffins",
+      "reason": "Hides milk, egg, wheat, and soy, as a dish or a snack. Of 21 labels, 21 declare milk, 20 egg, 21 wheat, and 17 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “muffins” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "jordan almonds",
+      "reason": "Hides wheat, as a dish or a snack. Of 20 labels, 4 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “jordan” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "shelled pistachios",
+      "reason": "No allergen is hidden. The labels with more words before the name that declare peanuts are one unsalted kind roasted in peanut oil (record 2383881) and one salt and pepper kind. Counted with the roasted and salted kinds, pistachios show peanuts on 2 of 172 labels, which is below the level at which a survey shows a possible allergen."
+    },
+    {
+      "line": "salt cashews",
+      "reason": "No allergen is hidden. The labels that declare milk are sea salt cashews with chocolate, balsamic vinegar, or cracked pepper, named so. The app reads “salt” as an entry."
+    },
+    {
+      "line": "smoked almonds",
+      "reason": "Hides soy. Of 17 labels, 12 declare soy. They are smoked almonds seasoned with hydrolyzed soy protein, from 8 makers (record 2394963 among them). The app leaves “smoked” over and reads the line as almond. Smoked almonds are a snack that cooks also chop into dishes, and the catalogue has no entry for them. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "macadamias",
+      "reason": "No allergen is hidden. The labels that declare milk or soy are chocolate macadamias and mixes of nuts and cheese that name macadamias first."
+    },
+    {
+      "line": "poppy seed dressing",
+      "reason": "Hides egg, on a sauce, a dip, a dressing, or a seasoning. Of 16 labels, 5 declare egg. It only shares the entry’s word and is a food the catalogue lacks. The app leaves “dressing” over. Such foods are reviewed with the condiments and the pantry, and it is on the list for Phase 3 until then."
+    },
+    {
+      "line": "unsalted peanuts",
+      "reason": "No allergen is hidden. The labels that declare tree nuts are nut mixes that name unsalted peanuts first."
+    },
+    {
+      "line": "praline pecans",
+      "reason": "Hides milk, as a dish or a snack. Of 13 labels, 5 declare milk. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “praline” over. It is on the list for Phase 3. The labels with more words before the name that declare soy are longer names of the same kind of snack, and mixes that hold it."
+    },
+    {
+      "line": "almond bark",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 14 labels, 13 declare milk and 13 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “bark” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "almond biscotti",
+      "reason": "Hides milk, egg, wheat, and soy, as a dish or a snack. Of 14 labels, 14 declare milk, 14 egg, 14 wheat, and 4 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “biscotti” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "peanuts candy",
+      "reason": "Hides milk, as a dish or a snack. Of 14 labels, 4 declare milk. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “candy” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "sesame",
+      "reason": "No allergen is hidden. The labels that declare soy are seed blends and a rice dish that name sesame first. The labels with more words before the name that declare wheat are sesame crackers and a dressing."
+    },
+    {
+      "line": "coated peanuts",
+      "reason": "Hides milk and wheat, as a dish or a snack. Of 13 labels, 5 declare milk and 6 wheat. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “coated” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "covered cashews",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 13 labels, 11 declare milk and 12 soy. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “covered” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "mountain peanuts",
+      "reason": "Hides milk and tree nuts, as a dish or a snack. Of 13 labels, 13 declare milk and 13 tree nuts. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “mountain” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "peanut sauce",
+      "reason": "Hides wheat and sesame, on a sauce, a dip, a dressing, or a seasoning. Of 13 labels, 6 declare wheat and 9 sesame. It only shares the entry’s word and is a food the catalogue lacks. The app leaves “sauce” over. Such foods are reviewed with the condiments and the pantry, and it is on the list for Phase 3 until then."
+    },
+    {
+      "line": "crunch peanuts",
+      "reason": "Hides milk and wheat, as a dish or a snack. Of 12 labels, 2 declare milk. Of 10 labels, 10 declare wheat. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “crunch” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "macadamia nut cookies",
+      "reason": "Hides milk, egg, wheat, and soy, as a dish or a snack. Of 12 labels, 12 declare milk, 11 egg, 12 wheat, and 11 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “cookies” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "mix peanuts",
+      "reason": "Hides milk and tree nuts, as a dish or a snack. Of 6 labels, 5 declare milk and 4 tree nuts. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “mix” over. It is on the list for Phase 3. The labels with more words before the name that declare wheat are longer names of the same kind of snack, and mixes that hold it."
+    },
+    {
+      "line": "cinnamon almonds",
+      "reason": "Hides milk, wheat, and soy, as a dish or a snack. Of 11 labels, 5 declare milk, 3 wheat, and 5 soy. The line reads in full as cinnamon and almond, and the labels are almonds in a cinnamon sugar glaze. It is on the list for Phase 3."
+    },
+    {
+      "line": "salted pumpkin seeds",
+      "reason": "Hides wheat. Of 11 labels, 4 declare wheat. They are pumpkin seeds in the shell with a salt coating that holds wheat flour, from 3 makers. The same finding is under “pumpkin seeds.” It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "chia bar",
+      "reason": "Hides tree nuts, as a dish or a snack. Of 10 labels, 10 declare tree nuts. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “bar” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "pine nut hummus",
+      "reason": "Hides sesame, on a sauce, a dip, a dressing, or a seasoning. Of 10 labels, 10 declare sesame. It only shares the entry’s word and is a food the catalogue lacks. The app leaves “hummus” over. Such foods are reviewed with the condiments and the pantry, and it is on the list for Phase 3 until then."
+    },
+    {
+      "line": "salted macadamia nuts",
+      "reason": "Hides peanuts. Of 10 labels, 2 declare peanuts. Both are salted macadamia nuts roasted in peanut oil. The same finding is under “macadamia nuts.” It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "seasoned peanuts",
+      "reason": "Hides tree nuts and wheat, as a dish or a snack. Of 4 labels, 2 declare tree nuts and 2 wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “seasoned” over. It is on the list for Phase 3. The labels with more words before the name that declare milk or sesame are longer names of the same kind of snack, and mixes that hold it."
+    },
+    {
+      "line": "candied pecans",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 9 labels, 2 declare milk and 2 soy. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “candied” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cinnamon pecans",
+      "reason": "Hides milk, as a dish or a snack. Of 9 labels, 4 declare milk. The line reads in full as cinnamon and pecan, and the labels are pecans in a cinnamon sugar glaze. It is on the list for Phase 3."
+    },
+    {
+      "line": "salted almonds",
+      "reason": "No allergen is hidden. The labels with more words before the name that declare milk or soy are chocolate-covered salted almonds and snack assortments."
+    },
+    {
+      "line": "sesame dressing",
+      "reason": "Hides wheat and soy, on a sauce, a dip, a dressing, or a seasoning. Of 9 labels, 7 declare wheat and 8 soy. It only shares the entry’s word and is a food the catalogue lacks. The app leaves “dressing” over. Such foods are reviewed with the condiments and the pantry, and it is on the list for Phase 3 until then."
+    },
+    {
+      "line": "chocolate hazelnut",
+      "reason": "Hides wheat, as a dish or a snack. Of 8 labels, 3 declare wheat. The line reads in full as chocolate and hazelnut, and the labels are wafers, spreads, and candies in that flavor. It is on the list for Phase 3."
+    },
+    {
+      "line": "glazed pecans",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 8 labels, 5 declare milk and 2 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “glazed” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "mix almonds",
+      "reason": "Hides soy, as a dish or a snack. Of 3 labels, 2 declare soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “mix” over. It is on the list for Phase 3. The labels with more words before the name that declare wheat are longer names of the same kind of snack, and mixes that hold it."
+    },
+    {
+      "line": "toffee pecans",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 8 labels, 8 declare milk and 2 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “toffee” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "almond cookies",
+      "reason": "Hides milk, egg, and wheat, as a dish or a snack. Of 7 labels, 5 declare milk, 7 egg, and 6 wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “cookies” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "almond dip",
+      "reason": "Hides sesame, on a sauce, a dip, a dressing, or a seasoning. Of 7 labels, 6 declare sesame. It only shares the entry’s word and is a food the catalogue lacks. The app leaves “dip” over. Such foods are reviewed with the condiments and the pantry, and it is on the list for Phase 3 until then."
+    },
+    {
+      "line": "almond toffee",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 7 labels, 7 declare milk and 6 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “toffee” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cashew dip",
+      "reason": "Hides sesame, on a sauce, a dip, a dressing, or a seasoning. Of 7 labels, 2 declare sesame. It only shares the entry’s word and is a food the catalogue lacks. The app leaves “dip” over. Such foods are reviewed with the condiments and the pantry, and it is on the list for Phase 3 until then."
+    },
+    {
+      "line": "dipped almonds",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 7 labels, 5 declare milk and 5 soy. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “dipped” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "dipped peanuts",
+      "reason": "Hides milk, as a dish or a snack. Of 7 labels, 7 declare milk. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “dipped” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "flavored peanuts",
+      "reason": "Hides milk, as a dish or a snack. Of 7 labels, 3 declare milk. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “flavored” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "glazed walnuts",
+      "reason": "Hides soy, as a dish or a snack. Of 7 labels, 3 declare soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “glazed” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "pecan brittle",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 7 labels, 4 declare milk and 4 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “brittle” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "poppy seed muffins",
+      "reason": "Hides milk, egg, wheat, and soy, as a dish or a snack. Of 7 labels, 6 declare milk, 6 egg, 7 wheat, and 4 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “muffins” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "seasoned cashews",
+      "reason": "Hides sesame, as a dish or a snack. Of 7 labels, 6 declare sesame. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “seasoned” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "almond snacks",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 6 labels, 2 declare milk and 2 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “snacks” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "bourbon pecans",
+      "reason": "Hides milk and wheat, as a dish or a snack. Of 6 labels, 3 declare milk and 3 wheat. The line reads in full as whiskey and pecan, and the labels are pecans glazed with honey, vanilla, and bourbon. It is on the list for Phase 3."
+    },
+    {
+      "line": "cashew bars",
+      "reason": "Hides soy, as a dish or a snack. Of 6 labels, 5 declare soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “bars” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "covered macadamias",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 6 labels, 6 declare milk and 6 soy. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “covered” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "healthy peanuts",
+      "reason": "Hides tree nuts, as a dish or a snack. Of 6 labels, 6 declare tree nuts. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “healthy” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "nut cake",
+      "reason": "Hides milk, egg, wheat, and soy, as a dish or a snack. Of 6 labels, 2 declare milk, 6 egg, 6 wheat, and 4 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “cake” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "pecan tarts",
+      "reason": "Hides milk, egg, wheat, and soy, as a dish or a snack. Of 6 labels, 6 declare milk, 6 egg, 6 wheat, and 4 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “tarts” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "salt almonds",
+      "reason": "No allergen is hidden. The labels with more words before the name that declare milk or soy are chocolate sea salt almonds, named so."
+    },
+    {
+      "line": "sesame breadsticks",
+      "reason": "Hides wheat, as a dish or a snack. Of 6 labels, 6 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “breadsticks” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "smokehouse almonds",
+      "reason": "Hides soy, as a dish or a snack. Of 6 labels, 6 declare soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “smokehouse” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "toffee almonds",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 6 labels, 6 declare milk and 2 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “toffee” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "truffle almonds",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 6 labels, 2 declare milk. Of 4 labels, 2 declare soy. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “truffle” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "almond crisps",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 5 labels, 5 declare milk and 4 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “crisps” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "almond thins",
+      "reason": "Hides milk and wheat, as a dish or a snack. Of 5 labels, 4 declare milk and 5 wheat. The line reads in full as almond, and the labels are thin almond cookies. It is on the list for Phase 3."
+    },
+    {
+      "line": "cajun peanuts",
+      "reason": "Hides milk, tree nuts, wheat, and sesame, as a dish or a snack. Of 5 labels, 2 declare milk, 3 tree nuts, 4 wheat, and 3 sesame. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “cajun” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cane almonds",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 5 labels, 5 declare milk and 5 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “cane” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cashew peanuts",
+      "reason": "Hides milk, as a dish or a snack. Of 5 labels, 5 declare milk. The line reads in full as cashew and peanut, and all five labels are one chocolate caramel candy. It is on the list for Phase 3."
+    },
+    {
+      "line": "crunchy peanuts",
+      "reason": "Hides wheat, as a dish or a snack. Of 5 labels, 3 declare wheat. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “crunchy” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "flavored cashews",
+      "reason": "Hides milk, as a dish or a snack. Of 5 labels, 2 declare milk. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “flavored” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "flavored sunflower seeds",
+      "reason": "Hides milk, as a dish or a snack. Of 5 labels, 2 declare milk. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “flavored” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "glazed cashews",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 5 labels, 2 declare milk and 2 soy. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “glazed” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "hazelnut wafer",
+      "reason": "Hides wheat and soy, as a dish or a snack. Of 5 labels, 4 declare wheat and 2 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “wafer” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "macadamia cookies",
+      "reason": "Hides milk, egg, wheat, and soy, as a dish or a snack. Of 5 labels, 3 declare milk, 3 egg, 5 wheat, and 3 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “cookies” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "monster peanuts",
+      "reason": "Hides milk and wheat, as a dish or a snack. Of 5 labels, 5 declare milk and 5 wheat. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “monster” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "nut crunch",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 5 labels, 4 declare milk and 4 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “crunch” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "peanut crunch",
+      "reason": "Hides milk, as a dish or a snack. Of 5 labels, 3 declare milk. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “crunch” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "pecan cookies",
+      "reason": "Hides milk, egg, wheat, and soy, as a dish or a snack. Of 5 labels, 5 declare milk, 5 egg, 5 wheat, and 5 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “cookies” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "sesame sauce",
+      "reason": "Hides wheat and soy, on a sauce, a dip, a dressing, or a seasoning. Of 5 labels, 5 declare wheat and 5 soy. It only shares the entry’s word and is a food the catalogue lacks. The app leaves “sauce” over. Such foods are reviewed with the condiments and the pantry, and it is on the list for Phase 3 until then."
+    },
+    {
+      "line": "caramel cashews",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 4 labels, 4 declare milk and 4 soy. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “caramel” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "caramel pecans",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 4 labels, 3 declare milk and 3 soy. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “caramel” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "cashew almond",
+      "reason": "No allergen is hidden. The labels that declare milk or soy are a snack mix and a flavored blend of cashews and almonds."
+    },
+    {
+      "line": "coated almonds",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 4 labels, 2 declare milk and 2 soy. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “coated” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "coated cashews",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 4 labels, 4 declare milk and 4 soy. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “coated” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "creme almonds",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 4 labels, 4 declare milk and 4 soy. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “creme” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "dip peanuts",
+      "reason": "Hides milk, as a dish or a snack. Of 4 labels, 4 declare milk. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “dip” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "hazelnut truffles",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 4 labels, 3 declare milk and 2 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “truffles” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "mixed peanuts",
+      "reason": "No allergen is hidden. The labels that declare tree nuts are nut mixes whose names start “mixed peanuts, cashews” and go on."
+    },
+    {
+      "line": "pecan pralines",
+      "reason": "Hides milk, as a dish or a snack. Of 4 labels, 3 declare milk. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “pralines” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "sweet pecans",
+      "reason": "Hides milk, as a dish or a snack. Of 4 labels, 4 declare milk. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “sweet” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "walnut muffins",
+      "reason": "Hides milk, egg, wheat, and soy, as a dish or a snack. Of 4 labels, 4 declare milk, 4 egg, 4 wheat, and 4 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “muffins” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "bbq peanuts",
+      "reason": "Hides tree nuts, as a dish or a snack. Of 3 labels, 2 declare tree nuts. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “bbq” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "covered almonds",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 3 labels, 3 declare milk and 3 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “covered” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "covered macadamia nuts",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 3 labels, 3 declare milk and 3 soy. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “covered” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "dusted almonds",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 3 labels, 2 declare milk and 2 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “dusted” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "glazed almonds",
+      "reason": "Hides soy, as a dish or a snack. Of 3 labels, 2 declare soy. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “glazed” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "hazelnut granola",
+      "reason": "Hides soy, as a dish or a snack. Of 3 labels, 2 declare soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “granola” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "iso peanuts",
+      "reason": "Hides wheat, as a dish or a snack. Of 3 labels, 3 declare wheat. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “iso” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "japanese peanuts",
+      "reason": "Hides wheat and sesame, as a dish or a snack. Of 3 labels, 3 declare wheat and 2 sesame. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “japanese” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "nut cookies",
+      "reason": "Hides milk, egg, and wheat, as a dish or a snack. Of 3 labels, 2 declare milk, 2 egg, and 3 wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “cookies” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "pecan bars",
+      "reason": "Hides milk, as a dish or a snack. Of 3 labels, 2 declare milk. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “bars” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "pecan biscotti",
+      "reason": "Hides milk, egg, and wheat, as a dish or a snack. Of 3 labels, 2 declare milk, 3 egg, and 3 wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “biscotti” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "pecan salad",
+      "reason": "Hides milk, as a dish or a snack. Of 3 labels, 3 declare milk. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “salad” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "pecan shortbread",
+      "reason": "Hides milk and wheat, as a dish or a snack. Of 3 labels, 3 declare milk and 3 wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “shortbread” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "peppermint almonds",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 3 labels, 2 declare milk and 3 soy. They are labels with more words before the name. It names a snack or a candy that only shares the entry’s word, a food the catalogue lacks. The app leaves “peppermint” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "pie almonds",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 3 labels, 3 declare milk and 3 soy. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “pie” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "poppy seed",
+      "reason": "No allergen is hidden. The labels with more words before the name that declare egg are an onion and poppy seed dressing and a muffin batter."
+    },
+    {
+      "line": "praline almonds",
+      "reason": "Hides milk, as a dish or a snack. Of 3 labels, 3 declare milk. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “praline” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "praline pecan halves",
+      "reason": "Hides milk, as a dish or a snack. Of 3 labels, 3 declare milk. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “praline” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "sweet peanuts",
+      "reason": "Hides milk and tree nuts, as a dish or a snack. Of 3 labels, 3 declare milk and 2 tree nuts. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “sweet” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "toffee cashews",
+      "reason": "Hides milk, as a dish or a snack. Of 3 labels, 2 declare milk. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “toffee” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "tropical peanuts",
+      "reason": "Hides milk and tree nuts, as a dish or a snack. Of 3 labels, 2 declare milk and 3 tree nuts. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “tropical” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "walnut crisps",
+      "reason": "Hides milk, wheat, and sesame, as a dish or a snack. Of 3 labels, 3 declare milk, 2 wheat, and 2 sesame. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “crisps” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "walnut pie",
+      "reason": "Hides milk, egg, and wheat, as a dish or a snack. Of 3 labels, 3 declare milk, 2 egg, and 3 wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “pie” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "wasabi peanuts",
+      "reason": "Hides wheat, as a dish or a snack. Of 3 labels, 3 declare wheat. The line reads in full as wasabi and peanut, and the labels are peanuts in a wasabi coating that declares wheat. It is on the list for Phase 3."
+    },
+    {
+      "line": "sesame sticks",
+      "reason": "No allergen is hidden. The labels that declare peanuts are snack mixes that name sesame sticks first. The labels with more words before the name that declare milk or tree nuts are snack mixes that name sesame sticks last."
     }
   ]
 }
