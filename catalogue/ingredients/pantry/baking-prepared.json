@@ -193,8 +193,12 @@
       "kind": "ingredient",
       "name": "cream of chicken soup",
       "parentId": "prepared",
+      "aliases": ["cream of chicken"],
       "basis": "surveyed",
-      "contains": ["chicken", "dairy"]
+      "contains": ["chicken", "dairy"],
+      "aliasesSince": {
+        "cream of chicken": 3
+      }
     },
     {
       "id": "chowder",
