@@ -438,27 +438,27 @@
     },
     {
       "line": "nuggets",
-      "reason": "No allergen is hidden by the word. The labels that declare fish are catfish and pollock nuggets, and those that declare peanuts or tree nuts are pretzel nuggets filled with peanut butter, snack mixes, and chocolate with almonds. Each names its fish or its nut, and a line would too. Pollock reads as nothing yet, which STATUS.md lists for Phase 3."
+      "reason": "Hides little. The entry for the word warns of possible wheat, milk, and soy. Among the 472 current labels with the word, and leaving out a class that the label’s own name says, egg is on 22, peanuts on 3, and fish and tree nuts on 1 each, all under one label in twenty. The labels that declare fish are catfish and pollock nuggets, and most that declare a nut are pretzel nuggets filled with peanut butter, snack mixes, and chocolate with almonds; record 2588506 declares tree nuts under a name that says no nut. Pollock reads as nothing yet, which STATUS.md lists for Phase 3."
     },
     {
       "line": "burgers",
-      "reason": "No allergen is hidden by the word. The labels that declare fish or shellfish are salmon, tuna, pollock, mahi-mahi, and shrimp burgers, and each names it."
+      "reason": "Hides little. The entry for the word warns of possible wheat, milk, egg, soy, and sesame. The labels that declare fish or shellfish are salmon, tuna, pollock, mahi-mahi, and shrimp burgers, and nearly all name it: leaving out a class that the label’s own name says, fish is on 4 of 682 current labels with the word and shellfish on 1."
     },
     {
       "line": "burger patties",
-      "reason": "No allergen is hidden by the word. The labels that declare fish are fish burgers that name the fish."
+      "reason": "Hides little. One label that declares fish, record 2589381, is named for a grill house and names no fish. Fish is on 4 of 682 current labels with the word “burger” once names that say it are left out, under one in twenty."
     },
     {
       "line": "patties",
-      "reason": "No allergen is hidden by the word. The labels that declare sesame are burgers sold on a sesame seed bun, and a bun warns of sesame."
+      "reason": "Hides little. The entry for the word warns of possible wheat, milk, egg, and soy, and not of sesame. The labels that end in “patties” and declare sesame are two meatless patties (records 2276065 and 2400272), a tuna patty (2486924), and a Jamaican style patty (2488939). Among the 1,187 current labels with the word, sesame is on 7 once names that say it are left out, under one in twenty."
     },
     {
       "line": "breaded",
-      "reason": "No allergen is hidden by the word. The labels that declare fish are breaded fish sticks and fillets, and each names the fish."
+      "reason": "Hides fish on labels a cook wouldn’t copy. Records 2434060, 2414050, 2281624, and 2487339 are fish sold under a name that gives the coating and no fish. A recipe line names the food that is breaded, and fish is on 10 of 1,178 current labels with the word once names that say it are left out."
     },
     {
       "line": "breaded nuggets",
-      "reason": "No allergen is hidden by the words. The labels that declare fish are breaded fish nuggets, and each names the fish."
+      "reason": "Hides fish on one label a cook wouldn’t copy. Record 2440120 is a fish nugget named only “breaded nuggets.” A recipe line names the food."
     }
   ]
 }

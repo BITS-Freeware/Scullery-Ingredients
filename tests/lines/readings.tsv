@@ -393,7 +393,7 @@ cooks	dinner rolls	bread-roll		egg (may), milk (may), sesame (may), soy (may), w
 cooks	cinnamon rolls	cinnamon-roll		egg (may), milk (may), soy (may), wheat (contains)						
 cooks	yeast rolls	bread-roll		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
 cooks	2 breaded pork chops	breaded pork-chop		egg (may), milk (may), soy (may), wheat (may)						
-cooks	turkey burgers	turkey burger		egg (may), milk (may), soy (may), wheat (may)						
+cooks	turkey burgers	turkey burger		egg (may), milk (may), sesame (may), soy (may), wheat (may)						
 cooks	sausage patties	sausage patty		egg (may), milk (may), soy (may), wheat (may)						
 cooks	salmon fillets, skin on	salmon		fish (contains)						
 cooks	skinless salmon fillet	salmon		fish (contains)						
@@ -509,7 +509,7 @@ cooks	1 can albacore, drained	tuna		fish (contains), soy (may)
 cooks	fresh tuna	tuna-steak		fish (contains)						
 cooks	sushi-grade salmon	salmon	sushi-grade	fish (contains)						
 cooks	1 can tunafish, drained	canned-tuna		fish (contains), soy (may)						
-cooks	salmon burgers	salmon burger		egg (may), fish (contains), milk (may), soy (may), wheat (may)						
+cooks	salmon burgers	salmon burger		egg (may), fish (contains), milk (may), sesame (may), soy (may), wheat (may)						
 cooks	fish nuggets	fish nugget		fish (contains), milk (may), soy (may), wheat (may)						
 cooks	yellow onion, diced	yellow-onion		none						
 cooks	large onion, thinly sliced	onion		none						
@@ -671,6 +671,7 @@ cooks	guava paste		guava paste	none	guava paste
 cooks	breaded zucchini	breaded zucchini		egg (may), milk (may), soy (may), wheat (may)						
 cooks	battered onion rings	breaded onion-ring		egg (may), milk (may), soy (may), wheat (may)						
 cooks	1 gold nugget squash	squash		none						
+cooks	1 golden nugget squash, halved	squash		none						
 cooks	2 patty pan squash, halved	squash		none						
 cooks	flat-leaf parsley, chopped	parsley		none						
 cooks	fresh parsley leaves and tender stems	parsley	tender	none	tender					
@@ -1389,4 +1390,4 @@ cooks	parmesan-stuffed olives	parmesan olive	stuffed	milk (contains)	stuffed
 cooks	chocolate-covered strawberries	chocolate strawberry	covered	milk (may), soy (may)	covered					
 cooks	4 veggie burgers	veggie-burger		egg (may), milk (may), sesame (may), soy (may), tree-nuts (may), wheat (may)						
 cooks	plant-based burger patties	veggie-burger		egg (may), milk (may), sesame (may), soy (may), tree-nuts (may), wheat (may)						
-cooks	black bean burgers	black-bean burger		egg (may), milk (may), soy (may), wheat (may)						
+cooks	black bean burgers	black-bean burger		egg (may), milk (may), sesame (may), soy (may), wheat (may)						
