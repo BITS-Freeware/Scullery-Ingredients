@@ -886,6 +886,15 @@
       "since": 3
     },
     {
+      "id": "omega-3",
+      "kind": "ingredient",
+      "name": "omega-3",
+      "parentId": "prepared",
+      "aliases": ["omega 3", "omega3", "DHA"],
+      "basis": "unknown",
+      "since": 3
+    },
+    {
       "id": "veggie-burger",
       "kind": "ingredient",
       "name": "veggie burger",

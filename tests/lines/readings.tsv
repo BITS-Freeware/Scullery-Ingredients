@@ -241,6 +241,9 @@ cooks	frozen yogurt covered raisins	yogurt-covered-raisin		milk (contains), soy 
 cooks	cream cheese frosting	cream-cheese-frosting		milk (contains), soy (may)						
 cooks	coconut milk powder	coconut-milk-powder		milk (may)						
 cooks	frozen Greek yogurt	frozen-greek-yogurt		egg (may), milk (contains), peanuts (may), soy (may), wheat (may)						
+cooks	omega-3 milk	omega-3 milk		fish (may), milk (contains)						
+cooks	DHA omega-3 whole milk	omega-3 whole-milk		fish (may), milk (contains)						
+cooks	organic milk with DHA	milk omega-3		fish (may), milk (contains)						
 cooks	boneless, skinless chicken breasts	chicken-breast		none						
 cooks	boneless, skinless chicken thighs, trimmed	chicken-thigh		none						
 cooks	chicken wings, tips removed	chicken-wing	tip removed	none						
