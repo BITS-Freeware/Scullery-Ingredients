@@ -18,7 +18,7 @@ cooks	strong white bread flour	bread flour	strong	egg (may), milk (may), sesame 
 cooks	spelt flour	flour	spelt	wheat (may)	spelt	wheat				
 cooks	rye flour	rye-flour		wheat (may)				wheat		
 cooks	almond flour	almond-flour		tree-nuts (contains)						
-cooks	blanched almond flour	almond flour		peanuts (may), tree-nuts (contains), wheat (may)		almond-flour	wheat	peanuts wheat		
+cooks	blanched almond flour	raw-almond flour		tree-nuts (contains), wheat (may)		almond-flour	wheat	wheat		
 cooks	gluten-free flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	grain-free flour blend	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	paleo flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
@@ -117,7 +117,7 @@ cooks	old-fashioned rolled oats	oats	old-fashioned	none
 cooks	quick-cooking oats	oats	quick-cooking	none						
 cooks	sweetened shredded coconut	coconut		none						
 cooks	unsweetened desiccated coconut	coconut		none						
-cooks	sliced almonds, toasted	almond		peanuts (may), tree-nuts (contains)				peanuts		
+cooks	sliced almonds, toasted	raw-almond		tree-nuts (contains)						
 cooks	chopped pecans	pecan		peanuts (may), tree-nuts (contains)				peanuts		
 cooks	walnut halves	walnut		tree-nuts (contains)						
 cooks	hazelnuts, toasted and skinned	hazelnut	skinned	tree-nuts (contains)						
@@ -1228,7 +1228,7 @@ cooks	phyllo pastry	phyllo-dough	pastry	soy (may), wheat (contains)	pastry
 cooks	kataifi		kataifi	none	kataifi	wheat				
 cooks	shelled pistachios	pistachio	shelled	tree-nuts (contains)						
 cooks	pine nuts, toasted	pine-nut		tree-nuts (contains)						
-cooks	blanched almonds	almond		peanuts (may), tree-nuts (contains)				peanuts		
+cooks	blanched almonds	raw-almond		tree-nuts (contains)						
 cooks	Medjool dates	date		none						
 cooks	halva		halva	none	halva	sesame tree-nuts				
 cooks	tahini sauce	tahini	sauce	sesame (contains)	sauce					
@@ -1277,10 +1277,10 @@ cooks	Marmite		marmite	none	marmite	wheat
 cooks	golden caster sugar	granulated-sugar	golden	none	golden					
 cooks	self-raising flour	self-rising-flour		wheat (contains)						
 cooks	digestive biscuits		digestive biscuit	none	digestive biscuit	wheat				
-cooks	raw almonds	almond		peanuts (may), tree-nuts (contains)				peanuts		
+cooks	raw almonds	raw-almond		tree-nuts (contains)						
 cooks	walnuts, roughly chopped	walnut		tree-nuts (contains)						
 cooks	pecan halves	pecan		peanuts (may), tree-nuts (contains)				peanuts		
-cooks	raw cashews	cashew		peanuts (may), tree-nuts (contains)				peanuts		
+cooks	raw cashews	raw-cashew		tree-nuts (contains)						
 cooks	pistachios, shelled and chopped	pistachio	shelled	tree-nuts (contains)						
 cooks	macadamia nuts	macadamia-nut		peanuts (may), tree-nuts (contains)				peanuts		
 cooks	Brazil nuts	brazil-nut		tree-nuts (contains)						
@@ -1467,3 +1467,14 @@ cooks	dry roasted peanuts	peanut		peanuts (contains), soy (may)
 cooks	sesame sticks	sesame-stick		sesame (contains), wheat (contains)						
 cooks	salted macadamia nuts	macadamia-nut		peanuts (may), tree-nuts (contains)						
 cooks	salted pumpkin seeds	pumpkin-seed		peanuts (may), wheat (may)						
+cooks	slivered almonds	raw-almond		tree-nuts (contains)						
+cooks	raw almond butter	almond-butter		tree-nuts (contains)						
+cooks	roasted sliced almonds	almond		peanuts (may), tree-nuts (contains)						
+cooks	honey roasted sliced almonds	honey almond		peanuts (may), tree-nuts (contains)						
+cooks	roasted or raw cashews	cashew		peanuts (may), tree-nuts (contains)						
+cooks	roasted or raw almonds	almond		peanuts (may), tree-nuts (contains)						
+cooks	salted or raw cashews	cashew		peanuts (may), tree-nuts (contains)						
+cooks	dry-roasted slivered almonds	almond		peanuts (may), tree-nuts (contains)						
+cooks	smoked sliced almonds	almond		peanuts (may), tree-nuts (contains)						
+cooks	roasted unsalted blanched almonds	almond		peanuts (may), tree-nuts (contains)						
+cooks	raw cashew cheese	vegan-cheese		soy (may), tree-nuts (may)						
