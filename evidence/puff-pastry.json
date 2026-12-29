@@ -1,0 +1,32 @@
+{
+  "id": "puff-pastry",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "puff pastry", "puff pastries", "puff pastry sheet", "puff pastry sheets", "puff pastry dough",
+    "puff pastry doughs", "puff pastry shell", "puff pastry shells"
+  ],
+  "labels": 14,
+  "makers": 8,
+  "classes": {
+    "milk": {
+      "labels": 8,
+      "makers": 5
+    },
+    "egg": {
+      "labels": 1,
+      "makers": 1
+    },
+    "wheat": {
+      "labels": 13,
+      "makers": 7
+    },
+    "soy": {
+      "labels": 9,
+      "makers": 3
+    }
+  },
+  "records": [
+    2319773, 2408373, 2433428, 2464604, 2473527, 2473977, 2511430, 2584939, 2586592, 2620416,
+    2623540, 2667806, 2676779, 2676791
+  ]
+}

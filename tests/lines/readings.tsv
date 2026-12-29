@@ -47,7 +47,7 @@ cooks	grain-free pizza flour	flour-blend		milk (may), tree-nuts (may), wheat (ma
 cooks	wheat-free baking flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	ketogenic flour	flour-blend		milk (may), tree-nuts (may), wheat (may)				wheat		
 cooks	almond-coconut flour	flour-blend		milk (may), tree-nuts (may), wheat (may)		tree-nuts		milk wheat		
-cooks	almond-flour tortillas	almond-flour tortilla		soy (may), tree-nuts (contains), wheat (may)				soy wheat		
+cooks	almond-flour tortillas	almond-flour tortilla		milk (may), soy (may), tree-nuts (contains), wheat (may)				milk soy wheat		
 cooks	almond-meal crust	almond-flour	crust	tree-nuts (contains)	crust					
 cooks	coconut flour	coconut-flour		none						
 cooks	rice flour	rice-flour		none						
@@ -123,9 +123,9 @@ cooks	walnut halves	walnut		tree-nuts (contains)
 cooks	hazelnuts, toasted and skinned	hazelnut	skinned	tree-nuts (contains)						
 cooks	raisins	raisin		none						
 cooks	graham cracker crumbs	graham-cracker		milk (may), soy (may), wheat (contains)						
-cooks	store-bought puff pastry, thawed	puff-pastry		milk (may), wheat (contains)						
-cooks	phyllo dough, thawed	phyllo-dough		wheat (contains)						
-cooks	refrigerated pie crust	pie-crust		milk (may), wheat (contains)						
+cooks	store-bought puff pastry, thawed	puff-pastry		egg (may), milk (may), soy (may), wheat (contains)						
+cooks	phyllo dough, thawed	phyllo-dough		soy (may), wheat (contains)						
+cooks	refrigerated pie crust	pie-crust		egg (may), milk (may), soy (may), wheat (contains)						
 cooks	rainbow sprinkles		rainbow sprinkle	none	rainbow sprinkle	soy				
 cooks	instant espresso powder	espresso-powder	powder	none	powder					
 cooks	poppy seeds	poppy-seed		none						
@@ -806,35 +806,39 @@ cooks	mung beans		mung bean	none	mung bean
 cooks	adzuki beans		adzuki bean	none	adzuki bean					
 cooks	baked beans		baked bean	none	baked bean					
 cooks	sandwich bread	bread		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
-cooks	crusty bread, for serving	bread		egg (may), milk (may), sesame (may), soy (may), wheat (contains)				egg milk sesame soy		
-cooks	white bread, crusts removed	bread	crust removed	egg (may), milk (may), sesame (may), soy (may), wheat (contains)	crust			egg sesame		
-cooks	sourdough bread	sourdough		milk (may), soy (may), wheat (contains)				milk soy		
-cooks	baguette, sliced on the bias	baguette	bia	sesame (may), soy (may), wheat (contains)				sesame soy		
+cooks	crusty bread, for serving	bread		egg (may), milk (may), sesame (may), soy (may), wheat (contains)				egg		
+cooks	white bread, crusts removed	bread	crust removed	egg (may), milk (may), sesame (may), soy (may), wheat (contains)	crust			egg		
+cooks	sourdough bread	sourdough		milk (may), sesame (may), soy (may), wheat (contains)						
+cooks	baguette, sliced on the bias	baguette	bia	sesame (may), soy (may), wheat (contains)						
 cooks	brioche buns	brioche bun		egg (contains), milk (contains), sesame (may), soy (may), wheat (contains)				sesame soy		
-cooks	challah	challah		egg (contains), sesame (may), soy (may), wheat (contains)				sesame soy		
-cooks	pita bread	pita		milk (may), wheat (contains)				milk		
-cooks	naan	naan		egg (may), milk (may), sesame (may), soy (may), wheat (contains)				egg sesame soy		
-cooks	English muffins, split	english-muffin	split	milk (may), soy (may), wheat (contains)						
+cooks	challah	challah		egg (contains), sesame (may), soy (may), wheat (contains)						
+cooks	pita bread	pita		milk (may), sesame (may), soy (may), wheat (contains)						
+cooks	naan	naan		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
+cooks	English muffins, split	english-muffin	split	egg (may), milk (may), soy (may), wheat (contains)						
 cooks	hamburger buns	bun		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
-cooks	ciabatta rolls	ciabatta	roll	soy (may), wheat (contains)	roll			soy		
+cooks	ciabatta rolls	ciabatta	roll	sesame (may), soy (may), wheat (contains)	roll					
 cooks	focaccia	focaccia		wheat (contains)						
-cooks	rye bread	rye-bread		soy (may), wheat (contains)				soy		
-cooks	whole wheat bread	whole-wheat-bread		milk (may), sesame (may), soy (may), wheat (contains)				sesame		
-cooks	flatbread	flatbread		egg (may), milk (may), sesame (may), soy (may), wheat (contains)				egg milk sesame soy		
-cooks	plain bagels	bagel		sesame (may), soy (may), wheat (contains)		milk egg				
-cooks	everything bagel	bagel	everything	sesame (may), soy (may), wheat (contains)	everything	sesame		soy		
-cooks	croissants	croissant		egg (may), milk (contains), soy (may), wheat (contains)				soy		
-cooks	panko breadcrumbs	breadcrumbs		egg (may), milk (may), sesame (may), soy (may), wheat (contains)				egg milk sesame soy		
-cooks	plain dry breadcrumbs	breadcrumbs		egg (may), milk (may), sesame (may), soy (may), wheat (contains)				egg		
-cooks	Italian-style breadcrumbs	breadcrumbs	italian-style	egg (may), milk (may), sesame (may), soy (may), wheat (contains)	italian-style			egg		
-cooks	croutons	crouton		milk (may), wheat (contains)						
-cooks	flour tortillas	tortilla		soy (may), wheat (may)		wheat		soy		
-cooks	corn tortillas	tortilla		soy (may), wheat (may)			wheat	soy wheat		
-cooks	tortilla chips	tortilla-chip		none						
-cooks	saltine crackers	cracker		milk (may), sesame (may), soy (may), wheat (may)		wheat		milk sesame soy		
-cooks	Ritz crackers, crushed	cracker	ritz	milk (may), sesame (may), soy (may), wheat (may)	ritz	wheat		milk sesame		
+cooks	rye bread	rye-bread		sesame (may), soy (may), wheat (contains)						
+cooks	whole wheat bread	whole-wheat-bread		milk (may), sesame (may), soy (may), wheat (contains)						
+cooks	flatbread	flatbread		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
+cooks	plain bagels	bagel		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
+cooks	everything bagel	bagel	everything	egg (may), milk (may), sesame (may), soy (may), wheat (contains)	everything	sesame				
+cooks	croissants	croissant		egg (may), milk (contains), sesame (may), soy (may), wheat (contains)						
+cooks	panko breadcrumbs	breadcrumbs		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
+cooks	plain dry breadcrumbs	breadcrumbs		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
+cooks	Italian-style breadcrumbs	breadcrumbs	italian-style	egg (may), milk (may), sesame (may), soy (may), wheat (contains)	italian-style					
+cooks	croutons	crouton		egg (may), milk (may), soy (may), wheat (contains)						
+cooks	flour tortillas	flour-tortilla		milk (may), soy (may), wheat (contains)						
+cooks	corn tortillas	tortilla		milk (may), soy (may), wheat (may)			wheat	milk soy wheat		
+cooks	tortilla chips	tortilla-chip		milk (may)						
+cooks	pita chips	pita-chip		milk (may), sesame (may), soy (may), wheat (contains)						
+cooks	mini bagels	bagel	mini	egg (may), milk (may), sesame (may), soy (may), wheat (contains)	mini					
+cooks	seeded sourdough	sourdough		milk (may), sesame (may), soy (may), wheat (contains)						
+cooks	cauliflower crackers	cauliflower-cracker		egg (may), milk (may), sesame (may), soy (may), tree-nuts (may), wheat (contains)						
+cooks	saltine crackers	cracker		milk (may), sesame (may), soy (may), wheat (contains)						
+cooks	Ritz crackers, crushed	cracker	ritz	milk (may), sesame (may), soy (may), wheat (contains)	ritz			milk sesame		
 cooks	matzo meal		matzo meal	none	matzo meal	wheat				
-cooks	pizza dough	pizza-dough		wheat (contains)						
+cooks	pizza dough	pizza-dough		egg (may), milk (may), soy (may), wheat (contains)						
 cooks	extra-virgin olive oil	olive-oil		none						
 cooks	vegetable oil, for frying	vegetable-oil		none						
 cooks	neutral oil, such as canola or grapeseed	vegetable-oil	canola	none	canola					
@@ -900,7 +904,7 @@ cooks	celery salt	celery salt		none
 cooks	lemon pepper seasoning	lemon black-pepper	seasoning	none	seasoning					
 cooks	poultry seasoning		poultry seasoning	none	poultry seasoning					
 cooks	pumpkin pie spice	pumpkin	pie spice	none	pie spice					
-cooks	everything bagel seasoning	bagel	everything seasoning	sesame (may), soy (may), wheat (contains)	everything seasoning	sesame		soy wheat		
+cooks	everything bagel seasoning	bagel	everything seasoning	egg (may), milk (may), sesame (may), soy (may), wheat (contains)	everything seasoning	sesame		egg milk soy wheat		
 cooks	MSG		msg	none	msg					
 cooks	Dijon mustard	dijon-mustard		none						
 cooks	whole-grain mustard	mustard		none						
@@ -1066,7 +1070,7 @@ cooks	yuzu kosho		yuzu kosho	none	yuzu kosho
 cooks	rice cakes (tteok)	rice	cake tteok	none	cake tteok					
 cooks	mochi		mochi	none	mochi					
 cooks	glutinous rice	rice	glutinous	none	glutinous					
-cooks	panko	breadcrumbs		egg (may), milk (may), sesame (may), soy (may), wheat (contains)				egg milk sesame soy		
+cooks	panko	breadcrumbs		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
 cooks	Kewpie mayonnaise	mayonnaise	kewpie	egg (contains)	kewpie	soy				
 cooks	tonkatsu sauce		tonkatsu sauce	none	tonkatsu sauce	wheat soy				
 cooks	okonomiyaki sauce		okonomiyaki sauce	none	okonomiyaki sauce	wheat soy fish				
@@ -1140,8 +1144,8 @@ cooks	annatto seeds		annatto seed	none	annatto seed
 cooks	ube halaya		ube halaya	none	ube halaya	milk				
 cooks	lumpia wrappers	spring-roll-wrapper		egg (may), soy (may), wheat (may)		wheat		egg soy		
 cooks	pancit canton noodles		pancit canton noodle	none	pancit canton noodle	wheat egg				
-cooks	corn tortillas, warmed	tortilla	warmed	soy (may), wheat (may)			wheat	soy wheat		
-cooks	flour tortillas, burrito-size	tortilla	burrito-size	soy (may), wheat (may)	burrito-size	wheat		soy		
+cooks	corn tortillas, warmed	tortilla	warmed	milk (may), soy (may), wheat (may)			wheat	milk soy wheat		
+cooks	flour tortillas, burrito-size	flour-tortilla	burrito-size	milk (may), soy (may), wheat (contains)	burrito-size					
 cooks	tostadas		tostada	none	tostada	tortilla				
 cooks	masa harina, such as Maseca	masa-harina	maseca	none	maseca					
 cooks	dried corn husks	corn	husk	none	husk					
@@ -1210,7 +1214,7 @@ cooks	rose water	water	rose	none	rose
 cooks	orange blossom water	orange water	blossom	none	blossom					
 cooks	dried limes	lime		none						
 cooks	barberries		barberry	none	barberry					
-cooks	pita, warmed	pita	warmed	milk (may), wheat (contains)				milk		
+cooks	pita, warmed	pita	warmed	milk (may), sesame (may), soy (may), wheat (contains)						
 cooks	lavash		lavash	none	lavash	wheat				
 cooks	fine bulgur	bulgur	fine	wheat (contains)	fine					
 cooks	freekeh, rinsed		freekeh	none	freekeh	wheat				
@@ -1220,7 +1224,7 @@ cooks	labneh, for serving	labneh		milk (contains)
 cooks	feta in brine	feta	brine	milk (contains)	brine					
 cooks	halloumi	halloumi		milk (contains)						
 cooks	kashk		kashk	none	kashk	milk				
-cooks	phyllo pastry	phyllo-dough	pastry	wheat (contains)	pastry					
+cooks	phyllo pastry	phyllo-dough	pastry	soy (may), wheat (contains)	pastry					
 cooks	kataifi		kataifi	none	kataifi	wheat				
 cooks	shelled pistachios	pistachio	shelled	tree-nuts (contains)						
 cooks	pine nuts, toasted	pine-nut		tree-nuts (contains)						
@@ -1343,10 +1347,10 @@ cooks	egg noodles	egg-noodle		egg (contains), wheat (contains)
 cooks	eggless noodles		eggless noodle	none	eggless noodle	wheat				
 cooks	crab apples	crab apple		crustacean-shellfish (contains)			crab crustacean-shellfish	crustacean-shellfish		
 cooks	lobster mushrooms	lobster mushroom		crustacean-shellfish (contains)			lobster crustacean-shellfish	crustacean-shellfish		
-cooks	oyster crackers	oyster cracker		milk (may), sesame (may), soy (may), wheat (may)		wheat	oyster mollusk	milk sesame soy		
+cooks	oyster crackers	oyster cracker		milk (may), sesame (may), soy (may), wheat (contains)			oyster mollusk	milk sesame soy		
 cooks	fish-free fish sauce	fish-sauce	fish-free	fish (contains)	fish-free		fish	fish		
 cooks	Swedish fish candy	fish	swedish candy	fish (contains)	swedish candy		fish	fish		
-cooks	goldfish crackers	cracker	goldfish	milk (may), sesame (may), soy (may), wheat (may)	goldfish	wheat milk		sesame soy		
+cooks	goldfish crackers	cracker	goldfish	milk (may), sesame (may), soy (may), wheat (contains)	goldfish	milk		sesame soy		
 cooks	soy-free soy sauce substitute	soy-sauce	soy-free substitute	soy (contains), wheat (contains)	soy-free substitute		soy	soy wheat		
 cooks	milk thistle	milk	thistle	milk (contains)	thistle		milk	milk		
 cooks	milkfish		milkfish	none	milkfish	fish				

@@ -1,0 +1,33 @@
+{
+  "id": "pita",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "pita", "pitas", "pita bread", "pita breads", "pita pocket", "pita pockets", "pocket bread",
+    "pocket breads", "pita pocket bread", "pita pocket breads"
+  ],
+  "labels": 27,
+  "makers": 20,
+  "classes": {
+    "milk": {
+      "labels": 2,
+      "makers": 2
+    },
+    "wheat": {
+      "labels": 27,
+      "makers": 20
+    },
+    "soy": {
+      "labels": 3,
+      "makers": 3
+    },
+    "sesame": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2210465, 2271892, 2286046, 2288788, 2290788, 2320375, 2382790, 2413074, 2433249, 2437991,
+    2438584, 2438585, 2438928, 2440537, 2440576, 2441572, 2467239, 2543354, 2569911, 2569912,
+    2583463, 2583464, 2605110, 2605111, 2615071, 2617466, 2617467
+  ]
+}

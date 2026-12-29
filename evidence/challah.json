@@ -1,0 +1,29 @@
+{
+  "id": "challah",
+  "dataDate": "2026-10-29",
+  "terms": ["challah", "challahs", "challah bread", "challah breads"],
+  "labels": 15,
+  "makers": 10,
+  "classes": {
+    "egg": {
+      "labels": 15,
+      "makers": 10
+    },
+    "wheat": {
+      "labels": 12,
+      "makers": 10
+    },
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    },
+    "sesame": {
+      "labels": 2,
+      "makers": 2
+    }
+  },
+  "records": [
+    2281324, 2308412, 2375542, 2422068, 2438672, 2484654, 2534894, 2534895, 2541347, 2578656,
+    2626199, 2626200, 2626202, 2626204, 2677681
+  ]
+}
