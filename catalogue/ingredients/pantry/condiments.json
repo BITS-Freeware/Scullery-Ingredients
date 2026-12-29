@@ -50,6 +50,15 @@
       "since": 3
     },
     {
+      "id": "beer-mustard",
+      "kind": "ingredient",
+      "name": "beer mustard",
+      "parentId": "condiment",
+      "basis": "unknown",
+      "contains": ["beer", "mustard"],
+      "since": 3
+    },
+    {
       "id": "mayonnaise",
       "kind": "ingredient",
       "name": "mayonnaise",

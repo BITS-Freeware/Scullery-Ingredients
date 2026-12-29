@@ -27,7 +27,7 @@
         "crab-base", "fish-base", "stew-seasoning", "seasoning-mix", "taco-seasoning", "breaded",
         "nugget", "patty", "burger", "veggie-burger", "chili", "chili-sauce", "coconut-milk-powder",
         "cookie-butter", "coconut-yogurt", "tortilla-chip", "pizza-dough", "bagel", "tortilla",
-        "aioli", "avocado-salsa", "mustard-sauce"
+        "aioli", "avocado-salsa", "mustard-sauce", "beer-mustard"
       ],
       "exactMayNodes": ["sausage", "bread", "stock", "chicken-cutlet", "fish-fillet"]
     },
