@@ -1,0 +1,26 @@
+{
+  "id": "worcestershire-sauce",
+  "dataDate": "2026-10-29",
+  "terms": ["worcestershire sauce", "worcestershire sauces", "worcestershire", "worcestershires"],
+  "labels": 30,
+  "makers": 22,
+  "classes": {
+    "fish": {
+      "labels": 13,
+      "makers": 9
+    },
+    "wheat": {
+      "labels": 1,
+      "makers": 1
+    },
+    "soy": {
+      "labels": 12,
+      "makers": 10
+    }
+  },
+  "records": [
+    2247047, 2253602, 2266644, 2290920, 2294653, 2327255, 2339269, 2374012, 2398823, 2419761,
+    2433831, 2436858, 2495036, 2500148, 2500149, 2500152, 2501487, 2501488, 2501951, 2503933,
+    2510640, 2533428, 2544654, 2560346, 2637958, 2660655, 2666523, 2672660, 2676944, 2678484
+  ]
+}

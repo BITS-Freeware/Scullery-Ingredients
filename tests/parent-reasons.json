@@ -18,6 +18,22 @@
         "cotija"
       ],
       "reason": "The maintainer decided on 2026-12-28 that plain cheese gives no soy warning (checkpoint 11, the third answer). A warning on cheese would also show on a line that names a kind and then the word “cheese,” such as “gouda cheese” and “brie cheese,” and the surveys for gouda and brie show no soy on any label. Of the 755 labels in the survey for plain cheese, 11 declare soy, all from one maker, which is below the level a survey shows. The cheeses that may hold soy warn under their own names."
+    },
+    {
+      "parent": "salsa",
+      "allergen": "milk",
+      "children": [
+        "avocado-salsa"
+      ],
+      "reason": "Plain salsa gives no milk warning: of the 783 labels in its survey, 2 declare milk, which is under the level for a possible warning. Avocado salsa is sometimes made creamy with milk or cream, and 1 of its 15 labels declares milk, so the warning stays on avocado salsa alone."
+    },
+    {
+      "parent": "salsa",
+      "allergen": "sesame",
+      "children": [
+        "chipotle-salsa"
+      ],
+      "reason": "Plain salsa gives no sesame warning: of the 783 labels in its survey, 1 declares sesame. Chipotle peppers in adobo are often packed with sesame oil, and 1 of the 15 labels in the survey of chipotle salsa declares sesame, as do 3 of the 26 labels the scan counts with longer names, so the warning stays on chipotle salsa alone."
     }
   ]
 }

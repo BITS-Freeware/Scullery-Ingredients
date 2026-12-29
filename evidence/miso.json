@@ -1,0 +1,20 @@
+{
+  "id": "miso",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "miso", "misos", "white miso", "white misos", "red miso", "red misos", "miso paste",
+    "miso pastes", "yellow miso", "yellow misos", "shiro miso", "shiro misos", "miso soybean paste",
+    "miso soybean pastes", "soybean paste miso", "soybean paste misos"
+  ],
+  "labels": 10,
+  "makers": 5,
+  "classes": {
+    "soy": {
+      "labels": 9,
+      "makers": 5
+    }
+  },
+  "records": [
+    2288497, 2404273, 2436305, 2455838, 2546686, 2594922, 2613088, 2675003, 2675005, 2675012
+  ]
+}

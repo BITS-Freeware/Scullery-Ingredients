@@ -374,7 +374,7 @@ cooks	cooked chicken tenders, chopped	chicken-tender		egg (may), milk (may), soy
 cooks	frozen chicken patties	chicken-patty		milk (may), soy (may), wheat (may)						
 cooks	breaded chicken breast	breaded-chicken		egg (may), milk (may), soy (may), wheat (may)						
 cooks	breaded boneless skinless chicken breasts	breaded-chicken		egg (may), milk (may), soy (may), wheat (may)						
-cooks	buffalo wing sauce	buffalo-sauce		milk (may)						
+cooks	buffalo wing sauce	buffalo-sauce		egg (may), fish (may), milk (may), soy (may), wheat (may)						
 cooks	buffalo wings	buffalo-wing		egg (may), milk (may), soy (may), wheat (may)						
 cooks	boneless chicken wings	boneless-wing		soy (may), wheat (contains)						
 cooks	beef sausage, sliced	beef-sausage		soy (may)						
@@ -911,24 +911,24 @@ cooks	whole-grain mustard	mustard		none
 cooks	dry mustard powder	mustard-seed	powder	none	powder	mustard				
 cooks	mayonnaise	mayonnaise		egg (contains)						
 cooks	vegan mayonnaise	vegan-mayo		soy (may)						
-cooks	garlic aioli	garlic aioli		egg (contains)						
+cooks	garlic aioli	garlic aioli		egg (contains), milk (may), soy (may)						
 cooks	ketchup	ketchup		none						
 cooks	creamy peanut butter	peanut-butter		peanuts (contains)						
 cooks	almond butter	almond-butter		tree-nuts (contains)						
 cooks	cashew butter	cashew butter		milk (contains), peanuts (may), tree-nuts (contains)			milk	milk peanuts		
 cooks	sunflower seed butter	sunflower-butter		none						
 cooks	chocolate-hazelnut spread		chocolate-hazelnut spread	none	chocolate-hazelnut spread	tree-nuts milk soy hazelnut-spread				
-cooks	apple butter	apple-butter		none						
+cooks	apple butter	apple-butter		tree-nuts (may)						
 cooks	hot sauce	hot-sauce		none						
 cooks	Louisiana-style hot sauce	hot-sauce	louisiana-style	none	louisiana-style					
-cooks	Buffalo sauce	buffalo-sauce		milk (may)						
-cooks	Worcestershire sauce	worcestershire-sauce		fish (contains)						
+cooks	Buffalo sauce	buffalo-sauce		egg (may), fish (may), milk (may), soy (may), wheat (may)						
+cooks	Worcestershire sauce	worcestershire-sauce		fish (contains), soy (may), wheat (may)						
 cooks	barbecue sauce	barbecue-sauce		fish (may), soy (may), wheat (may)						
-cooks	store-bought pesto	pesto		milk (contains), tree-nuts (contains)						
+cooks	store-bought pesto	pesto		egg (may), milk (contains), tree-nuts (contains)						
 cooks	jarred salsa	salsa		none						
 cooks	salsa verde	salsa		none						
-cooks	Caesar dressing	caesar-dressing		egg (contains), fish (contains), milk (contains)						
-cooks	ranch dressing	ranch-dressing		egg (may), milk (contains)						
+cooks	Caesar dressing	caesar-dressing		egg (contains), fish (contains), milk (contains), soy (may), wheat (may)						
+cooks	ranch dressing	ranch-dressing		egg (may), milk (contains), soy (may)						
 cooks	blue cheese dressing	blue-cheese-dressing		egg (may), milk (contains)						
 cooks	Italian dressing		italian dressing	none	italian dressing	milk				
 cooks	capers, rinsed and drained	caper		none						
@@ -989,6 +989,8 @@ cooks	1 can chili beans	chili-beans		none
 cooks	1 tbsp chili bean paste	chili-bean-paste		soy (may), wheat (may)						
 cooks	1 can cream of chicken	cream-of-chicken-soup		milk (contains), soy (contains), wheat (may)						
 cooks	condensed cream of chicken	cream-of-chicken-soup	condensed	milk (contains), soy (contains), wheat (may)	condensed					
+cooks	chipotle salsa	chipotle-salsa		sesame (may)						
+cooks	avocado salsa	avocado-salsa		milk (may)						
 cooks	soy sauce	soy-sauce		soy (contains), wheat (contains)						
 cooks	low-sodium soy sauce	soy-sauce		soy (contains), wheat (contains)						
 cooks	light soy sauce	soy-sauce		soy (contains), wheat (contains)						
@@ -1029,7 +1031,7 @@ cooks	furikake		furikake	none	furikake	sesame fish soy wheat egg
 cooks	toasted sesame seeds	sesame-seed		sesame (contains)						
 cooks	black sesame seeds	sesame-seed		sesame (contains)						
 cooks	Chinese sesame paste	tahini	chinese	sesame (contains)	chinese					
-cooks	wasabi paste	wasabi	paste	none	paste					
+cooks	wasabi paste	wasabi	paste	egg (may)	paste					
 cooks	pickled ginger	ginger	pickled	none	pickled					
 cooks	Sichuan peppercorns	black-pepper	sichuan	none	sichuan					
 cooks	dried red chiles	dried-chile		none						
@@ -1089,9 +1091,9 @@ cooks	roasted peanuts, crushed	peanut		peanuts (contains), soy (may)				soy
 cooks	tsuyu		tsuyu	none	tsuyu	soy fish wheat				
 cooks	2 tablespoons soy	soybean		soy (contains), wheat (may)						
 cooks	12 spring roll wrappers, thawed	spring-roll-wrapper		egg (may), soy (may), wheat (may)						
-cooks	Thai red curry paste	curry-paste	thai	crustacean-shellfish (may), fish (may), peanuts (may)	thai			peanuts		
-cooks	green curry paste	curry-paste		crustacean-shellfish (may), fish (may), peanuts (may)				peanuts		
-cooks	massaman curry paste	curry-paste	massaman	crustacean-shellfish (may), fish (may), peanuts (may)	massaman					
+cooks	Thai red curry paste	curry-paste	thai	crustacean-shellfish (may), fish (may), peanuts (may), soy (may)	thai			peanuts		
+cooks	green curry paste	curry-paste		crustacean-shellfish (may), fish (may), peanuts (may), soy (may)				peanuts		
+cooks	massaman curry paste	curry-paste	massaman	crustacean-shellfish (may), fish (may), peanuts (may), soy (may)	massaman					
 cooks	Thai fish sauce (nam pla)	fish-sauce	thai	fish (contains)	thai					
 cooks	Vietnamese fish sauce	fish-sauce	vietnamese	fish (contains)	vietnamese					
 cooks	sambal oelek	sambal-oelek		none						
@@ -1204,7 +1206,7 @@ cooks	za'atar	za-atar		sesame (may), wheat (may)		sesame
 cooks	zaatar	za-atar		sesame (may), wheat (may)		sesame				
 cooks	sumac	sumac		none						
 cooks	Aleppo pepper	red-pepper-flakes		none						
-cooks	harissa paste	harissa	paste	none	paste					
+cooks	harissa paste	harissa	paste	wheat (may)	paste					
 cooks	preserved lemons	lemon	preserved	none	preserved					
 cooks	ras el hanout		ras el hanout	none	ras el hanout					
 cooks	baharat		baharat	none	baharat					
@@ -1243,7 +1245,7 @@ cooks	palm oil	oil	palm	peanuts (may), sesame (may), tree-nuts (may)	palm			pean
 cooks	fufu flour	flour	fufu	wheat (may)	fufu			wheat		
 cooks	suya spice		suya spice	none	suya spice	peanuts				
 cooks	groundnut paste		groundnut paste	none	groundnut paste	peanuts peanut-butter				
-cooks	harissa	harissa		none						
+cooks	harissa	harissa		wheat (may)						
 cooks	couscous, steamed	couscous	steamed	wheat (contains)	steamed					
 cooks	speculoos cookies		speculoo cooky	none	speculoo cooky	wheat soy				
 cooks	amaretti cookies		amaretti cooky	none	amaretti cooky	tree-nuts egg				
@@ -1314,7 +1316,7 @@ cooks	vegan sausage		vegan	none	vegan	soy wheat				reads sausage; milk (may), so
 cooks	plant-based ground beef		plant-based	none	plant-based	soy wheat				reads ground-beef; none
 cooks	seitan	seitan		soy (may), wheat (contains)						
 cooks	textured vegetable protein	textured-vegetable-protein		soy (contains)						
-cooks	vegan Worcestershire sauce		vegan	none	vegan	soy wheat				reads worcestershire-sauce; fish (contains)
+cooks	vegan Worcestershire sauce		vegan	none	vegan	soy wheat				reads worcestershire-sauce; fish (contains), soy (may), wheat (may)
 cooks	mock duck		mock	none	mock	wheat soy				reads duck; none
 cooks	jackfruit, shredded	jackfruit		none						
 cooks	peanut butter	peanut-butter		peanuts (contains)						

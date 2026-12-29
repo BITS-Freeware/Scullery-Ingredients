@@ -1273,10 +1273,6 @@
       "reason": "Hides sesame. Of 5 labels, 5 declare sesame. It names a made food that cooks buy as an ingredient, a food the catalogue lacks. The app leaves “hummus” over. It is a row of “Open work” in STATUS.md."
     },
     {
-      "line": "avocado salsa",
-      "reason": "Hides milk, which is for salsa to answer. Of 19 labels, 2 declare milk. Both are creamy avocado salsas. Salsa is reviewed with the condiments, and STATUS.md lists the line until then."
-    },
-    {
       "line": "avocado toast",
       "reason": "Hides wheat, as a dish or a snack. Of 3 labels, 2 declare wheat. It names a dish, a snack, a dessert, or a drink that only shares the entry’s word, a food the catalogue lacks. The app leaves “toast” over. It is on the list for Phase 3."
     },
@@ -1310,7 +1306,7 @@
     },
     {
       "line": "bacon ranch",
-      "reason": "Hides wheat and soy, as a dish or a snack. Of 4 labels, 4 declare wheat and 2 soy. The line reads in full as bacon and ranch dressing, and the labels are breaded chicken foods with the flavor, named “chicken bacon ranch.” It is on the list for Phase 3."
+      "reason": "Hides wheat, as a dish or a snack. Of 4 labels, 4 declare wheat and 2 soy. The line reads in full as bacon and ranch dressing, which now warns of possible soy, and the labels are breaded chicken foods with the flavor, named “chicken bacon ranch.” It is on the list for Phase 3."
     },
     {
       "line": "baked potato",
@@ -1863,10 +1859,6 @@
     {
       "line": "chipotle hummus",
       "reason": "Hides sesame. Of 3 labels, 3 declare sesame. It names a made food that cooks buy as an ingredient, a food the catalogue lacks. The app leaves “hummus” over. It is a row of “Open work” in STATUS.md."
-    },
-    {
-      "line": "chipotle salsa",
-      "reason": "Hides sesame, which is for salsa to answer. Of 26 labels, 3 declare sesame. The three labels list sesame oil in their chipotle peppers (records 2378426, 2452830, and 2757070). Salsa is reviewed with the condiments, and STATUS.md lists the line until then."
     },
     {
       "line": "chipped beef",
@@ -2422,7 +2414,7 @@
     },
     {
       "line": "honey mustard",
-      "reason": "Hides egg and wheat, which is for the condiments to answer. Of 43 labels, 5 declare egg and 5 wheat. The line reads in full as honey and mustard. The labels that declare egg are honey mustards made with egg yolk or whole egg, as a dressing is, and those that declare wheat are three made with wheat flour and two snacks with the flavor. Honey mustard needs an entry when the condiments are reviewed, and STATUS.md lists the line until then."
+      "reason": "Hides egg, and wheat on a few labels. Of 43 labels, 5 declare egg and 5 wheat. The line reads in full as honey and mustard. The labels that declare egg are honey mustards made with egg yolk or whole egg, as a dressing is, and those that declare wheat are three made with wheat flour and two snacks with the flavor. A survey of honey mustard counts 29 labels from 25 makers: 5 declare egg, and 2 declare wheat, both from one maker. An entry with possible egg is written, and it changes two lines made up from two names, so it waits for the maintainer’s label in a pull request of its own. It is a row of “Open work” in STATUS.md."
     },
     {
       "line": "horseradish dip",
@@ -3425,10 +3417,6 @@
       "reason": "Hides milk, on a sauce, a dip, a dressing, or a seasoning. Of 6 labels, 2 declare milk. It only shares the entry’s word and is a food the catalogue lacks. The app leaves “bruschetta” over. Such foods are reviewed with the condiments and the pantry, and it is on the list for Phase 3 until then."
     },
     {
-      "line": "sun dried tomato pesto",
-      "reason": "Hides egg, which is for pesto to answer. Of 10 labels, 4 declare egg. The line reads as sun-dried tomato and pesto. Pesto is reviewed with the condiments, and STATUS.md lists the line until then."
-    },
-    {
       "line": "sun dried tomatoes",
       "reason": "No allergen is hidden. The labels that declare milk are egg bites and a seasoning with parmesan that name the tomatoes first."
     },
@@ -3498,7 +3486,7 @@
     },
     {
       "line": "tomato pesto",
-      "reason": "Hides soy and egg, which is for pesto to answer. Of 15 labels, 2 declare soy. Of 10 labels, 4 declare egg. It is the end of “sun dried tomato pesto.” Pesto is reviewed with the condiments, and STATUS.md lists the line until then."
+      "reason": "Hides soy under a longer name. Of 15 labels, 2 declare soy: a vegan tomato pesto and a sun-dried tomato pesto. The line reads as tomato and pesto, which now warns of possible egg, so the egg that 4 of 10 labels declare is no longer hidden. Vegan pesto is on the list for Phase 3."
     },
     {
       "line": "tomatoes",
@@ -4275,6 +4263,194 @@
     {
       "line": "pretzel baguette",
       "reason": "Hides milk under a longer name. Of the 3 labels with more words before the name, 3 declare milk. A pretzel baguette is a pretzel bread, which the catalogue lacks. The app leaves “pretzel” over and warns as a baguette does. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "peanut butter",
+      "reason": "No allergen is hidden by the line itself. Of the 217 labels without more words before the name, 34 declare milk and 37 soy, and of the 157 with more words before it, 11 declare tree nuts and 12 wheat. They are candies, cookies, bars, crackers, and snack mixes named with peanut butter, such as peanut butter cups, and flavored peanut butters that name their nut. In the survey of peanut butter itself, 1 label of 329 declares milk and 1 soy, and none declares tree nuts or wheat. The longer names are on the list for Phase 3."
+    },
+    {
+      "line": "mustard",
+      "reason": "No allergen is hidden. Of the 180 labels without more words before the name, 9 declare egg, and of the 125 with more words before it, 7 declare milk and 9 wheat. They are honey mustards, beer mustards, and creamy or flavored mustard sauces. In the survey of mustard itself, of 247 labels, 3 declare egg and 2 wheat, and none declares milk, which is under the level for a possible warning. Honey mustard is a row of “Open work” in STATUS.md, and beer mustard is on the list for Phase 3."
+    },
+    {
+      "line": "bar b q sauce",
+      "reason": "No allergen is hidden. Of the 47 labels without more words before the name, 4 declare milk, and the four are two flavors each from two makers. The spelling is a name of barbecue sauce, and its survey counts every spelling: of 212 labels, 5 declare milk, which is under the level for a possible warning."
+    },
+    {
+      "line": "steak sauce",
+      "reason": "No allergen is hidden. Of the 40 labels without more words before the name, 2 declare wheat: a sriracha steak sauce and a mushroom steak sauce. None of the 20 labels in the survey of steak sauce declares wheat."
+    },
+    {
+      "line": "mayo",
+      "reason": "Hides sesame under a longer name. Of the 31 labels without more words before the name, 2 declare sesame. Both are spicy mayonnaise, and the app skips “spicy” and warns as mayonnaise does. In the survey of mayonnaise, 2 labels of 201 declare sesame. Spicy mayonnaise is a row of “Open work” in STATUS.md. Of the 18 labels with more words before the name, 2 declare fish and 2 soy: a sushi roll, a flavored mayonnaise, and a vegan spread, none of them plain mayonnaise."
+    },
+    {
+      "line": "pesto",
+      "reason": "No allergen is hidden for pesto itself. Of the 25 labels without more words before the name, 2 declare soy: a kale and arugula pesto and a vegan pesto. Of the 35 with more words before it, 6 declare wheat and 2 sesame: they are pizzas, crackers, and meals with pesto, and one sun-dried tomato pesto. Of the 61 labels in the survey of pesto, none declares soy or sesame, and 1 declares wheat. Vegan pesto is on the list for Phase 3."
+    },
+    {
+      "line": "chicken gravy",
+      "reason": "No allergen is hidden. Of the 21 labels without more words before the name, 2 declare egg. The survey of chicken gravy counts 42 labels, and 2 declare egg, which is under the level for a possible warning."
+    },
+    {
+      "line": "miso soup",
+      "reason": "Hides fish, as a dish or a snack. Of the 14 labels without more words before the name, 6 declare fish. The line reads in full as miso and soup, and the labels are instant soups made with bonito. A survey of miso soup finds 9 labels from 7 makers, one short of a full survey, and 4 of them declare fish. It is on the list for Phase 3."
+    },
+    {
+      "line": "buffalo sauce",
+      "reason": "No allergen is hidden at the survey’s level. Of the 12 labels without more words before the name, 2 declare tree nuts. The survey of buffalo sauce counts 59 labels, and 1 declares tree nuts, which is under the level for a possible warning."
+    },
+    {
+      "line": "peanut butter eggs",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 6 labels, 6 declare milk and 6 soy. The line reads in full as peanut butter and egg, and the labels are egg-shaped candies. It is on the list for Phase 3."
+    },
+    {
+      "line": "almond butter almonds",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 5 labels, 4 declare milk and 4 soy. The line reads in full as almond butter and almonds, and the labels are coated almonds, a candy. It is on the list for Phase 3."
+    },
+    {
+      "line": "dill pickle slices",
+      "reason": "No allergen is hidden. Of 5 labels, 3 declare wheat, and all three are breaded pickle slices. A line that says “breaded” reads as a breaded food and warns of possible wheat."
+    },
+    {
+      "line": "beer mustard",
+      "reason": "Hides milk under a longer name. Of 3 labels, 2 declare milk. The line reads in full as beer and mustard, and beer mustard is a made mustard that the catalogue lacks. It is on the list for Phase 3."
+    },
+    {
+      "line": "peanut butter peanuts",
+      "reason": "Hides milk, as a dish or a snack. Of 3 labels, 3 declare milk. The line reads in full as peanut butter and peanuts, and the labels are chocolate-coated peanuts. It is on the list for Phase 3."
+    },
+    {
+      "line": "jelly beans",
+      "reason": "Hides soy, as a dish or a snack. Of 121 labels, 9 declare soy, from 2 makers. The line reads as jam with “bean” left over, and jelly beans are a candy that the catalogue lacks. It is on the list for Phase 3."
+    },
+    {
+      "line": "almond butter",
+      "reason": "No allergen is hidden by the line itself. Of the 107 labels with more words before the name, 6 declare soy. They are chocolate almond butter cups and a snack bar. None of the 120 labels in the survey of almond butter declares soy. The longer names are on the list for Phase 3."
+    },
+    {
+      "line": "mustard dressing",
+      "reason": "Hides egg, as a dish or a snack. Of 28 labels, 21 declare egg. They are honey mustard dressings, and the app leaves “dressing” over and warns as mustard does. Honey mustard is a row of “Open work” in STATUS.md, and the dressing is on the list for Phase 3."
+    },
+    {
+      "line": "peanut butter bar",
+      "reason": "Hides milk, egg, tree nuts, and soy, as a dish or a snack. Of 27 labels, 13 declare milk, 2 egg, 10 tree nuts, and 15 soy. They are snack bars, and the app leaves “bar” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "peanut butter cookies",
+      "reason": "Hides milk, egg, tree nuts, wheat, and soy, as a dish or a snack. Of 25 labels, 12 declare milk, 22 egg, 2 tree nuts, 19 wheat, and 14 soy. The app leaves the cookie over. It is on the list for Phase 3."
+    },
+    {
+      "line": "ranch",
+      "reason": "No allergen is hidden by the line itself. Of the 20 labels with more words before the name, 8 declare wheat. They are chips, cookies, and breaded chicken foods with the flavor, such as “chicken bacon ranch.” Of the 196 labels in the survey of ranch dressing, none declares wheat. The longer names are on the list for Phase 3."
+    },
+    {
+      "line": "mayonnaise dressing",
+      "reason": "Hides soy under a longer name. Of 18 labels, 3 declare soy, from 2 makers: two spicy and one bacon mayonnaise dressing. A mayonnaise dressing is a made food that the catalogue lacks, and the app leaves “dressing” over and warns as mayonnaise does. It is on the list for Phase 3."
+    },
+    {
+      "line": "sriracha sauce",
+      "reason": "Hides egg, wheat, and soy under a longer name. Of 17 labels, 2 declare egg, 2 wheat, and 2 soy. The ones that declare egg are a creamy and a spicy sriracha sauce made as a mayonnaise is, and the others are a sweet and spicy sauce and one plain one. The line reads as hot sauce with “sauce” left over. A survey of sriracha alone counts 25 labels: 2 declare wheat and 2 soy, and one of each is a teriyaki sauce with the flavor, so neither reaches the level without it. Creamy sriracha sauce is on the list for Phase 3."
+    },
+    {
+      "line": "chocolate peanut butter",
+      "reason": "No allergen is hidden by the line itself. Of the 15 labels with more words before the name, 7 declare tree nuts. They are candy cups, snack blends, and bars. The line reads as chocolate and peanut butter. The longer names are on the list for Phase 3."
+    },
+    {
+      "line": "miso",
+      "reason": "No allergen is hidden for miso itself. Of the 11 labels with more words before the name, 3 declare sesame: a vinaigrette, a salad dressing, and a ramen broth made with miso. None of the 10 labels in the survey of miso declares sesame."
+    },
+    {
+      "line": "mustard sauce",
+      "reason": "Hides egg, fish, wheat, and soy, as a dish or a snack. Of 11 labels, 4 declare egg, 4 fish, 2 wheat, and 3 soy. They are made sauces for seafood and barbecue, and the app leaves “sauce” over and warns as mustard does. It is on the list for Phase 3."
+    },
+    {
+      "line": "peanut butter cereal",
+      "reason": "Hides soy, as a dish or a snack. Of 10 labels, 3 declare soy and 2 milk. The app leaves “cereal” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "fish sauce",
+      "reason": "No allergen is hidden for fish sauce itself. Of 9 labels, 2 declare soy: a sweet Vietnamese dipping sauce and a vegan sauce made without fish. None of the 7 labels in the thin survey of fish sauce declares soy. “Vegan fish sauce” reads as nothing and is on the list for Phase 3."
+    },
+    {
+      "line": "korean bbq sauce",
+      "reason": "Hides sesame under a longer name. Of the 9 labels without more words before the name, 6 declare sesame. The line reads as barbecue sauce with “Korean” left over, and it warns of possible fish, soy, and wheat and not of sesame. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "peanut butter mini",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 9 labels, 9 declare milk and 9 soy. They are small chocolate peanut butter cups, and the app leaves “mini” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "jam sandwiches",
+      "reason": "Hides wheat, as a dish or a snack. Of 8 labels, 8 declare wheat, 6 peanuts, and 2 tree nuts. They are frozen sandwiches of jam with peanut butter or almond butter, and a line that names the butter warns of its nut. The app leaves the sandwich over. It is on the list for Phase 3."
+    },
+    {
+      "line": "peanut butter pretzels",
+      "reason": "Hides milk, wheat, and soy, as a dish or a snack. Of 8 labels, 6 declare milk, 8 wheat, and 6 soy. The app leaves the pretzel over. It is on the list for Phase 3."
+    },
+    {
+      "line": "peanut butter wafer",
+      "reason": "Hides milk, wheat, and soy, as a dish or a snack. Of 8 labels, 2 declare milk, 8 wheat, and 8 soy. The app leaves “wafer” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "almond butter granola",
+      "reason": "Hides milk, as a dish or a snack. Of 7 labels, 2 declare milk. They are granola cups, and the app leaves “granola” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "peanut butter cookie",
+      "reason": "Hides milk, egg, wheat, and soy, as a dish or a snack. Of 7 labels, 6 declare milk, 5 egg, 6 wheat, and 5 soy. The app leaves the cookie over. It is on the list for Phase 3."
+    },
+    {
+      "line": "dijon dressing",
+      "reason": "Hides egg, as a dish or a snack. Of 6 labels, 3 declare egg, from 2 makers. They are honey Dijon dressings, and the app leaves “dressing” over and warns as Dijon mustard does. It is on the list for Phase 3."
+    },
+    {
+      "line": "jelly sandwich",
+      "reason": "Hides wheat and soy, as a dish or a snack. Of 6 labels, 6 declare wheat, 4 peanuts, and 3 soy. They are frozen sandwiches of jelly with peanut butter or sunflower seed butter, and a line that names peanut butter warns of peanuts. The app leaves the sandwich over. It is on the list for Phase 3."
+    },
+    {
+      "line": "mini peanut butter",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 6 labels, 5 declare milk and 6 soy. They are small chocolate peanut butter cups with more words before the name. It is on the list for Phase 3."
+    },
+    {
+      "line": "peanut butter bites",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 6 labels, 4 declare milk and 3 soy. They are chocolate candies, and the app leaves “bites” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "peanut butter bunnies",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 6 labels, 6 declare milk and 6 soy. They are chocolate candies and one frozen dessert, and the app leaves the bunny over. It is on the list for Phase 3."
+    },
+    {
+      "line": "mustard dipping",
+      "reason": "Hides egg, as a dish or a snack. Of 5 labels, 2 declare egg. They are honey mustard dipping sauces, and the app leaves “dipping” over and warns as mustard does. Honey mustard is a row of “Open work” in STATUS.md, and the dipping sauce is on the list for Phase 3."
+    },
+    {
+      "line": "peanut butter candies",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 4 labels, 4 declare milk and 4 soy. The app leaves the candy over. It is on the list for Phase 3."
+    },
+    {
+      "line": "peanut butter mix",
+      "reason": "Hides milk, wheat, and soy, as a dish or a snack. Of 4 labels, 4 declare milk, 2 wheat, and 4 soy. They are snack mixes, and the app leaves “mix” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "ranch bites",
+      "reason": "Hides wheat, as a dish or a snack. Of 4 labels, 4 declare wheat. They are pretzel and chicken snacks with the flavor, and the app leaves “bites” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "almond butter krisps",
+      "reason": "Hides milk and soy, as a dish or a snack. Of 3 labels, 3 declare milk and 3 soy, from 2 makers. They are a chocolate candy, and the app leaves the last word over. It is on the list for Phase 3."
+    },
+    {
+      "line": "dijon salad",
+      "reason": "Hides milk, egg, tree nuts, and wheat, as a dish or a snack. Of 3 labels, 3 declare milk, 2 egg, 3 tree nuts, and 2 wheat. They are spinach salad kits, and the app leaves “salad” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "peanut butter pie",
+      "reason": "Hides milk, wheat, and soy, as a dish or a snack. Of 3 labels, 3 declare milk, 3 wheat, and 3 soy. The app leaves “pie” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "pickle dip",
+      "reason": "Hides milk, as a dish or a snack. Of 3 labels, 2 declare milk. They are fried pickle dips, and the app leaves “dip” over. It is on the list for Phase 3."
     }
   ]
 }

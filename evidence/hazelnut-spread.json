@@ -1,0 +1,30 @@
+{
+  "id": "hazelnut-spread",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "chocolate hazelnut spread", "chocolate hazelnut spreads", "hazelnut spread",
+    "hazelnut spreads", "hazelnut spread with cocoa", "hazelnut spread with cocoas"
+  ],
+  "labels": 33,
+  "makers": 18,
+  "classes": {
+    "milk": {
+      "labels": 30,
+      "makers": 16
+    },
+    "tree-nuts": {
+      "labels": 33,
+      "makers": 18
+    },
+    "soy": {
+      "labels": 5,
+      "makers": 4
+    }
+  },
+  "records": [
+    2209742, 2278890, 2286602, 2286999, 2287529, 2326099, 2338917, 2367998, 2390257, 2390274,
+    2445808, 2493279, 2507576, 2524261, 2541414, 2545433, 2571744, 2609693, 2611731, 2618624,
+    2619402, 2619830, 2624809, 2624810, 2625418, 2625839, 2640933, 2642208, 2659079, 2668218,
+    2674674, 2674726, 2674761
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "tahini",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "tahini", "tahinis", "sesame paste", "sesame pastes", "tahini paste", "tahini pastes",
+    "sesame tahini", "sesame tahinis", "tahini sesame paste", "tahini sesame pastes"
+  ],
+  "labels": 30,
+  "makers": 27,
+  "classes": {
+    "sesame": {
+      "labels": 30,
+      "makers": 27
+    }
+  },
+  "records": [
+    2282597, 2288792, 2395245, 2403805, 2404089, 2425039, 2428732, 2429908, 2435409, 2439459,
+    2440788, 2441473, 2464106, 2533614, 2542118, 2550257, 2550859, 2550884, 2554744, 2598634,
+    2604267, 2607724, 2615242, 2624567, 2630686, 2641468, 2651647, 2670363, 2676279, 2676469
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "curry-paste",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "curry paste", "curry pastes", "red curry paste", "red curry pastes", "green curry paste",
+    "green curry pastes", "thai curry paste", "thai curry pastes", "yellow curry paste",
+    "yellow curry pastes", "thai red curry paste", "thai red curry pastes",
+    "thai green curry paste", "thai green curry pastes", "massaman curry paste",
+    "massaman curry pastes", "panang curry paste", "panang curry pastes"
+  ],
+  "labels": 13,
+  "makers": 7,
+  "classes": {
+    "fish": {
+      "labels": 2,
+      "makers": 2
+    },
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2252149, 2368585, 2411767, 2436446, 2438726, 2438727, 2440966, 2440967, 2440973, 2440975,
+    2548646, 2608324, 2622097
+  ]
+}

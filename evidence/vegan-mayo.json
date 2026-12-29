@@ -1,0 +1,25 @@
+{
+  "id": "vegan-mayo",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "vegan mayonnaise", "vegan mayonnaises", "vegan mayo", "vegan mayos", "eggless mayo",
+    "eggless mayos", "plant-based mayo", "plant-based mayos", "plant based mayo",
+    "plant based mayos", "plant-based mayonnaise", "plant-based mayonnaises", "egg free mayo",
+    "egg free mayos", "vegan mayo spread", "vegan mayo spreads", "vegan mayo spread dip",
+    "vegan mayo spread dips", "vegan mayo dressing spread", "vegan mayo dressing spreads",
+    "plant based mayo spread", "plant based mayo spreads", "vegan mayonnaise spread",
+    "vegan mayonnaise spreads", "avocado vegan mayo", "avocado oil vegan mayo",
+    "avocado oil vegan mayonnaise"
+  ],
+  "labels": 10,
+  "makers": 7,
+  "classes": {
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2266528, 2278388, 2298060, 2369702, 2429938, 2431271, 2566497, 2655306, 2664254, 2668943
+  ]
+}

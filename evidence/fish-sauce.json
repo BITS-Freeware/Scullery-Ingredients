@@ -1,0 +1,19 @@
+{
+  "id": "fish-sauce",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "fish sauce", "fish sauces", "nam pla", "nam plas", "premium fish sauce", "premium fish sauces",
+    "gluten free premium fish sauce", "gluten free premium fish sauces", "thai style fish sauce",
+    "thai style fish sauces", "thai fish sauce", "thai fish sauces", "vietnamese fish sauce",
+    "vietnamese fish sauces", "anchovy fish sauce", "anchovy fish sauces"
+  ],
+  "labels": 7,
+  "makers": 7,
+  "classes": {
+    "fish": {
+      "labels": 7,
+      "makers": 7
+    }
+  },
+  "records": [2286400, 2441858, 2503929, 2592512, 2597753, 2612917, 2631358]
+}

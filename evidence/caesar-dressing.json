@@ -1,0 +1,42 @@
+{
+  "id": "caesar-dressing",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "caesar dressing", "caesar dressings", "caesar salad dressing", "caesar salad dressings",
+    "creamy caesar dressing", "creamy caesar dressings", "classic caesar dressing",
+    "classic caesar dressings", "caesar dressing and dip", "caesar dressing and dips"
+  ],
+  "labels": 67,
+  "makers": 41,
+  "classes": {
+    "milk": {
+      "labels": 48,
+      "makers": 28
+    },
+    "egg": {
+      "labels": 57,
+      "makers": 33
+    },
+    "fish": {
+      "labels": 40,
+      "makers": 21
+    },
+    "wheat": {
+      "labels": 5,
+      "makers": 4
+    },
+    "soy": {
+      "labels": 14,
+      "makers": 13
+    }
+  },
+  "records": [
+    2210790, 2215973, 2242318, 2243341, 2245530, 2250605, 2251126, 2273053, 2274935, 2275466,
+    2288338, 2289818, 2290157, 2290250, 2290527, 2311787, 2326410, 2339814, 2340213, 2366355,
+    2367291, 2374334, 2389323, 2389363, 2390708, 2399677, 2402371, 2402531, 2412180, 2416795,
+    2418357, 2441785, 2450164, 2499822, 2549347, 2567425, 2567457, 2581983, 2587500, 2590068,
+    2598027, 2598028, 2598115, 2602683, 2606342, 2611424, 2611425, 2612014, 2619374, 2619608,
+    2620158, 2621175, 2623131, 2626063, 2626064, 2628020, 2638418, 2657149, 2666302, 2669576,
+    2671312, 2673537, 2673622, 2675543, 2675998, 2676081, 2680308
+  ]
+}

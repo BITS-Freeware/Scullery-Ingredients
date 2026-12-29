@@ -1,0 +1,39 @@
+{
+  "id": "gochujang",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "gochujang", "gochujangs", "korean chili paste", "korean chili pastes",
+    "korean red chili paste", "korean red chili pastes", "korean hot chili paste",
+    "korean hot chili pastes", "korean fermented chili paste", "korean fermented chili pastes",
+    "korean chile paste", "korean chile pastes", "fermented korean chili paste",
+    "fermented korean chili pastes", "korean chilli paste", "korean chilli pastes",
+    "korean red chile paste", "korean red chile pastes", "korean hot chile paste",
+    "korean hot chile pastes", "korean hot chilli paste", "korean hot chilli pastes",
+    "korean red chilli paste", "korean red chilli pastes", "korean fermented chile paste",
+    "korean fermented chile pastes", "korean fermented chilli paste",
+    "korean fermented chilli pastes", "korean chili pepper paste", "korean chili pepper pastes",
+    "korean hot pepper paste", "korean hot pepper pastes", "korean spicy chili paste",
+    "korean spicy chili pastes", "korean style chili paste", "korean style chili pastes",
+    "korean-style chili paste", "korean-style chili pastes", "gochujang paste", "gochujang pastes",
+    "gochujang sauce", "gochujang sauces", "hot pepper paste gochujang",
+    "hot pepper paste gochujangs", "gochujang hot pepper paste", "gochujang hot pepper pastes",
+    "gochujang korean chili paste", "gochujang korean chili pastes"
+  ],
+  "labels": 8,
+  "makers": 8,
+  "classes": {
+    "wheat": {
+      "labels": 2,
+      "makers": 2
+    },
+    "soy": {
+      "labels": 5,
+      "makers": 5
+    },
+    "sesame": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [2244609, 2272575, 2293410, 2303766, 2410981, 2637292, 2654943, 2663539]
+}

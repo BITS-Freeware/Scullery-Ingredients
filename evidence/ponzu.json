@@ -1,0 +1,26 @@
+{
+  "id": "ponzu",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "ponzu", "ponzu sauce", "ponzu sauces", "ponzu citrus seasoned dressing and sauce",
+    "ponzu citrus seasoned dressing and sauces", "ponzu citrus sauce", "ponzu citrus sauces",
+    "citrus ponzu", "ponzu citrus seasoned soy sauce", "ponzu citrus seasoned soy sauces"
+  ],
+  "labels": 5,
+  "makers": 5,
+  "classes": {
+    "fish": {
+      "labels": 2,
+      "makers": 2
+    },
+    "wheat": {
+      "labels": 4,
+      "makers": 4
+    },
+    "soy": {
+      "labels": 5,
+      "makers": 5
+    }
+  },
+  "records": [2270072, 2451144, 2544633, 2569855, 2633370]
+}
