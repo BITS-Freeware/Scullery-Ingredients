@@ -1,0 +1,14 @@
+{
+  "id": "coconut-milk-drink",
+  "dataDate": "2026-10-29",
+  "terms": ["coconut milk drink", "coconut milk beverage"],
+  "labels": 5,
+  "makers": 5,
+  "classes": {
+    "milk": {
+      "labels": 4,
+      "makers": 4
+    }
+  },
+  "records": [2503977, 2631095, 2636427, 2664313, 2757186]
+}

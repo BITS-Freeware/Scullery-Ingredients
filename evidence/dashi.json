@@ -1,0 +1,22 @@
+{
+  "id": "dashi",
+  "dataDate": "2026-10-29",
+  "terms": ["dashi", "dashi stock", "hondashi", "dashi powder", "dashi soup base", "dashi broth"],
+  "labels": 3,
+  "makers": 3,
+  "classes": {
+    "fish": {
+      "labels": 2,
+      "makers": 2
+    },
+    "wheat": {
+      "labels": 2,
+      "makers": 2
+    },
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [2485326, 2552927, 2623644]
+}

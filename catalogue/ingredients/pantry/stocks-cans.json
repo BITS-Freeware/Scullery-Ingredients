@@ -6,6 +6,7 @@
       "name": "stock",
       "parentId": "pantry",
       "aliases": ["broth", "bouillon", "bouillon cube", "stock cube"],
+      "basis": "surveyed",
       "mayContain": ["beef", "pork", "chicken", "turkey", "fish"],
       "aisle": "Canned & Jarred"
     },
@@ -15,6 +16,7 @@
       "name": "chicken stock",
       "parentId": "stock",
       "aliases": ["chicken broth"],
+      "basis": "surveyed",
       "contains": ["chicken"]
     },
     {
@@ -22,7 +24,8 @@
       "kind": "ingredient",
       "name": "vegetable stock",
       "parentId": "stock",
-      "aliases": ["vegetable broth", "veggie broth", "veggie stock", "vegetable bouillon"]
+      "aliases": ["vegetable broth", "veggie broth", "veggie stock", "vegetable bouillon"],
+      "basis": "surveyed"
     },
     {
       "id": "beef-stock",
@@ -30,6 +33,7 @@
       "name": "beef stock",
       "parentId": "stock",
       "aliases": ["beef broth", "beef consommé", "consommé"],
+      "basis": "surveyed",
       "contains": ["beef"]
     },
     {
@@ -37,7 +41,8 @@
       "kind": "ingredient",
       "name": "mushroom stock",
       "parentId": "stock",
-      "aliases": ["mushroom broth"]
+      "aliases": ["mushroom broth"],
+      "basis": "unknown"
     },
     {
       "id": "fish-stock",
@@ -45,6 +50,7 @@
       "name": "fish stock",
       "parentId": "stock",
       "aliases": ["fish broth", "fumet"],
+      "basis": "unknown",
       "contains": ["fish"]
     },
     {
@@ -53,6 +59,7 @@
       "name": "seafood stock",
       "parentId": "stock",
       "aliases": ["lobster stock"],
+      "basis": "unknown",
       "mayContain": ["fish", "shellfish"]
     },
     {
@@ -60,6 +67,7 @@
       "kind": "ingredient",
       "name": "shrimp stock",
       "parentId": "stock",
+      "basis": "unknown",
       "contains": ["shrimp"]
     },
     {
@@ -68,6 +76,7 @@
       "name": "turkey stock",
       "parentId": "stock",
       "aliases": ["turkey broth"],
+      "basis": "unknown",
       "contains": ["turkey"]
     },
     {
@@ -75,6 +84,7 @@
       "kind": "ingredient",
       "name": "bone broth",
       "parentId": "stock",
+      "basis": "surveyed",
       "mayContain": ["beef", "chicken", "pork"]
     },
     {
@@ -83,14 +93,17 @@
       "name": "dashi",
       "parentId": "stock",
       "aliases": ["dashi stock", "hondashi"],
+      "basis": "unknown",
       "contains": ["bonito-flakes"]
     },
     {
       "id": "clam-juice",
       "kind": "ingredient",
       "name": "clam juice",
-      "parentId": "stock",
-      "contains": ["clam"]
+      "parentId": "pantry",
+      "basis": "unknown",
+      "contains": ["clam"],
+      "aisle": "Canned & Jarred"
     },
     {
       "id": "canned-tomatoes",
@@ -98,41 +111,51 @@
       "name": "canned tomatoes",
       "parentId": "pantry",
       "aliases": ["tinned tomatoes", "whole peeled tomatoes", "san marzano tomato"],
+      "basis": "surveyed",
       "aisle": "Canned & Jarred"
     },
     {
       "id": "crushed-tomatoes",
       "kind": "ingredient",
       "name": "crushed tomatoes",
-      "parentId": "canned-tomatoes"
+      "parentId": "canned-tomatoes",
+      "basis": "surveyed"
     },
     {
       "id": "diced-tomatoes",
       "kind": "ingredient",
       "name": "diced tomatoes",
       "parentId": "canned-tomatoes",
-      "aliases": ["fire-roasted tomatoes"]
+      "aliases": ["fire-roasted tomatoes"],
+      "basis": "surveyed"
     },
     {
       "id": "tomato-paste",
       "kind": "ingredient",
       "name": "tomato paste",
-      "parentId": "canned-tomatoes",
-      "aliases": ["tomato purée"]
+      "parentId": "pantry",
+      "aliases": ["tomato purée"],
+      "basis": "surveyed",
+      "contains": ["tomato"],
+      "aisle": "Canned & Jarred"
     },
     {
       "id": "tomato-sauce",
       "kind": "ingredient",
       "name": "tomato sauce",
-      "parentId": "canned-tomatoes",
-      "aliases": ["passata"]
+      "parentId": "pantry",
+      "aliases": ["passata"],
+      "basis": "surveyed",
+      "contains": ["tomato"],
+      "aisle": "Canned & Jarred"
     },
     {
       "id": "marinara-sauce",
       "kind": "ingredient",
       "name": "marinara sauce",
       "parentId": "canned-tomatoes",
-      "aliases": ["marinara", "pasta sauce", "spaghetti sauce"]
+      "aliases": ["marinara", "pasta sauce", "spaghetti sauce"],
+      "basis": "surveyed"
     },
     {
       "id": "coconut-milk",
@@ -140,6 +163,7 @@
       "name": "coconut milk",
       "parentId": "pantry",
       "aliases": ["canned coconut milk", "full-fat coconut milk", "coconutmilk"],
+      "basis": "surveyed",
       "aisle": "Canned & Jarred",
       "aliasesSince": {
         "coconutmilk": 3
@@ -184,7 +208,19 @@
       "name": "coconut cream",
       "parentId": "pantry",
       "aliases": ["cream of coconut"],
+      "basis": "surveyed",
       "aisle": "Canned & Jarred"
+    },
+    {
+      "id": "coconut-milk-drink",
+      "kind": "ingredient",
+      "name": "coconut milk drink",
+      "parentId": "pantry",
+      "aliases": ["coconut milk beverage"],
+      "basis": "unknown",
+      "contains": ["coconut-milk"],
+      "aisle": "Dairy & Eggs",
+      "since": 3
     },
     {
       "id": "plant-milk",
@@ -199,6 +235,7 @@
       "name": "almond milk",
       "parentId": "plant-milk",
       "aliases": ["almondmilk", "raw almond milk", "or raw almond milk"],
+      "basis": "surveyed",
       "contains": ["almond"],
       "aliasesSince": {
         "almondmilk": 3,
@@ -212,6 +249,7 @@
       "name": "oat milk",
       "parentId": "plant-milk",
       "aliases": ["oatmilk"],
+      "basis": "surveyed",
       "aliasesSince": {
         "oatmilk": 3
       }
@@ -222,6 +260,7 @@
       "name": "soy milk",
       "parentId": "plant-milk",
       "aliases": ["soymilk"],
+      "basis": "surveyed",
       "contains": ["soybean"]
     },
     {
@@ -230,6 +269,7 @@
       "name": "rice milk",
       "parentId": "plant-milk",
       "aliases": ["ricemilk"],
+      "basis": "unknown",
       "aliasesSince": {
         "ricemilk": 3
       }
@@ -240,6 +280,7 @@
       "name": "cashew milk",
       "parentId": "plant-milk",
       "aliases": ["cashewmilk", "raw cashew milk", "or raw cashew milk"],
+      "basis": "unknown",
       "contains": ["cashew"],
       "aliasesSince": {
         "cashewmilk": 3,
@@ -255,6 +296,7 @@
       "aliases": [
         "plant milk", "plant-based milk", "dairy-free milk", "nondairy milk", "vegan milk"
       ],
+      "basis": "unknown",
       "mayContain": ["tree-nut", "soybean"]
     },
     {
@@ -262,6 +304,7 @@
       "kind": "ingredient",
       "name": "lemon juice",
       "parentId": "pantry",
+      "basis": "surveyed",
       "aisle": "Produce"
     },
     {
@@ -269,6 +312,7 @@
       "kind": "ingredient",
       "name": "lime juice",
       "parentId": "pantry",
+      "basis": "surveyed",
       "aisle": "Produce"
     },
     {
@@ -276,6 +320,7 @@
       "kind": "ingredient",
       "name": "orange juice",
       "parentId": "pantry",
+      "basis": "surveyed",
       "aisle": "Beverages"
     }
   ]

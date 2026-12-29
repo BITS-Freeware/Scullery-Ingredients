@@ -23,15 +23,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "almond-milk",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "almond-milk",
-      "rule": "source-missing",
-      "about": "allergen:tree-nuts"
-    },
-    {
       "entry": "angel-hair",
       "rule": "basis-missing"
     },
@@ -76,10 +67,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "beef-stock",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "beef-tallow",
       "rule": "basis-missing"
     },
@@ -97,10 +84,6 @@
     },
     {
       "entry": "black-pepper",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "bone-broth",
       "rule": "basis-missing"
     },
     {
@@ -199,10 +182,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "canned-tomatoes",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "caraway-seed",
       "rule": "basis-missing"
     },
@@ -211,24 +190,11 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "cashew-milk",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "cashew-milk",
-      "rule": "source-missing",
-      "about": "allergen:tree-nuts"
-    },
-    {
       "entry": "cayenne",
       "rule": "basis-missing"
     },
     {
       "entry": "celery-seed",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "chicken-stock",
       "rule": "basis-missing"
     },
     {
@@ -265,10 +231,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "clam-juice",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "cloves",
       "rule": "basis-missing"
     },
@@ -278,14 +240,6 @@
     },
     {
       "entry": "cocoa-powder",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "coconut-cream",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "coconut-milk",
       "rule": "basis-missing"
     },
     {
@@ -331,19 +285,11 @@
       "about": "allergen:wheat"
     },
     {
-      "entry": "crushed-tomatoes",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "cumin",
       "rule": "basis-missing"
     },
     {
       "entry": "curry-powder",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "dashi",
       "rule": "basis-missing"
     },
     {
@@ -355,10 +301,6 @@
       "entry": "dashi",
       "rule": "source-missing",
       "about": "contains:bonito-flakes"
-    },
-    {
-      "entry": "diced-tomatoes",
-      "rule": "basis-missing"
     },
     {
       "entry": "dried-basil",
@@ -444,10 +386,6 @@
     },
     {
       "entry": "fettuccine",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "fish-stock",
       "rule": "basis-missing"
     },
     {
@@ -557,19 +495,11 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "lemon-juice",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "lentil",
       "rule": "basis-missing"
     },
     {
       "entry": "lima-bean",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "lime-juice",
       "rule": "basis-missing"
     },
     {
@@ -599,10 +529,6 @@
     },
     {
       "entry": "margarine",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "marinara-sauce",
       "rule": "basis-missing"
     },
     {
@@ -641,19 +567,11 @@
       "about": "contains:soybean"
     },
     {
-      "entry": "mushroom-stock",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "mustard-seed",
       "rule": "basis-missing"
     },
     {
       "entry": "non-dairy-creamer",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "non-dairy-milk",
       "rule": "basis-missing"
     },
     {
@@ -675,10 +593,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "oat-milk",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "oats",
       "rule": "basis-missing"
     },
@@ -692,10 +606,6 @@
     },
     {
       "entry": "onion-powder",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "orange-juice",
       "rule": "basis-missing"
     },
     {
@@ -818,10 +728,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "rice-milk",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "rice-noodle",
       "rule": "basis-missing"
     },
@@ -881,10 +787,6 @@
       "about": "maldon salt"
     },
     {
-      "entry": "seafood-stock",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "seitan",
       "rule": "basis-missing"
     },
@@ -915,15 +817,6 @@
       "about": "crisco"
     },
     {
-      "entry": "shrimp-stock",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "shrimp-stock",
-      "rule": "source-missing",
-      "about": "allergen:crustacean-shellfish"
-    },
-    {
       "entry": "smoked-paprika",
       "rule": "basis-missing"
     },
@@ -939,10 +832,6 @@
       "entry": "soy-chorizo",
       "rule": "brand-name",
       "about": "soyrizo"
-    },
-    {
-      "entry": "soy-milk",
-      "rule": "basis-missing"
     },
     {
       "entry": "soy-sauce",
@@ -972,10 +861,6 @@
     },
     {
       "entry": "star-anise",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "stock",
       "rule": "basis-missing"
     },
     {
@@ -1021,19 +906,7 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "tomato-paste",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "tomato-sauce",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "tortellini",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "turkey-stock",
       "rule": "basis-missing"
     },
     {
@@ -1063,10 +936,6 @@
     },
     {
       "entry": "vegetable-oil",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "vegetable-stock",
       "rule": "basis-missing"
     },
     {

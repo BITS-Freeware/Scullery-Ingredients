@@ -1,6 +1,14 @@
 {
   "parents": [
     {
+      "parent": "canned-tomatoes",
+      "allergen": "milk",
+      "children": [
+        "marinara-sauce"
+      ],
+      "reason": "Marinara sauce is a made sauce and no kind of canned tomatoes. The approved Phase 1 table moves it under the condiments, and that move waits for a source that says it is made of tomato (STATUS.md, “Table moves that wait for a source”). Until then it stays here. The survey of canned tomatoes counts 137 labels from 76 makers, and none declares milk, so a line that names only canned tomatoes gives no milk warning. Marinara sauce warns under its own names."
+    },
+    {
       "parent": "cheese",
       "allergen": "egg",
       "children": [

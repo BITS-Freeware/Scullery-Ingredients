@@ -1,0 +1,18 @@
+{
+  "id": "seafood-stock",
+  "dataDate": "2026-10-29",
+  "terms": ["seafood stock", "lobster stock", "seafood stock for cooking", "seafood broth"],
+  "labels": 3,
+  "makers": 3,
+  "classes": {
+    "fish": {
+      "labels": 2,
+      "makers": 2
+    },
+    "crustacean-shellfish": {
+      "labels": 2,
+      "makers": 2
+    }
+  },
+  "records": [2626504, 2657069, 2665398]
+}

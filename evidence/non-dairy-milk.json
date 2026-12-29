@@ -1,0 +1,14 @@
+{
+  "id": "non-dairy-milk",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "non-dairy milk", "plant milk", "plant-based milk", "dairy-free milk", "nondairy milk",
+    "vegan milk"
+  ],
+  "labels": 10,
+  "makers": 4,
+  "classes": {},
+  "records": [
+    2278602, 2469478, 2537581, 2624209, 2625965, 2625966, 2653350, 2755465, 2756337, 2756483
+  ]
+}

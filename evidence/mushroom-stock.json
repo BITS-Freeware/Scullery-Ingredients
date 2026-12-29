@@ -1,0 +1,11 @@
+{
+  "id": "mushroom-stock",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "mushroom stock", "mushroom broth", "shiitake mushroom broth", "organic mushroom broth"
+  ],
+  "labels": 5,
+  "makers": 5,
+  "classes": {},
+  "records": [2525194, 2594951, 2652667, 2680074, 2695368]
+}
