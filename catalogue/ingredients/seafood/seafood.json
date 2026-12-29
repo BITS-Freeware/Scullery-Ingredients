@@ -40,6 +40,25 @@
       "contains": ["salmon"]
     },
     {
+      "id": "smoked-trout",
+      "kind": "ingredient",
+      "name": "smoked trout",
+      "parentId": "seafood",
+      "basis": "unknown",
+      "contains": ["trout"],
+      "since": 3
+    },
+    {
+      "id": "pickled-herring",
+      "kind": "ingredient",
+      "name": "pickled herring",
+      "parentId": "seafood",
+      "basis": "unknown",
+      "contains": ["herring"],
+      "mayContain": ["wine"],
+      "since": 3
+    },
+    {
       "id": "cod",
       "kind": "ingredient",
       "name": "cod",
@@ -108,7 +127,6 @@
       "kind": "ingredient",
       "name": "trout",
       "parentId": "fish",
-      "aliases": ["smoked trout"],
       "basis": "whole"
     },
     {
@@ -191,7 +209,6 @@
       "kind": "ingredient",
       "name": "herring",
       "parentId": "fish",
-      "aliases": ["pickled herring"],
       "basis": "whole"
     },
     {

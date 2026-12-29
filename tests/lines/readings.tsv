@@ -444,7 +444,7 @@ cooks	albacore tuna packed in water	tuna water		fish (contains), soy (may)
 cooks	halibut fillets	halibut		fish (contains)						
 cooks	tilapia fillets	tilapia		fish (contains)						
 cooks	rainbow trout, butterflied	trout	rainbow butterflied	fish (contains)	rainbow					
-cooks	smoked trout	trout		fish (contains)						
+cooks	smoked trout	smoked-trout		fish (contains)						
 cooks	mackerel fillets	mackerel		fish (contains)						
 cooks	sardines packed in oil	sardine oil		fish (contains), peanuts (may), sesame (may), tree-nuts (may)				peanuts sesame tree-nuts		
 cooks	anchovy fillets, minced	anchovy		fish (contains)						
@@ -459,7 +459,7 @@ cooks	swordfish steaks	swordfish steak		fish (contains)
 cooks	mahi-mahi	mahi-mahi		fish (contains)						
 cooks	flounder	flounder		fish (contains)						
 cooks	sole fillets	flounder		fish (contains)						
-cooks	pickled herring	herring		fish (contains)						
+cooks	pickled herring	pickled-herring		fish (contains)						
 cooks	monkfish		monkfish	none	monkfish	fish				
 cooks	grouper		grouper	none	grouper	fish				
 cooks	pollock		pollock	none	pollock	fish				

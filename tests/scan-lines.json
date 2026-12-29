@@ -4174,19 +4174,19 @@
     },
     {
       "line": "crackers",
-      "reason": "No allergen is hidden. Of the 1412 labels with more words before the name, 33 declare egg, 2 fish, 1 crustacean shellfish, 62 tree nuts, and 88 peanuts. The labels that declare peanuts are crackers filled with peanut butter, and most name it; “sandwich crackers” has a line of its own. The labels that declare egg or tree nuts are almond flour crackers, which warn of tree nuts through the flour, and gluten-free, grain-free, and cauliflower crackers, which have lines of their own. The labels that declare fish or shellfish are flavored rice crackers."
+      "reason": "No allergen is hidden. Of the 1404 labels with more words before the name, 30 declare egg, 2 fish, 1 crustacean shellfish, 59 tree nuts, and 88 peanuts. Under one in ten of them declares any of these. The labels that declare peanuts are crackers filled with peanut butter, and most name it; “sandwich crackers” has a line of its own. Most of the labels that declare egg or tree nuts are almond flour crackers, which warn of tree nuts through the flour, and gluten-free and grain-free crackers, which have a line of their own. The rest are a few oat, seed, snack, corn, egg, and animal crackers; the oat crackers that declare tree nuts are one maker’s (records 2632553, 2632556, and 2632558), and STATUS.md lists them with the longer names. The labels that declare fish or shellfish are flavored rice crackers."
     },
     {
       "line": "croissants",
-      "reason": "Hides sesame under a longer name. Of 130 labels, 4 declare fish, 2 tree nuts, and 7 sesame. Of the 62 labels with more words before the name, 4 declare fish and 3 sesame. The labels that declare sesame are “everything” croissants and multigrain croissants, and a line that names either reads as croissant and gives no sesame warning. The labels that declare fish are tuna salad croissant sandwiches, and a line that names the tuna warns of fish. It is a row of “Open work” in STATUS.md."
+      "reason": "No allergen is hidden. Of the 62 labels with more words before the name, 4 declare fish. The labels are tuna salad croissant sandwiches, and a line that names the tuna warns of fish. Croissants warn of possible sesame since 2026-12-29, for the “everything” and multigrain kinds."
     },
     {
       "line": "pizza crust",
-      "reason": "Hides tree nuts and sesame under a longer name. Of the 75 labels with more words before the name, 3 declare tree nuts and 4 sesame. The labels are grain-free, keto, and cauliflower pizza crusts, and one naan crust; each reads as pizza dough with words left over. It is a row of “Open work” in STATUS.md."
+      "reason": "Hides tree nuts and sesame under a longer name. Of the 75 labels with more words before the name, 3 declare tree nuts and 4 sesame. The labels are grain-free, keto, cauliflower, and broccoli pizza crusts, and one naan crust; each reads as pizza dough with words left over. It is a row of “Open work” in STATUS.md."
     },
     {
       "line": "baguette",
-      "reason": "No allergen is hidden. Of the 64 labels with more words before the name, 14 declare milk and 2 egg. The labels that declare milk are pretzel baguettes, which have a line of their own, baguettes that name butter or cheese, and filled sandwiches that name their cheese. The labels that declare egg are too few to warn of, by the roadmap’s rule."
+      "reason": "No allergen is hidden. Of the 64 labels with more words before the name, 14 declare milk and 2 egg. The labels that declare milk are pretzel baguettes, which have a line of their own, baguettes that name butter or cheese, and filled sandwiches that name their cheese; one is a soft wheat baguette that names none of these (record 2525625), too few to warn of. The labels that declare egg are too few to warn of, by the roadmap’s rule."
     },
     {
       "line": "grain bread",
@@ -4199,10 +4199,6 @@
     {
       "line": "animal crackers",
       "reason": "Hides egg, as a dish or a snack. Of the 42 labels without more words before the name, 3 declare egg. Animal crackers are a sweet biscuit, a food the catalogue lacks. The app leaves “animal” over and warns as a cracker does. It is on the list for Phase 3."
-    },
-    {
-      "line": "rye bread",
-      "reason": "Hides sesame under a longer name. Of the 42 labels with more words before the name, 1 declares milk and 3 sesame. The labels that declare sesame are “everything” rye breads and a whole grain rye, and a line that says so reads as rye bread and gives no sesame warning. It is a row of “Open work” in STATUS.md."
     },
     {
       "line": "sandwich crackers",
@@ -4218,19 +4214,15 @@
     },
     {
       "line": "sourdough",
-      "reason": "Hides sesame under a longer name. Of the 28 labels with more words before the name, 2 declare egg and 2 sesame. Of the 13 labels without more words before the name, 4 declare sesame. The labels that declare sesame are “everything” and seeded sourdough, and a line that says so reads as sourdough and gives no sesame warning. Of the labels that declare egg, one names brioche, which warns of egg, and one is gluten-free. It is a row of “Open work” in STATUS.md."
+      "reason": "Hides egg under a longer name. Of the 28 labels with more words before the name, 2 declare egg. One of the two names brioche, which warns of egg, and the other is a gluten-free sourdough, which reads as sourdough with words left over. Sourdough warns of possible sesame since 2026-12-29, for the “everything” and seeded kinds. It is a row of “Open work” in STATUS.md."
     },
     {
       "line": "graham crackers",
-      "reason": "Hides egg, as a dish or a snack. Of the 23 labels with more words before the name, 7 declare egg. The labels that declare egg are bear-shaped graham snacks and a chocolate graham cracker; plain graham crackers show no egg in their survey. It is on the list for Phase 3."
+      "reason": "Hides egg, as a dish or a snack. Of the 23 labels with more words before the name, 7 declare egg. The labels that declare egg are bear-shaped graham snacks and a chocolate graham cracker; in the survey of plain graham crackers egg is on 1 of 33 labels, a gluten-free one (record 2593857). It is on the list for Phase 3."
     },
     {
       "line": "rolled tortilla chips",
       "reason": "Hides sesame under a longer name. Of the 22 labels with more words before the name, 2 declare sesame. The labels name their seeds or grains, and a line for seeded or multigrain chips reads as tortilla chips and gives no sesame warning. It is a row of “Open work” in STATUS.md."
-    },
-    {
-      "line": "thin crackers",
-      "reason": "Hides egg and tree nuts under a longer name. Of the 17 labels with more words before the name, 1 declares egg and 5 tree nuts. The labels are cauliflower crackers, which read as cauliflower and cracker, and rice and almond crackers, which name the almond. It is a row of “Open work” in STATUS.md."
     },
     {
       "line": "salad croissant",
@@ -4246,7 +4238,7 @@
     },
     {
       "line": "ciabatta",
-      "reason": "Hides sesame under a longer name. Of the 10 labels with more words before the name, 3 declare milk and 2 sesame. The labels that declare milk name their cheese or are filled sandwiches. The labels that declare sesame are plain loaves with more words before the name, too few to put a warning on ciabatta, whose survey shows no sesame. It is a row of “Open work” in STATUS.md."
+      "reason": "No allergen is hidden. Of the 10 labels with more words before the name, 3 declare milk. The labels name their cheese or are filled sandwiches. Ciabatta warns of possible sesame since 2026-12-29."
     },
     {
       "line": "crackers variety",
