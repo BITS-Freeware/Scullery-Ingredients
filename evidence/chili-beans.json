@@ -8,10 +8,6 @@
     "wheat": {
       "labels": 3,
       "makers": 1
-    },
-    "soy": {
-      "labels": 1,
-      "makers": 1
     }
   },
   "records": [
