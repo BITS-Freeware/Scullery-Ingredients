@@ -43,7 +43,7 @@
         "veggie-burger", "ice-cream", "manchego", "mozzarella-sticks", "cheese-spread",
         "blue-cheese-dressing", "cheese-sticks", "cheddar-cheese-sauce", "frozen-yogurt",
         "eggplant-parmesan", "cookie-butter", "sheep-milk-cheese", "crouton", "puff-pastry",
-        "pizza-dough", "pie-crust", "bagel", "english-muffin"
+        "pizza-dough", "pie-crust", "bagel", "english-muffin", "cauliflower-cracker"
       ],
       "exactMayNodes": ["noodle", "horseradish", "bread", "chicken-cutlet", "fish-fillet"]
     },
@@ -77,7 +77,7 @@
       ],
       "mayNodes": [
         "almond-extract", "non-dairy-milk", "plant-butter", "vegan-cheese", "mixed-nuts",
-        "kale-chip", "mortadella", "veggie-burger", "ice-cream"
+        "kale-chip", "mortadella", "veggie-burger", "ice-cream", "cauliflower-cracker"
       ],
       "exactMayNodes": ["plant-milk"]
     },
@@ -172,7 +172,7 @@
         "breadcrumbs", "cracker", "za-atar", "baguette", "challah", "naan", "flatbread",
         "whole-wheat-bread", "pork-jerky", "stuffed-clam", "bread-roll", "potato-roll",
         "seasoning-mix", "veggie-burger", "burger", "chili-sauce", "chili-bean-curd",
-        "cooked-beef-strip", "pita-chip", "pita"
+        "cooked-beef-strip", "pita-chip", "pita", "sourdough", "rye-bread", "croissant", "ciabatta"
       ],
       "exactMayNodes": ["bread"]
     }

@@ -225,6 +225,17 @@
       "aisle": "Bakery"
     },
     {
+      "id": "cauliflower-cracker",
+      "kind": "ingredient",
+      "name": "cauliflower cracker",
+      "parentId": "pantry",
+      "aliases": ["cauliflower thins cracker"],
+      "basis": "unknown",
+      "contains": ["cauliflower", "cracker"],
+      "aisle": "Bakery",
+      "since": 3
+    },
+    {
       "id": "sesame-stick",
       "kind": "ingredient",
       "name": "sesame stick",

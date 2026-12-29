@@ -808,7 +808,7 @@ cooks	baked beans		baked bean	none	baked bean
 cooks	sandwich bread	bread		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
 cooks	crusty bread, for serving	bread		egg (may), milk (may), sesame (may), soy (may), wheat (contains)				egg		
 cooks	white bread, crusts removed	bread	crust removed	egg (may), milk (may), sesame (may), soy (may), wheat (contains)	crust			egg		
-cooks	sourdough bread	sourdough		milk (may), soy (may), wheat (contains)						
+cooks	sourdough bread	sourdough		milk (may), sesame (may), soy (may), wheat (contains)						
 cooks	baguette, sliced on the bias	baguette	bia	sesame (may), soy (may), wheat (contains)						
 cooks	brioche buns	brioche bun		egg (contains), milk (contains), sesame (may), soy (may), wheat (contains)				sesame soy		
 cooks	challah	challah		egg (contains), sesame (may), soy (may), wheat (contains)						
@@ -816,14 +816,14 @@ cooks	pita bread	pita		milk (may), sesame (may), soy (may), wheat (contains)
 cooks	naan	naan		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
 cooks	English muffins, split	english-muffin	split	egg (may), milk (may), soy (may), wheat (contains)						
 cooks	hamburger buns	bun		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
-cooks	ciabatta rolls	ciabatta	roll	soy (may), wheat (contains)	roll					
+cooks	ciabatta rolls	ciabatta	roll	sesame (may), soy (may), wheat (contains)	roll					
 cooks	focaccia	focaccia		wheat (contains)						
-cooks	rye bread	rye-bread		soy (may), wheat (contains)						
+cooks	rye bread	rye-bread		sesame (may), soy (may), wheat (contains)						
 cooks	whole wheat bread	whole-wheat-bread		milk (may), sesame (may), soy (may), wheat (contains)						
 cooks	flatbread	flatbread		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
 cooks	plain bagels	bagel		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
 cooks	everything bagel	bagel	everything	egg (may), milk (may), sesame (may), soy (may), wheat (contains)	everything	sesame				
-cooks	croissants	croissant		egg (may), milk (contains), soy (may), wheat (contains)						
+cooks	croissants	croissant		egg (may), milk (contains), sesame (may), soy (may), wheat (contains)						
 cooks	panko breadcrumbs	breadcrumbs		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
 cooks	plain dry breadcrumbs	breadcrumbs		egg (may), milk (may), sesame (may), soy (may), wheat (contains)						
 cooks	Italian-style breadcrumbs	breadcrumbs	italian-style	egg (may), milk (may), sesame (may), soy (may), wheat (contains)	italian-style					
@@ -833,6 +833,8 @@ cooks	corn tortillas	tortilla		milk (may), soy (may), wheat (may)			wheat	milk s
 cooks	tortilla chips	tortilla-chip		milk (may)						
 cooks	pita chips	pita-chip		milk (may), sesame (may), soy (may), wheat (contains)						
 cooks	mini bagels	bagel	mini	egg (may), milk (may), sesame (may), soy (may), wheat (contains)	mini					
+cooks	seeded sourdough	sourdough		milk (may), sesame (may), soy (may), wheat (contains)						
+cooks	cauliflower crackers	cauliflower-cracker		egg (may), milk (may), sesame (may), soy (may), tree-nuts (may), wheat (contains)						
 cooks	saltine crackers	cracker		milk (may), sesame (may), soy (may), wheat (contains)						
 cooks	Ritz crackers, crushed	cracker	ritz	milk (may), sesame (may), soy (may), wheat (contains)	ritz			milk sesame		
 cooks	matzo meal		matzo meal	none	matzo meal	wheat				
