@@ -4262,7 +4262,7 @@
     },
     {
       "line": "mustard",
-      "reason": "Hides egg and milk under longer names, and nothing for mustard itself. Of the 180 labels without more words before the name, 9 declare egg, and of the 125 with more words before it, 7 declare milk and 9 wheat. Most are honey mustards, beer mustards, and creamy or flavored mustard sauces; the wheat is also on one plain English mustard (record 2285459) and two snacks with the flavor. In the survey of mustard itself, of 247 labels, 3 declare egg and 2 wheat, and none declares milk, which is under the level for a possible warning. Honey mustard has an entry of its own now, which warns of possible egg. “Beer mustard” reads in full and hides milk; its entry is written and needs the maintainer’s label, and it is a row of “Open work” in STATUS.md."
+      "reason": "Hides egg and milk under longer names, and nothing for mustard itself. Of the 180 labels without more words before the name, 9 declare egg, and of the 125 with more words before it, 7 declare milk and 9 wheat. Most are honey mustards, beer mustards, and creamy or flavored mustard sauces; the wheat is also on one plain English mustard (record 2285459) and two snacks with the flavor. In the survey of mustard itself, of 247 labels, 3 declare egg and 2 wheat, and none declares milk, which is under the level for a possible warning. Honey mustard and beer mustard each have an entry of their own now: honey mustard warns of possible egg and possible wheat, and beer mustard of possible milk."
     },
     {
       "line": "bar b q sauce",
@@ -4299,10 +4299,6 @@
     {
       "line": "dill pickle slices",
       "reason": "No allergen is hidden. Of 5 labels, 3 declare wheat, and all three are breaded pickle slices. A line that says “breaded” reads as a breaded food and warns of possible wheat."
-    },
-    {
-      "line": "beer mustard",
-      "reason": "Hides milk. Of 3 labels, 2 declare milk. The line reads in full as beer and mustard, and beer mustard is a made mustard. Its entry is written; it changes two lines made up from two names, so it needs the maintainer’s label. It is a row of “Open work” in STATUS.md."
     },
     {
       "line": "peanut butter peanuts",

@@ -1,0 +1,14 @@
+{
+  "id": "beer-mustard",
+  "dataDate": "2026-10-29",
+  "terms": ["beer mustard", "beer mustards"],
+  "labels": 1,
+  "makers": 1,
+  "classes": {
+    "milk": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [2386302]
+}
