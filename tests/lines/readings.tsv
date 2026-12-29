@@ -1001,6 +1001,8 @@ cooks	honey mustard	honey-mustard		egg (may), wheat (may)
 cooks	1 tablespoon each honey and mustard	honey mustard		none						
 cooks	2 tablespoons honey mustard sauce	honey-mustard		egg (may), wheat (may)						
 cooks	beer mustard	beer-mustard		milk (may)						
+cooks	peanut butter cups	peanut-butter-cup		milk (may), peanuts (contains), soy (may)						
+cooks	1 cup peanut butter	peanut-butter		peanuts (contains)						
 cooks	soy sauce	soy-sauce		soy (contains), wheat (contains)						
 cooks	low-sodium soy sauce	soy-sauce		soy (contains), wheat (contains)						
 cooks	light soy sauce	soy-sauce		soy (contains), wheat (contains)						
@@ -1414,7 +1416,7 @@ cooks	Ro-Tel tomatoes	tomato	ro-tel	none	ro-tel	diced-tomatoes
 cooks	Lyle’s golden syrup	golden-syrup	lyle s	none	lyle					
 cooks	Bird’s custard powder		bird s custard powder	none	bird custard powder					
 cooks	Baker’s unsweetened chocolate	chocolate	baker s	milk (may), soy (may)	baker			milk soy		
-cooks	Reese’s peanut butter cups	peanut-butter	reese s	peanuts (contains)	reese	milk soy				
+cooks	Reese’s peanut butter cups	peanut-butter-cup	reese s	milk (may), peanuts (contains), soy (may)	reese	milk soy				
 cooks	M&M’s		m m s	none	m m	milk soy peanuts				
 cooks	Hershey’s cocoa	cocoa-powder	hershey s	none	hershey					
 cooks	Grape-Nuts cereal		grape-nut cereal	none	grape-nut cereal	wheat				
