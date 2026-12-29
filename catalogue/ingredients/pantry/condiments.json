@@ -87,8 +87,13 @@
       "kind": "ingredient",
       "name": "almond butter",
       "parentId": "condiment",
+      "aliases": ["raw almond butter", "or raw almond butter"],
       "basis": "surveyed",
-      "contains": ["almond"]
+      "contains": ["almond"],
+      "aliasesSince": {
+        "raw almond butter": 3,
+        "or raw almond butter": 3
+      }
     },
     {
       "id": "sunflower-butter",

@@ -53,7 +53,12 @@
       "kind": "ingredient",
       "name": "almond extract",
       "parentId": "baking",
-      "mayContain": ["almond"]
+      "aliases": ["raw almond extract", "or raw almond extract"],
+      "mayContain": ["almond"],
+      "aliasesSince": {
+        "raw almond extract": 3,
+        "or raw almond extract": 3
+      }
     },
     {
       "id": "cocoa-powder",
@@ -306,9 +311,16 @@
       "kind": "ingredient",
       "name": "vegan cheese",
       "parentId": "prepared",
-      "aliases": ["dairy-free cheese", "plant-based cheese", "nondairy cheese", "cashew cheese"],
+      "aliases": [
+        "dairy-free cheese", "plant-based cheese", "nondairy cheese", "cashew cheese",
+        "raw cashew cheese", "or raw cashew cheese"
+      ],
       "mayContain": ["tree-nut", "soybean"],
-      "aisle": "Dairy & Eggs"
+      "aisle": "Dairy & Eggs",
+      "aliasesSince": {
+        "raw cashew cheese": 3,
+        "or raw cashew cheese": 3
+      }
     },
     {
       "id": "semolina",
@@ -338,12 +350,19 @@
       "kind": "ingredient",
       "name": "almond flour",
       "parentId": "baking",
-      "aliases": ["almond meal", "ground almond", "almond-flours", "almond-meal"],
+      "aliases": [
+        "almond meal", "ground almond", "almond-flours", "almond-meal", "raw almond flour",
+        "raw almond meal", "or raw almond flour", "or raw almond meal"
+      ],
       "basis": "surveyed",
       "contains": ["almond"],
       "aliasesSince": {
         "almond-flours": 3,
-        "almond-meal": 3
+        "almond-meal": 3,
+        "raw almond flour": 3,
+        "raw almond meal": 3,
+        "or raw almond flour": 3,
+        "or raw almond meal": 3
       }
     },
     {

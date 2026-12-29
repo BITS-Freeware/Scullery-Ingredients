@@ -23,8 +23,54 @@
       "kind": "ingredient",
       "name": "almond",
       "parentId": "tree-nut",
-      "aliases": ["slivered almond", "blanched almond", "marcona almond"],
-      "basis": "surveyed"
+      "aliases": [
+        "marcona almond", "roasted sliced almond", "roasted slivered almond",
+        "roasted blanched almond", "roasted salted sliced almond", "roasted salted slivered almond",
+        "roasted or sliced almond", "roasted or slivered almond", "roasted or blanched almond",
+        "or raw almond", "roasted salted blanched almond", "roasted unsalted sliced almond",
+        "roasted unsalted slivered almond", "roasted unsalted blanched almond",
+        "dry-roasted sliced almond", "dry-roasted slivered almond", "dry-roasted blanched almond",
+        "oil-roasted sliced almond", "oil-roasted slivered almond", "oil-roasted blanched almond",
+        "smoked sliced almond", "smoked slivered almond", "smoked blanched almond",
+        "fried sliced almond", "fried slivered almond", "fried blanched almond"
+      ],
+      "basis": "surveyed",
+      "aliasesSince": {
+        "roasted sliced almond": 3,
+        "roasted slivered almond": 3,
+        "roasted blanched almond": 3,
+        "roasted salted sliced almond": 3,
+        "roasted salted slivered almond": 3,
+        "roasted or sliced almond": 3,
+        "roasted or slivered almond": 3,
+        "roasted or blanched almond": 3,
+        "or raw almond": 3,
+        "roasted salted blanched almond": 3,
+        "roasted unsalted sliced almond": 3,
+        "roasted unsalted slivered almond": 3,
+        "roasted unsalted blanched almond": 3,
+        "dry-roasted sliced almond": 3,
+        "dry-roasted slivered almond": 3,
+        "dry-roasted blanched almond": 3,
+        "oil-roasted sliced almond": 3,
+        "oil-roasted slivered almond": 3,
+        "oil-roasted blanched almond": 3,
+        "smoked sliced almond": 3,
+        "smoked slivered almond": 3,
+        "smoked blanched almond": 3,
+        "fried sliced almond": 3,
+        "fried slivered almond": 3,
+        "fried blanched almond": 3
+      }
+    },
+    {
+      "id": "raw-almond",
+      "kind": "ingredient",
+      "name": "raw almond",
+      "parentId": "almond",
+      "aliases": ["sliced almond", "slivered almond", "blanched almond"],
+      "basis": "surveyed",
+      "since": 3
     },
     {
       "id": "walnut",
@@ -47,7 +93,19 @@
       "kind": "ingredient",
       "name": "cashew",
       "parentId": "tree-nut",
-      "basis": "surveyed"
+      "aliases": ["or raw cashew"],
+      "basis": "surveyed",
+      "aliasesSince": {
+        "or raw cashew": 3
+      }
+    },
+    {
+      "id": "raw-cashew",
+      "kind": "ingredient",
+      "name": "raw cashew",
+      "parentId": "cashew",
+      "basis": "surveyed",
+      "since": 3
     },
     {
       "id": "pistachio",
