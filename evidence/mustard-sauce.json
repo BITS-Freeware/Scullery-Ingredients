@@ -1,0 +1,30 @@
+{
+  "id": "mustard-sauce",
+  "dataDate": "2026-10-29",
+  "terms": ["mustard sauce", "mustard sauces"],
+  "labels": 3,
+  "makers": 2,
+  "classes": {
+    "milk": {
+      "labels": 1,
+      "makers": 1
+    },
+    "egg": {
+      "labels": 2,
+      "makers": 1
+    },
+    "fish": {
+      "labels": 2,
+      "makers": 1
+    },
+    "wheat": {
+      "labels": 1,
+      "makers": 1
+    },
+    "soy": {
+      "labels": 2,
+      "makers": 2
+    }
+  },
+  "records": [2430430, 2451394, 2612286]
+}

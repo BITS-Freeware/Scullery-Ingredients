@@ -27,7 +27,7 @@
         "crab-base", "fish-base", "stew-seasoning", "seasoning-mix", "taco-seasoning", "breaded",
         "nugget", "patty", "burger", "veggie-burger", "chili", "chili-sauce", "coconut-milk-powder",
         "cookie-butter", "coconut-yogurt", "tortilla-chip", "pizza-dough", "bagel", "tortilla",
-        "aioli", "avocado-salsa"
+        "aioli", "avocado-salsa", "mustard-sauce"
       ],
       "exactMayNodes": ["sausage", "bread", "stock", "chicken-cutlet", "fish-fillet"]
     },
@@ -45,7 +45,7 @@
         "blue-cheese-dressing", "cheese-sticks", "cheddar-cheese-sauce", "frozen-yogurt",
         "eggplant-parmesan", "cookie-butter", "sheep-milk-cheese", "crouton", "puff-pastry",
         "pizza-dough", "pie-crust", "bagel", "english-muffin", "cauliflower-cracker",
-        "buffalo-sauce", "pesto", "wasabi"
+        "buffalo-sauce", "pesto", "wasabi", "mustard-sauce"
       ],
       "exactMayNodes": ["noodle", "horseradish", "bread", "chicken-cutlet", "fish-fillet"]
     },
@@ -56,7 +56,8 @@
       "mayNodes": [
         "worcestershire-sauce", "seafood-stock", "seafood-mix", "dashi", "curry-paste", "xo-sauce",
         "oyster-sauce", "steak-sauce", "breaded-calamari", "chowder", "lobster-base", "shrimp-base",
-        "crab-base", "bisque", "chili-paste", "chili-sauce", "omega-3", "buffalo-sauce"
+        "crab-base", "bisque", "chili-paste", "chili-sauce", "omega-3", "buffalo-sauce",
+        "mustard-sauce", "miso-soup"
       ],
       "exactMayNodes": []
     },
@@ -122,7 +123,7 @@
         "burger", "veggie-burger", "ice-cream", "cheese-sauce", "cheese-sticks", "chili",
         "chili-sauce", "sweet-chili-sauce", "chili-garlic-sauce", "chili-bean-paste",
         "frozen-yogurt", "eggplant-parmesan", "cookie-butter", "gefilte-fish", "malted-milk-powder",
-        "caesar-dressing", "harissa", "worcestershire-sauce", "buffalo-sauce"
+        "caesar-dressing", "harissa", "worcestershire-sauce", "buffalo-sauce", "mustard-sauce"
       ],
       "exactMayNodes": [
         "flour", "noodle", "tortilla", "soybean", "flour-blend", "stock", "chicken-cutlet",
@@ -161,7 +162,7 @@
         "chili-bean-paste", "frozen-yogurt", "cream-cheese-frosting", "andouille", "hot-dog",
         "cookie-butter", "malted-milk-powder", "pita", "crouton", "pie-crust", "puff-pastry",
         "phyllo-dough", "pizza-dough", "buffalo-sauce", "worcestershire-sauce", "aioli",
-        "caesar-dressing", "curry-paste", "ranch-dressing"
+        "caesar-dressing", "curry-paste", "ranch-dressing", "mustard-sauce"
       ],
       "exactMayNodes": [
         "plant-milk", "sausage", "tuna", "bread", "stock", "chicken-cutlet", "fish-fillet",
@@ -178,7 +179,7 @@
         "whole-wheat-bread", "pork-jerky", "stuffed-clam", "bread-roll", "potato-roll",
         "seasoning-mix", "veggie-burger", "burger", "chili-sauce", "chili-bean-curd",
         "cooked-beef-strip", "pita-chip", "pita", "sourdough", "rye-bread", "croissant", "ciabatta",
-        "chipotle-salsa"
+        "chipotle-salsa", "spicy-mayonnaise", "korean-barbecue-sauce"
       ],
       "exactMayNodes": ["bread"]
     }

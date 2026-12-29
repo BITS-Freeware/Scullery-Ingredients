@@ -857,6 +857,26 @@
       "since": 3
     },
     {
+      "id": "miso-soup",
+      "kind": "ingredient",
+      "name": "miso soup",
+      "parentId": "prepared",
+      "aliases": ["white miso soup", "red miso soup"],
+      "basis": "unknown",
+      "contains": ["miso", "soup"],
+      "since": 3
+    },
+    {
+      "id": "miso-soup-base",
+      "kind": "ingredient",
+      "name": "miso soup base",
+      "parentId": "prepared",
+      "aliases": ["white miso soup base", "red miso soup base"],
+      "basis": "unknown",
+      "contains": ["miso", "soup-base"],
+      "since": 3
+    },
+    {
       "id": "chicken-noodle-soup",
       "kind": "ingredient",
       "name": "chicken noodle soup",

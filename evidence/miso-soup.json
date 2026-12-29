@@ -1,0 +1,28 @@
+{
+  "id": "miso-soup",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "miso soup", "miso soups", "instant miso soup", "instant miso soups", "white miso soup",
+    "red miso soup", "shiro miso soup", "aka miso soup", "instant white miso soup",
+    "instant red miso soup", "tofu miso soup", "instant tofu miso soup", "miso soup with tofu",
+    "instant shiro miso soup", "instant aka miso soup", "green onion miso soup", "miso soup mix",
+    "instant miso soup mix", "organic instant miso soup"
+  ],
+  "labels": 9,
+  "makers": 7,
+  "classes": {
+    "fish": {
+      "labels": 4,
+      "makers": 3
+    },
+    "wheat": {
+      "labels": 3,
+      "makers": 3
+    },
+    "soy": {
+      "labels": 9,
+      "makers": 7
+    }
+  },
+  "records": [2274555, 2290519, 2384520, 2395358, 2554841, 2620760, 2630248, 2630249, 2636423]
+}

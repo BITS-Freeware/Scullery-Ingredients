@@ -991,6 +991,10 @@ cooks	1 can cream of chicken	cream-of-chicken-soup		milk (contains), soy (contai
 cooks	condensed cream of chicken	cream-of-chicken-soup	condensed	milk (contains), soy (contains), wheat (may)	condensed					
 cooks	chipotle salsa	chipotle-salsa		sesame (may)						
 cooks	avocado salsa	avocado-salsa		milk (may)						
+cooks	Korean BBQ sauce	korean-barbecue-sauce		fish (may), sesame (may), soy (may), wheat (may)						
+cooks	spicy mayo	spicy-mayonnaise		egg (contains), sesame (may)						
+cooks	mustard sauce	mustard-sauce		egg (may), fish (may), milk (may), soy (may), wheat (may)						
+cooks	miso soup	miso-soup		egg (may), fish (may), milk (may), soy (contains), wheat (may)						
 cooks	soy sauce	soy-sauce		soy (contains), wheat (contains)						
 cooks	low-sodium soy sauce	soy-sauce		soy (contains), wheat (contains)						
 cooks	light soy sauce	soy-sauce		soy (contains), wheat (contains)						

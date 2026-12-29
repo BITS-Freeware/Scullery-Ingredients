@@ -1,0 +1,29 @@
+{
+  "id": "korean-barbecue-sauce",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "korean barbecue sauce", "korean barbecue sauces", "korean bbq sauce", "korean bbq sauces",
+    "korean bbq sauce and marinade", "korean barbecue sauce and marinade", "korean style bbq sauce",
+    "korean style barbecue sauce"
+  ],
+  "labels": 11,
+  "makers": 11,
+  "classes": {
+    "wheat": {
+      "labels": 7,
+      "makers": 7
+    },
+    "soy": {
+      "labels": 10,
+      "makers": 10
+    },
+    "sesame": {
+      "labels": 8,
+      "makers": 8
+    }
+  },
+  "records": [
+    2281869, 2325840, 2366511, 2366593, 2451811, 2455107, 2505104, 2573893, 2620151, 2630664,
+    2664056
+  ]
+}

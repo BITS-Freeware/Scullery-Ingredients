@@ -41,6 +41,15 @@
       "mayContain": ["white-wine"]
     },
     {
+      "id": "mustard-sauce",
+      "kind": "ingredient",
+      "name": "mustard sauce",
+      "parentId": "condiment",
+      "basis": "unknown",
+      "contains": ["mustard"],
+      "since": 3
+    },
+    {
       "id": "mayonnaise",
       "kind": "ingredient",
       "name": "mayonnaise",
@@ -48,6 +57,16 @@
       "aliases": ["mayo"],
       "basis": "surveyed",
       "contains": ["egg"]
+    },
+    {
+      "id": "spicy-mayonnaise",
+      "kind": "ingredient",
+      "name": "spicy mayonnaise",
+      "parentId": "condiment",
+      "aliases": ["spicy mayo"],
+      "basis": "unknown",
+      "contains": ["mayonnaise"],
+      "since": 3
     },
     {
       "id": "aioli",
@@ -439,6 +458,16 @@
         "bar-b-q sauce": 3,
         "bar b q sauce": 3
       }
+    },
+    {
+      "id": "korean-barbecue-sauce",
+      "kind": "ingredient",
+      "name": "korean barbecue sauce",
+      "parentId": "condiment",
+      "aliases": ["korean bbq sauce", "korean style barbecue sauce", "korean style bbq sauce"],
+      "basis": "surveyed",
+      "contains": ["barbecue-sauce"],
+      "since": 3
     },
     {
       "id": "teriyaki-sauce",
