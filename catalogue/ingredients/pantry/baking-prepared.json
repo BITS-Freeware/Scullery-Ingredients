@@ -877,6 +877,24 @@
       "since": 3
     },
     {
+      "id": "crab-soup",
+      "kind": "ingredient",
+      "name": "crab soup",
+      "parentId": "prepared",
+      "basis": "unknown",
+      "contains": ["crab", "soup"],
+      "since": 3
+    },
+    {
+      "id": "crab-soup-base",
+      "kind": "ingredient",
+      "name": "crab soup base",
+      "parentId": "prepared",
+      "basis": "unknown",
+      "contains": ["crab", "soup-base"],
+      "since": 3
+    },
+    {
       "id": "chicken-noodle-soup",
       "kind": "ingredient",
       "name": "chicken noodle soup",

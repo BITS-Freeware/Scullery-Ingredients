@@ -995,6 +995,8 @@ cooks	Korean BBQ sauce	korean-barbecue-sauce		fish (may), sesame (may), soy (may
 cooks	spicy mayo	spicy-mayonnaise		egg (contains), sesame (may)						
 cooks	mustard sauce	mustard-sauce		egg (may), fish (may), milk (may), soy (may), wheat (may)						
 cooks	miso soup	miso-soup		egg (may), fish (may), milk (may), soy (contains), wheat (may)						
+cooks	crab soup	crab-soup		crustacean-shellfish (contains), egg (may), fish (may), milk (contains), soy (may), wheat (may)						
+cooks	crab soup base	crab-soup-base		crustacean-shellfish (contains), fish (may), milk (may), soy (may), wheat (may)						
 cooks	peanut butter cups	peanut-butter-cup		milk (may), peanuts (contains), soy (may)						
 cooks	1 cup peanut butter	peanut-butter		peanuts (contains)						
 cooks	soy sauce	soy-sauce		soy (contains), wheat (contains)						
