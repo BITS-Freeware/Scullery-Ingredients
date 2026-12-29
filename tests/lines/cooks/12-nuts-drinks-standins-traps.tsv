@@ -186,7 +186,7 @@ roasted cashews	tree-nuts	peanuts		cashew
 roasted salted almonds	tree-nuts	peanuts		almond	
 roasted sunflower seeds		peanuts		sunflower-seed	
 dry roasted peanuts	peanuts	soy		peanut	
-sesame sticks	sesame wheat	soy		sesame-stick	
+sesame sticks	sesame wheat			sesame-stick	
 salted macadamia nuts	tree-nuts	peanuts		macadamia-nut	
 salted pumpkin seeds		peanuts wheat		pumpkin-seed	
 slivered almonds	tree-nuts			raw-almond	peanuts
@@ -196,4 +196,7 @@ honey roasted sliced almonds	tree-nuts	peanuts		honey almond
 roasted or raw cashews	tree-nuts	peanuts		cashew	
 roasted or raw almonds	tree-nuts	peanuts		almond	
 salted or raw cashews	tree-nuts	peanuts		cashew	
+dry-roasted slivered almonds	tree-nuts	peanuts		almond	
+smoked sliced almonds	tree-nuts	peanuts		almond	
+roasted unsalted blanched almonds	tree-nuts	peanuts		almond	
 raw cashew cheese		tree-nuts soy		vegan-cheese	milk

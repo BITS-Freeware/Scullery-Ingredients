@@ -27,7 +27,12 @@
         "marcona almond", "roasted sliced almond", "roasted slivered almond",
         "roasted blanched almond", "roasted salted sliced almond", "roasted salted slivered almond",
         "roasted or sliced almond", "roasted or slivered almond", "roasted or blanched almond",
-        "or raw almond"
+        "or raw almond", "roasted salted blanched almond", "roasted unsalted sliced almond",
+        "roasted unsalted slivered almond", "roasted unsalted blanched almond",
+        "dry-roasted sliced almond", "dry-roasted slivered almond", "dry-roasted blanched almond",
+        "oil-roasted sliced almond", "oil-roasted slivered almond", "oil-roasted blanched almond",
+        "smoked sliced almond", "smoked slivered almond", "smoked blanched almond",
+        "fried sliced almond", "fried slivered almond", "fried blanched almond"
       ],
       "basis": "surveyed",
       "aliasesSince": {
@@ -39,7 +44,23 @@
         "roasted or sliced almond": 3,
         "roasted or slivered almond": 3,
         "roasted or blanched almond": 3,
-        "or raw almond": 3
+        "or raw almond": 3,
+        "roasted salted blanched almond": 3,
+        "roasted unsalted sliced almond": 3,
+        "roasted unsalted slivered almond": 3,
+        "roasted unsalted blanched almond": 3,
+        "dry-roasted sliced almond": 3,
+        "dry-roasted slivered almond": 3,
+        "dry-roasted blanched almond": 3,
+        "oil-roasted sliced almond": 3,
+        "oil-roasted slivered almond": 3,
+        "oil-roasted blanched almond": 3,
+        "smoked sliced almond": 3,
+        "smoked slivered almond": 3,
+        "smoked blanched almond": 3,
+        "fried sliced almond": 3,
+        "fried slivered almond": 3,
+        "fried blanched almond": 3
       }
     },
     {

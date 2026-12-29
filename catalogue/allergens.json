@@ -155,8 +155,8 @@
         "milk-powder", "ice-cream", "mozzarella-sticks", "cheese-sticks", "cheddar-cheese-sauce",
         "cheese-sauce", "chili", "chili-sauce", "sweet-chili-sauce", "chili-garlic-sauce",
         "chili-bean-paste", "frozen-yogurt", "cream-cheese-frosting", "andouille", "hot-dog",
-        "cookie-butter", "sesame-stick", "malted-milk-powder", "pita", "crouton", "pie-crust",
-        "puff-pastry", "phyllo-dough", "pizza-dough"
+        "cookie-butter", "malted-milk-powder", "pita", "crouton", "pie-crust", "puff-pastry",
+        "phyllo-dough", "pizza-dough"
       ],
       "exactMayNodes": [
         "plant-milk", "sausage", "tuna", "bread", "stock", "chicken-cutlet", "fish-fillet",
