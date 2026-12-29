@@ -53,10 +53,11 @@
       "kind": "ingredient",
       "name": "almond extract",
       "parentId": "baking",
-      "aliases": ["raw almond extract"],
+      "aliases": ["raw almond extract", "or raw almond extract"],
       "mayContain": ["almond"],
       "aliasesSince": {
-        "raw almond extract": 3
+        "raw almond extract": 3,
+        "or raw almond extract": 3
       }
     },
     {
@@ -312,12 +313,13 @@
       "parentId": "prepared",
       "aliases": [
         "dairy-free cheese", "plant-based cheese", "nondairy cheese", "cashew cheese",
-        "raw cashew cheese"
+        "raw cashew cheese", "or raw cashew cheese"
       ],
       "mayContain": ["tree-nut", "soybean"],
       "aisle": "Dairy & Eggs",
       "aliasesSince": {
-        "raw cashew cheese": 3
+        "raw cashew cheese": 3,
+        "or raw cashew cheese": 3
       }
     },
     {
@@ -350,7 +352,7 @@
       "parentId": "baking",
       "aliases": [
         "almond meal", "ground almond", "almond-flours", "almond-meal", "raw almond flour",
-        "raw almond meal"
+        "raw almond meal", "or raw almond flour", "or raw almond meal"
       ],
       "basis": "surveyed",
       "contains": ["almond"],
@@ -358,7 +360,9 @@
         "almond-flours": 3,
         "almond-meal": 3,
         "raw almond flour": 3,
-        "raw almond meal": 3
+        "raw almond meal": 3,
+        "or raw almond flour": 3,
+        "or raw almond meal": 3
       }
     },
     {

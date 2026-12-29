@@ -198,11 +198,12 @@
       "kind": "ingredient",
       "name": "almond milk",
       "parentId": "plant-milk",
-      "aliases": ["almondmilk", "raw almond milk"],
+      "aliases": ["almondmilk", "raw almond milk", "or raw almond milk"],
       "contains": ["almond"],
       "aliasesSince": {
         "almondmilk": 3,
-        "raw almond milk": 3
+        "raw almond milk": 3,
+        "or raw almond milk": 3
       }
     },
     {
@@ -238,11 +239,12 @@
       "kind": "ingredient",
       "name": "cashew milk",
       "parentId": "plant-milk",
-      "aliases": ["cashewmilk", "raw cashew milk"],
+      "aliases": ["cashewmilk", "raw cashew milk", "or raw cashew milk"],
       "contains": ["cashew"],
       "aliasesSince": {
         "cashewmilk": 3,
-        "raw cashew milk": 3
+        "raw cashew milk": 3,
+        "or raw cashew milk": 3
       }
     },
     {

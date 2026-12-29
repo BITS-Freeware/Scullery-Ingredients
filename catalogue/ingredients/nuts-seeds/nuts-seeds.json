@@ -25,7 +25,9 @@
       "parentId": "tree-nut",
       "aliases": [
         "marcona almond", "roasted sliced almond", "roasted slivered almond",
-        "roasted blanched almond", "roasted salted sliced almond", "roasted salted slivered almond"
+        "roasted blanched almond", "roasted salted sliced almond", "roasted salted slivered almond",
+        "roasted or sliced almond", "roasted or slivered almond", "roasted or blanched almond",
+        "or raw almond"
       ],
       "basis": "surveyed",
       "aliasesSince": {
@@ -33,7 +35,11 @@
         "roasted slivered almond": 3,
         "roasted blanched almond": 3,
         "roasted salted sliced almond": 3,
-        "roasted salted slivered almond": 3
+        "roasted salted slivered almond": 3,
+        "roasted or sliced almond": 3,
+        "roasted or slivered almond": 3,
+        "roasted or blanched almond": 3,
+        "or raw almond": 3
       }
     },
     {
@@ -66,7 +72,11 @@
       "kind": "ingredient",
       "name": "cashew",
       "parentId": "tree-nut",
-      "basis": "surveyed"
+      "aliases": ["or raw cashew"],
+      "basis": "surveyed",
+      "aliasesSince": {
+        "or raw cashew": 3
+      }
     },
     {
       "id": "raw-cashew",

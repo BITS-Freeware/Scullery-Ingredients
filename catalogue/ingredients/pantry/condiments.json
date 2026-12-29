@@ -78,10 +78,11 @@
       "kind": "ingredient",
       "name": "almond butter",
       "parentId": "condiment",
-      "aliases": ["raw almond butter"],
+      "aliases": ["raw almond butter", "or raw almond butter"],
       "contains": ["almond"],
       "aliasesSince": {
-        "raw almond butter": 3
+        "raw almond butter": 3,
+        "or raw almond butter": 3
       }
     },
     {
