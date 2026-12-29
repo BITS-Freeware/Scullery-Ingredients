@@ -1,0 +1,18 @@
+{
+  "id": "spicy-mayonnaise",
+  "dataDate": "2026-10-29",
+  "terms": ["spicy mayonnaise", "spicy mayonnaises", "spicy mayo", "spicy mayos"],
+  "labels": 4,
+  "makers": 4,
+  "classes": {
+    "egg": {
+      "labels": 4,
+      "makers": 4
+    },
+    "sesame": {
+      "labels": 2,
+      "makers": 2
+    }
+  },
+  "records": [2216578, 2395164, 2433309, 2678999]
+}

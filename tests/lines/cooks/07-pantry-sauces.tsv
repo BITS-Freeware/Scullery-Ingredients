@@ -71,24 +71,24 @@ whole-grain mustard				mustard
 dry mustard powder				mustard	
 mayonnaise	egg			mayonnaise	
 vegan mayonnaise		soy		vegan-mayo	egg
-garlic aioli		egg		aioli	
+garlic aioli		egg milk soy		aioli	
 ketchup				ketchup	
 creamy peanut butter	peanuts			peanut-butter	butter milk
 almond butter	tree-nuts			almond-butter	butter milk
 cashew butter	tree-nuts				milk
 sunflower seed butter				sunflower-butter	butter milk
 chocolate-hazelnut spread	tree-nuts	milk soy		hazelnut-spread	
-apple butter				apple-butter	butter milk
+apple butter		tree-nuts		apple-butter	butter milk
 hot sauce				hot-sauce	
 Louisiana-style hot sauce				hot-sauce	
-Buffalo sauce		milk		buffalo-sauce	
-Worcestershire sauce	fish			worcestershire-sauce	
+Buffalo sauce		milk egg fish soy wheat		buffalo-sauce	
+Worcestershire sauce	fish	soy wheat		worcestershire-sauce	
 barbecue sauce		fish wheat soy		barbecue-sauce	
-store-bought pesto		tree-nuts milk		pesto	
+store-bought pesto		tree-nuts milk egg		pesto	
 jarred salsa				salsa	
 salsa verde				salsa	
-Caesar dressing		egg fish milk		caesar-dressing	
-ranch dressing	milk	egg		ranch-dressing	
+Caesar dressing		egg fish milk soy wheat		caesar-dressing	
+ranch dressing	milk	egg soy		ranch-dressing	
 blue cheese dressing	milk	egg			
 Italian dressing		milk			
 capers, rinsed and drained				caper	
@@ -149,3 +149,9 @@ Thai chili paste		fish crustacean-shellfish peanuts		chili-paste
 1 tbsp chili bean paste		soy wheat		chili-bean-paste	chili-beans
 1 can cream of chicken	milk soy	wheat	chicken	cream-of-chicken-soup	
 condensed cream of chicken	milk soy	wheat	chicken	cream-of-chicken-soup	
+chipotle salsa		sesame		chipotle-salsa	
+avocado salsa		milk		avocado-salsa	
+Korean BBQ sauce		sesame soy wheat fish		korean-barbecue-sauce	
+spicy mayo	egg	sesame		spicy-mayonnaise	
+mustard sauce		egg fish milk soy wheat		mustard-sauce	
+miso soup	soy	fish wheat egg milk		miso-soup	

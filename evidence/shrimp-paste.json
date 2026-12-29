@@ -1,0 +1,17 @@
+{
+  "id": "shrimp-paste",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "shrimp paste", "shrimp pastes", "belacan", "belacans", "fermented shrimp paste",
+    "fermented shrimp pastes", "thai shrimp paste", "thai shrimp pastes"
+  ],
+  "labels": 2,
+  "makers": 2,
+  "classes": {
+    "crustacean-shellfish": {
+      "labels": 2,
+      "makers": 2
+    }
+  },
+  "records": [2627679, 2636433]
+}

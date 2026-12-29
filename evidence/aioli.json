@@ -1,0 +1,29 @@
+{
+  "id": "aioli",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "aioli", "aiolis", "garlic aioli", "garlic aiolis", "roasted garlic aioli",
+    "roasted garlic aiolis", "lemon aioli", "lemon aiolis", "lemon garlic aioli",
+    "lemon garlic aiolis", "aioli sauce", "aioli sauces", "garlic aioli sauce",
+    "garlic aioli sauces", "classic aioli", "classic aiolis"
+  ],
+  "labels": 10,
+  "makers": 9,
+  "classes": {
+    "milk": {
+      "labels": 2,
+      "makers": 2
+    },
+    "egg": {
+      "labels": 8,
+      "makers": 7
+    },
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2212359, 2288935, 2310551, 2410782, 2443009, 2561408, 2565355, 2568884, 2602677, 2642211
+  ]
+}

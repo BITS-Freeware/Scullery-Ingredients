@@ -6,10 +6,6 @@
     },
     {
       "entry": "aioli",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "aioli",
       "rule": "source-missing",
       "about": "allergen:egg"
     },
@@ -21,15 +17,6 @@
     {
       "entry": "allspice",
       "rule": "basis-missing"
-    },
-    {
-      "entry": "almond-butter",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "almond-butter",
-      "rule": "source-missing",
-      "about": "allergen:tree-nuts"
     },
     {
       "entry": "almond-extract",
@@ -46,10 +33,6 @@
     },
     {
       "entry": "angel-hair",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "apple-butter",
       "rule": "basis-missing"
     },
     {
@@ -78,10 +61,6 @@
     },
     {
       "entry": "balsamic-vinegar",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "barbecue-sauce",
       "rule": "basis-missing"
     },
     {
@@ -167,10 +146,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "buffalo-sauce",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "bulgur",
       "rule": "basis-missing"
     },
@@ -206,10 +181,6 @@
     },
     {
       "entry": "caesar-dressing",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "caesar-dressing",
       "rule": "source-missing",
       "about": "contains:anchovy"
     },
@@ -229,10 +200,6 @@
     },
     {
       "entry": "canned-tomatoes",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "caper",
       "rule": "basis-missing"
     },
     {
@@ -314,10 +281,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "coconut-aminos",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "coconut-cream",
       "rule": "basis-missing"
     },
@@ -376,10 +339,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "curry-paste",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "curry-powder",
       "rule": "basis-missing"
     },
@@ -399,10 +358,6 @@
     },
     {
       "entry": "diced-tomatoes",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "dijon-mustard",
       "rule": "basis-missing"
     },
     {
@@ -492,10 +447,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "fish-sauce",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "fish-stock",
       "rule": "basis-missing"
     },
@@ -546,15 +497,6 @@
     },
     {
       "entry": "gochujang",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "gochujang",
-      "rule": "source-missing",
-      "about": "allergen:soy"
-    },
-    {
-      "entry": "gochujang",
       "rule": "source-missing",
       "about": "contains:soybean"
     },
@@ -563,22 +505,9 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "harissa",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "hazelnut-spread",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "hazelnut-spread",
       "rule": "brand-name",
       "about": "nutella"
-    },
-    {
-      "entry": "hazelnut-spread",
-      "rule": "source-missing",
-      "about": "allergen:tree-nuts"
     },
     {
       "entry": "hazelnut-spread",
@@ -591,21 +520,8 @@
     },
     {
       "entry": "hoisin-sauce",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "hoisin-sauce",
-      "rule": "source-missing",
-      "about": "allergen:soy"
-    },
-    {
-      "entry": "hoisin-sauce",
       "rule": "source-missing",
       "about": "contains:soybean"
-    },
-    {
-      "entry": "hot-sauce",
-      "rule": "basis-missing"
     },
     {
       "entry": "ice",
@@ -616,15 +532,7 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "jam",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "jasmine-rice",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "ketchup",
       "rule": "basis-missing"
     },
     {
@@ -715,29 +623,11 @@
       "about": "contains:gelatin"
     },
     {
-      "entry": "mayonnaise",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "mayonnaise",
-      "rule": "source-missing",
-      "about": "allergen:egg"
-    },
-    {
-      "entry": "mayonnaise",
-      "rule": "source-missing",
-      "about": "contains:egg"
-    },
-    {
       "entry": "milk-chocolate",
       "rule": "basis-missing"
     },
     {
       "entry": "mirin",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "miso",
       "rule": "basis-missing"
     },
     {
@@ -752,10 +642,6 @@
     },
     {
       "entry": "mushroom-stock",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "mustard",
       "rule": "basis-missing"
     },
     {
@@ -821,10 +707,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "oyster-sauce",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "paprika",
       "rule": "basis-missing"
     },
@@ -838,19 +720,11 @@
       "about": "allergen:wheat"
     },
     {
-      "entry": "peanut-butter",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "peanut-oil",
       "rule": "basis-missing"
     },
     {
       "entry": "penne",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "pesto",
       "rule": "basis-missing"
     },
     {
@@ -867,10 +741,6 @@
       "entry": "pesto",
       "rule": "source-missing",
       "about": "contains:pine-nut"
-    },
-    {
-      "entry": "pickle",
-      "rule": "basis-missing"
     },
     {
       "entry": "pinto-bean",
@@ -897,10 +767,6 @@
     },
     {
       "entry": "ponzu",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "ponzu",
       "rule": "source-missing",
       "about": "contains:soybean"
     },
@@ -921,10 +787,6 @@
       "entry": "ramen-noodle",
       "rule": "source-missing",
       "about": "allergen:wheat"
-    },
-    {
-      "entry": "ranch-dressing",
-      "rule": "basis-missing"
     },
     {
       "entry": "ranch-dressing",
@@ -997,15 +859,7 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "salsa",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "salt",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "sambal-oelek",
       "rule": "basis-missing"
     },
     {
@@ -1061,15 +915,6 @@
       "about": "crisco"
     },
     {
-      "entry": "shrimp-paste",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "shrimp-paste",
-      "rule": "source-missing",
-      "about": "allergen:crustacean-shellfish"
-    },
-    {
       "entry": "shrimp-stock",
       "rule": "basis-missing"
     },
@@ -1097,10 +942,6 @@
     },
     {
       "entry": "soy-milk",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "soy-sauce",
       "rule": "basis-missing"
     },
     {
@@ -1142,26 +983,8 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "sunflower-butter",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "sushi-rice",
       "rule": "basis-missing"
-    },
-    {
-      "entry": "tahini",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "tahini",
-      "rule": "source-missing",
-      "about": "allergen:sesame"
-    },
-    {
-      "entry": "tahini",
-      "rule": "source-missing",
-      "about": "contains:sesame-seed"
     },
     {
       "entry": "tapioca-starch",
@@ -1178,15 +1001,6 @@
     {
       "entry": "tequila",
       "rule": "basis-missing"
-    },
-    {
-      "entry": "teriyaki-sauce",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "teriyaki-sauce",
-      "rule": "source-missing",
-      "about": "allergen:soy"
     },
     {
       "entry": "teriyaki-sauce",
@@ -1248,10 +1062,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "vegan-mayo",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "vegetable-oil",
       "rule": "basis-missing"
     },
@@ -1275,10 +1085,6 @@
       "entry": "walnut-oil",
       "rule": "source-missing",
       "about": "allergen:tree-nuts"
-    },
-    {
-      "entry": "wasabi",
-      "rule": "basis-missing"
     },
     {
       "entry": "water",
@@ -1350,25 +1156,12 @@
     },
     {
       "entry": "worcestershire-sauce",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "worcestershire-sauce",
       "rule": "source-missing",
       "about": "contains:anchovy"
     },
     {
       "entry": "xanthan-gum",
       "rule": "basis-missing"
-    },
-    {
-      "entry": "xo-sauce",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "xo-sauce",
-      "rule": "source-missing",
-      "about": "allergen:crustacean-shellfish"
     },
     {
       "entry": "xo-sauce",

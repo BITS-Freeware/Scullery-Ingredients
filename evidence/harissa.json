@@ -1,0 +1,24 @@
+{
+  "id": "harissa",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "harissa", "harissas", "harissa paste", "harissa pastes", "harissa sauce", "harissa sauces",
+    "harissa spread", "harissa spreads", "harissa hot sauce", "harissa hot sauces",
+    "moroccan harissa", "red harissa", "harissa red pepper paste", "harissa pepper paste",
+    "harissa chili paste", "red pepper harissa", "harissa red chili paste",
+    "moroccan harissa paste", "harissa moroccan red pepper paste", "harissa red pepper sauce",
+    "moroccan red pepper sauce harissa"
+  ],
+  "labels": 12,
+  "makers": 10,
+  "classes": {
+    "wheat": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2244297, 2304490, 2427007, 2438966, 2441338, 2454401, 2546030, 2554781, 2626729, 2628531,
+    2664590, 2664591
+  ]
+}

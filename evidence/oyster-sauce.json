@@ -1,0 +1,32 @@
+{
+  "id": "oyster-sauce",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "oyster sauce", "oyster sauces", "oyster flavored sauce", "oyster flavored sauces",
+    "oyster flavoured sauce", "oyster flavoured sauces"
+  ],
+  "labels": 11,
+  "makers": 8,
+  "classes": {
+    "fish": {
+      "labels": 2,
+      "makers": 1
+    },
+    "crustacean-shellfish": {
+      "labels": 2,
+      "makers": 1
+    },
+    "wheat": {
+      "labels": 8,
+      "makers": 6
+    },
+    "soy": {
+      "labels": 5,
+      "makers": 4
+    }
+  },
+  "records": [
+    2283455, 2386327, 2421235, 2497223, 2564740, 2571204, 2592513, 2633368, 2673937, 2673945,
+    2680585
+  ]
+}

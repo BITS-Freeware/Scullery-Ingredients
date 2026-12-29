@@ -13,27 +13,41 @@
       "name": "soy sauce",
       "parentId": "condiment",
       "aliases": ["tamari", "shoyu", "light soy sauce", "dark soy sauce"],
+      "basis": "surveyed",
       "contains": ["soybean"]
     },
     {
       "id": "coconut-aminos",
       "kind": "ingredient",
       "name": "coconut aminos",
-      "parentId": "condiment"
+      "parentId": "condiment",
+      "basis": "unknown"
     },
     {
       "id": "mustard",
       "kind": "ingredient",
       "name": "mustard",
       "parentId": "condiment",
-      "aliases": ["yellow mustard", "whole-grain mustard", "grainy mustard"]
+      "aliases": ["yellow mustard", "whole-grain mustard", "grainy mustard"],
+      "basis": "surveyed"
     },
     {
       "id": "dijon-mustard",
       "kind": "ingredient",
       "name": "dijon mustard",
       "parentId": "mustard",
-      "aliases": ["dijon"]
+      "aliases": ["dijon"],
+      "basis": "surveyed",
+      "mayContain": ["white-wine"]
+    },
+    {
+      "id": "mustard-sauce",
+      "kind": "ingredient",
+      "name": "mustard sauce",
+      "parentId": "condiment",
+      "basis": "unknown",
+      "contains": ["mustard"],
+      "since": 3
     },
     {
       "id": "mayonnaise",
@@ -41,13 +55,25 @@
       "name": "mayonnaise",
       "parentId": "condiment",
       "aliases": ["mayo"],
+      "basis": "surveyed",
       "contains": ["egg"]
+    },
+    {
+      "id": "spicy-mayonnaise",
+      "kind": "ingredient",
+      "name": "spicy mayonnaise",
+      "parentId": "condiment",
+      "aliases": ["spicy mayo"],
+      "basis": "unknown",
+      "contains": ["mayonnaise"],
+      "since": 3
     },
     {
       "id": "aioli",
       "kind": "ingredient",
       "name": "aioli",
       "parentId": "condiment",
+      "basis": "surveyed",
       "contains": ["egg"]
     },
     {
@@ -56,6 +82,7 @@
       "name": "vegan mayonnaise",
       "parentId": "condiment",
       "aliases": ["vegan mayo", "eggless mayo", "plant-based mayo"],
+      "basis": "surveyed",
       "mayContain": ["soybean"]
     },
     {
@@ -63,7 +90,8 @@
       "kind": "ingredient",
       "name": "ketchup",
       "parentId": "condiment",
-      "aliases": ["catsup"]
+      "aliases": ["catsup"],
+      "basis": "surveyed"
     },
     {
       "id": "peanut-butter",
@@ -71,6 +99,7 @@
       "name": "peanut butter",
       "parentId": "condiment",
       "aliases": ["creamy peanut butter", "natural peanut butter"],
+      "basis": "surveyed",
       "contains": ["peanut"]
     },
     {
@@ -79,6 +108,7 @@
       "name": "almond butter",
       "parentId": "condiment",
       "aliases": ["raw almond butter", "or raw almond butter"],
+      "basis": "surveyed",
       "contains": ["almond"],
       "aliasesSince": {
         "raw almond butter": 3,
@@ -91,6 +121,7 @@
       "name": "sunflower seed butter",
       "parentId": "condiment",
       "aliases": ["sunbutter"],
+      "basis": "surveyed",
       "contains": ["sunflower-seed"]
     },
     {
@@ -99,6 +130,7 @@
       "name": "chocolate hazelnut spread",
       "parentId": "condiment",
       "aliases": ["hazelnut spread", "nutella"],
+      "basis": "surveyed",
       "contains": ["hazelnut", "milk-powder"]
     },
     {
@@ -117,14 +149,16 @@
       "id": "apple-butter",
       "kind": "ingredient",
       "name": "apple butter",
-      "parentId": "condiment"
+      "parentId": "condiment",
+      "basis": "surveyed"
     },
     {
       "id": "hot-sauce",
       "kind": "ingredient",
       "name": "hot sauce",
       "parentId": "condiment",
-      "aliases": ["sriracha"]
+      "aliases": ["sriracha"],
+      "basis": "surveyed"
     },
     {
       "id": "buffalo-sauce",
@@ -132,6 +166,7 @@
       "name": "buffalo sauce",
       "parentId": "condiment",
       "aliases": ["buffalo wing sauce", "hot wing sauce", "wing sauce"],
+      "basis": "surveyed",
       "mayContain": ["dairy"],
       "aliasesSince": {
         "buffalo wing sauce": 3,
@@ -228,7 +263,16 @@
       "name": "fish sauce",
       "parentId": "condiment",
       "aliases": ["nam pla"],
-      "contains": ["fish"]
+      "basis": "defined",
+      "contains": ["fish"],
+      "sources": [
+        {
+          "claim": "made-of",
+          "url": "https://www.fao.org/input/download/standards/11796/CXS_302e.pdf",
+          "title": "Codex Stan 302-2011, Standard for Fish Sauce, sections 2.1 and 3.1",
+          "read": "2026-12-29"
+        }
+      ]
     },
     {
       "id": "oyster-sauce",
@@ -236,6 +280,7 @@
       "name": "oyster sauce",
       "parentId": "condiment",
       "aliases": ["oyster flavored sauce", "oyster flavoured sauce"],
+      "basis": "surveyed",
       "contains": ["oyster"],
       "aliasesSince": {
         "oyster flavored sauce": 3,
@@ -248,6 +293,7 @@
       "name": "hoisin sauce",
       "parentId": "condiment",
       "aliases": ["hoisin"],
+      "basis": "surveyed",
       "contains": ["soybean"]
     },
     {
@@ -256,6 +302,7 @@
       "name": "worcestershire sauce",
       "parentId": "condiment",
       "aliases": ["worcestershire"],
+      "basis": "surveyed",
       "contains": ["anchovy"]
     },
     {
@@ -264,6 +311,7 @@
       "name": "tahini",
       "parentId": "condiment",
       "aliases": ["sesame paste"],
+      "basis": "surveyed",
       "contains": ["sesame-seed"]
     },
     {
@@ -272,6 +320,7 @@
       "name": "miso",
       "parentId": "condiment",
       "aliases": ["white miso", "red miso", "miso paste"],
+      "basis": "surveyed",
       "contains": ["soybean"]
     },
     {
@@ -287,7 +336,9 @@
         "korean fermented chilli paste", "korean chili pepper paste", "korean hot pepper paste",
         "korean spicy chili paste", "korean style chili paste", "korean-style chili paste"
       ],
+      "basis": "unknown",
       "contains": ["soybean", "chile"],
+      "mayContain": ["rice-wine"],
       "sources": [
         {
           "claim": "contains:chile",
@@ -322,20 +373,41 @@
       "kind": "ingredient",
       "name": "sambal oelek",
       "parentId": "condiment",
-      "aliases": ["sambal"]
+      "aliases": ["sambal"],
+      "basis": "unknown"
     },
     {
       "id": "harissa",
       "kind": "ingredient",
       "name": "harissa",
-      "parentId": "condiment"
+      "parentId": "condiment",
+      "basis": "surveyed"
     },
     {
       "id": "salsa",
       "kind": "ingredient",
       "name": "salsa",
       "parentId": "condiment",
-      "aliases": ["salsa verde", "pico de gallo"]
+      "aliases": ["salsa verde", "pico de gallo"],
+      "basis": "surveyed"
+    },
+    {
+      "id": "chipotle-salsa",
+      "kind": "ingredient",
+      "name": "chipotle salsa",
+      "parentId": "salsa",
+      "basis": "surveyed",
+      "contains": ["chipotle"],
+      "since": 3
+    },
+    {
+      "id": "avocado-salsa",
+      "kind": "ingredient",
+      "name": "avocado salsa",
+      "parentId": "salsa",
+      "basis": "surveyed",
+      "contains": ["avocado"],
+      "since": 3
     },
     {
       "id": "pesto",
@@ -343,6 +415,7 @@
       "name": "pesto",
       "parentId": "condiment",
       "aliases": ["basil pesto"],
+      "basis": "surveyed",
       "contains": ["basil", "parmesan", "pine-nut"]
     },
     {
@@ -351,6 +424,7 @@
       "name": "curry paste",
       "parentId": "condiment",
       "aliases": ["red curry paste", "green curry paste", "thai curry paste"],
+      "basis": "surveyed",
       "mayContain": ["shrimp", "fish"]
     },
     {
@@ -359,6 +433,7 @@
       "name": "shrimp paste",
       "parentId": "condiment",
       "aliases": ["belacan"],
+      "basis": "unknown",
       "contains": ["shrimp"]
     },
     {
@@ -366,6 +441,7 @@
       "kind": "ingredient",
       "name": "xo sauce",
       "parentId": "condiment",
+      "basis": "unknown",
       "contains": ["scallop", "shrimp"],
       "mayContain": ["pork"]
     },
@@ -374,21 +450,47 @@
       "kind": "ingredient",
       "name": "barbecue sauce",
       "parentId": "condiment",
-      "aliases": ["bbq sauce"],
-      "mayContain": ["anchovy"]
+      "aliases": ["bbq sauce", "barbeque sauce", "bar-b-q sauce", "bar b q sauce"],
+      "basis": "surveyed",
+      "mayContain": ["anchovy"],
+      "aliasesSince": {
+        "barbeque sauce": 3,
+        "bar-b-q sauce": 3,
+        "bar b q sauce": 3
+      }
+    },
+    {
+      "id": "korean-barbecue-sauce",
+      "kind": "ingredient",
+      "name": "korean barbecue sauce",
+      "parentId": "condiment",
+      "aliases": [
+        "korean bbq sauce", "korean style barbecue sauce", "korean style bbq sauce",
+        "korean-style barbecue sauce", "korean-style bbq sauce"
+      ],
+      "basis": "surveyed",
+      "contains": ["barbecue-sauce"],
+      "since": 3
     },
     {
       "id": "teriyaki-sauce",
       "kind": "ingredient",
       "name": "teriyaki sauce",
       "parentId": "condiment",
-      "contains": ["soybean"]
+      "aliases": ["teriyaki marinade"],
+      "basis": "surveyed",
+      "contains": ["soybean"],
+      "mayContain": ["wine"],
+      "aliasesSince": {
+        "teriyaki marinade": 3
+      }
     },
     {
       "id": "ponzu",
       "kind": "ingredient",
       "name": "ponzu",
       "parentId": "condiment",
+      "basis": "unknown",
       "contains": ["soybean"],
       "mayContain": ["fish"]
     },
@@ -397,7 +499,12 @@
       "kind": "ingredient",
       "name": "caesar dressing",
       "parentId": "condiment",
-      "contains": ["anchovy", "egg", "parmesan"]
+      "aliases": ["caesar salad dressing"],
+      "basis": "surveyed",
+      "contains": ["anchovy", "egg", "parmesan"],
+      "aliasesSince": {
+        "caesar salad dressing": 3
+      }
     },
     {
       "id": "ranch-dressing",
@@ -405,6 +512,7 @@
       "name": "ranch dressing",
       "parentId": "condiment",
       "aliases": ["ranch"],
+      "basis": "surveyed",
       "contains": ["buttermilk"],
       "mayContain": ["egg"]
     },
@@ -447,27 +555,31 @@
       "id": "caper",
       "kind": "ingredient",
       "name": "caper",
-      "parentId": "condiment"
+      "parentId": "condiment",
+      "basis": "surveyed"
     },
     {
       "id": "pickle",
       "kind": "ingredient",
       "name": "pickle",
       "parentId": "condiment",
-      "aliases": ["dill pickle", "cornichon"]
+      "aliases": ["dill pickle", "cornichon"],
+      "basis": "surveyed"
     },
     {
       "id": "jam",
       "kind": "ingredient",
       "name": "jam",
       "parentId": "condiment",
-      "aliases": ["preserves", "jelly", "marmalade"]
+      "aliases": ["preserves", "jelly", "marmalade"],
+      "basis": "surveyed"
     },
     {
       "id": "wasabi",
       "kind": "ingredient",
       "name": "wasabi",
-      "parentId": "condiment"
+      "parentId": "condiment",
+      "basis": "unknown"
     },
     {
       "id": "prepared-horseradish",

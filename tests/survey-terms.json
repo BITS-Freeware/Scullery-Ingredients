@@ -69,6 +69,51 @@
       "entry": "swiss-cheese",
       "term": "swiss",
       "reason": "Hides milk only in that the app can’t read the line: “4 slices Swiss” reads as nothing and leaves the word over. As a name, the bare word would warn of milk on Swiss chard’s neighbors, such as a Swiss roll or Swiss steak, so it stays out."
+    },
+    {
+      "entry": "soy-sauce",
+      "term": "shoyus",
+      "reason": "Hides nothing a cook would write. It is a plural the survey looked for and no recipe uses; “shoyu” is a name and reads as soy sauce."
+    },
+    {
+      "entry": "vegan-mayo",
+      "term": "plant based mayo",
+      "reason": "Hides possible soy, and warns of egg that isn’t there: the line reads as mayonnaise. As a name of vegan mayonnaise it would take the egg warning off the line, so it needs the maintainer’s label. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "entry": "vegan-mayo",
+      "term": "plant based mayos",
+      "reason": "Hides possible soy, and warns of egg that isn’t there: the line reads as mayonnaise. As a name of vegan mayonnaise it would take the egg warning off the line, so it needs the maintainer’s label. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "entry": "vegan-mayo",
+      "term": "plant-based mayonnaise",
+      "reason": "Hides possible soy, and warns of egg that isn’t there: the line reads as mayonnaise. As a name of vegan mayonnaise it would take the egg warning off the line, so it needs the maintainer’s label. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "entry": "vegan-mayo",
+      "term": "plant-based mayonnaises",
+      "reason": "Hides possible soy, and warns of egg that isn’t there: the line reads as mayonnaise. As a name of vegan mayonnaise it would take the egg warning off the line, so it needs the maintainer’s label. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "entry": "vegan-mayo",
+      "term": "egg free mayo",
+      "reason": "Hides possible soy, and warns of egg that isn’t there: the line reads as mayonnaise. As a name of vegan mayonnaise it would take the egg warning off the line, so it needs the maintainer’s label. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "entry": "vegan-mayo",
+      "term": "egg free mayos",
+      "reason": "Hides possible soy, and warns of egg that isn’t there: the line reads as mayonnaise. As a name of vegan mayonnaise it would take the egg warning off the line, so it needs the maintainer’s label. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "entry": "vegan-mayo",
+      "term": "plant based mayo spread",
+      "reason": "Hides possible soy, and warns of egg that isn’t there: the line reads as mayonnaise. As a name of vegan mayonnaise it would take the egg warning off the line, so it needs the maintainer’s label. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "entry": "vegan-mayo",
+      "term": "plant based mayo spreads",
+      "reason": "Hides possible soy, and warns of egg that isn’t there: the line reads as mayonnaise. As a name of vegan mayonnaise it would take the egg warning off the line, so it needs the maintainer’s label. It is a row of “Open work” in STATUS.md."
     }
   ]
 }

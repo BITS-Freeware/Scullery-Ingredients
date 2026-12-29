@@ -1,0 +1,17 @@
+{
+  "id": "chipotle-salsa",
+  "dataDate": "2026-10-29",
+  "terms": ["chipotle salsa", "chipotle salsas"],
+  "labels": 15,
+  "makers": 15,
+  "classes": {
+    "sesame": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2209696, 2277160, 2279946, 2378426, 2407544, 2409449, 2412836, 2427109, 2431156, 2440260,
+    2577883, 2623152, 2625332, 2626106, 2626852
+  ]
+}

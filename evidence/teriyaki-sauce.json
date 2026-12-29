@@ -1,0 +1,37 @@
+{
+  "id": "teriyaki-sauce",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "teriyaki sauce", "teriyaki sauces", "teriyaki marinade", "teriyaki marinades",
+    "teriyaki marinade and sauce", "teriyaki marinade and sauces", "teriyaki sauce and marinade",
+    "teriyaki sauce and marinades", "teriyaki marinade sauce", "teriyaki marinade sauces"
+  ],
+  "labels": 53,
+  "makers": 43,
+  "classes": {
+    "fish": {
+      "labels": 1,
+      "makers": 1
+    },
+    "wheat": {
+      "labels": 36,
+      "makers": 28
+    },
+    "soy": {
+      "labels": 51,
+      "makers": 41
+    },
+    "sesame": {
+      "labels": 16,
+      "makers": 16
+    }
+  },
+  "records": [
+    2213200, 2240854, 2247819, 2252886, 2270064, 2280759, 2287728, 2289724, 2298751, 2338141,
+    2366932, 2390517, 2394501, 2402470, 2412974, 2415643, 2431143, 2442879, 2443185, 2445521,
+    2449308, 2454640, 2495038, 2497239, 2500150, 2524241, 2542297, 2542984, 2543103, 2565191,
+    2565193, 2571680, 2573887, 2576808, 2576809, 2579640, 2583239, 2588706, 2592987, 2595137,
+    2601523, 2603329, 2604953, 2621662, 2631010, 2634528, 2653983, 2659257, 2663538, 2666451,
+    2671123, 2673864, 2676519
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "hoisin-sauce",
+  "dataDate": "2026-10-29",
+  "terms": ["hoisin sauce", "hoisin sauces", "hoisin", "hoisins"],
+  "labels": 12,
+  "makers": 12,
+  "classes": {
+    "wheat": {
+      "labels": 5,
+      "makers": 5
+    },
+    "soy": {
+      "labels": 12,
+      "makers": 12
+    },
+    "sesame": {
+      "labels": 8,
+      "makers": 8
+    }
+  },
+  "records": [
+    2253626, 2285468, 2296990, 2419366, 2421236, 2541120, 2565196, 2571205, 2611419, 2623779,
+    2653236, 2673944
+  ]
+}
