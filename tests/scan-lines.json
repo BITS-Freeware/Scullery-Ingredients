@@ -4310,7 +4310,7 @@
     },
     {
       "line": "almond butter",
-      "reason": "Hides milk and soy under a longer name. Of the 105 labels with more words before the name, 6 declare soy. They are chocolate almond butter cups and a snack bar. None of the 123 labels in the survey of almond butter declares soy. “Almond butter cups” reads in full as almond butter, since the app takes “cups” for a measure: of 9 labels sold under the name, 4 declare milk and 5 soy. Their entry is written and needs the maintainer’s label, and it is a row of “Open work” in STATUS.md."
+      "reason": "Hides milk and soy under a longer name. Of the 105 labels with more words before the name, 6 declare soy. They are chocolate almond butter cups and a snack bar. None of the 123 labels in the survey of almond butter declares soy. “Almond butter cups” reads in full as almond butter, since the app takes “cups” for a measure: of 9 labels sold under the name, 4 declare milk and 5 soy. They have an entry of their own now, which warns of possible milk and soy."
     },
     {
       "line": "mustard dressing",

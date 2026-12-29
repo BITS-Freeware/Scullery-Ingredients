@@ -1,0 +1,25 @@
+{
+  "id": "almond-butter-cup",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "almond butter cup", "almond butter cups", "dark chocolate almond butter cup",
+    "dark chocolate almond butter cups", "milk chocolate almond butter cups"
+  ],
+  "labels": 9,
+  "makers": 5,
+  "classes": {
+    "milk": {
+      "labels": 4,
+      "makers": 2
+    },
+    "tree-nuts": {
+      "labels": 9,
+      "makers": 5
+    },
+    "soy": {
+      "labels": 5,
+      "makers": 3
+    }
+  },
+  "records": [2365334, 2392679, 2586113, 2636379, 2640738, 2640746, 2640783, 2663786, 2667075]
+}
