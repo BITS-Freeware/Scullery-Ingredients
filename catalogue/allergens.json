@@ -12,7 +12,7 @@
       "name": "Milk",
       "nodes": [
         "dairy", "milk-chocolate", "white-chocolate", "creamed-spinach", "jalapeno-popper",
-        "sausage-gravy", "stuffed-clam", "bisque"
+        "sausage-gravy", "stuffed-clam", "bisque", "crab-soup"
       ],
       "mayNodes": [
         "chocolate", "chocolate-chips", "margarine", "non-dairy-creamer", "cream-soup",
@@ -57,7 +57,7 @@
         "worcestershire-sauce", "seafood-stock", "seafood-mix", "dashi", "curry-paste", "xo-sauce",
         "oyster-sauce", "steak-sauce", "breaded-calamari", "chowder", "lobster-base", "shrimp-base",
         "crab-base", "bisque", "chili-paste", "chili-sauce", "omega-3", "buffalo-sauce",
-        "mustard-sauce", "miso-soup", "miso-soup-base"
+        "mustard-sauce", "miso-soup", "miso-soup-base", "crab-soup", "crab-soup-base"
       ],
       "exactMayNodes": []
     },
