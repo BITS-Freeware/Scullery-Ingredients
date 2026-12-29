@@ -1,0 +1,30 @@
+{
+  "id": "crab-soup",
+  "dataDate": "2026-10-29",
+  "terms": ["crab soup", "maryland crab soup", "maryland style crab soup"],
+  "labels": 5,
+  "makers": 3,
+  "classes": {
+    "milk": {
+      "labels": 5,
+      "makers": 3
+    },
+    "fish": {
+      "labels": 2,
+      "makers": 1
+    },
+    "crustacean-shellfish": {
+      "labels": 5,
+      "makers": 3
+    },
+    "wheat": {
+      "labels": 1,
+      "makers": 1
+    },
+    "soy": {
+      "labels": 2,
+      "makers": 1
+    }
+  },
+  "records": [2385012, 2402450, 2479434, 2652421, 2652426]
+}
