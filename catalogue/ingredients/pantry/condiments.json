@@ -37,7 +37,8 @@
       "name": "dijon mustard",
       "parentId": "mustard",
       "aliases": ["dijon"],
-      "basis": "surveyed"
+      "basis": "surveyed",
+      "mayContain": ["white-wine"]
     },
     {
       "id": "mayonnaise",
@@ -318,6 +319,7 @@
       ],
       "basis": "unknown",
       "contains": ["soybean", "chile"],
+      "mayContain": ["rice-wine"],
       "sources": [
         {
           "claim": "contains:chile",
@@ -446,6 +448,7 @@
       "aliases": ["teriyaki marinade"],
       "basis": "surveyed",
       "contains": ["soybean"],
+      "mayContain": ["wine"],
       "aliasesSince": {
         "teriyaki marinade": 3
       }
