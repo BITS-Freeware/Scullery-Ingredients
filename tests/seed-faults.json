@@ -69,14 +69,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "bagel",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "baguette",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "baking-powder",
       "rule": "basis-missing"
     },
@@ -137,31 +129,14 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "bread",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "bread",
-      "rule": "source-missing",
-      "about": "allergen:wheat"
-    },
-    {
       "entry": "bread-flour>all-purpose-flour",
       "rule": "swap-note",
       "about": "bread"
     },
     {
       "entry": "breadcrumbs",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "breadcrumbs",
       "rule": "source-missing",
       "about": "allergen:wheat"
-    },
-    {
-      "entry": "brioche",
-      "rule": "basis-missing"
     },
     {
       "entry": "brioche",
@@ -203,10 +178,6 @@
       "entry": "bulgur",
       "rule": "source-missing",
       "about": "allergen:wheat"
-    },
-    {
-      "entry": "bun",
-      "rule": "basis-missing"
     },
     {
       "entry": "butter>oil",
@@ -290,15 +261,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "challah",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "challah",
-      "rule": "source-missing",
-      "about": "contains:egg"
-    },
-    {
       "entry": "chicken-stock",
       "rule": "basis-missing"
     },
@@ -325,10 +287,6 @@
     },
     {
       "entry": "chocolate-chips",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "ciabatta",
       "rule": "basis-missing"
     },
     {
@@ -397,28 +355,11 @@
       "about": "allergen:wheat"
     },
     {
-      "entry": "cracker",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "cream-of-tartar",
       "rule": "basis-missing"
     },
     {
       "entry": "creamed-corn",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "croissant",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "croissant",
-      "rule": "source-missing",
-      "about": "contains:butter"
-    },
-    {
-      "entry": "crouton",
       "rule": "basis-missing"
     },
     {
@@ -522,10 +463,6 @@
       "about": "allergen:wheat"
     },
     {
-      "entry": "english-muffin",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "espresso-powder",
       "rule": "basis-missing"
     },
@@ -564,14 +501,6 @@
     },
     {
       "entry": "five-spice",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "flatbread",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "focaccia",
       "rule": "basis-missing"
     },
     {
@@ -628,15 +557,6 @@
       "entry": "gochujang",
       "rule": "source-missing",
       "about": "contains:soybean"
-    },
-    {
-      "entry": "graham-cracker",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "graham-cracker",
-      "rule": "source-missing",
-      "about": "allergen:wheat"
     },
     {
       "entry": "ground-ginger",
@@ -843,10 +763,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "naan",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "non-dairy-creamer",
       "rule": "basis-missing"
     },
@@ -953,37 +869,11 @@
       "about": "contains:pine-nut"
     },
     {
-      "entry": "phyllo-dough",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "phyllo-dough",
-      "rule": "source-missing",
-      "about": "allergen:wheat"
-    },
-    {
       "entry": "pickle",
       "rule": "basis-missing"
     },
     {
-      "entry": "pie-crust",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "pie-crust",
-      "rule": "source-missing",
-      "about": "allergen:wheat"
-    },
-    {
       "entry": "pinto-bean",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "pita",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "pizza-dough",
       "rule": "basis-missing"
     },
     {
@@ -1013,10 +903,6 @@
       "entry": "ponzu",
       "rule": "source-missing",
       "about": "contains:soybean"
-    },
-    {
-      "entry": "puff-pastry",
-      "rule": "basis-missing"
     },
     {
       "entry": "puff-pastry",
@@ -1100,10 +986,6 @@
     },
     {
       "entry": "rum",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "rye-bread",
       "rule": "basis-missing"
     },
     {
@@ -1202,10 +1084,6 @@
     },
     {
       "entry": "soba",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "sourdough",
       "rule": "basis-missing"
     },
     {
@@ -1341,14 +1219,6 @@
       "rule": "basis-missing"
     },
     {
-      "entry": "tortilla",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "tortilla-chip",
-      "rule": "basis-missing"
-    },
-    {
       "entry": "turkey-stock",
       "rule": "basis-missing"
     },
@@ -1459,10 +1329,6 @@
     },
     {
       "entry": "white-wine-vinegar",
-      "rule": "basis-missing"
-    },
-    {
-      "entry": "whole-wheat-bread",
       "rule": "basis-missing"
     },
     {

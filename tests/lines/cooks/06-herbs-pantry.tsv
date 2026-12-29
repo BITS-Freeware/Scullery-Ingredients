@@ -93,32 +93,36 @@ mung beans
 adzuki beans					
 baked beans					
 sandwich bread	wheat	milk egg soy sesame		bread	
-crusty bread, for serving	wheat			bread	
-white bread, crusts removed	wheat	milk soy		bread	
-sourdough bread	wheat			sourdough	
-baguette, sliced on the bias	wheat			baguette	
+crusty bread, for serving	wheat	milk soy sesame		bread	
+white bread, crusts removed	wheat	milk soy sesame		bread	
+sourdough bread	wheat	milk soy sesame		sourdough	
+baguette, sliced on the bias	wheat	soy sesame		baguette	
 brioche buns	wheat milk egg			brioche	
-challah	wheat egg			challah	
-pita bread	wheat			pita	
-naan	wheat	milk		naan	
-English muffins, split	wheat	milk soy		english-muffin	
+challah	wheat egg	soy sesame		challah	
+pita bread	wheat	milk soy sesame		pita	
+naan	wheat	milk egg soy sesame		naan	
+English muffins, split	wheat	milk egg soy		english-muffin	
 hamburger buns	wheat	sesame milk egg soy		bun	
-ciabatta rolls	wheat			ciabatta	
+ciabatta rolls	wheat	soy sesame		ciabatta	
 focaccia	wheat			focaccia	
-rye bread	wheat			rye-bread	
-whole wheat bread	wheat	milk soy		whole-wheat-bread	
-flatbread	wheat			flatbread	
+rye bread	wheat	soy sesame		rye-bread	
+whole wheat bread	wheat	milk soy sesame		whole-wheat-bread	
+flatbread	wheat	milk egg soy sesame		flatbread	
 plain bagels	wheat	milk egg soy sesame		bagel	
-everything bagel	wheat sesame			bagel	
-croissants	wheat milk	egg		croissant	
-panko breadcrumbs	wheat			breadcrumbs	
-plain dry breadcrumbs	wheat	milk soy sesame		breadcrumbs	
-Italian-style breadcrumbs	wheat	milk soy sesame		breadcrumbs	
-croutons	wheat	milk		crouton	
-flour tortillas	wheat			tortilla	
+everything bagel	wheat sesame	milk egg soy		bagel	
+croissants	wheat milk	egg soy sesame		croissant	
+panko breadcrumbs	wheat	milk egg soy sesame		breadcrumbs	
+plain dry breadcrumbs	wheat	milk egg soy sesame		breadcrumbs	
+Italian-style breadcrumbs	wheat	milk egg soy sesame		breadcrumbs	
+croutons	wheat	milk egg soy		crouton	
+flour tortillas	wheat	milk soy		flour-tortilla	
 corn tortillas				tortilla	wheat
-tortilla chips				tortilla-chip	
-saltine crackers	wheat			cracker	
+tortilla chips		milk		tortilla-chip	
+pita chips	wheat	milk soy sesame		pita-chip	
+mini bagels	wheat	milk egg soy sesame		bagel	
+seeded sourdough	wheat	milk soy sesame		sourdough	
+cauliflower crackers	wheat	milk egg soy tree-nuts sesame		cauliflower-cracker	
+saltine crackers	wheat	milk soy sesame		cracker	
 Ritz crackers, crushed	wheat	soy		cracker	
 matzo meal	wheat				
-pizza dough	wheat			pizza-dough	
+pizza dough	wheat	milk egg soy		pizza-dough	
