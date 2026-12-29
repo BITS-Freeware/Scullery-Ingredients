@@ -116,6 +116,15 @@
       }
     },
     {
+      "id": "almond-butter-cup",
+      "kind": "ingredient",
+      "name": "almond butter cup",
+      "parentId": "pantry",
+      "basis": "unknown",
+      "contains": ["almond-butter"],
+      "since": 3
+    },
+    {
       "id": "sunflower-butter",
       "kind": "ingredient",
       "name": "sunflower seed butter",
