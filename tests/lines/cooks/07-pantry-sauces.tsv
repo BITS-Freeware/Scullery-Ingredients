@@ -157,6 +157,14 @@ mustard sauce		egg fish milk soy wheat		mustard-sauce
 miso soup	soy	fish wheat egg milk		miso-soup	
 crab soup	crustacean-shellfish milk	fish egg soy wheat		crab-soup	
 crab soup base	crustacean-shellfish	fish milk soy wheat		crab-soup-base	
+honey mustard		egg wheat		honey-mustard	
+1 tablespoon each honey and mustard				honey mustard	honey-mustard egg
+2 tablespoons honey mustard sauce		egg wheat		honey-mustard	
+beer mustard		milk		beer-mustard	
+peanut butter cups	peanuts	milk soy		peanut-butter-cup	
+1 cup peanut butter	peanuts			peanut-butter	peanut-butter-cup milk soy
+almond butter cups	tree-nuts	milk soy		almond-butter-cup	
+almond butter mini cups	tree-nuts	milk soy		almond-butter-cup	
 alfredo sauce	milk	egg soy wheat		alfredo-sauce	
 vodka sauce	milk			vodka-sauce	
 jarred pasta sauce		milk		marinara-sauce	

@@ -27,7 +27,8 @@
         "crab-base", "fish-base", "stew-seasoning", "seasoning-mix", "taco-seasoning", "breaded",
         "nugget", "patty", "burger", "veggie-burger", "chili", "chili-sauce", "coconut-milk-powder",
         "cookie-butter", "coconut-yogurt", "tortilla-chip", "pizza-dough", "bagel", "tortilla",
-        "aioli", "avocado-salsa", "mustard-sauce", "coconut-milk-drink"
+        "aioli", "avocado-salsa", "mustard-sauce", "beer-mustard", "peanut-butter-cup",
+        "almond-butter-cup", "coconut-milk-drink"
       ],
       "exactMayNodes": [
         "sausage", "bread", "stock", "chicken-cutlet", "fish-fillet", "marinara-sauce"
@@ -47,7 +48,7 @@
         "blue-cheese-dressing", "cheese-sticks", "cheddar-cheese-sauce", "frozen-yogurt",
         "eggplant-parmesan", "cookie-butter", "sheep-milk-cheese", "crouton", "puff-pastry",
         "pizza-dough", "pie-crust", "bagel", "english-muffin", "cauliflower-cracker",
-        "buffalo-sauce", "pesto", "wasabi", "mustard-sauce", "alfredo-sauce"
+        "buffalo-sauce", "pesto", "wasabi", "mustard-sauce", "honey-mustard", "alfredo-sauce"
       ],
       "exactMayNodes": ["noodle", "horseradish", "bread", "chicken-cutlet", "fish-fillet"]
     },
@@ -126,7 +127,7 @@
         "chili-sauce", "sweet-chili-sauce", "chili-garlic-sauce", "chili-bean-paste",
         "frozen-yogurt", "eggplant-parmesan", "cookie-butter", "gefilte-fish", "malted-milk-powder",
         "caesar-dressing", "harissa", "worcestershire-sauce", "buffalo-sauce", "mustard-sauce",
-        "soy-milk", "beef-stock", "alfredo-sauce"
+        "honey-mustard", "soy-milk", "beef-stock", "alfredo-sauce"
       ],
       "exactMayNodes": [
         "flour", "noodle", "tortilla", "soybean", "flour-blend", "stock", "chicken-cutlet",
@@ -165,8 +166,8 @@
         "chili-bean-paste", "frozen-yogurt", "cream-cheese-frosting", "andouille", "hot-dog",
         "cookie-butter", "malted-milk-powder", "pita", "crouton", "pie-crust", "puff-pastry",
         "phyllo-dough", "pizza-dough", "buffalo-sauce", "worcestershire-sauce", "aioli",
-        "caesar-dressing", "curry-paste", "ranch-dressing", "mustard-sauce", "beef-stock",
-        "alfredo-sauce", "chicken-stock"
+        "caesar-dressing", "curry-paste", "ranch-dressing", "mustard-sauce", "peanut-butter-cup",
+        "almond-butter-cup", "beef-stock", "alfredo-sauce", "chicken-stock"
       ],
       "exactMayNodes": [
         "plant-milk", "sausage", "tuna", "bread", "stock", "chicken-cutlet", "fish-fillet",
