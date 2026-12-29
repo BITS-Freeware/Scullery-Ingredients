@@ -1,0 +1,36 @@
+{
+  "id": "pie-crust",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "pie crust", "pie crusts", "pie dough", "pie doughs", "pie shell", "pie shells", "pastry crust",
+    "pastry crusts", "refrigerated pie crust", "refrigerated pie crusts", "shortcrust pastry",
+    "shortcrust pastries", "deep dish pie crust", "deep dish pie crusts"
+  ],
+  "labels": 42,
+  "makers": 23,
+  "classes": {
+    "milk": {
+      "labels": 1,
+      "makers": 1
+    },
+    "egg": {
+      "labels": 2,
+      "makers": 2
+    },
+    "wheat": {
+      "labels": 41,
+      "makers": 22
+    },
+    "soy": {
+      "labels": 6,
+      "makers": 5
+    }
+  },
+  "records": [
+    2249464, 2249467, 2251756, 2254632, 2325878, 2374492, 2412703, 2418738, 2432208, 2435532,
+    2435539, 2455022, 2495968, 2500856, 2505310, 2510805, 2562502, 2567618, 2570108, 2597213,
+    2598604, 2617726, 2620869, 2622244, 2632927, 2638244, 2638245, 2638384, 2660401, 2669828,
+    2675875, 2676282, 2677162, 2677363, 2719358, 2723596, 2723597, 2738601, 2738838, 2738853,
+    2738856, 2738879
+  ]
+}

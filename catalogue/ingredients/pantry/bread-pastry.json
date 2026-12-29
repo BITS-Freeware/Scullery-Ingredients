@@ -6,6 +6,7 @@
       "name": "bread",
       "parentId": "pantry",
       "aliases": ["sandwich bread", "white bread", "crusty bread", "french bread", "italian bread"],
+      "basis": "surveyed",
       "aisle": "Bakery"
     },
     {
@@ -13,26 +14,34 @@
       "kind": "ingredient",
       "name": "sourdough",
       "parentId": "bread",
-      "aliases": ["sourdough bread"]
+      "aliases": ["sourdough bread"],
+      "basis": "surveyed"
     },
     {
       "id": "baguette",
       "kind": "ingredient",
       "name": "baguette",
-      "parentId": "bread"
+      "parentId": "bread",
+      "basis": "surveyed"
     },
     {
       "id": "brioche",
       "kind": "ingredient",
       "name": "brioche",
       "parentId": "bread",
-      "contains": ["egg", "butter"]
+      "aliases": ["brioches"],
+      "basis": "surveyed",
+      "contains": ["egg", "butter"],
+      "aliasesSince": {
+        "brioches": 3
+      }
     },
     {
       "id": "challah",
       "kind": "ingredient",
       "name": "challah",
       "parentId": "bread",
+      "basis": "surveyed",
       "contains": ["egg"]
     },
     {
@@ -40,20 +49,23 @@
       "kind": "ingredient",
       "name": "pita",
       "parentId": "bread",
-      "aliases": ["pita bread"]
+      "aliases": ["pita bread"],
+      "basis": "surveyed"
     },
     {
       "id": "naan",
       "kind": "ingredient",
       "name": "naan",
       "parentId": "bread",
+      "basis": "surveyed",
       "mayContain": ["dairy"]
     },
     {
       "id": "english-muffin",
       "kind": "ingredient",
       "name": "english muffin",
-      "parentId": "bread"
+      "parentId": "bread",
+      "basis": "surveyed"
     },
     {
       "id": "bun",
@@ -61,6 +73,7 @@
       "name": "bun",
       "parentId": "bread",
       "aliases": ["hamburger bun", "burger bun", "hot dog bun", "slider bun"],
+      "basis": "surveyed",
       "mayContain": ["dairy", "egg"]
     },
     {
@@ -88,44 +101,52 @@
       "id": "ciabatta",
       "kind": "ingredient",
       "name": "ciabatta",
-      "parentId": "bread"
+      "parentId": "bread",
+      "basis": "surveyed"
     },
     {
       "id": "focaccia",
       "kind": "ingredient",
       "name": "focaccia",
-      "parentId": "bread"
+      "parentId": "bread",
+      "basis": "unknown"
     },
     {
       "id": "rye-bread",
       "kind": "ingredient",
       "name": "rye bread",
-      "parentId": "bread"
+      "parentId": "bread",
+      "basis": "surveyed"
     },
     {
       "id": "whole-wheat-bread",
       "kind": "ingredient",
       "name": "whole wheat bread",
       "parentId": "bread",
-      "aliases": ["whole-wheat bread", "wholemeal bread"]
+      "aliases": ["whole-wheat bread", "wholemeal bread"],
+      "basis": "surveyed",
+      "mayContain": ["honey"]
     },
     {
       "id": "flatbread",
       "kind": "ingredient",
       "name": "flatbread",
-      "parentId": "bread"
+      "parentId": "bread",
+      "basis": "surveyed"
     },
     {
       "id": "bagel",
       "kind": "ingredient",
       "name": "bagel",
-      "parentId": "bread"
+      "parentId": "bread",
+      "basis": "surveyed"
     },
     {
       "id": "croissant",
       "kind": "ingredient",
       "name": "croissant",
       "parentId": "bread",
+      "basis": "surveyed",
       "contains": ["butter"]
     },
     {
@@ -135,13 +156,15 @@
       "parentId": "pantry",
       "aliases": [
         "bread crumb", "panko", "panko breadcrumbs", "panko bread crumb", "dried breadcrumb"
-      ]
+      ],
+      "basis": "surveyed"
     },
     {
       "id": "crouton",
       "kind": "ingredient",
       "name": "crouton",
       "parentId": "pantry",
+      "basis": "surveyed",
       "mayContain": ["dairy"],
       "aisle": "Bakery"
     },
@@ -150,15 +173,37 @@
       "kind": "ingredient",
       "name": "tortilla",
       "parentId": "pantry",
-      "aliases": ["flour tortilla", "corn tortilla"],
+      "aliases": ["corn tortilla"],
+      "basis": "surveyed",
       "aisle": "Bakery"
+    },
+    {
+      "id": "flour-tortilla",
+      "kind": "ingredient",
+      "name": "flour tortilla",
+      "parentId": "pantry",
+      "basis": "surveyed",
+      "contains": ["tortilla"],
+      "aisle": "Bakery",
+      "since": 3
     },
     {
       "id": "tortilla-chip",
       "kind": "ingredient",
       "name": "tortilla chip",
       "parentId": "pantry",
+      "basis": "surveyed",
       "aisle": "Dry goods"
+    },
+    {
+      "id": "pita-chip",
+      "kind": "ingredient",
+      "name": "pita chip",
+      "parentId": "pantry",
+      "aliases": ["pita crisp", "pita bread chip"],
+      "basis": "surveyed",
+      "contains": ["pita"],
+      "since": 3
     },
     {
       "id": "graham-cracker",
@@ -166,6 +211,7 @@
       "name": "graham cracker",
       "parentId": "pantry",
       "aliases": ["graham cracker crumb"],
+      "basis": "surveyed",
       "mayContain": ["honey", "dairy"],
       "aisle": "Bakery"
     },
@@ -175,7 +221,19 @@
       "name": "cracker",
       "parentId": "pantry",
       "aliases": ["saltine"],
+      "basis": "surveyed",
       "aisle": "Bakery"
+    },
+    {
+      "id": "cauliflower-cracker",
+      "kind": "ingredient",
+      "name": "cauliflower cracker",
+      "parentId": "pantry",
+      "aliases": ["cauliflower thins cracker"],
+      "basis": "unknown",
+      "contains": ["cauliflower", "cracker"],
+      "aisle": "Bakery",
+      "since": 3
     },
     {
       "id": "sesame-stick",
@@ -202,6 +260,7 @@
       "aliases": [
         "pie dough", "pie shell", "pastry crust", "refrigerated pie crust", "shortcrust pastry"
       ],
+      "basis": "surveyed",
       "mayContain": ["dairy", "pork"]
     },
     {
@@ -210,6 +269,7 @@
       "name": "puff pastry",
       "parentId": "pastry-dough",
       "aliases": ["puff pastry sheet"],
+      "basis": "surveyed",
       "mayContain": ["dairy"]
     },
     {
@@ -217,7 +277,8 @@
       "kind": "ingredient",
       "name": "phyllo dough",
       "parentId": "pastry-dough",
-      "aliases": ["phyllo", "filo", "filo pastry", "fillo"]
+      "aliases": ["phyllo", "filo", "filo pastry", "fillo"],
+      "basis": "unknown"
     },
     {
       "id": "pizza-dough",
@@ -225,6 +286,7 @@
       "name": "pizza dough",
       "parentId": "pastry-dough",
       "aliases": ["pizza crust"],
+      "basis": "surveyed",
       "aisle": "Bakery"
     }
   ]

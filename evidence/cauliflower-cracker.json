@@ -1,0 +1,18 @@
+{
+  "id": "cauliflower-cracker",
+  "dataDate": "2026-10-29",
+  "terms": ["cauliflower cracker", "cauliflower crackers", "cauliflower thins crackers"],
+  "labels": 2,
+  "makers": 1,
+  "classes": {
+    "egg": {
+      "labels": 2,
+      "makers": 1
+    },
+    "tree-nuts": {
+      "labels": 2,
+      "makers": 1
+    }
+  },
+  "records": [2408721, 2408723]
+}
