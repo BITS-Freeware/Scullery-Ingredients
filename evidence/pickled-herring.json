@@ -1,0 +1,19 @@
+{
+  "id": "pickled-herring",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "pickled herring", "pickled herring fillets", "herring in wine sauce",
+    "pickled herring in wine sauce", "herring fillets in wine sauce", "marinated herring",
+    "herring in wine", "wild herring in wine sauce", "wine sauce herring", "herring wine sauce",
+    "herring marinated in wine sauce", "sweet marinated herring"
+  ],
+  "labels": 8,
+  "makers": 4,
+  "classes": {
+    "fish": {
+      "labels": 8,
+      "makers": 4
+    }
+  },
+  "records": [2295756, 2472681, 2489640, 2561726, 2561729, 2614653, 2674987, 2674994]
+}
