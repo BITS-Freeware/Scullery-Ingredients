@@ -997,6 +997,7 @@ cooks	mustard sauce	mustard-sauce		egg (may), fish (may), milk (may), soy (may),
 cooks	miso soup	miso-soup		egg (may), fish (may), milk (may), soy (contains), wheat (may)						
 cooks	honey mustard	honey-mustard		egg (may), wheat (may)						
 cooks	1 tablespoon each honey and mustard	honey mustard		none						
+cooks	2 tablespoons honey mustard sauce	honey-mustard		egg (may), wheat (may)						
 cooks	soy sauce	soy-sauce		soy (contains), wheat (contains)						
 cooks	low-sodium soy sauce	soy-sauce		soy (contains), wheat (contains)						
 cooks	light soy sauce	soy-sauce		soy (contains), wheat (contains)						

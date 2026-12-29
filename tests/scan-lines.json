@@ -4322,7 +4322,7 @@
     },
     {
       "line": "mustard dressing",
-      "reason": "Hides egg, as a dish or a snack. Of 28 labels, 21 declare egg. They are honey mustard dressings, and the app leaves “dressing” over and warns as mustard does. Honey mustard is a row of “Open work” in STATUS.md, and the dressing is on the list for Phase 3."
+      "reason": "Hides egg on some labels, as a dish or a snack. Of 28 labels, 21 declare egg. They are honey mustard dressings. The app reads honey mustard, which warns of possible egg, and leaves “dressing” over, so the line warns of possible egg where most of its labels hold egg for certain. The dressing is on the list for Phase 3."
     },
     {
       "line": "peanut butter bar",
@@ -4402,7 +4402,7 @@
     },
     {
       "line": "mustard dipping",
-      "reason": "Hides egg, as a dish or a snack. Of 5 labels, 2 declare egg. They are honey mustard dipping sauces, and the app leaves “dipping” over and warns as mustard does. Honey mustard is a row of “Open work” in STATUS.md, and the dipping sauce is on the list for Phase 3."
+      "reason": "Hides nothing for the sauces that name it in full. Of 5 labels, 2 declare egg. They are honey mustard dipping sauces. “Honey mustard dipping sauce” is a name of honey mustard now, which warns of possible egg. A line that stops at “dipping” leaves that word over and warns the same way."
     },
     {
       "line": "peanut butter candies",
