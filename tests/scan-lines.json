@@ -2409,10 +2409,6 @@
       "reason": "Hides wheat and soy, which is for the graham cracker to answer. Of 7 labels, 7 declare wheat and 6 soy. The labels are honey graham crackers. Graham cracker has an entry, and this name isn’t one of its names. The app leaves “grahams” over and reads the line as honey. The rest of the pantry is reviewed in a later batch, and STATUS.md lists the line until then."
     },
     {
-      "line": "honey mustard",
-      "reason": "Hides egg, and wheat on a few labels. Of 43 labels, 5 declare egg and 5 wheat. The line reads in full as honey and mustard. The labels that declare egg are honey mustards made with egg yolk or whole egg, as a dressing is, and those that declare wheat are three made with wheat flour and two snacks with the flavor. A survey of honey mustard counts 29 labels from 25 makers: 5 declare egg, and 2 declare wheat, both from one maker. An entry with possible egg is written, and it changes two lines made up from two names, so it waits for the maintainer’s label in a pull request of its own. It is a row of “Open work” in STATUS.md."
-    },
-    {
       "line": "horseradish dip",
       "reason": "Hides milk, on a sauce, a dip, a dressing, or a seasoning. Of 6 labels, 5 declare milk. It only shares the entry’s word and is a food the catalogue lacks. The app leaves “dip” over. Such foods are reviewed with the condiments and the pantry, and it is on the list for Phase 3 until then."
     },
@@ -4262,11 +4258,11 @@
     },
     {
       "line": "peanut butter",
-      "reason": "Hides milk and soy under a longer name. Of the 217 labels without more words before the name, 34 declare milk and 37 soy, and of the 157 with more words before it, 11 declare tree nuts and 12 wheat. They are candies, cookies, bars, crackers, and snack mixes named with peanut butter, and flavored peanut butters that name their nut. In the survey of peanut butter itself, 1 label of 329 declares milk and 1 soy, and none declares tree nuts or wheat. One of the longer names reads in full: the app takes “cups” for a measure, so “peanut butter cups” reads as peanut butter. Of 101 labels sold as peanut butter cups, 87 declare milk and 85 soy. Their entry is written and needs the maintainer’s label, and it is a row of “Open work” in STATUS.md. The other longer names leave a word over and are on the list for Phase 3."
+      "reason": "Hides milk and soy under a longer name. Of the 217 labels without more words before the name, 34 declare milk and 37 soy, and of the 157 with more words before it, 11 declare tree nuts and 12 wheat. They are candies, cookies, bars, crackers, and snack mixes named with peanut butter, and flavored peanut butters that name their nut. In the survey of peanut butter itself, 1 label of 329 declares milk and 1 soy, and none declares tree nuts or wheat. One of the longer names reads in full: the app takes “cups” for a measure, so “peanut butter cups” reads as peanut butter. Of 101 labels sold as peanut butter cups, 87 declare milk and 85 soy. They have an entry of their own now, which warns of possible milk and soy. The other longer names leave a word over and are on the list for Phase 3."
     },
     {
       "line": "mustard",
-      "reason": "Hides egg and milk under longer names, and nothing for mustard itself. Of the 180 labels without more words before the name, 9 declare egg, and of the 125 with more words before it, 7 declare milk and 9 wheat. Most are honey mustards, beer mustards, and creamy or flavored mustard sauces; the wheat is also on one plain English mustard (record 2285459) and two snacks with the flavor. In the survey of mustard itself, of 247 labels, 3 declare egg and 2 wheat, and none declares milk, which is under the level for a possible warning. “Honey mustard” and “beer mustard” read in full and hide egg and milk; their entries are written and need the maintainer’s label, and they are a row of “Open work” in STATUS.md."
+      "reason": "Hides egg and milk under longer names, and nothing for mustard itself. Of the 180 labels without more words before the name, 9 declare egg, and of the 125 with more words before it, 7 declare milk and 9 wheat. Most are honey mustards, beer mustards, and creamy or flavored mustard sauces; the wheat is also on one plain English mustard (record 2285459) and two snacks with the flavor. In the survey of mustard itself, of 247 labels, 3 declare egg and 2 wheat, and none declares milk, which is under the level for a possible warning. Honey mustard and beer mustard each have an entry of their own now: honey mustard warns of possible egg and possible wheat, and beer mustard of possible milk."
     },
     {
       "line": "bar b q sauce",
@@ -4305,10 +4301,6 @@
       "reason": "No allergen is hidden. Of 5 labels, 3 declare wheat, and all three are breaded pickle slices. A line that says “breaded” reads as a breaded food and warns of possible wheat."
     },
     {
-      "line": "beer mustard",
-      "reason": "Hides milk. Of 3 labels, 2 declare milk. The line reads in full as beer and mustard, and beer mustard is a made mustard. Its entry is written; it changes two lines made up from two names, so it needs the maintainer’s label. It is a row of “Open work” in STATUS.md."
-    },
-    {
       "line": "peanut butter peanuts",
       "reason": "No allergen is hidden. Of 3 labels, 3 declare milk. All three are named “milk chocolate peanut butter peanuts,” and a line with those words reads the milk chocolate and warns of milk."
     },
@@ -4322,7 +4314,7 @@
     },
     {
       "line": "mustard dressing",
-      "reason": "Hides egg, as a dish or a snack. Of 28 labels, 21 declare egg. They are honey mustard dressings, and the app leaves “dressing” over and warns as mustard does. Honey mustard is a row of “Open work” in STATUS.md, and the dressing is on the list for Phase 3."
+      "reason": "Hides egg on some labels, as a dish or a snack. Of 28 labels, 21 declare egg. They are honey mustard dressings. The app reads honey mustard, which warns of possible egg, and leaves “dressing” over, so the line warns of possible egg where most of its labels hold egg for certain. The dressing is on the list for Phase 3."
     },
     {
       "line": "peanut butter bar",
@@ -4342,7 +4334,7 @@
     },
     {
       "line": "chocolate peanut butter",
-      "reason": "No allergen is hidden by the line itself. Of the 15 labels with more words before the name, 7 declare tree nuts and 3 wheat. The tree nuts are on snack blends that name their almonds and cashews, on protein bars, which also declare the wheat, on a flavored spread, and on one kind of candy cup. The line reads as chocolate and peanut butter and warns of possible milk and soy. “Chocolate peanut butter cups” reads the same way, in full, and the entry for peanut butter cups, which needs the maintainer’s label, answers it: it is a row of “Open work” in STATUS.md. The blends and bars leave a word over and are on the list for Phase 3."
+      "reason": "No allergen is hidden by the line itself. Of the 15 labels with more words before the name, 7 declare tree nuts and 3 wheat. The tree nuts are on snack blends that name their almonds and cashews, on protein bars, which also declare the wheat, on a flavored spread, and on one kind of candy cup. The line reads as chocolate and peanut butter and warns of possible milk and soy. “Chocolate peanut butter cups” reads as chocolate and the entry for peanut butter cups, which warns of possible milk and soy. The blends and bars leave a word over and are on the list for Phase 3."
     },
     {
       "line": "miso",
@@ -4358,7 +4350,7 @@
     },
     {
       "line": "peanut butter mini",
-      "reason": "Hides milk and soy under a longer name. Of 9 labels, 9 declare milk and 9 soy. They are small chocolate peanut butter cups, and the app leaves “mini” over. The entry for peanut butter cups answers it, and that entry needs the maintainer’s label. It is a row of “Open work” in STATUS.md."
+      "reason": "Hides milk and soy under a longer name. Of 9 labels, 9 declare milk and 9 soy. They are small chocolate peanut butter cups, and the app leaves “mini” over. The entry for peanut butter cups answers it."
     },
     {
       "line": "jam sandwiches",
@@ -4390,7 +4382,7 @@
     },
     {
       "line": "mini peanut butter",
-      "reason": "Hides milk and soy under a longer name. Of 6 labels, 5 declare milk and 6 soy. They are small chocolate peanut butter cups with more words before the name. The entry for peanut butter cups answers it, and that entry needs the maintainer’s label. It is a row of “Open work” in STATUS.md."
+      "reason": "Hides milk and soy under a longer name. Of 6 labels, 5 declare milk and 6 soy. They are small chocolate peanut butter cups with more words before the name. The entry for peanut butter cups answers it."
     },
     {
       "line": "peanut butter bites",
@@ -4402,7 +4394,7 @@
     },
     {
       "line": "mustard dipping",
-      "reason": "Hides egg, as a dish or a snack. Of 5 labels, 2 declare egg. They are honey mustard dipping sauces, and the app leaves “dipping” over and warns as mustard does. Honey mustard is a row of “Open work” in STATUS.md, and the dipping sauce is on the list for Phase 3."
+      "reason": "Hides nothing for the sauces that name it in full. Of 5 labels, 2 declare egg. They are honey mustard dipping sauces. “Honey mustard dipping sauce” is a name of honey mustard now, which warns of possible egg. A line that stops at “dipping” leaves that word over and warns the same way."
     },
     {
       "line": "peanut butter candies",
@@ -4431,6 +4423,14 @@
     {
       "line": "pickle dip",
       "reason": "Hides milk, as a dish or a snack. Of 3 labels, 2 declare milk. They are fried pickle dips, and the app leaves “dip” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "peanut butter cups cookies",
+      "reason": "Hides wheat, as a dish or a snack. Of 3 labels, 3 declare wheat and 1 egg. It is a cookie made with peanut butter cups, a food the catalogue lacks. The app reads the peanut butter cup and leaves the cookie over. It is on the list for Phase 3."
+    },
+    {
+      "line": "honey mustard",
+      "reason": "Hides nothing. Honey mustard has an entry of its own, which warns of possible egg and possible wheat. Of the 34 labels without more words before the name, 2 declare tree nuts and 3 wheat. The two with tree nuts name the nut, pecan or macadamia, and a line that names the nut gets the nut’s warning. Of the 9 labels with more words before the name, 2 declare milk: they are a chip and a pretzel snack with the flavor, and a line for either leaves a word over."
     }
   ]
 }

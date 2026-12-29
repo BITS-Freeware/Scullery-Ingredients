@@ -41,12 +41,31 @@
       "mayContain": ["white-wine"]
     },
     {
+      "id": "honey-mustard",
+      "kind": "ingredient",
+      "name": "honey mustard",
+      "parentId": "condiment",
+      "aliases": ["honey mustard sauce", "honey mustard dipping sauce"],
+      "basis": "surveyed",
+      "contains": ["honey", "mustard"],
+      "since": 3
+    },
+    {
       "id": "mustard-sauce",
       "kind": "ingredient",
       "name": "mustard sauce",
       "parentId": "condiment",
       "basis": "unknown",
       "contains": ["mustard"],
+      "since": 3
+    },
+    {
+      "id": "beer-mustard",
+      "kind": "ingredient",
+      "name": "beer mustard",
+      "parentId": "condiment",
+      "basis": "unknown",
+      "contains": ["beer", "mustard"],
       "since": 3
     },
     {
@@ -101,6 +120,16 @@
       "aliases": ["creamy peanut butter", "natural peanut butter"],
       "basis": "surveyed",
       "contains": ["peanut"]
+    },
+    {
+      "id": "peanut-butter-cup",
+      "kind": "ingredient",
+      "name": "peanut butter cup",
+      "parentId": "pantry",
+      "aliases": ["peanut butter mini cup"],
+      "basis": "surveyed",
+      "contains": ["peanut-butter"],
+      "since": 3
     },
     {
       "id": "almond-butter",
