@@ -41,6 +41,16 @@
       "mayContain": ["white-wine"]
     },
     {
+      "id": "honey-mustard",
+      "kind": "ingredient",
+      "name": "honey mustard",
+      "parentId": "condiment",
+      "aliases": ["honey mustard sauce", "honey mustard dipping sauce"],
+      "basis": "surveyed",
+      "contains": ["honey", "mustard"],
+      "since": 3
+    },
+    {
       "id": "mustard-sauce",
       "kind": "ingredient",
       "name": "mustard sauce",
