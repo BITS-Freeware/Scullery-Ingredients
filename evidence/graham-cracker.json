@@ -1,0 +1,34 @@
+{
+  "id": "graham-cracker",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "graham cracker", "graham crackers", "graham cracker crumb", "graham cracker crumbs",
+    "honey graham cracker", "honey graham crackers"
+  ],
+  "labels": 33,
+  "makers": 22,
+  "classes": {
+    "milk": {
+      "labels": 3,
+      "makers": 3
+    },
+    "egg": {
+      "labels": 1,
+      "makers": 1
+    },
+    "wheat": {
+      "labels": 32,
+      "makers": 21
+    },
+    "soy": {
+      "labels": 27,
+      "makers": 18
+    }
+  },
+  "records": [
+    2213721, 2240448, 2242234, 2242237, 2246928, 2249866, 2252564, 2255138, 2255151, 2268806,
+    2272815, 2289740, 2291178, 2295867, 2299534, 2315145, 2322393, 2424162, 2447639, 2447646,
+    2453320, 2493349, 2524321, 2541851, 2593857, 2606511, 2619804, 2639564, 2656606, 2660724,
+    2662163, 2675093, 2675094
+  ]
+}

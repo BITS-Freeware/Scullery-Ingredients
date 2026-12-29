@@ -4171,6 +4171,118 @@
     {
       "line": "sesame sticks",
       "reason": "No allergen is hidden. The labels that declare peanuts are snack mixes that name sesame sticks first. The labels with more words before the name that declare milk or tree nuts are snack mixes that name sesame sticks last."
+    },
+    {
+      "line": "crackers",
+      "reason": "No allergen is hidden. Of the 1412 labels with more words before the name, 33 declare egg, 2 fish, 1 crustacean shellfish, 62 tree nuts, and 88 peanuts. The labels that declare peanuts are crackers filled with peanut butter, and most name it; “sandwich crackers” has a line of its own. The labels that declare egg or tree nuts are almond flour crackers, which warn of tree nuts through the flour, and gluten-free, grain-free, and cauliflower crackers, which have lines of their own. The labels that declare fish or shellfish are flavored rice crackers."
+    },
+    {
+      "line": "croissants",
+      "reason": "Hides sesame under a longer name. Of 130 labels, 4 declare fish, 2 tree nuts, and 7 sesame. Of the 62 labels with more words before the name, 4 declare fish and 3 sesame. The labels that declare sesame are “everything” croissants and multigrain croissants, and a line that names either reads as croissant and gives no sesame warning. The labels that declare fish are tuna salad croissant sandwiches, and a line that names the tuna warns of fish. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "pizza crust",
+      "reason": "Hides tree nuts and sesame under a longer name. Of the 75 labels with more words before the name, 3 declare tree nuts and 4 sesame. The labels are grain-free, keto, and cauliflower pizza crusts, and one naan crust; each reads as pizza dough with words left over. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "baguette",
+      "reason": "No allergen is hidden. Of the 64 labels with more words before the name, 14 declare milk and 2 egg. The labels that declare milk are pretzel baguettes, which have a line of their own, baguettes that name butter or cheese, and filled sandwiches that name their cheese. The labels that declare egg are too few to warn of, by the roadmap’s rule."
+    },
+    {
+      "line": "grain bread",
+      "reason": "Hides tree nuts under a longer name. Of the 62 labels without more words before the name, 11 declare tree nuts. The labels are whole grain breads sold as 12 grain, oat and nut, and nut breads; “whole grain bread” and “12 grain bread” read as bread with a word left over and give no tree nut warning. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "rice crackers",
+      "reason": "No allergen is hidden. Of the 54 labels without more words before the name, 2 declare fish, 1 crustacean shellfish, 5 tree nuts, and 7 peanuts. The labels that declare tree nuts or peanuts are snack mixes that name rice crackers first, and wasabi rice crackers whose descriptions go on to name peanuts. The labels that declare fish or shellfish are seaweed-wrapped and wasabi rice crackers. The line reads as rice and cracker and warns of wheat for certain, which is more than the labels sold as rice crackers show; that is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "animal crackers",
+      "reason": "Hides egg, as a dish or a snack. Of the 42 labels without more words before the name, 3 declare egg. Animal crackers are a sweet biscuit, a food the catalogue lacks. The app leaves “animal” over and warns as a cracker does. It is on the list for Phase 3."
+    },
+    {
+      "line": "rye bread",
+      "reason": "Hides sesame under a longer name. Of the 42 labels with more words before the name, 1 declares milk and 3 sesame. The labels that declare sesame are “everything” rye breads and a whole grain rye, and a line that says so reads as rye bread and gives no sesame warning. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "sandwich crackers",
+      "reason": "Hides peanuts, as a dish or a snack. Of the 37 labels without more words before the name, 37 declare peanuts. They are crackers filled with peanut butter, a food the catalogue lacks. The app leaves “sandwich” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "flavored tortilla chips",
+      "reason": "Hides soy, as a dish or a snack. Of the 32 labels without more words before the name, 3 declare soy. They are seasoned chips. The app leaves “flavored” over and warns as tortilla chips do, of possible milk. It is on the list for Phase 3."
+    },
+    {
+      "line": "free crackers",
+      "reason": "Hides egg and tree nuts under a longer name. Of the 29 labels with more words before the name, 6 declare egg and 7 tree nuts. Of the 5 labels without more words before the name, 3 declare egg. The labels are gluten-free and grain-free crackers, made with egg or with nut flours. The app leaves “free” over and warns as a cracker does. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "sourdough",
+      "reason": "Hides sesame under a longer name. Of the 28 labels with more words before the name, 2 declare egg and 2 sesame. Of the 13 labels without more words before the name, 4 declare sesame. The labels that declare sesame are “everything” and seeded sourdough, and a line that says so reads as sourdough and gives no sesame warning. Of the labels that declare egg, one names brioche, which warns of egg, and one is gluten-free. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "graham crackers",
+      "reason": "Hides egg, as a dish or a snack. Of the 23 labels with more words before the name, 7 declare egg. The labels that declare egg are bear-shaped graham snacks and a chocolate graham cracker; plain graham crackers show no egg in their survey. It is on the list for Phase 3."
+    },
+    {
+      "line": "rolled tortilla chips",
+      "reason": "Hides sesame under a longer name. Of the 22 labels with more words before the name, 2 declare sesame. The labels name their seeds or grains, and a line for seeded or multigrain chips reads as tortilla chips and gives no sesame warning. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "thin crackers",
+      "reason": "Hides egg and tree nuts under a longer name. Of the 17 labels with more words before the name, 1 declares egg and 5 tree nuts. The labels are cauliflower crackers, which read as cauliflower and cracker, and rice and almond crackers, which name the almond. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "salad croissant",
+      "reason": "No allergen is hidden. Of 16 labels, 4 declare fish. The labels are tuna salad croissant sandwiches, and a line that names the tuna warns of fish."
+    },
+    {
+      "line": "cracker sandwiches",
+      "reason": "Hides peanuts, as a dish or a snack. Of 14 labels, 6 declare peanuts. They are crackers filled with peanut butter or cheese, a food the catalogue lacks. The app leaves “sandwiches” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "focaccia",
+      "reason": "Hides milk under a longer name. Of the 13 labels with more words before the name, 3 declare milk, 1 soy, and 1 sesame. Two of the labels that declare milk name their cheese, and the third is an herb and garlic focaccia. Focaccia is `unknown`, so the app marks its lines as unchecked, and its row under “Entries left `unknown`” in STATUS.md covers it."
+    },
+    {
+      "line": "ciabatta",
+      "reason": "Hides sesame under a longer name. Of the 10 labels with more words before the name, 3 declare milk and 2 sesame. The labels that declare milk name their cheese or are filled sandwiches. The labels that declare sesame are plain loaves with more words before the name, too few to put a warning on ciabatta, whose survey shows no sesame. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "crackers variety",
+      "reason": "Hides peanuts, as a dish or a snack. Of 9 labels, 1 declares tree nuts and 5 peanuts. They are variety packs of sandwich crackers, some filled with peanut butter. The app leaves “variety” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "crisps crackers",
+      "reason": "No allergen is hidden. Of the 9 labels with more words before the name, 2 declare tree nuts. Both labels name their nut, almond or hazelnut, and a line that names it warns of tree nuts."
+    },
+    {
+      "line": "multigrain tortilla chips",
+      "reason": "Hides sesame under a longer name. Of the 6 labels without more words before the name, 3 declare sesame. They are multigrain chips made with seeds; the line reads as tortilla chips with a word left over and gives no sesame warning. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "grain tortilla chips",
+      "reason": "Hides sesame under a longer name. Of 5 labels, 2 declare sesame. They are multigrain chips made with seeds; the line reads as tortilla chips with a word left over and gives no sesame warning. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "phyllo crisps",
+      "reason": "Hides milk, as a dish or a snack. Of 5 labels, 5 declare milk. They are sweet baked snacks made of phyllo, a food the catalogue lacks. The app leaves “crisps” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "sticky buns",
+      "reason": "No allergen is hidden. Of the 5 labels without more words before the name, 2 declare tree nuts. Both labels name their nut, pecan or walnut, and a line that names it warns of tree nuts."
+    },
+    {
+      "line": "cheddar tortilla chips",
+      "reason": "Hides sesame under a longer name. Of 4 labels, 2 declare sesame. Both labels are multigrain chips in a cheddar flavor; the line reads as cheddar and tortilla chips and gives no sesame warning. The row for multigrain tortilla chips covers it. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "bread bars",
+      "reason": "Hides tree nuts, as a dish or a snack. Of 3 labels, 3 declare tree nuts. They are banana bread snack bars, one of them named for its nuts. The app leaves “bars” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "pretzel baguette",
+      "reason": "Hides milk under a longer name. Of the 3 labels with more words before the name, 3 declare milk. A pretzel baguette is a pretzel bread, which the catalogue lacks. The app leaves “pretzel” over and warns as a baguette does. It is a row of “Open work” in STATUS.md."
     }
   ]
 }

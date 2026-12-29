@@ -1,0 +1,14 @@
+{
+  "id": "focaccia",
+  "dataDate": "2026-10-29",
+  "terms": ["focaccia", "focaccias", "focaccia bread", "focaccia breads"],
+  "labels": 2,
+  "makers": 2,
+  "classes": {
+    "wheat": {
+      "labels": 2,
+      "makers": 2
+    }
+  },
+  "records": [2389019, 2638320]
+}

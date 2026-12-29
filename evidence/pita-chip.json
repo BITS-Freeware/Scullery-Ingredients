@@ -1,0 +1,31 @@
+{
+  "id": "pita-chip",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "pita chip", "pita chips", "pita crisps", "pita crisp", "baked pita chips", "pita bread chips"
+  ],
+  "labels": 18,
+  "makers": 16,
+  "classes": {
+    "milk": {
+      "labels": 2,
+      "makers": 2
+    },
+    "wheat": {
+      "labels": 17,
+      "makers": 15
+    },
+    "soy": {
+      "labels": 2,
+      "makers": 2
+    },
+    "sesame": {
+      "labels": 3,
+      "makers": 2
+    }
+  },
+  "records": [
+    2213328, 2278469, 2286047, 2302829, 2314431, 2405505, 2442640, 2477038, 2536202, 2562768,
+    2562829, 2572328, 2604395, 2617651, 2640837, 2663793, 2675754, 2675758
+  ]
+}

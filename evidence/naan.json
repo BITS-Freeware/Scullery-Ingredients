@@ -1,0 +1,33 @@
+{
+  "id": "naan",
+  "dataDate": "2026-10-29",
+  "terms": ["naan", "naans", "naan bread", "naan breads"],
+  "labels": 17,
+  "makers": 8,
+  "classes": {
+    "milk": {
+      "labels": 13,
+      "makers": 5
+    },
+    "egg": {
+      "labels": 7,
+      "makers": 3
+    },
+    "wheat": {
+      "labels": 16,
+      "makers": 7
+    },
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    },
+    "sesame": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [
+    2288586, 2322179, 2322182, 2322188, 2462023, 2569909, 2569910, 2585004, 2585006, 2609522,
+    2609571, 2627899, 2629629, 2666823, 2669551, 2669680, 2669933
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "phyllo-dough",
+  "dataDate": "2026-10-29",
+  "terms": [
+    "phyllo dough", "phyllo doughs", "phyllo", "phyllos", "filo", "filos", "filo pastry",
+    "filo pastries", "fillo", "fillos", "fillo dough", "fillo doughs", "phyllo pastry",
+    "phyllo pastries"
+  ],
+  "labels": 9,
+  "makers": 4,
+  "classes": {
+    "wheat": {
+      "labels": 9,
+      "makers": 4
+    },
+    "soy": {
+      "labels": 1,
+      "makers": 1
+    }
+  },
+  "records": [2265273, 2274251, 2387233, 2394801, 2401597, 2424476, 2630753, 2669057, 2679563]
+}
