@@ -997,6 +997,10 @@ cooks	mustard sauce	mustard-sauce		egg (may), fish (may), milk (may), soy (may),
 cooks	miso soup	miso-soup		egg (may), fish (may), milk (may), soy (contains), wheat (may)						
 cooks	crab soup	crab-soup		crustacean-shellfish (contains), egg (may), fish (may), milk (contains), soy (may), wheat (may)						
 cooks	crab soup base	crab-soup-base		crustacean-shellfish (contains), fish (may), milk (may), soy (may), wheat (may)						
+cooks	honey mustard	honey-mustard		egg (may), wheat (may)						
+cooks	1 tablespoon each honey and mustard	honey mustard		none						
+cooks	2 tablespoons honey mustard sauce	honey-mustard		egg (may), wheat (may)						
+cooks	beer mustard	beer-mustard		milk (may)						
 cooks	peanut butter cups	peanut-butter-cup		milk (may), peanuts (contains), soy (may)						
 cooks	1 cup peanut butter	peanut-butter		peanuts (contains)						
 cooks	soy sauce	soy-sauce		soy (contains), wheat (contains)						
