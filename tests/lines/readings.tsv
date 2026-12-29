@@ -937,10 +937,10 @@ cooks	cornichons	pickle		none
 cooks	sweet pickle relish	pickle	sweet relish	none	sweet relish					
 cooks	strawberry jam	strawberry jam		none						
 cooks	apricot preserves	apricot jam		none						
-cooks	low-sodium chicken broth	chicken-stock		none						
-cooks	homemade chicken stock or water	chicken-stock water		none						
+cooks	low-sodium chicken broth	chicken-stock		soy (may)						
+cooks	homemade chicken stock or water	chicken-stock water		soy (may)						
 cooks	vegetable broth	vegetable-stock		none						
-cooks	beef broth	beef-stock		none						
+cooks	beef broth	beef-stock		soy (may), wheat (may)						
 cooks	bone broth	bone-broth		none		meat				
 cooks	chicken bouillon cube	chicken-bouillon		milk (may), soy (may), wheat (may)						
 cooks	vegetable bouillon	vegetable-stock		none		wheat soy milk				
@@ -951,7 +951,7 @@ cooks	fire-roasted diced tomatoes	diced-tomatoes	fire-roasted	none
 cooks	tomato paste	tomato-paste		none						
 cooks	tomato sauce	tomato-sauce		none						
 cooks	tomato passata	tomato tomato-sauce		none						
-cooks	marinara sauce	marinara-sauce		none						
+cooks	marinara sauce	marinara-sauce		milk (may)						
 cooks	full-fat coconut milk	coconut-milk		none						
 cooks	(13.5-ounce) can unsweetened coconut milk	coconut milk	5-ounce	milk (contains)		coconut-milk	milk	milk		
 cooks	light coconut milk	coconut-milk	light	none	light					
@@ -997,6 +997,11 @@ cooks	mustard sauce	mustard-sauce		egg (may), fish (may), milk (may), soy (may),
 cooks	miso soup	miso-soup		egg (may), fish (may), milk (may), soy (contains), wheat (may)						
 cooks	crab soup	crab-soup		crustacean-shellfish (contains), egg (may), fish (may), milk (contains), soy (may), wheat (may)						
 cooks	crab soup base	crab-soup-base		crustacean-shellfish (contains), fish (may), milk (may), soy (may), wheat (may)						
+cooks	alfredo sauce	alfredo-sauce		egg (may), milk (contains), soy (may), wheat (may)						
+cooks	vodka sauce	vodka-sauce		milk (contains)						
+cooks	jarred pasta sauce	marinara-sauce		milk (may)						
+cooks	coconut milk drink	coconut-milk-drink		milk (may)						
+cooks	1 cup beef stock	beef-stock		soy (may), wheat (may)						
 cooks	soy sauce	soy-sauce		soy (contains), wheat (contains)						
 cooks	low-sodium soy sauce	soy-sauce		soy (contains), wheat (contains)						
 cooks	light soy sauce	soy-sauce		soy (contains), wheat (contains)						
@@ -1046,7 +1051,7 @@ cooks	extra-firm tofu	tofu		soy (contains)
 cooks	fried tofu puffs	tofu	fried puff	soy (contains)	fried puff					
 cooks	tofu skin	tofu		soy (contains)						
 cooks	tempeh	tempeh		soy (contains)						
-cooks	soy milk	soy-milk		soy (contains)						
+cooks	soy milk	soy-milk		soy (contains), wheat (may)						
 cooks	natto		natto	none	natto	soy				
 cooks	udon noodles	udon	noodle	wheat (contains)	noodle					
 cooks	soba noodles	soba	noodle	wheat (may)	noodle					

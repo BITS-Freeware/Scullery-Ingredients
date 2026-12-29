@@ -1,0 +1,14 @@
+{
+  "id": "fish-stock",
+  "dataDate": "2026-10-29",
+  "terms": ["fish stock", "fish broth", "fumet", "wild caught fish stock"],
+  "labels": 2,
+  "makers": 2,
+  "classes": {
+    "fish": {
+      "labels": 2,
+      "makers": 2
+    }
+  },
+  "records": [2286213, 2680601]
+}

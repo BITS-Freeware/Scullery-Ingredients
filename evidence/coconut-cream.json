@@ -1,0 +1,12 @@
+{
+  "id": "coconut-cream",
+  "dataDate": "2026-10-29",
+  "terms": ["coconut cream", "cream of coconut"],
+  "labels": 12,
+  "makers": 11,
+  "classes": {},
+  "records": [
+    2303728, 2426612, 2427266, 2591194, 2617433, 2627680, 2679807, 2756338, 2756443, 2756507,
+    2756620, 2757210
+  ]
+}

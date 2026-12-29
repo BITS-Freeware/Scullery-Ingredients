@@ -713,6 +713,23 @@
       "contains": ["tofu"],
       "mayContain": ["chile"],
       "since": 3
+    },
+    {
+      "id": "alfredo-sauce",
+      "kind": "ingredient",
+      "name": "alfredo sauce",
+      "parentId": "condiment",
+      "basis": "surveyed",
+      "since": 3
+    },
+    {
+      "id": "vodka-sauce",
+      "kind": "ingredient",
+      "name": "vodka sauce",
+      "parentId": "condiment",
+      "basis": "surveyed",
+      "contains": ["vodka"],
+      "since": 3
     }
   ]
 }

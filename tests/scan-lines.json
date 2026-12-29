@@ -1166,7 +1166,7 @@
     },
     {
       "line": "oatmilk",
-      "reason": "Hides nothing a cook would write. Of 32 labels, 2 declare tree nuts. They are a chocolate oat milk and one flavored with coconut and cashews, records 2300868 and 2664337. A cook’s oat milk is the plain drink."
+      "reason": "Hides nothing at the level a survey shows. Of all 79 labels of the phrase, 2 declare tree nuts and 1 soy. The two are a chocolate oat milk and a blend with coconut and cashews, whose name gives the nut. In the survey of oat milk, of 43 labels, 1 declares tree nuts and 1 soy, which is under the level for a possible warning."
     },
     {
       "line": "angus beef burgers",
@@ -4431,6 +4431,78 @@
     {
       "line": "pickle dip",
       "reason": "Hides milk, as a dish or a snack. Of 3 labels, 2 declare milk. They are fried pickle dips, and the app leaves “dip” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "pasta sauce",
+      "reason": "Hides egg under longer names, and nothing for pasta sauce itself. Of the 393 labels without more words before the name, 23 declare egg, from 15 makers, and of all 873 labels of the phrase, 72 do. Nearly all of them are alfredo pasta sauces, and the rest are white and cheese sauces. “Alfredo sauce” has an entry of its own, which holds milk and warns of possible egg, and “alfredo pasta sauce” is a row of “Open work” in STATUS.md. In the survey of marinara sauce, which counts the labels sold as pasta sauce, 1 of 280 declares egg."
+    },
+    {
+      "line": "tomato sauce",
+      "reason": "Hides nothing for tomato sauce itself. Of the 64 labels with more words before the name, 22 declare milk, 16 wheat, 6 soy, and 4 egg. They are frozen pizzas, lasagnas, and other meals whose names give their tomato sauce, and a line for one of them names the meal. The survey of tomato sauce counts 263 labels, and none declares milk, wheat, soy, or egg."
+    },
+    {
+      "line": "bone broth",
+      "reason": "Hides nothing for bone broth itself. Of the 61 labels with more words before the name, 6 declare milk, from 2 makers. They are flavored bone broths sold as keto soups, such as a beef chili and a Thai green curry, and “keto bone broth” has a reason of its own. The survey of bone broth counts 70 labels, and none declares milk."
+    },
+    {
+      "line": "alfredo pasta sauce",
+      "reason": "Hides egg, and warns of possible milk where the labels hold milk for certain. Of 49 labels, all 49 declare milk and 36 declare egg. The app reads pasta sauce, which is a name of marinara sauce, and leaves “alfredo” over. As a name of alfredo sauce, the line would stop holding the canned tomatoes that pasta sauce holds, so the name needs the maintainer’s label in a pull request of its own. It is a row of “Open work” in STATUS.md."
+    },
+    {
+      "line": "marinara",
+      "reason": "Hides nothing for marinara itself. Of the 44 labels with more words before the name, 12 declare wheat, 6 egg, and 5 soy. They are meals named with the sauce, such as meatball marinara, ziti marinara, and spaghetti marinara, and a line for one of them names the pasta or the meatballs, which warn under their own names. The survey of marinara sauce counts 280 labels: 3 declare wheat, 3 soy, and 1 egg, which is under the level for a possible warning."
+    },
+    {
+      "line": "chicken broth",
+      "reason": "Hides fish, wheat, and sesame on a few labels with more words before the name, and nothing for chicken broth itself. Of all 195 labels of the phrase, 10 declare soy, 4 wheat, 2 fish, 2 sesame, and 1 egg. Chicken stock warns of possible soy on that count. The fish and the sesame are on two ramen soup starters, which have a reason of their own under “starter chicken broth,” and the wheat is on condensed and ready-to-serve broths and one with noodles and dumplings. In the survey of chicken stock, of 150 labels, 2 declare wheat, which is under the level for a possible warning."
+    },
+    {
+      "line": "marinara sauce",
+      "reason": "Hides nothing for marinara sauce itself. Of the 25 labels with more words before the name, 4 declare wheat and 3 soy. They are meals and kits that name the sauce, such as ziti with marinara sauce, stuffed shells, and meatballs with mozzarella, and a line for one of them names the food. The survey of marinara sauce counts 280 labels: 3 declare wheat and 3 soy, which is under the level for a possible warning."
+    },
+    {
+      "line": "alfredo sauce",
+      "reason": "Hides tree nuts under longer names, and nothing for alfredo sauce at the level its survey shows. Of all 88 labels of the phrase, 6 declare tree nuts. They are vegan alfredo sauces made with cashews, and most of them name the nut or say “vegan.” “Vegan alfredo sauce” reads as nothing, since the app stops at “vegan,” so it gives no tree nut warning; it is a row of “Open work” in STATUS.md. In the survey of alfredo sauce, of 32 labels, 1 declares tree nuts."
+    },
+    {
+      "line": "coconut cream pie",
+      "reason": "Hides milk, egg, wheat, and soy, as a dish or a snack. Of 17 labels, 17 declare milk, 17 wheat, 13 egg, and 13 soy. It is a dessert, a food the catalogue lacks. The app reads coconut cream and leaves “pie” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "tomato pasta sauce",
+      "reason": "Hides nothing for a tomato pasta sauce itself. Of all 23 labels of the phrase, 2 declare egg and 1 tree nuts. The two are a sun-dried tomato pesto sauce and an alfredo sauce with sun-dried tomato, and each names the pesto or the alfredo."
+    },
+    {
+      "line": "spaghetti sauce mix",
+      "reason": "Hides soy, as a dish or a snack. Of 9 labels, 3 declare soy and 1 wheat. It is a dry seasoning packet, a food the catalogue lacks. The app reads spaghetti sauce, which is a name of marinara sauce, and leaves “mix” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "keto bone broth",
+      "reason": "Hides milk, as a dish or a snack. Of 6 labels, from 2 makers, 6 declare milk. They are flavored soups sold as keto bone broth, a food the catalogue lacks. The app reads bone broth and leaves “keto” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "white pasta sauce",
+      "reason": "Hides egg, as a dish or a snack. Of 5 labels, from 2 makers, 5 declare egg. They are alfredo sauces sold as white pasta sauce. The app reads pasta sauce, which is a name of marinara sauce, and leaves “white” over. It goes with “alfredo pasta sauce,” which is a row of “Open work” in STATUS.md, and it is on the list for Phase 3."
+    },
+    {
+      "line": "ripened tomato sauce",
+      "reason": "Hides milk, egg, and wheat, as a dish or a snack. Of 7 labels, 3 declare milk, 3 egg, and 3 wheat. They are frozen lasagnas and pizzas whose names give a “vine-ripened tomato sauce,” and the app leaves “ripened” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "seasoned tomato sauce",
+      "reason": "Hides milk and wheat, as a dish or a snack. Of 4 labels, 3 declare milk and 2 wheat. They are a lasagna and a Bolognese sauce whose names give a “seasoned tomato sauce,” and the app leaves “seasoned” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "starter chicken broth",
+      "reason": "Hides fish, soy, and sesame, as a dish or a snack. Of 4 labels, from 2 makers, 2 declare fish, 2 soy, and 2 sesame. They are ramen soup starters, a food the catalogue lacks. The app reads chicken broth, which now warns of possible soy, and leaves “starter” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "coconut cream",
+      "reason": "Hides nothing. Of all 18 labels of the phrase, 3 declare tree nuts and 1 milk. The three are creamers that are half almond milk or cashew milk and half coconut cream, and each names the nut. The one with milk is an orange coconut cream, a dessert. The survey of coconut cream counts 12 labels, and none declares milk or tree nuts."
+    },
+    {
+      "line": "ramen broth",
+      "reason": "Hides sesame. Of 3 labels, from 2 makers, 2 declare sesame. The line reads in full as ramen noodles and stock, so it warns of the noodles’ wheat and gives no sesame warning. An entry for ramen broth would stop holding the noodles and their wheat, so it needs the maintainer’s label in a pull request of its own. It is a row of “Open work” in STATUS.md."
     }
   ]
 }

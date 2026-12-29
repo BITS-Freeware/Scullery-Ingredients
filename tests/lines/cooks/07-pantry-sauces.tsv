@@ -97,10 +97,10 @@ cornichons				pickle
 sweet pickle relish				pickle	
 strawberry jam				jam	
 apricot preserves				jam	
-low-sodium chicken broth			chicken	chicken-stock	
-homemade chicken stock or water			chicken	chicken-stock	
+low-sodium chicken broth		soy	chicken	chicken-stock	
+homemade chicken stock or water		soy	chicken	chicken-stock	
 vegetable broth				vegetable-stock	
-beef broth			beef	beef-stock	
+beef broth		soy wheat	beef	beef-stock	
 bone broth			meat	bone-broth	
 chicken bouillon cube		wheat soy milk	chicken		
 vegetable bouillon		wheat soy milk			
@@ -111,7 +111,7 @@ fire-roasted diced tomatoes				diced-tomatoes
 tomato paste				tomato-paste	
 tomato sauce				tomato-sauce	
 tomato passata				tomato-sauce	
-marinara sauce				marinara-sauce	
+marinara sauce		milk		marinara-sauce	
 full-fat coconut milk				coconut-milk	milk tree-nuts
 (13.5-ounce) can unsweetened coconut milk				coconut-milk	milk
 light coconut milk				coconut-milk	milk
@@ -157,3 +157,8 @@ mustard sauce		egg fish milk soy wheat		mustard-sauce
 miso soup	soy	fish wheat egg milk		miso-soup	
 crab soup	crustacean-shellfish milk	fish egg soy wheat		crab-soup	
 crab soup base	crustacean-shellfish	fish milk soy wheat		crab-soup-base	
+alfredo sauce	milk	egg soy wheat		alfredo-sauce	
+vodka sauce	milk			vodka-sauce	
+jarred pasta sauce		milk		marinara-sauce	
+coconut milk drink		milk		coconut-milk-drink	
+1 cup beef stock		soy wheat	beef	beef-stock	
