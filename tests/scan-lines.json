@@ -4266,7 +4266,7 @@
     },
     {
       "line": "peanut butter",
-      "reason": "Hides milk and soy under a longer name. Of the 217 labels without more words before the name, 34 declare milk and 37 soy, and of the 157 with more words before it, 11 declare tree nuts and 12 wheat. They are candies, cookies, bars, crackers, and snack mixes named with peanut butter, and flavored peanut butters that name their nut. In the survey of peanut butter itself, 1 label of 329 declares milk and 1 soy, and none declares tree nuts or wheat. One of the longer names reads in full: the app takes “cups” for a measure, so “peanut butter cups” reads as peanut butter. Of 101 labels sold as peanut butter cups, 87 declare milk and 85 soy. Their entry is written and needs the maintainer’s label, and it is a row of “Open work” in STATUS.md. The other longer names leave a word over and are on the list for Phase 3."
+      "reason": "Hides milk and soy under a longer name. Of the 217 labels without more words before the name, 34 declare milk and 37 soy, and of the 157 with more words before it, 11 declare tree nuts and 12 wheat. They are candies, cookies, bars, crackers, and snack mixes named with peanut butter, and flavored peanut butters that name their nut. In the survey of peanut butter itself, 1 label of 329 declares milk and 1 soy, and none declares tree nuts or wheat. One of the longer names reads in full: the app takes “cups” for a measure, so “peanut butter cups” reads as peanut butter. Of 101 labels sold as peanut butter cups, 87 declare milk and 85 soy. They have an entry of their own now, which warns of possible milk and soy. The other longer names leave a word over and are on the list for Phase 3."
     },
     {
       "line": "mustard",
@@ -4346,7 +4346,7 @@
     },
     {
       "line": "chocolate peanut butter",
-      "reason": "No allergen is hidden by the line itself. Of the 15 labels with more words before the name, 7 declare tree nuts and 3 wheat. The tree nuts are on snack blends that name their almonds and cashews, on protein bars, which also declare the wheat, on a flavored spread, and on one kind of candy cup. The line reads as chocolate and peanut butter and warns of possible milk and soy. “Chocolate peanut butter cups” reads the same way, in full, and the entry for peanut butter cups, which needs the maintainer’s label, answers it: it is a row of “Open work” in STATUS.md. The blends and bars leave a word over and are on the list for Phase 3."
+      "reason": "No allergen is hidden by the line itself. Of the 15 labels with more words before the name, 7 declare tree nuts and 3 wheat. The tree nuts are on snack blends that name their almonds and cashews, on protein bars, which also declare the wheat, on a flavored spread, and on one kind of candy cup. The line reads as chocolate and peanut butter and warns of possible milk and soy. “Chocolate peanut butter cups” reads as chocolate and the entry for peanut butter cups, which warns of possible milk and soy. The blends and bars leave a word over and are on the list for Phase 3."
     },
     {
       "line": "miso",
@@ -4362,7 +4362,7 @@
     },
     {
       "line": "peanut butter mini",
-      "reason": "Hides milk and soy under a longer name. Of 9 labels, 9 declare milk and 9 soy. They are small chocolate peanut butter cups, and the app leaves “mini” over. The entry for peanut butter cups answers it, and that entry needs the maintainer’s label. It is a row of “Open work” in STATUS.md."
+      "reason": "Hides milk and soy under a longer name. Of 9 labels, 9 declare milk and 9 soy. They are small chocolate peanut butter cups, and the app leaves “mini” over. The entry for peanut butter cups answers it."
     },
     {
       "line": "jam sandwiches",
@@ -4394,7 +4394,7 @@
     },
     {
       "line": "mini peanut butter",
-      "reason": "Hides milk and soy under a longer name. Of 6 labels, 5 declare milk and 6 soy. They are small chocolate peanut butter cups with more words before the name. The entry for peanut butter cups answers it, and that entry needs the maintainer’s label. It is a row of “Open work” in STATUS.md."
+      "reason": "Hides milk and soy under a longer name. Of 6 labels, 5 declare milk and 6 soy. They are small chocolate peanut butter cups with more words before the name. The entry for peanut butter cups answers it."
     },
     {
       "line": "peanut butter bites",
@@ -4435,6 +4435,10 @@
     {
       "line": "pickle dip",
       "reason": "Hides milk, as a dish or a snack. Of 3 labels, 2 declare milk. They are fried pickle dips, and the app leaves “dip” over. It is on the list for Phase 3."
+    },
+    {
+      "line": "peanut butter cups cookies",
+      "reason": "Hides wheat, as a dish or a snack. Of 3 labels, 3 declare wheat and 1 egg. It is a cookie made with peanut butter cups, a food the catalogue lacks. The app reads the peanut butter cup and leaves the cookie over. It is on the list for Phase 3."
     }
   ]
 }

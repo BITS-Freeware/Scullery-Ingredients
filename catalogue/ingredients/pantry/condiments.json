@@ -103,6 +103,16 @@
       "contains": ["peanut"]
     },
     {
+      "id": "peanut-butter-cup",
+      "kind": "ingredient",
+      "name": "peanut butter cup",
+      "parentId": "pantry",
+      "aliases": ["peanut butter mini cup"],
+      "basis": "surveyed",
+      "contains": ["peanut-butter"],
+      "since": 3
+    },
+    {
       "id": "almond-butter",
       "kind": "ingredient",
       "name": "almond butter",
