@@ -464,7 +464,10 @@
       "kind": "ingredient",
       "name": "korean barbecue sauce",
       "parentId": "condiment",
-      "aliases": ["korean bbq sauce", "korean style barbecue sauce", "korean style bbq sauce"],
+      "aliases": [
+        "korean bbq sauce", "korean style barbecue sauce", "korean style bbq sauce",
+        "korean-style barbecue sauce", "korean-style bbq sauce"
+      ],
       "basis": "surveyed",
       "contains": ["barbecue-sauce"],
       "since": 3
