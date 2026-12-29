@@ -120,6 +120,7 @@
       "kind": "ingredient",
       "name": "almond butter cup",
       "parentId": "pantry",
+      "aliases": ["almond butter mini cup"],
       "basis": "unknown",
       "contains": ["almond-butter"],
       "since": 3
